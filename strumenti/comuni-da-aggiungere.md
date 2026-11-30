@@ -7,10 +7,6 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Caltanissetta (Sicilia)
-- Savona (Liguria)
-- Benevento (Campania)
-- Agrigento (Sicilia)
 - Cuneo (Piemonte)
 - Teramo (Abruzzo)
 - Avellino (Campania)
@@ -39,6 +35,10 @@ Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negl
 - Urbino (Marche)
 
 ## Fatti
+- Caltanissetta (Sicilia) — 2026-11-30
+- Savona (Liguria) — 2026-11-30
+- Benevento (Campania) — 2026-11-30
+- Agrigento (Sicilia) — 2026-11-30
 - Olbia (Sardegna) — 2026-11-27
 - Matera (Basilicata) — 2026-11-27
 - Massa (Toscana) — 2026-11-25
