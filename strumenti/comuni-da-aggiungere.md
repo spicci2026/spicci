@@ -7,11 +7,8 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Cuneo (Piemonte)
-- Teramo (Abruzzo)
-- Avellino (Campania)
-- Chieti (Abruzzo)
-- Rovigo (Veneto)
+- Teramo (Abruzzo) — verificato il 2026-12-02: entra (libri di testo aperti fino al 31 gennaio 2027, voucher centri estivi, rimborso rette nido e mensa FSE); non aggiunto per il limite di 15 modifiche, da inserire per primo
+- Chieti (Abruzzo) — verificato il 2026-12-02: entra (cedole librarie, centri estivi 200 € al mese, Io Studio, nidi con retta ridotta); non aggiunto per il limite di 15 modifiche
 - Biella (Piemonte)
 - Vercelli (Piemonte)
 - Ascoli Piceno (Marche)
@@ -71,6 +68,9 @@ Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negl
 - Ragusa (Sicilia) — 2026-11-23
 
 ## Rimandati
+- Cuneo (Piemonte) — 2026-12-02: poco attivo (sotto la soglia di 3 misure nell'analisi del 18/11/2026)
+- Avellino (Campania) — 2026-12-02: sito non leggibile in automatico; nei risultati solo avvisi 2023–2025, nessuna misura 2026 verificabile: riprovare più avanti
+- Rovigo (Veneto) — 2026-12-02: sito non leggibile in automatico (comune.rovigo.it non si apre e non compare nei risultati): riprovare più avanti
 - Potenza (Basilicata) — 2026-11-27: il sito ufficiale www.comune.potenza.it non si apre in lettura automatica; nei risultati di ricerca compaiono contributo libri di testo, contributi fitti Bucaletto e agevolazioni TARI/luce: riprovare più avanti
 - Crotone (Calabria) — 2026-11-27: poco attivo: per i residenti solo l'avviso di pre-informazione "Una Casa per tutti" (aprile 2026, bando non ancora pubblicato) e un avviso per i centri diurni minori; servizi scolastici solo nel piano annuale
 - Cremona (Lombardia) — 2026-11-25: nelle ricerche sul sito ufficiale nessuna misura per i residenti del 2026 (solo avvisi 2024 e precedenti): poco attivo o sito poco indicizzato, riprovare più avanti
