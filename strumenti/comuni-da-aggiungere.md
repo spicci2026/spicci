@@ -7,8 +7,6 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Teramo (Abruzzo) — verificato il 2026-12-02: entra (libri di testo aperti fino al 31 gennaio 2027, voucher centri estivi, rimborso rette nido e mensa FSE); non aggiunto per il limite di 15 modifiche, da inserire per primo
-- Chieti (Abruzzo) — verificato il 2026-12-02: entra (cedole librarie, centri estivi 200 € al mese, Io Studio, nidi con retta ridotta); non aggiunto per il limite di 15 modifiche
 - Biella (Piemonte)
 - Vercelli (Piemonte)
 - Ascoli Piceno (Marche)
@@ -32,6 +30,8 @@ Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negl
 - Urbino (Marche)
 
 ## Fatti
+- Teramo (Abruzzo) — 2026-12-04
+- Chieti (Abruzzo) — 2026-12-04
 - Caltanissetta (Sicilia) — 2026-11-30
 - Savona (Liguria) — 2026-11-30
 - Benevento (Campania) — 2026-11-30
