@@ -7,12 +7,6 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Biella (Piemonte)
-- Vercelli (Piemonte)
-- Ascoli Piceno (Marche)
-- Rieti (Lazio)
-- Lodi (Lombardia)
-- Frosinone (Lazio)
 - Imperia (Liguria)
 - Macerata (Marche)
 - Fermo (Marche)
@@ -30,6 +24,9 @@ Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negl
 - Urbino (Marche)
 
 ## Fatti
+- Biella (Piemonte) — 2026-12-07
+- Lodi (Lombardia) — 2026-12-07
+- Frosinone (Lazio) — 2026-12-07
 - Teramo (Abruzzo) — 2026-12-04
 - Chieti (Abruzzo) — 2026-12-04
 - Caltanissetta (Sicilia) — 2026-11-30
@@ -68,6 +65,9 @@ Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negl
 - Ragusa (Sicilia) — 2026-11-23
 
 ## Rimandati
+- Vercelli (Piemonte) — 2026-12-07: poco attivo: sul sito solo iscrizioni a servizi (trasporto disabili, pre e post scuola, centro estivo, nido), nessun contributo economico per i residenti nel 2026
+- Ascoli Piceno (Marche) — 2026-12-07: sito ufficiale non leggibile in automatico e non indicizzato nelle ricerche: riprovare più avanti
+- Rieti (Lazio) — 2026-12-07: sito ufficiale non leggibile in automatico; nei risultati solo avvisi libri di testo 2025/26 e modulo nido: riprovare più avanti
 - Cuneo (Piemonte) — 2026-12-02: poco attivo (sotto la soglia di 3 misure nell'analisi del 18/11/2026)
 - Avellino (Campania) — 2026-12-02: sito non leggibile in automatico; nei risultati solo avvisi 2023–2025, nessuna misura 2026 verificabile: riprovare più avanti
 - Rovigo (Veneto) — 2026-12-02: sito non leggibile in automatico (comune.rovigo.it non si apre e non compare nei risultati): riprovare più avanti
