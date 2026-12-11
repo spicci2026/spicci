@@ -7,17 +7,14 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Gorizia (Friuli-Venezia Giulia)
-- Oristano (Sardegna)
-- Vibo Valentia (Calabria)
-- Verbania (Piemonte)
-- Carbonia (Sardegna)
-- Enna (Sicilia)
 - Isernia (Molise)
 - Sondrio (Lombardia)
 - Urbino (Marche)
 
 ## Fatti
+- Oristano (Sardegna) — 2026-12-11
+- Verbania (Piemonte) — 2026-12-11
+- Carbonia (Sardegna) — 2026-12-11
 - Imperia (Liguria) — 2026-12-09
 - Fermo (Marche) — 2026-12-09
 - Aosta (Valle d'Aosta) — 2026-12-09
@@ -62,6 +59,9 @@ Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negl
 - Ragusa (Sicilia) — 2026-11-23
 
 ## Rimandati
+- Gorizia (Friuli-Venezia Giulia) — 2026-12-11: sito ufficiale non leggibile in automatico; nei risultati compaiono contributi affitto, rette nidi e spese veterinarie 2026: buon candidato, riprovare più avanti
+- Vibo Valentia (Calabria) — 2026-12-11: poco attivo: negli ultimi 12 mesi solo buoni libro 2025/26, avviso affitto 2025 senza dettagli e definizione agevolata dei tributi; riprovare più avanti
+- Enna (Sicilia) — 2026-12-11: sito ufficiale non leggibile in automatico (le notizie mostrano solo il titolo): riprovare più avanti
 - Macerata (Marche) — 2026-12-09: sito ufficiale non leggibile in automatico (blocca i controlli); nei risultati compaiono libri di testo 2026/27, caregiver, borse di studio, assegno di cura e contributi extrascolastici: riprovare più avanti
 - Belluno (Veneto) — 2026-12-09: sito ufficiale non leggibile in automatico e pagine dei servizi non indicizzate (Dote Sport 2026/27 solo su un giornale locale): riprovare più avanti
 - Nuoro (Sardegna) — 2026-12-09: sito ufficiale non leggibile in automatico; nei risultati compaiono affitto 2026, nidi gratis, bonus idrico, diritto allo studio, REIS e centro estivo: buon candidato, riprovare più avanti
