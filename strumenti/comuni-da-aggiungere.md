@@ -7,11 +7,12 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Isernia (Molise)
-- Sondrio (Lombardia)
-- Urbino (Marche)
+- (elenco dei capoluoghi finito: dalla prossima esecuzione proseguire con gli altri Comuni sopra i 50.000 abitanti, dal più popoloso)
 
 ## Fatti
+- Isernia (Molise) — 2026-12-14
+- Sondrio (Lombardia) — 2026-12-14
+- Urbino (Marche) — 2026-12-14
 - Oristano (Sardegna) — 2026-12-11
 - Verbania (Piemonte) — 2026-12-11
 - Carbonia (Sardegna) — 2026-12-11
