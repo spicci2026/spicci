@@ -130,6 +130,8 @@ avvisi.forEach((a) => console.log('AVVISO: ' + a));
   if (r.status !== 0) errori.push((r.stdout || r.stderr || 'Pagine dei bonus non aggiornate').trim());
   else console.log(r.stdout.trim());
 }
+// Elenco ufficiale ISTAT dei Comuni (comuni.json), usato dall'app per ricavare Regione e provincia
+try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.isArray(cj.comuni) || cj.comuni.length < 7800 || cj.regioni.length !== 20) errori.push('comuni.json incompleto: servono tutti i Comuni ISTAT e le 20 Regioni'); else if (cj.regioni.some((r) => !S.REGIONI.includes(r))) errori.push('comuni.json: nomi di Regione diversi da REGIONI'); } catch (e) { errori.push('comuni.json mancante o non valido: ' + e.message); }
 // Sito: configurazione, consenso, statistiche e pubblicità (regole del titolare del 14/12/2026)
 {
   let cfg = null;
