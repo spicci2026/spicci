@@ -262,7 +262,7 @@
         </div>
         <p class="lab2" id="interessi">Cosa ti interessa? <small>Puoi scegliere più voci</small></p>
         <div class="opts" id="principali" role="group" aria-labelledby="interessi">
-          <label class="opt"><input type="checkbox" id="affitto" aria-label="Vivo in affitto · Vivo in affitto"><i aria-hidden="true" data-icon="🔑"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 10a5.5 5.5 0 1 1 2 2L6 21H3v-4l2-2h3v-3h3z M17 7h.1"/></svg></i><span>Vivo in affitto</span></label>
+          <label class="opt"><input type="checkbox" id="affitto" aria-label="Vivo in affitto"><i aria-hidden="true" data-icon="🔑"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 10a5.5 5.5 0 1 1 2 2L6 21H3v-4l2-2h3v-3h3z M17 7h.1"/></svg></i><span>Vivo in affitto</span></label>
           <label class="opt"><input type="checkbox" id="compra" aria-label="Prima casa · Vorrei comprare la mia prima casa"><i aria-hidden="true" data-icon="🏡"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2z"/></svg></i><span>Prima casa</span></label>
           <label class="opt"><input type="checkbox" id="attesa" aria-label="Aspetto un figlio · Aspetto un bambino"><i aria-hidden="true" data-icon="🤰"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5c-2-2-6-2-8 1-2-3-6-3-8-1-4 4 0 10 8 16 8-6 12-12 8-16z M8 12h2l2-3 2 6 1-3h2"/></svg></i><span>Aspetto un figlio</span></label>
           <label class="opt"><input type="checkbox" id="under3" aria-label="Figli sotto i 3 anni · Ho un figlio sotto i 3 anni"><i aria-hidden="true" data-icon="🍼"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3Q4 5 4 10Q0 13 4 15C7 24 17 24 20 15Q24 13 20 10C20 3 12 1 10 4Q9 8 14 7 M8 12h.2M16 12h.2M10 16q2 2 4 0"/></svg></i><span>Figli sotto i 3 anni</span></label>
@@ -332,8 +332,9 @@
 
   <section id="v-tutti" hidden>
     <h2>Tutti i bonus attivi</h2>
-    <p class="sub">Apri “Come averlo” per leggere requisiti e istruzioni. Se hai compilato il profilo, qui trovi le misure nazionali e del tuo territorio.</p>
+    <p class="sub">Apri “Come averlo” per leggere requisiti e istruzioni. Puoi cercare anche per Comune o Regione.</p>
     <input id="q" type="search" placeholder="Cerca per bonus, luogo o ente…" aria-label="Cerca un bonus">
+    <div class="result-meta"><div id="nTutti" role="status" aria-live="polite"></div><label id="areaLabel" hidden><input type="checkbox" id="tutteZone"> Includi gli altri territori</label></div>
     <div class="chips" id="chips" style="margin-top:10px"></div>
     <div id="listTutti"></div>
   </section>
@@ -413,7 +414,6 @@
   var CHECKS=['affitto','sfratto','compra','mutuo','lavori','caldaia','attesa','nato','under3','scuola','sport','solo','casalinga','impresa','assumo','agri','corso','uni','estero','docente','cura','disab','psico','malattia','debiti','legale','violenza','mezzi','auto','elettrico','animale','trasf','rientro'];
   var ICO={Impresa:'💡',Famiglia:'👶',Casa:'🏠',Giovani:'🚀',Reddito:'🛒',Lavoro:'💼',Mobilità:'🛵',Salute:'🩺',Animali:'🐶',Europa:'🇪🇺',Studio:'🎓'};
   var profilo=null;
-  var COPERTE={};REGIONI.forEach(function(r){COPERTE[r]=1;});
   var RUB=['savignano','savignano sul rubicone','savignano mare','san mauro pascoli','san mauro mare','gatteo','gatteo a mare','roncofreddo','longiano','borghi','gambettola','sogliano','sogliano al rubicone','cesenatico'];
   var LOC={"Comune di Isernia":{reg:"Molise",nomi:["isernia"]},"Comune di Sondrio":{reg:"Lombardia",nomi:["sondrio","triangia","ponchiera","arquino","mossini"]},"Comune di Urbino":{reg:"Marche",nomi:["urbino","canavaccio","schieti","trasanni","gadana"]},'Rubicone e Mare':{reg:'Emilia-Romagna',nomi:RUB},'Comune di Bologna':{reg:'Emilia-Romagna',nomi:['bologna']},'Comune di Milano':{reg:'Lombardia',nomi:['milano']},'Roma Capitale':{reg:'Lazio',nomi:['roma']},'Comune di Napoli':{reg:'Campania',nomi:['napoli']},'Comune di Torino':{reg:'Piemonte',nomi:['torino']},"Comune di Genova":{reg:"Liguria",nomi:["genova"]},"Comune di Venezia":{reg:"Veneto",nomi:["venezia", "mestre", "venezia mestre", "venezia-mestre", "marghera", "lido di venezia"]},"Comune di Trieste":{reg:"Friuli-Venezia Giulia",nomi:["trieste"]},"Comune di Trento":{reg:"Trentino-Alto Adige",nomi:["trento"]},"Comune di Firenze":{reg:"Toscana",nomi:["firenze"]},"Comune di Ancona":{reg:"Marche",nomi:["ancona"]},"Comune di Perugia":{reg:"Umbria",nomi:["perugia"]},"Comune dell'Aquila":{reg:"Abruzzo",nomi:["l'aquila", "l’aquila", "laquila", "aquila", "comune dell'aquila", "comune dell’aquila"]},"Comune di Campobasso":{reg:"Molise",nomi:["campobasso"]},"Comune di Bari":{reg:"Puglia",nomi:["bari"]},"Comune di Catanzaro":{reg:"Calabria",nomi:["catanzaro"]},"Comune di Palermo":{reg:"Sicilia",nomi:["palermo"]},"Comune di Cagliari":{reg:"Sardegna",nomi:["cagliari"]},"Comune di Verona":{reg:"Veneto",nomi:["verona"]},"Comune di Padova":{reg:"Veneto",nomi:["padova"]},"Comune di Brescia":{reg:"Lombardia",nomi:["brescia"]},"Comune di Bergamo":{reg:"Lombardia",nomi:["bergamo"]},"Comune di Monza":{reg:"Lombardia",nomi:["monza"]},"Comune di Rimini":{reg:"Emilia-Romagna",nomi:["rimini"]},"Comune di Modena":{reg:"Emilia-Romagna",nomi:["modena"]},"Comune di Ferrara":{reg:"Emilia-Romagna",nomi:["ferrara"]},"Comune di Ravenna":{reg:"Emilia-Romagna",nomi:["ravenna"]},"Comune di Prato":{reg:"Toscana",nomi:["prato"]},"Comune di Livorno":{reg:"Toscana",nomi:["livorno"]},"Comune di Pescara":{reg:"Abruzzo",nomi:["pescara"]},"Comune di Salerno":{reg:"Campania",nomi:["salerno"]},"Comune di Giugliano":{reg:"Campania",nomi:["giugliano", "giugliano in campania"]},"Comune di Foggia":{reg:"Puglia",nomi:["foggia"]},"Comune di Taranto":{reg:"Puglia",nomi:["taranto"]},"Comune di Reggio Calabria":{reg:"Calabria",nomi:["reggio calabria", "reggio di calabria"]},"Comune di Sassari":{reg:"Sardegna",nomi:["sassari"]},"Comune di Messina":{reg:"Sicilia",nomi:["messina"]},"Comune di Reggio Emilia":{reg:"Emilia-Romagna",nomi:["reggio emilia","reggio nell'emilia","reggio nell’emilia","reggio nell emilia","reggio e."]},"Comune di Forlì":{reg:"Emilia-Romagna",nomi:["forlì","forli","forli'","forlí"]},"Comune di Latina":{reg:"Lazio",nomi:["latina","borgo faiti"]},"Comune di Siracusa":{reg:"Sicilia",nomi:["siracusa","ortigia","cassibile"]},"Comune di Vicenza":{reg:"Veneto",nomi:["vicenza"]},"Comune di Bolzano":{reg:"Trentino-Alto Adige",nomi:["bolzano","bozen"]},"Comune di Terni":{reg:"Umbria",nomi:["terni"]},"Comune di Novara":{reg:"Piemonte",nomi:["novara"]},"Comune di Piacenza":{reg:"Emilia-Romagna",nomi:["piacenza"]},"Comune di Andria":{reg:"Puglia",nomi:["andria"]},"Comune di Trani":{reg:"Puglia",nomi:["trani"]},"Comune di Udine":{reg:"Friuli-Venezia Giulia",nomi:["udine","udin"]},"Comune di Pisa":{reg:"Toscana",nomi:["pisa","marina di pisa","tirrenia","calambrone"]},"Comune di Mantova":{reg:"Lombardia",nomi:["mantova"]},"Comune di Siena":{reg:"Toscana",nomi:["siena"]},"Comune di Pistoia":{reg:"Toscana",nomi:["pistoia"]},"Comune di Arezzo":{reg:"Toscana",nomi:["arezzo"]},"Comune di Parma":{reg:"Emilia-Romagna",nomi:["parma"]},"Comune di Cesena":{reg:"Emilia-Romagna",nomi:["cesena","borello","san vittore","calisese","martorano","pievesestina"]},"Comune di Pesaro":{reg:"Marche",nomi:["pesaro","monteciccardo","candelara","novilara","villa fastiggi"]},"Comune di Alessandria":{reg:"Piemonte",nomi:["alessandria","spinetta marengo","valle san bartolomeo","castelceriolo","valmadonna"]},"Comune di Ragusa":{reg:"Sicilia",nomi:["ragusa","ragusa ibla","marina di ragusa"]},"Comune di Carpi":{reg:"Emilia-Romagna",nomi:["carpi","fossoli","gargallo","cortile","budrione","migliarina","santa croce di carpi"]},"Comune di Como":{reg:"Lombardia",nomi:["como","albate","camerlata","rebbio","tavernola","breccia","civiglio","ponte chiasso","sagnino","prestino"]},"Comune di Pordenone":{reg:"Friuli-Venezia Giulia",nomi:["pordenone","torre di pordenone","rorai grande","villanova di pordenone","borgomeduna","vallenoncello"]},"Comune di Massa":{reg:"Toscana",nomi:["massa","marina di massa"]},"Comune di Olbia":{reg:"Sardegna",nomi:["olbia"]},"Comune di Matera":{reg:"Basilicata",nomi:["matera"]},"Comune di Caltanissetta":{reg:"Sicilia",nomi:["caltanissetta"]},"Comune di Savona":{reg:"Liguria",nomi:["savona"]},"Comune di Benevento":{reg:"Campania",nomi:["benevento"]},"Comune di Agrigento":{reg:"Sicilia",nomi:["agrigento","san leone","villaseta"]},"Comune di Teramo":{reg:"Abruzzo",nomi:["teramo"]},"Comune di Chieti":{reg:"Abruzzo",nomi:["chieti","chieti scalo"]},"Comune di Biella":{reg:"Piemonte",nomi:["biella","chiavazza","pavignano","oropa"]},"Comune di Lodi":{reg:"Lombardia",nomi:["lodi"]},"Comune di Frosinone":{reg:"Lazio",nomi:["frosinone"]},"Comune di Imperia":{reg:"Liguria",nomi:["imperia","oneglia","porto maurizio","castelvecchio","borgo prino","piani","caramagna"]},"Comune di Fermo":{reg:"Marche",nomi:["fermo","lido di fermo","marina palmense","capodarco","torre di palme","casabianca"]},"Comune di Aosta":{reg:"Valle d'Aosta",nomi:["aosta","aoste"]},"Comune di Oristano":{reg:"Sardegna",nomi:["oristano","aristanis","donigala fenughedu","donigala","massama","nuraxinieddu","sili","torregrande"]},"Comune di Verbania":{reg:"Piemonte",nomi:["verbania","intra","pallanza","suna","trobaso","fondotoce","possaccio","cavandone","unchio"]},"Comune di Carbonia":{reg:"Sardegna",nomi:["carbonia","bacu abis","cortoghiana","barbusi","is gannaus","serbariu"]},"Comune di Lucca":{reg:"Toscana",nomi:["lucca","sant'anna","sant anna","san concordio","san vito","arancio","ponte a moriano","sant'alessio","monte san quirico","antraccoli","mugnano","saltocchio"]}};
   function trovaLoc(c){ var n=c.replace(/^comune di /,'').replace(/\s*\(.*\)\s*$/,'').trim();
@@ -1421,7 +1421,7 @@
     var c=el('div','card item'); striscia(c,x);
     var st=bottoneStella(x,false); c.appendChild(st);
     var pl=el('div','pills');
-    if(res) pl.appendChild(el('span','pill '+(res.s==='ok'||res.s==='tutti'?'b-ok':'b-check'), res.s==='ok'?'Potresti averne diritto':res.s==='tutti'?'Per tutti':'Da verificare'));
+    if(res) pl.appendChild(el('span','pill '+(res.s==='ok'||res.s==='tutti'?'b-ok':'b-check'), res.s==='ok'?'Potresti averne diritto':res.s==='tutti'?'Altre misure':'Da verificare'));
     else pl.appendChild(el('span','pill b-soon','Salvato'));
     c.appendChild(pl);
     var h=head(x); h.style.marginTop='10px'; c.appendChild(h);
@@ -1430,7 +1430,7 @@
     var pg=el('div','prog'); c.appendChild(pg);
     function prog(){ var P=passi(x.todo).length, F=fatti(x).length; if(F&&P){ pg.textContent='✔ '+Math.min(F,P)+' di '+P+(P===1?' passaggio fatto':' passaggi fatti'); pg.hidden=false; } else { pg.textContent=''; pg.hidden=true; } }
     var det=el('div','det'); det.hidden=true;
-    if(res&&res.why) det.appendChild(row('Perché tu:',res.why));
+    if(res&&res.why&&res.s!=='tutti') c.appendChild(el('div','motivo',res.why));
     det.appendChild(row('Per chi:',x.r));
     cosaFare(x,det,function(){ st.upd(); prog(); });
     var sv=rigaServe(x); if(sv) det.appendChild(sv);
@@ -1438,7 +1438,7 @@
     var acts=el('div','acts'), tb=el('button','bt','Dettagli ▾'); tb.type='button'; tb.setAttribute('aria-expanded','false');
     function apri(){ det.hidden=!det.hidden; tb.setAttribute('aria-expanded',String(!det.hidden)); tb.textContent=det.hidden?'Dettagli ▾':'Chiudi ▴'; }
     tb.addEventListener('click',apri); h.addEventListener('click',apri); acts.appendChild(tb);
-    var u=linkDi(x); if(u){ var a=el('a','bt pri','Vai al bonus →'); a.href=u; a.target='_blank'; a.rel='noopener'; acts.appendChild(a); }
+    var u=linkDi(x); if(u){ var a=el('a','bt pri','Sito ufficiale ↗'); a.href=u; a.target='_blank'; a.rel='noopener'; acts.appendChild(a); }
     c.appendChild(acts); prog();
     return c;
   }
@@ -1454,7 +1454,7 @@
     else { c.style.background='linear-gradient(145deg,'+(GRAD[x.c]||'#444,#888')+')'; c.appendChild(el('div','art',ICO[x.c]||'💶')); }
     c.appendChild(el('div','art2',x.i||ICO[x.c]||'💶'));
     var tags=el('div','tags');
-    if(res) tags.appendChild(el('span','tag me',res.s==='ok'?'Fa per te':'Forse fa per te'));
+    if(res) tags.appendChild(el('span','tag me',res.s==='ok'?'Da approfondire':'Da verificare'));
     if(x.dub) tags.appendChild(el('span','tag','Fonti discordi'));
     if(x.z) tags.appendChild(el('span','tag','📍 '+x.z));
     tags.appendChild(el('span','tag',x.c)); c.appendChild(tags);
@@ -1471,7 +1471,7 @@
     var b=el('button','btn sec','Come averlo'); b.type='button'; b.setAttribute('aria-expanded','false');
     b.addEventListener('click',function(){ more.hidden=!more.hidden; b.setAttribute('aria-expanded', String(!more.hidden)); b.textContent=more.hidden?'Come averlo':'Chiudi'; });
     btns.appendChild(b);
-    var u=linkDi(x); if(u){ var a=el('a','btn','Vai al bonus →'); a.href=u; a.target='_blank'; a.rel='noopener'; btns.appendChild(a); }
+    var u=linkDi(x); if(u){ var a=el('a','btn','Sito ufficiale ↗'); a.href=u; a.target='_blank'; a.rel='noopener'; btns.appendChild(a); }
     btns.appendChild(bottoneStella(x,true));
     c.appendChild(btns);
     return c;
@@ -1492,79 +1492,83 @@
     var tuttiAll=ATTIVI.filter(function(x){ return x.tutti && gia.indexOf(x)<0 && !altrove(x); });
     var nOk=hits.filter(function(o){ return o.r.s==='ok'; }).length, nChk=hits.length-nOk;
     $('heroN').textContent=hits.length;
-    $('heroL').textContent = hits.length ? (hits.length===1?'bonus potrebbe riguardarti':'bonus potrebbero riguardarti')+' su '+ATTIVI.length+' in catalogo' : 'Per ora nessun bonus legato al tuo profilo';
-    if(nOk) HS.appendChild(el('span',null,'✅ '+nOk+(nOk===1?' probabile':' probabili')));
-    if(nChk) HS.appendChild(el('span',null,'🔎 '+nChk+' da verificare'));
+    $('heroL').textContent = hits.length ? (hits.length===1?'bonus potrebbe riguardarti':'bonus potrebbero riguardarti')+' · '+profilo.regione : 'Per ora nessun bonus legato al tuo profilo';
+    if(nOk) HS.appendChild(el('span',null,nOk+(nOk===1?' probabile':' probabili')));
+    if(nChk) HS.appendChild(el('span',null,nChk+' da verificare'));
     var modifica=el('button',null,'Modifica profilo →'); modifica.type='button';
     modifica.addEventListener('click',function(){ show('profilo'); }); HS.appendChild(modifica);
-    if(tuttiAll.length){ var hb=el('button',null,'🌍 '+tuttiAll.length+' validi per tutti ›'); hb.type='button';
+    if(tuttiAll.length){ var hb=el('button',null,'Altre misure ('+tuttiAll.length+') ↓'); hb.type='button';
       hb.addEventListener('click',function(){ var t=document.getElementById('secTutti'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'start'}); }); HS.appendChild(hb); }
     // filtri per categoria
     var cats=['Tutte']; gia.concat(tuttiAll).forEach(function(x){ if(cats.indexOf(x.c)<0) cats.push(x.c); });
     if(cats.indexOf(filtroPerte)<0) filtroPerte='Tutte';
-    if(cats.length>2){ var C=el('div','chips'); cats.forEach(function(k){ var b=el('button','chip',(ICO[k]?ICO[k]+' ':'')+k); b.type='button'; b.setAttribute('aria-pressed',String(k===filtroPerte));
+    if(cats.length>2){ var C=el('div','chips'); cats.forEach(function(k){ var b=el('button','chip',k); b.type='button'; b.setAttribute('aria-pressed',String(k===filtroPerte));
       b.addEventListener('click',function(){ filtroPerte=k; renderPerte(); }); C.appendChild(b); }); L.appendChild(C); }
     var filtrato=filtroPerte!=='Tutte', vedi=function(x){ return !filtrato||x.c===filtroPerte; };
-    // I miei bonus e invito a completare
+    // I risultati vengono prima dei suggerimenti e delle funzioni secondarie.
     var MB=el('div'); L.appendChild(MB); mieiBoxEl=MB; fillMieiBox();
-    if(!filtrato&&spuntate()<3){ var inv=invito(); if(inv) L.appendChild(inv); }
     var hv=hits.filter(function(o){ return vedi(o.x); });
-    var nuove=hv.filter(function(o){ return nuova(o.x); }), vecchie=hv.filter(function(o){ return !nuova(o.x); });
-    function H2(t,m){ var h=el('h2',null,t); h.style.margin=m||'18px 0 10px'; L.appendChild(h); return h; }
-    if(nuove.length||!filtrato){
-      var NH=el('div','newh'); NH.appendChild(el('h2',null,'🆕 Novità per te')); if(nuove.length) NH.appendChild(el('span','dot',String(nuove.length))); L.appendChild(NH);
-      var NB=el('div'); L.appendChild(NB);
-      if(nuove.length){ nuove.forEach(function(o,i){ var c=cardAttivo(o.x,o.r,false), pl=c.querySelector?c.querySelector('.pills'):null; if(pl) ins(pl,el('span','pill pillnew','Nuovo'),pl.firstChild); if(i>=4) c.hidden=true; NB.appendChild(c); });
-        if(nuove.length>4){ var mb=el('button','back','Vedi tutte le '+nuove.length+' novità'); mb.type='button'; mb.addEventListener('click',function(){ for(var q=0;q<NB.children.length;q++) NB.children[q].hidden=false; mb.hidden=true; }); NB.appendChild(mb); } }
-      else NB.appendChild(el('div','card empty','Nessun nuovo bonus per te negli ultimi giorni. Il catalogo si aggiorna lunedì, mercoledì e venerdì.'));
-    }
-    if(hits.length&&!filtrato){ var tot=0,nt=0; hits.forEach(function(o){ var v=importo(o); if(v){ tot+=v; nt++; } });
-      var T=el('div','tot'); if(tot){ T.appendChild(el('div','v','Fino a '+eur(tot))); T.appendChild(el('div','s',(nt===1?'Il bonus con un importo fisso che potrebbe riguardarti.':'Somma dei '+nt+' bonus con un importo fisso che potrebbero riguardarti.')+' È un massimo indicativo, non una promessa: assegni mensili, detrazioni e prestiti non sono contati.')); }
-      var sb=el('button','share','📣 Dillo a un amico'); sb.type='button'; sb.addEventListener('click',function(){ condividi(hits.length); }); T.appendChild(sb); L.appendChild(T);
-      var sc=[]; hits.forEach(function(o){ var d=fineDi(o.x); if(d){ var g=giorniA(d); if(g>=0&&g<=45) sc.push({x:o.x,d:d,g:g}); } }); sc.sort(function(a,b){ return a.g-b.g; });
-      if(sc.length){ var S2=el('div','tot'); S2.appendChild(el('h2',null,'⏰ Scadenze vicine')); sc.forEach(function(o){ var r=el('div','scad'); r.appendChild(el('span','g'+(o.g<=7?' urg':''),o.g===0?'Oggi':o.g===1?'Domani':o.g+' giorni')); r.appendChild(el('span','t',o.x.t));
-          var cb=el('button','cal','📅'); cb.type='button'; cb.setAttribute('aria-label','Aggiungi al calendario'); cb.addEventListener('click',function(){ calendario(o.x,o.d); }); r.appendChild(cb); S2.appendChild(r); }); L.appendChild(S2); } }
-    var loc=vecchie.filter(function(o){ return !!o.x.z&&!altrove(o.x); }), naz=vecchie.filter(function(o){ return !o.x.z||altrove(o.x); });
-    if(vecchie.length||!filtrato){
-      H2('📚 Già in catalogo per te ('+vecchie.length+')','22px 0 10px');
-      if(loc.length||!filtrato){
-        H2('📍 Vicino a te');
-        var nome=String($('comune').value||'').trim();
-        if(loc.length){ loc.forEach(function(o){ L.appendChild(cardAttivo(o.x,o.r,false)); }); }
-        else if(!COPERTE[profilo.regione]){ L.appendChild(el('div','card empty','I bonus regionali di '+profilo.regione+' non sono ancora in catalogo: stanno arrivando. Intanto controlla il sito della tua Regione.')); }
-        else { L.appendChild(el('div','card empty','Con questi dati non risultano bonus regionali attivi per te in '+profilo.regione+'.')); }
-        if(!filtrato){
-          if(nome&&!profilo.loc){ L.appendChild(el('div','lock','🏛️ I bonus del Comune di '+nome+' non sono ancora in catalogo. Per ora cerca "contributi" o "bandi" sul sito del tuo Comune.')); }
-          var futuri=ARRIVO.filter(function(x){ return x.z&&x.m&&x.m(profilo); }).length;
-          if(futuri){ L.appendChild(el('div','lock','⏳ '+futuri+(futuri===1?' misura locale in arrivo':' misure locali in arrivo')+': le trovi nella scheda "In arrivo".')); }
+    var loc=hv.filter(function(o){ return !!o.x.z&&!altrove(o.x); });
+    var naz=hv.filter(function(o){ return !o.x.z||altrove(o.x); });
+    function gruppo(titolo, lista){
+      if(!lista.length) return;
+      var h=el('h2','gruppo-ris',titolo);
+      h.appendChild(el('span',null,String(lista.length))); L.appendChild(h);
+      lista.forEach(function(o){
+        var c=cardAttivo(o.x,o.r,false);
+        if(nuova(o.x)){
+          var pl=c.querySelector?c.querySelector('.pills'):null;
+          if(pl) ins(pl,el('span','pill pillnew','Nuovo'),pl.firstChild);
         }
+        L.appendChild(c);
+      });
+    }
+    gruppo('Nel tuo territorio',loc);
+    gruppo('In tutta Italia',naz);
+    if(!filtrato){
+      var nome=String($('comune').value||'').trim();
+      if(nome&&!profilo.loc) L.appendChild(el('div','lock','Per '+nome+' il catalogo include le misure nazionali e regionali. Per i bandi locali consulta il sito del Comune.'));
+      var futuri=ARRIVO.filter(function(x){ return x.z&&!altrove(x)&&x.m&&x.m(profilo); }).length;
+      if(futuri){
+        var prossimi=el('button','locali-link',futuri+(futuri===1?' misura locale in arrivo':' misure locali in arrivo')+' →');
+        prossimi.type='button'; prossimi.addEventListener('click',function(){ show('arrivo'); }); L.appendChild(prossimi);
       }
-      if(naz.length){ H2('🇮🇹 In tutta Italia'); naz.forEach(function(o){ L.appendChild(cardAttivo(o.x,o.r,false)); }); }
+    }
+    if(!hits.length) L.appendChild(el('div','card empty','Prova ad aggiungere una situazione al profilo. Puoi anche esplorare il catalogo in “Tutti”.'));
+    if(!filtrato&&spuntate()<3){ var inv=invito(); if(inv) L.appendChild(inv); }
+    if(hits.length&&!filtrato){
+      var sc=[]; hits.forEach(function(o){ var d=fineDi(o.x); if(d){ var g=giorniA(d); if(g>=0&&g<=45) sc.push({x:o.x,d:d,g:g}); } }); sc.sort(function(a,b){ return a.g-b.g; });
+      if(sc.length){ var S2=el('div','tot'); S2.appendChild(el('h2',null,'Scadenze vicine')); sc.forEach(function(o){ var r=el('div','scad'); r.appendChild(el('span','g'+(o.g<=7?' urg':''),o.g===0?'Oggi':o.g===1?'Domani':o.g+' giorni')); r.appendChild(el('span','t',o.x.t));
+          var cb=el('button','cal','📅'); cb.type='button'; cb.setAttribute('aria-label','Aggiungi al calendario '+o.x.t); cb.addEventListener('click',function(){ calendario(o.x,o.d); }); r.appendChild(cb); S2.appendChild(r); }); L.appendChild(S2); } 
+      var tot=0,nt=0; hits.forEach(function(o){ var v=importo(o); if(v){ tot+=v; nt++; } });
+      var T=el('div','tot'); if(tot){ T.appendChild(el('div','v','Fino a '+eur(tot))); T.appendChild(el('div','s',(nt===1?'Il bonus con un importo fisso che potrebbe riguardarti.':'Somma dei '+nt+' bonus con un importo fisso che potrebbero riguardarti.')+' È un massimo indicativo, non una promessa: assegni mensili, detrazioni e prestiti non sono contati.')); }
+      var sb=el('button','share','Condividi Spicci ↗'); sb.type='button'; sb.addEventListener('click',function(){ condividi(hits.length); }); if(tot) L.appendChild(T); L.appendChild(sb);
     }
     var tutti=tuttiAll.filter(vedi);
-    if(tutti.length){ var ht=el('h2',null,'🌍 Validi per tutti ('+tutti.length+')'); ht.id='secTutti'; ht.style.margin='22px 0 4px'; L.appendChild(ht);
-      L.appendChild(el('p','sub','Bonus e detrazioni senza limiti di ISEE, età o lavoro: puoi usarli anche se non riguardano il tuo profilo.'));
+    if(tutti.length){ var ht=el('h2',null,'Altre misure da esplorare ('+tutti.length+')'); ht.id='secTutti'; ht.style.margin='22px 0 4px'; L.appendChild(ht);
+      L.appendChild(el('p','sub','Queste misure possono interessare più persone. Verifica gli altri requisiti presso l’ente.'));
       var TB=el('div'); L.appendChild(TB);
-      tutti.forEach(function(x,i){ var c=cardAttivo(x,{s:'tutti',why:'Vale per chiunque: non ci sono limiti di ISEE, età o lavoro.'},false); if(i>=4) c.hidden=true; TB.appendChild(c); });
+      tutti.forEach(function(x,i){ var c=cardAttivo(x,{s:'tutti',why:'Verifica le condizioni specifiche sul sito dell’ente.'},false); if(i>=4) c.hidden=true; TB.appendChild(c); });
       if(tutti.length>4){ var tb=el('button','back','Vedi tutti i '+tutti.length); tb.type='button'; tb.addEventListener('click',function(){ for(var q=0;q<TB.children.length;q++) TB.children[q].hidden=false; tb.hidden=true; }); TB.appendChild(tb); } }
-    if(!hits.length) L.appendChild(el('div','card empty','Prova ad aggiungere l\'ISEE o le situazioni che vivi nel profilo. Intanto guarda la lista completa in "Tutti".'));
-    else if(filtrato&&!hv.length&&!tutti.length) L.appendChild(el('div','card empty','Nessun bonus in questa categoria.'));
+    if(filtrato&&!hv.length&&!tutti.length) L.appendChild(el('div','card empty','Nessun bonus in questa categoria.'));
   }
   var filtro='Tutte';
   function renderChips(){
     var cats=['Tutte']; ATTIVI.forEach(function(x){ if(cats.indexOf(x.c)<0) cats.push(x.c); });
     var C=$('chips'); C.textContent='';
-    cats.forEach(function(k){ var b=el('button','chip',(ICO[k]?ICO[k]+' ':'')+k); b.type='button'; b.setAttribute('aria-pressed', k===filtro);
+    cats.forEach(function(k){ var b=el('button','chip',k); b.type='button'; b.setAttribute('aria-pressed', k===filtro);
       b.addEventListener('click',function(){ filtro=k; renderChips(); renderTutti(); }); C.appendChild(b); });
   }
   function renderTutti(){
     var L=$('listTutti'); L.textContent=''; var q=$('q').value.trim().toLowerCase(); var n=0;
     ATTIVI.forEach(function(x){
-      if(altrove(x)) return;
+      if(!$('tutteZone').checked&&altrove(x)) return;
       if(filtro!=='Tutte'&&x.c!==filtro) return;
-      if(q && (x.t+' '+x.r+' '+x.c+' '+x.a+' '+(x.z||'')+' '+(x.e||'')).toLowerCase().indexOf(q)<0) return;
+      if(q && (x.t+' '+x.r+' '+x.c+' '+x.a+' '+(x.z||'')+' '+(regDi(x.z)||'')+' '+(x.e||'')).toLowerCase().indexOf(q)<0) return;
       L.appendChild(cardFeed(x,match(x))); n++;
     });
+    $('areaLabel').hidden=!profilo;
+    $('nTutti').textContent=n+(n===1?' misura':' misure')+(profilo&&!$('tutteZone').checked?' · Italia e zona del profilo':' · Tutti i territori');
     if(!n) L.appendChild(el('div','card empty','Nessun bonus trovato. Prova un\'altra parola.'));
   }
   function renderArrivo(){
@@ -1575,7 +1579,7 @@
   }
   function striscia(c,x){ var rz=regDi(x.z); if(rz&&SC.col(rz)){ c.className+=' terr'; c.appendChild(scena(rz,'scene strip')); } }
   function cardArrivo(x,me){ var c=el('div','card item'); striscia(c,x); c.appendChild(bottoneStella(x,false));
-      var pl=el('div','pills'); pl.appendChild(el('span','pill b-soon',x.w)); if(me) pl.appendChild(el('span','pill b-ok','Ti riguarda')); c.appendChild(pl);
+      var pl=el('div','pills'); pl.appendChild(el('span','pill b-soon',x.w)); if(me) pl.appendChild(el('span','pill b-ok','Potrebbe riguardarti')); c.appendChild(pl);
       var h=head(x); h.style.marginTop='10px'; c.appendChild(h);
       if(x.z){ var zt=el('span','pill b-check','📍 '+x.z); zt.style.marginLeft='6px'; c.appendChild(zt); }
       c.appendChild(el('div','amount',x.a)); c.appendChild(row('Per chi:',x.r));
@@ -1699,17 +1703,16 @@
     else if(p.figli>0) cand=['scuola','sport','under3','affitto','mezzi','lavori','cura'];
     else cand=['affitto','compra','mezzi','lavori','attesa','corso','cura'];
     cand=cand.filter(function(c){ return !$(c).checked; }).slice(0,4); if(!cand.length) return null;
-    var box=el('div','card invito'); box.appendChild(el('h3',null,'🧩 Ti riguarda qualcuna di queste?'));
-    box.appendChild(el('p','sub','Toccala e trovi subito altri bonus. Puoi cambiarle quando vuoi dal Profilo.'));
+    var box=el('div','card invito'); box.appendChild(el('h3',null,'Vuoi affinare la ricerca?'));
+    box.appendChild(el('p','sub','Aggiungi una situazione per aggiornare i risultati. Puoi modificarla dal profilo.'));
     var W=el('div','opts'); cand.forEach(function(c){ var inf=infoCasella(c), b=el('button','opt'); b.type='button'; b.appendChild(el('i',null,inf[0]||'➕')); b.appendChild(el('span',null,inf[1]));
       b.addEventListener('click',function(){ var prima=ultimiHits; $(c).checked=true; aggiornaGruppi(); profilo=read(); save(); renderAll();
-        var d=ultimiHits-prima; avviso(d>0?('Fatto: '+d+(d===1?' bonus in più per te':' bonus in più per te')).replace('Fatto: 1 bonus in più','Fatto: un bonus in più'):'Fatto: profilo aggiornato'); });
+        var d=ultimiHits-prima; avviso(d>0?(d===1?'Un bonus in più per te':d+' bonus in più per te'):'Profilo aggiornato'); show('perte'); });
       W.appendChild(b); });
     box.appendChild(W);
     var all=el('button','link','Vedi tutte le situazioni →'); all.type='button'; all.addEventListener('click',function(){ show('profilo'); vaiPasso(3); }); box.appendChild(all);
     return box; }
   // PROFILO: RICERCA RAPIDA (Comune, età, situazioni) + RICERCA APPROFONDITA (lavoro, famiglia, ISEE, genere)
-  var passo=1;
   function errore(t){ var e=$('formErr'); e.textContent=t||''; e.hidden=!t; }
   function controllo1(){ var e=parseInt($('eta').value,10);
     if(!$('regione').value) return 'Scrivi il tuo Comune, oppure scegli la Regione in cui vivi.';
@@ -1717,7 +1720,6 @@
     if($('iseeFascia').value==='preciso'&&(!$('isee').value||+$('isee').value<0)) return 'Inserisci il tuo ISEE oppure scegli “Non lo conosco”.';
     if($('figli').value===''||+$('figli').value>=+$('nucleo').value||!Number.isInteger(+$('figli').value)||!Number.isInteger(+$('nucleo').value)||+$('nucleo').value>15||+$('figli').value>12||+$('figli').value<0) return 'Controlla le persone in famiglia, includendo te e i figli.';
     return ''; }
-  function aggiornaPassi(){}
   function vaiPasso(n){ var d=n===3?$('altreSit'):$('form'); try{ if(n===3) d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} return true; }
   function syncPills(){ var lv=String($('lavoro').value||'').split(','), B=document.querySelectorAll('#lavoroPills .pillb');
     for(var i=0;i<B.length;i++) B[i].setAttribute('aria-pressed',String(lv.indexOf(B[i].getAttribute('data-lav'))>=0));
@@ -1773,7 +1775,7 @@
   function show(v){
     if(VIEWS.indexOf(v)<0) return;
     VIEWS.forEach(function(k){ $('v-'+k).hidden = k!==v; });
-    if(v==='regioni') renderRegioni(); if(v==='miei') renderMiei(); if(v==='perte') fillMieiBox(); if(v==='profilo') aggiornaPassi();
+    if(v==='regioni') renderRegioni(); if(v==='miei') renderMiei(); if(v==='perte') fillMieiBox();
     var nv=SOTTO[v]||v, bs=document.querySelectorAll('nav button'); for(var i=0;i<bs.length;i++){ bs[i].setAttribute('aria-selected', bs[i].getAttribute('data-v')===nv); }
     try{ window.scrollTo(0,0); }catch(e){}
   }
@@ -1781,10 +1783,11 @@
   for(var i=0;i<bs.length;i++){ (function(b){ b.addEventListener('click',function(){ show(b.getAttribute('data-v')); }); })(bs[i]); }
   var gs=document.querySelectorAll('[data-go]'); for(var gi=0;gi<gs.length;gi++){ (function(g){ g.addEventListener('click',function(){ show(g.getAttribute('data-go')); }); })(gs[gi]); }
   $('q').addEventListener('input',renderTutti);
+  $('tutteZone').addEventListener('change',renderTutti);
   $('form').addEventListener('submit',function(e){ e.preventDefault(); hintComune(true); var er=controllo1(); if(er){
       if(er.indexOf('ISEE')>=0||er.indexOf('famiglia')>=0) $('approfondita').open=true;
       errore(er); $('formErr').scrollIntoView({block:'center'}); return; }
-    profilo=read(); save(); renderAll(); show('perte'); });
+    profilo=read(); $('tutteZone').checked=false; filtroPerte='Tutte'; save(); renderAll(); show('perte'); });
   $('form').addEventListener('input',contaLive); $('form').addEventListener('change',contaLive);
   var lp=document.querySelectorAll('#lavoroPills .pillb'); for(var li=0;li<lp.length;li++){ (function(b){ b.addEventListener('click',function(){
     var v=b.getAttribute('data-lav'), L=String($('lavoro').value||'').split(',').filter(function(x){return !!x;}), k=L.indexOf(v);
@@ -1796,7 +1799,7 @@
     v=Math.max(+I.min||0,Math.min(+I.max||99,v)); I.value=v; if(id==='figli'&&+$('nucleo').value<=v) $('nucleo').value=Math.min(15,v+1); contaLive(); }); })(sp[sj]); }
   // Carica i suggerimenti anche per i profili già salvati.
   CHECKS.forEach(function(c){ $(c).addEventListener('change',aggiornaGruppi); });
-  $('clear').addEventListener('click',function(){ try{ localStorage.removeItem(KEY); localStorage.removeItem(KMIEI); }catch(e){} $('form').reset(); $('regione').value=''; $('lavoro').value=''; $('iseeFascia').value=''; syncPills(); provToggle(); profilo=null; regAuto=false; $('clear').hidden=true; errore(''); aggiornaGruppi(); hintComune(false); contaLive(); renderAll(); avviso('Dati cancellati da questo telefono'); });
+  $('clear').addEventListener('click',function(){ try{ localStorage.removeItem(KEY); localStorage.removeItem(KMIEI); }catch(e){} $('form').reset(); $('regione').value=''; $('lavoro').value=''; $('iseeFascia').value=''; syncPills(); provToggle(); profilo=null; regAuto=false; $('clear').hidden=true; $('tutteZone').checked=false; $('q').value=''; filtro=filtroPerte='Tutte'; $('approfondita').open=$('altreSit').open=false; errore(''); aggiornaGruppi(); hintComune(false); contaLive(); renderAll(); avviso('Profilo e preferiti cancellati da questo dispositivo'); show('profilo'); });
   $('soloReg').addEventListener('click',function(){
     $('regBox').hidden=!$('regBox').hidden;
     $('soloReg').setAttribute('aria-expanded', String(!$('regBox').hidden));
@@ -1812,8 +1815,7 @@
 
   var caricato=load(); $('clear').hidden=!caricato&&!mieiLista().length; if(caricato&&$('comune').value) caricaComuni(); provToggle(); syncPills(); aggiornaGruppi(); hintComune(!!caricato); contaLive();
   if(caricato){ profilo=read(); renderAll(); show('perte'); } else { renderAll(); }
-  aggiornaPassi();
-  try{ var v=new URLSearchParams(location.search).get('v'); if(v) show(v); }catch(e){}
+  try{ var v=new URLSearchParams(location.search).get('v'); if(v==='tutti'&&profilo){ $('tutteZone').checked=true; renderTutti(); } if(v) show(v); }catch(e){}
 })();
 </script>
 <script>

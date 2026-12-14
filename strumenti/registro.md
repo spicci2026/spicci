@@ -2,6 +2,7 @@
 
 Le righe più recenti in alto. Formato: data — modifica — fonte ufficiale.
 
+- 2026-12-14 — Prova del sito pubblicato. Portate in primo piano le schede compatibili e il motivo del suggerimento. Aggiunti il filtro geografico in Tutti e gli indirizzi canonici per Aiuto, Fonti e Pro. Aggiornate le istruzioni sul profilo.
 - 2026-12-14 — Nuova home a due colonne con versione compatta per telefono, ricerca rapida e campi facoltativi. Aggiunti illustrazione e caratteri locali, filtro del calendario, tipo di scadenza e orari disponibili. Corretto il calcolo dei giorni residui e distinto il territorio dell’[Unione Rubicone e Mare](https://unionerubiconemare.it/). Aggiornata la cache offline.
 - 2026-12-14 — [Sto a Ragusa, rettifica del Comune](https://comune.ragusa.it/s3/5639/allegati/avviso_rettifica_14-12-26.pdf). Termine spostato al 2 gennaio 2027 alle 12. Estensione ad attività ATECO 47 con esclusioni. [Regione Puglia](https://lapugliativaccina.regione.puglia.it/web/welfare-diritti-e-cittadinanza/-/patto-di-cura-2027-2029-al-via-le-domande-dal-17-novembre), specificata la chiusura del 17 dicembre alle 12 per Sostegno Familiare e Patto di Cura.
 - 2026-12-14 — App: elenco ufficiale ISTAT di tutti i 7.894 Comuni (aggiornato al 21 febbraio 2026) in `comuni.json`; il campo Comune suggerisce i nomi e ricava Regione e provincia (anche con i nomi tedeschi dell'Alto Adige); il menu Regione resta solo per nomi non riconosciuti e Comuni omonimi — https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/

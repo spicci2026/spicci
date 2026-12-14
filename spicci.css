@@ -131,7 +131,7 @@ body:not(.app) tr:last-child td{border-bottom:0}
 }
 @media(min-width:1000px){
  #listTutti,#listArrivo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
- .app #v-tutti,.app #v-arrivo{max-width:1000px}
+ .app section#v-tutti,.app section#v-arrivo{max-width:1000px}
  #listTutti .fcard,#listArrivo .fcard{margin:0}
 }
 @media(max-width:1080px){
@@ -235,3 +235,57 @@ body:not(.app) tr:last-child td{border-bottom:0}
 #form .step,.app #form .grp,.app input,.app select{scroll-margin-block:86px}
 @media(max-width:560px){#soloReg{font-size:12px}.app nav .in{max-width:520px}}
 @media(max-width:360px){#soloReg{font-size:11px}}
+
+/* Il primo risultato deve essere raggiungibile senza aprire altri pannelli. */
+.app .hero .scene{opacity:.33;mask-image:linear-gradient(90deg,transparent 16%,#000 100%)}
+.app .hero .n{font-size:42px}
+.app .hero .l{font-size:17px;font-weight:600;opacity:1}
+.app .hero .sum span{color:white;background:#ffffff1a}
+.app .hero .sum button{min-height:34px;background:white;color:#005947}
+#listPerte .gruppo-ris{margin:12px 0;font-size:21px;letter-spacing:-.03em}
+.gruppo-ris span{color:var(--a2);background:#dfeee9;border-radius:20px;padding:3px 9px;margin-left:10px;font-size:14px;vertical-align:2px}
+#listPerte .item{border-radius:18px;padding:20px;margin-bottom:16px}
+#listPerte .item.terr{padding-top:0}
+#listPerte .item.terr .strip{height:67px;margin:0 -20px 14px}
+#listPerte .item .amount{font-size:19px}
+#listPerte .item .meta{font-size:14px}
+#listPerte .motivo{margin-top:12px;padding:10px 13px;border-left:3px solid #6ab49e;background:#f1f8f5;font-size:14px;border-radius:0 10px 10px 0}
+#listPerte .share,.locali-link{margin:0 0 16px}
+.locali-link{padding:10px 16px;font-weight:700;color:var(--a2);background:#e2f5ee;border-radius:12px}
+#listPerte .invito h3{margin:0 0 6px}
+#listPerte .invito{margin:10px 0 16px}
+#listPerte .tot{box-shadow:none}
+#form .appro-in .grid{margin-top:15px}
+.result-meta,.result-meta label{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:14px;font-weight:500;line-height:1.55}
+.result-meta{justify-content:space-between;margin-top:12px}
+.result-meta label{margin:0;gap:7px;cursor:pointer}
+.result-meta input{margin:0;accent-color:var(--a1);height:18px;width:18px}
+.app .chips{gap:7px;padding-bottom:14px}
+.app .chip{min-height:40px;padding:8px 13px}
+@media(min-width:901px){
+ .app .chips{flex-wrap:wrap}
+ .app .chip:hover{border-color:var(--a1)}
+}
+@media(min-width:1000px){
+ #listTutti .fcard,#listArrivo .item{margin:0}
+ #listTutti,#listArrivo{align-items:stretch}
+ #listTutti .fcard .btns{margin-top:auto;padding-top:16px}
+ #listTutti .fcard:not(.terr) .btns{margin-top:0}
+ #listTutti .fcard.terr>.scene{height:163px}
+ #listTutti .fcard.terr{padding-top:175px}
+ #listTutti .fcard.terr:after{height:164px;background:linear-gradient(to bottom,#122a371f,transparent 30%,transparent 80%,white)}
+}
+@media(max-width:560px){
+ .app .hero{padding:19px 16px}
+ .app .hero .sum{gap:6px}
+ .app .hero .sum span,.app .hero .sum button{font-size:12px}
+ .app .hero .l{font-size:15px}
+ #listPerte .item{padding:15px}
+ #listPerte .item.terr .strip{margin:0 -15px 12px}
+ .app .acts .bt{font-size:14px;padding:12px 6px}
+ #listPerte .item .amount{font-size:17px}
+ .app .chips{margin-right:-12px;padding-right:14px}
+ .app .chip{font-size:13px}
+ .fcard .btns{gap:6px}
+ .fcard .btn{min-width:105px;font-size:14px}
+}
