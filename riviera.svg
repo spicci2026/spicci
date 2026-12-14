@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="270" viewBox="0 0 520 270" fill="none">
+<title>Un borgo italiano tra colline e mare</title>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9e8e4"/><stop offset="1" stop-color="#ffefc3"/></linearGradient>
+ <linearGradient id="sun" x2="0.3" y2="1"><stop stop-color="#ffcc47"/><stop offset="1" stop-color="#ffae49"/></linearGradient>
+ <clipPath id="pan"><path d="M5 185Q13 116 71 112C96 58 147 31 208 48C267-15 395 9 426 92Q489 100 514 177L517 207Q435 262 228 253Q75 250 5 205Z"/></clipPath>
+ <g id="tree"><path d="M0 0V-30" stroke="#135555" stroke-width="4"/><path d="M0-10C-18-10-9-67 0-84C9-59 19-10 0-10Z" fill="#08786c"/><path d="M0-10Q-16-9 0-84Z" fill="#0c5154"/></g>
+ <g id="win"><path d="M0 0V-10a4 4 0 0 1 8 0V0Z" fill="#154e54"/><path d="M-1 0h10" stroke="#e69855" stroke-width="2"/></g>
+ <g id="block"><path d="M0 0h50v-55H0z" fill="#ffe4ac"/><path d="M50 0h19v-55L59-69l-9 14z" fill="#e49a65"/><path d="M-5-54H50L60-69H7z" fill="#e96b4a"/><path d="M-3-54h55" stroke="#b85137" stroke-width="3"/><use href="#win" x="9" y="-30"/><use href="#win" x="31" y="-30"/><use href="#win" x="9" y="-7"/><path d="M28 0v-13a7 7 0 0 1 14 0V0Z" fill="#18756e"/></g>
+ <g id="coin"><ellipse cx="-2" cy="3" rx="26" ry="28" fill="#eb8826"/><ellipse rx="25" ry="27" fill="#ffca42" stroke="#ffb628" stroke-width="2"/><ellipse rx="20" ry="22" stroke="#ffe78d" stroke-width="2.5"/><path d="M10-10C-4-21-14 3-4 11Q2 16 10 10M-12-3H4M-12 3H3" stroke="#bf6b15" stroke-width="3.8" stroke-linecap="round"/></g>
+ <g id="glint"><path d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11" fill="#f3ae36"/></g>
+</defs>
+<g clip-path="url(#pan)">
+ <path fill="url(#sky)" d="M0 0h520v260H0z"/>
+ <circle r="49" cx="353" cy="94" fill="url(#sun)"/>
+ <path fill="#fffdf3" d="M138 93q2-9 16-8q9-22 26-9q14-4 18 7q19 0 22 10zm136-39q2-6 10-6q10-14 21-4q12-1 16 10zm90 47q3-10 17-9q9-18 25-6q14-3 17 7q12 0 14 8z"/>
+ <path d="M0 166Q74 73 190 144Q244 92 320 129Q409 112 520 137V213H0Z" fill="#96c59b"/>
+ <path d="M0 172Q100 111 200 157Q264 111 353 151Q439 94 520 145V223H0Z" fill="#56aba0"/>
+ <path d="M245 154H530V241H245z" fill="#74cdc6"/>
+ <path d="M328 160h45m-26 8h63m-41 10h-42m19 5h20m-60 17h74m35-13h26m-109-16h-32" stroke="#fff4c9" stroke-width="3" stroke-linecap="round"/>
+ <path d="M418 173h28l-6 5h-17z" fill="#075358"/><path d="M433 142v28h-13z" fill="#fff"/><path d="M436 151v19h9z" fill="#f58858"/>
+ <path d="M-10 126Q63 135 145 179L238 158Q311 173 340 194L393 209H-10Z" fill="#418977"/>
+ <use href="#tree" transform="translate(126 172) scale(.8)"/><use href="#tree" transform="translate(107 175) scale(.61)"/>
+ <use href="#block" transform="translate(148 176) scale(.88)"/>
+ <path d="M204 165V109H273V165z" fill="#ffebbc"/>
+ <path d="M202 110C202 66 273 66 275 110Z" fill="#087e79"/><path d="M238 77Q214 87 221 110H206Q208 80 238 77M238 77Q257 83 255 110H243z" fill="#39a492"/>
+ <path d="M234 78V67h8v11z" fill="#fff4d3"/><path d="M232 67l6-8 6 8z" fill="#164b51"/><path d="M200 110h78" stroke="#cf7744" stroke-width="4"/>
+ <use href="#win" x="214" y="134"/><use href="#win" x="233" y="134"/><use href="#win" x="253" y="134"/>
+ <path d="M175 169V84h24v85z" fill="#fff3cd"/><path d="M199 168V84h8v84z" fill="#d78a56"/><path d="M171 86l19-38 20 38z" fill="#ed7043"/><path d="M190 48l20 38h-13z" fill="#af4938"/><path d="M190 49V38" stroke="#1b575a" stroke-width="2"/><circle cx="190" cy="39" r="3" fill="#ffc34c"/>
+ <use href="#win" x="179" y="104"/><use href="#win" x="190" y="104"/><path d="M172 108h37" stroke="#e79055" stroke-width="4"/><circle cx="187" cy="123" r="8" fill="#fff" stroke="#e79858" stroke-width="2"/><path d="M187 118v5l4 2" stroke="#204c52" stroke-width="1.7"/>
+ <use href="#tree" transform="translate(291 178) scale(.9)"/><use href="#tree" transform="translate(306 178) scale(.53)"/>
+ <use href="#block" transform="translate(57 201) scale(.85)"/><use href="#block" transform="translate(119 201) scale(1.05)"/>
+ <path d="M187 205v-47l29-21 32 21v47" fill="#f8ac75"/><path d="M182 159l34-25 34 25" stroke="#b85538" stroke-width="6"/><use href="#win" x="200" y="181"/><use href="#win" x="224" y="181"/>
+ <use href="#block" transform="translate(241 203) scale(.82)"/><use href="#block" transform="translate(295 201) scale(.57)"/>
+ <path d="M0 171Q61 161 147 196Q193 167 250 195Q322 186 365 209Q464 132 523 161V277H0Z" fill="#167e6b"/>
+ <path d="M62 258Q108 197 198 201Q292 204 391 263Z" fill="#86bf73"/>
+ <path d="M123 268Q124 213 211 205Q166 217 162 275M188 274Q170 221 220 205Q198 230 246 276" fill="#f5d572"/>
+ <path d="M0 177Q71 158 188 249L106 275H0ZM247 261Q396 210 414 160Q487 123 530 180V268Z" fill="#0b5653"/>
+ <path d="M243 242Q319 201 426 205L465 241Q337 270 243 242" fill="#5caa7e"/>
+ <use href="#tree" transform="translate(96 224) scale(1.42)"/><use href="#tree" transform="translate(68 217) scale(.97)"/>
+</g>
+<g stroke="#216264" stroke-linecap="round" fill="none" stroke-width="2.5"><path d="M230 26q7-3 12 4q2-8 12-10M265 41q5-2 9 3q1-6 9-7M389 56q6-2 10 3q2-7 11-8"/></g>
+<use href="#coin" transform="translate(89 68) rotate(-17) scale(.79)"/>
+<use href="#coin" transform="translate(389 212) rotate(13) scale(1.55)"/>
+<use href="#glint" x="59" y="41"/><use href="#glint" x="122" y="75"/><use href="#glint" x="448" y="209"/><use href="#glint" x="353" y="245"/>
+</svg>

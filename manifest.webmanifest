@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Spicci – Bonus e aiuti per te, in un minuto",
  "short_name": "Spicci",
- "description": "Bonus, fondi e agevolazioni di Stato, Regioni e Comuni scelti per te in un minuto. Gratis, senza registrazione: i tuoi dati restano sul telefono.",
+ "description": "Bonus, fondi e agevolazioni di Stato, Regioni e Comuni scelti per te in un minuto. Gratis, senza registrazione. Le risposte restano sul dispositivo.",
  "lang": "it",
  "dir": "ltr",
  "start_url": "./?source=app",
@@ -13,8 +13,8 @@
   "minimal-ui"
  ],
  "orientation": "portrait",
- "background_color": "#fff8ec",
- "theme_color": "#f4511e",
+ "background_color": "#f6f9f6",
+ "theme_color": "#f6f9f6",
  "categories": [
   "finance",
   "lifestyle",

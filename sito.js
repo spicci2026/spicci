@@ -10,6 +10,37 @@
   var CHIAVE = 'spicci-consenso', VERSIONE = 1, DURATA_GIORNI = 180;
   var pagina = (document.currentScript && document.currentScript.getAttribute('data-pagina')) || 'sito';
 
+  // Un solo foglio di stile per le schede, le pagine locali e il calendario.
+  // I percorsi restano validi anche in una sottocartella di GitHub Pages.
+  if (pagina !== 'app' && document.currentScript && document.currentScript.src) {
+    var stile = document.createElement('link');
+    stile.rel = 'stylesheet';
+    stile.href = new URL('spicci.css', document.currentScript.src).href;
+    document.head.appendChild(stile);
+  }
+
+  // Il calendario resta leggibile anche senza JavaScript. Le ricerche sono locali.
+  var filtro = document.getElementById('cercaScadenza');
+  if (filtro) {
+    var righe = document.querySelectorAll('#calendario tbody tr');
+    var conteggio = document.getElementById('numeroScadenze');
+    var normalizza = function (v) {
+      return v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    };
+    var testi = Array.prototype.map.call(righe, function (r) { return normalizza(r.innerText); });
+    filtro.parentNode.hidden = false;
+    filtro.addEventListener('input', function () {
+      var parti = normalizza(filtro.value).split(' '), n = 0;
+      testi.forEach(function (testo, i) {
+        var visibile = parti.every(function (parte) { return testo.indexOf(parte) !== -1; });
+        righe[i].hidden = !visibile;
+        if (visibile) n++;
+      });
+      conteggio.textContent = !filtro.value ? '' : n === 0 ? 'Nessuna scadenza trovata. Prova con un altro nome.' : n === 1 ? '1 scadenza' : n + ' scadenze';
+      document.getElementById('calendario').hidden = !n;
+    });
+  }
+
   // ---------- app installata: nessun banner, nessuna statistica, nessuna pubblicità ----------
   function inApp() {
     try {

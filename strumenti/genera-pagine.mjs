@@ -218,26 +218,35 @@ function paginaComune(z) {
   const r = S.LOC[z].reg, n = nomeLuogo(z), L = diCom(z);
   const a = L.filter((m) => m.stato === 'attivo'), w = L.filter((m) => m.stato === 'arrivo');
   const regA = diReg(r).filter((m) => !m.ter.comune && m.stato === 'attivo');
-  const corpo = `<h1>Bonus e contributi a ${esc(n)}</h1>
-<p>Le misure per chi vive a ${esc(n)}: dal Comune <b>${pl(a.length, 'misura aperta', 'misure aperte')}</b> e ${pl(w.length, 'in arrivo', 'in arrivo')}, più ${pl(regA.length, 'misura aperta', 'misure aperte')} della Regione ${esc(r)} e i bonus nazionali.</p>
-${cta('../')}
-<h2>Del Comune: aperti ora</h2>${elenco(a, '../')}
+  const unione = z === 'Rubicone e Mare', luogo = (unione ? 'nell’Unione ' : 'a ') + esc(n);
+  const corpo = `<h1>Bonus e contributi ${luogo}</h1>
+<p>Le misure per chi vive ${luogo}: ${unione ? 'dall’Unione' : 'dal Comune'} <b>${pl(a.length, 'misura aperta', 'misure aperte')}</b> e ${pl(w.length, 'in arrivo', 'in arrivo')}, più ${pl(regA.length, 'misura aperta', 'misure aperte')} della Regione ${esc(r)} e i bonus nazionali.</p>
+${unione ? '<p>Ne fanno parte Borghi, Cesenatico, Gambettola, Gatteo, Longiano, Roncofreddo, San Mauro Pascoli, Savignano sul Rubicone e Sogliano al Rubicone. Controlla nel singolo bando quali Comuni partecipano.</p> ' : ''}${cta('../')}
+<h2>${unione ? 'Dell’Unione' : 'Del Comune'}: aperti ora</h2>${elenco(a, '../')}
 ${adv('sotto-scheda')}
-<h2>Del Comune: in arrivo</h2>${elenco(w, '../')}
+<h2>${unione ? 'Dell’Unione' : 'Del Comune'}: in arrivo</h2>${elenco(w, '../')}
 <h2>Della Regione ${esc(r)}: aperti ora</h2>${elenco(regA, '../')}
 <p>Vedi anche <a href="../regioni/${slugReg(r)}.html">tutti i bonus in ${esc(r)}</a> e i <a href="../bonus/">bonus nazionali</a>.</p>
 ${adv('fondo-pagina')}`;
-  return pagina({ titolo: `Bonus ${n} ${ANNO}: contributi del Comune aperti e in arrivo | ${CFG.nome}`, descr: taglia(`Bonus e contributi per chi vive a ${n}: ${a.length} aperti ora dal Comune, più quelli della Regione ${r}. Importi, requisiti, scadenze e link ufficiali.`, 158), canon: `${BASE}comuni/${slugCom(z)}.html`, corpo, livello: 1, briciole: [[CFG.nome, ''], ['Regioni e Comuni', 'regioni/'], [r, `regioni/${slugReg(r)}.html`], [n, null]] });
+  return pagina({ titolo: `Bonus ${n} ${ANNO}: contributi ${unione ? 'dell’Unione' : 'del Comune'} aperti e in arrivo | ${CFG.nome}`, descr: taglia(`Bonus e contributi per chi vive ${unione ? "nell’Unione " : "a "}${n}: ${a.length} aperti ora ${unione ? 'dall’Unione' : 'dal Comune'}, più quelli della Regione ${r}. Importi, requisiti, scadenze e link ufficiali.`, 158), canon: `${BASE}comuni/${slugCom(z)}.html`, corpo, livello: 1, briciole: [[CFG.nome, ''], ['Regioni e Comuni', 'regioni/'], [r, `regioni/${slugReg(r)}.html`], [n, null]] });
 }
 
 // ---------- scadenze ----------
+function tipoTermine(x) {
+  const s = x.s || '';
+  const tipo = [/^Primo acquisto/i, /^Acquist[oi]/i, /^Spese/i, /^Primo lotto/i, /assunzioni/i, /voli fino/i, /^Domand[ae]/i, /^Valida/i].findIndex((r) => r.test(s));
+  const voce = ['Primo acquisto', 'Acquisto', 'Spese', 'Primo lotto', 'Assunzioni', 'Voli', 'Domanda', 'Validità'][tipo] || 'Termine';
+  const ora = /(?:ore|alle) (\d{1,2})(?::(\d{2}))?/i.exec(s);
+  return voce + (ora ? ' · ' + ora[1].padStart(2, '0') + ':' + (ora[2] || '00') : '');
+}
 function paginaScadenze() {
   const L = attive.map((m) => ({ m, c: chiusura(m.x) })).filter((o) => o.c && o.c.giorni >= 0 && o.c.giorni <= 60).sort((a, b) => a.c.giorni - b.c.giorni || a.m.x.t.localeCompare(b.m.x.t, 'it'));
-  const righe = L.map(({ m, c }) => `<tr><td><b>${esc(c.testo)}</b><br><span class="muted">${c.giorni === 0 ? 'oggi' : c.giorni === 1 ? 'domani' : 'tra ' + c.giorni + ' giorni'}</span></td><td><a href="bonus/${m.slug}.html">${esc(m.x.t)}</a><br><span class="muted">${esc(m.ter.gruppo === 'Nazionali' ? 'Tutta Italia' : (m.ter.comune ? nomeLuogo(m.ter.comune) : m.ter.regione))} · ${esc(m.x.a)}</span></td></tr>`).join('');
+  const righe = L.map(({ m, c }) => `<tr><td><time datetime="${c.iso}">${esc(c.testo)}</time><br><span class="muted">${esc(tipoTermine(m.x))}</span></td><td><a href="bonus/${m.slug}.html">${esc(m.x.t)}</a><br><span class="muted">${esc(m.ter.gruppo === 'Nazionali' ? 'Tutta Italia' : (m.ter.comune ? nomeLuogo(m.ter.comune) : m.ter.regione))} · ${esc(m.x.a)}</span></td></tr>`).join('');
   const corpo = `<h1>Bonus in scadenza nei prossimi 60 giorni</h1>
-<p>${L.length === 1 ? 'Un bonus chiude' : L.length + ' bonus e contributi chiudono'} entro 60 giorni dal ${esc(DATA_IT)}. Le date sono quelle indicate dagli enti: controlla sempre l'orario esatto sulla pagina ufficiale.</p>
+<p>${L.length === 1 ? 'Una scadenza' : L.length + ' scadenze'} nei 60 giorni dal ${esc(DATA_IT)}. Controlla se la data riguarda la domanda, un acquisto o un altro requisito. Verifica sempre i termini sul sito dell’ente.</p>
 ${adv('sotto-scheda')}
-${L.length ? `<table><thead><tr><th>Chiude il</th><th>Bonus</th></tr></thead><tbody>${righe}</tbody></table>` : '<p class="muted">Nessuna scadenza nei prossimi 60 giorni.</p>'}
+${L.length ? `<div class="filtro-date" hidden><label for="cercaScadenza">Cerca per bonus, luogo o data</label><input id="cercaScadenza" type="search" placeholder="Es. Rimini, affitto, gennaio" autocomplete="off"><span id="numeroScadenze" role="status"></span></div>
+<table id="calendario"><thead><tr><th scope="col">Data e azione</th><th scope="col">Bonus</th></tr></thead><tbody>${righe}</tbody></table>` : '<p class="muted">Nessuna scadenza nei prossimi 60 giorni.</p>'}
 ${cta('./')}
 ${adv('fondo-pagina')}`;
   return pagina({ titolo: `Bonus in scadenza: le date dei prossimi 60 giorni | ${CFG.nome}`, descr: `Calendario dei bonus e contributi che chiudono nei prossimi 60 giorni, con la data di scadenza e il link alla pagina ufficiale.`, canon: `${BASE}scadenze.html`, corpo, livello: 0, briciole: [[CFG.nome, ''], ['Scadenze', null]] });
