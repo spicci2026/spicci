@@ -1,6 +1,6 @@
 {
   "_nota": "Configurazione unica del sito. Cambiala qui e poi esegui node strumenti/genera-pagine.mjs. ga4 = ID di misurazione Google Analytics 4 (G-XXXXXXX); adsense = ID editore AdSense (ca-pub-XXXXXXXXXXXXXXXX); slot = ID delle unità pubblicitarie AdSense (numeri); cmp = 'spicci' (banner di Spicci) oppure 'google' (banner certificato di Google, da attivare in AdSense > Privacy e messaggi); piva = partita IVA da mostrare in fondo alle pagine quando esiste.",
-  "base": "https://spicci2026.github.io/spicci/",
+  "base": "https://spiccibonus.it/",
   "nome": "Spicci",
   "slogan": "Bonus e aiuti per te, in un minuto",
   "titolare": "Nicolas Vigorelli",

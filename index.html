@@ -1372,7 +1372,7 @@
   // STIMA — somma solo gli importi "una tantum" scritti in chiaro; è un massimo teorico, non una promessa
   function importo(o){ var x=o.x, a=String((o.r&&o.r.amount)||x.a||''); if(x.c==='Impresa'||/detrazion|credito d.imposta/i.test(x.t)||/prestit|mutuo|garanzia|finanziament|al mese|a settimana|a pasto|%|per figlio|per ogni|l'anno|all'anno/i.test(a)) return 0;
     var m=/([\d.]+(?:,\d+)?) ?€/.exec(a); if(!m) return 0; var n=parseFloat(m[1].replace(/\./g,'').replace(',','.')); return (n>0&&n<=20000)?n:0; }
-  function condividi(n){ var testo='Con Spicci ho scoperto '+n+' bonus che potrebbero riguardarmi. È gratis e senza registrazione:', url='https://spicci2026.github.io/spicci/';
+  function condividi(n){ var testo='Con Spicci ho scoperto '+n+' bonus che potrebbero riguardarmi. È gratis e senza registrazione:', url='https://spiccibonus.it/';
     try{ if(navigator.share){ navigator.share({title:'Spicci',text:testo,url:url}); return; } if(navigator.clipboard){ navigator.clipboard.writeText(testo+' '+url); alert('Testo copiato: incollalo dove vuoi.'); } }catch(e){} }
   function renderPensione(){ var L=$('listPensione'); L.textContent='';
     var naz=ATTIVI.filter(function(x){ return x.pens&&!x.z; }), locali=ATTIVI.filter(function(x){ return x.pens&&x.z&&!altrove(x); }), fut=ARRIVO.filter(function(x){ return x.pens&&!altrove(x); });
