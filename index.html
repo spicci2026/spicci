@@ -223,7 +223,7 @@
   .foot a{color:var(--muted);text-decoration:underline}
   .legal{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 14px}
 </style>
-<link href="spicci.css" rel="stylesheet">
+<link href="spicci.css?v=55538577b4" rel="stylesheet">
 </head>
 <body class="app">
 <header class="mast"><div class="brand">
@@ -1513,7 +1513,7 @@
     function gruppo(titolo, lista){
       if(!lista.length) return;
       var h=el('h2','gruppo-ris',titolo);
-      h.appendChild(el('span',null,String(lista.length))); L.appendChild(h);
+      h.appendChild(el('span',null,' '+String(lista.length))); L.appendChild(h);
       lista.forEach(function(o){
         var c=cardAttivo(o.x,o.r,false);
         if(nuova(o.x)){

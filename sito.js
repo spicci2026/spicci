@@ -15,7 +15,7 @@
   if (pagina !== 'app' && document.currentScript && document.currentScript.src) {
     var stile = document.createElement('link');
     stile.rel = 'stylesheet';
-    stile.href = new URL('spicci.css', document.currentScript.src).href;
+    stile.href = new URL('spicci.css?v=55538577b4', document.currentScript.src).href;
     document.head.appendChild(stile);
   }
 
