@@ -21,6 +21,10 @@
   }
   var APP = inApp();
 
+  // Data del catalogo in fondo all'app (da sito-config.js, scritto a ogni aggiornamento)
+  function scriviData() { var d = document.getElementById('dataCat'); if (d && C.aggiornato) d.textContent = C.aggiornato; }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scriviData); else scriviData();
+
   function togliSpazi() {
     var L = document.querySelectorAll('.adv');
     for (var i = 0; i < L.length; i++) L[i].parentNode.removeChild(L[i]);

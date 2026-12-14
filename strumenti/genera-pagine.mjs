@@ -335,7 +335,7 @@ function pagina404() {
 }
 
 // ---------- file tecnici ----------
-const sitoConfig = () => `/* Generato da strumenti/genera-pagine.mjs a partire da strumenti/sito.json: non modificare a mano. */\nwindow.SPICCI_CONFIG=${JSON.stringify({ base: BASE, ga4: CFG.ga4 || '', adsense: CFG.adsense || '', slot: CFG.slot || {}, cmp: CFG.cmp || 'spicci' })};\n`;
+const sitoConfig = () => `/* Generato da strumenti/genera-pagine.mjs a partire da strumenti/sito.json: non modificare a mano. */\nwindow.SPICCI_CONFIG=${JSON.stringify({ aggiornato: DATA_IT, base: BASE, ga4: CFG.ga4 || '', adsense: CFG.adsense || '', slot: CFG.slot || {}, cmp: CFG.cmp || 'spicci' })};\n`;
 const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`;
 const adsTxt = () => `google.com, ${CFG.adsense.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`;
 

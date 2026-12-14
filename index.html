@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spicci · Bonus e aiuti per te, in un minuto</title>
-<meta name="description" content="Bonus, fondi e agevolazioni di Stato, Regioni e Comuni scelti per te in 30 secondi. Gratis, senza registrazione: i tuoi dati restano sul telefono.">
+<meta name="description" content="Bonus, fondi e agevolazioni di Stato, Regioni e Comuni scelti per te in un minuto. Gratis, senza registrazione: i tuoi dati restano sul telefono.">
 <meta name="theme-color" content="#f4511e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Spicci">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="Spicci · Bonus e aiuti per te, in un minuto">
-<meta property="og:description" content="Bonus di Stato, Regioni e Comuni per te in 30 secondi. Gratis e senza registrazione.">
+<meta property="og:description" content="Bonus di Stato, Regioni e Comuni per te in un minuto. Gratis e senza registrazione.">
 <meta property="og:image" content="icons/icon-512.png">
 <style>
   :root{ color-scheme:light;
@@ -145,6 +145,22 @@
   .hint{font-size:13px;margin-top:6px;color:var(--ok);font-weight:600}
   .hint.no{color:var(--muted);font-weight:500}
   .link2{display:inline-block;background:none;color:var(--soon);font-weight:700;font-size:13.5px;padding:8px 0 0;text-decoration:underline}
+  .conta{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:14px;padding:10px 14px;margin-bottom:14px;position:sticky;top:8px;z-index:5}
+  .conta b{font-size:30px;font-weight:900;color:var(--a2);line-height:1;min-width:1.2em}
+  .conta span{font-size:14px;font-weight:600;color:var(--muted)}
+  .lab2{font-weight:800;font-size:15px;margin:18px 0 8px;color:var(--ink)}
+  .lab2 small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+  #principali{margin-bottom:4px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pillb{background:var(--card2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px;min-height:44px}
+  .pillb[aria-pressed=true]{border-color:var(--a1);background:var(--a1);color:#fff}
+  .stepper{display:flex;align-items:center;gap:6px}
+  .stepper button{flex:none;width:44px;height:44px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:22px;font-weight:800}
+  .stepper input{text-align:center;flex:1;min-width:0;padding:12px 4px;font-size:17px;font-weight:800;-moz-appearance:textfield;appearance:textfield}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .stepper button{width:40px}
+  .appro{margin-top:14px}.appro-in{padding:2px 14px 14px}
+  label small{font-weight:500}
   .grp{border:1px solid var(--line);border-radius:14px;margin-top:8px;background:var(--card)}
   .grp summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
   .grp summary::-webkit-details-marker{display:none}
@@ -212,96 +228,76 @@
 
   <section id="v-profilo">
     <h1>Bonus e aiuti per te, <span>in un minuto</span></h1>
-    <p class="sub">30 secondi, zero registrazione. Bonus, fondi e agevolazioni fatti per te.</p>
+    <p class="sub">Comune, età e cosa ti interessa: i primi risultati arrivano subito. Gratis e senza registrazione.</p>
     <div class="lock">🔒 I tuoi dati restano su questo telefono. Non vengono inviati a nessun server.</div>
     <form id="form" class="card" novalidate>
-      <div class="steps">
-        <button type="button" class="st" data-step="1" aria-current="step"><b>1</b>Tu</button>
-        <button type="button" class="st" data-step="2"><b>2</b>Famiglia</button>
-        <button type="button" class="st" data-step="3"><b>3</b>Situazioni</button>
-      </div>
-      <fieldset class="step" id="passo1">
-        <legend>Parliamo di te</legend>
-        <p class="steph">Servono a capire quali bonus valgono dove vivi.</p>
+      <div class="conta" id="conta" aria-live="polite"><b id="contaN">0</b><span id="contaL">bonus aperti potrebbero riguardarti</span></div>
+      <fieldset class="step" id="rapida">
+        <legend>Ricerca rapida</legend>
+        <p class="steph">Tre risposte e vedi subito i primi bonus. Il numero qui sopra si aggiorna mentre rispondi.</p>
         <div class="grid">
-          <div><label for="eta">Età</label><input id="eta" type="number" inputmode="numeric" min="16" max="110" placeholder="es. 34"></div>
-          <div><label for="genere">Genere</label><select id="genere"><option value="">Non lo dico</option><option value="f">Donna</option><option value="m">Uomo</option></select></div>
-          <div><label for="regione">Regione</label><select id="regione"><option value="">Scegli…</option></select></div>
-          <div><label for="lavoro">Cosa fai</label><select id="lavoro"><option value="">Scegli…</option>
-            <option value="dipendente">Dipendente</option><option value="autonomo">Autonomo / P. IVA</option>
-            <option value="disoccupato">Disoccupato / inattivo</option><option value="studente">Studente</option><option value="pensionato">Pensionato</option></select></div>
+          <div class="full"><label for="comune">Il tuo Comune</label><input id="comune" type="search" list="comuniList" placeholder="es. Milano, Roma, Savignano sul Rubicone" autocomplete="off"><datalist id="comuniList"></datalist><div class="hint" id="comuneHint" hidden></div></div>
+          <div id="regBox"><label for="regione">La tua Regione</label><select id="regione"><option value="">Scegli…</option></select></div>
           <div id="provBox"><label for="provincia">Provincia</label><select id="provincia"><option value="">Non lo dico</option><option value="Trento">Trento</option><option value="Bolzano">Bolzano</option></select></div>
-          <div class="full"><label for="comune">Il tuo Comune</label><input id="comune" type="search" placeholder="es. Milano, Roma, Savignano sul Rubicone" autocomplete="off"><div class="hint" id="comuneHint" hidden></div></div>
+          <div><label for="eta">Età</label><input id="eta" type="number" inputmode="numeric" min="16" max="110" placeholder="es. 34"></div>
         </div>
-      </fieldset>
-      <fieldset class="step" id="passo2" hidden>
-        <legend>La tua famiglia</legend>
-        <p class="steph">Molti bonus dipendono da quante persone siete e dall'ISEE.</p>
-        <div class="grid">
-          <div><label for="nucleo">Persone in famiglia</label><input id="nucleo" type="number" inputmode="numeric" min="1" max="15" value="1"></div>
-          <div><label for="figli">Figli a carico</label><input id="figli" type="number" inputmode="numeric" min="0" max="12" value="0"></div>
-          <div class="full"><label for="isee">ISEE in euro (lascia vuoto se non lo sai)</label><input id="isee" type="number" inputmode="decimal" min="0" step="500" placeholder="es. 18000">
-            <button type="button" class="link2" id="iseeQ" aria-expanded="false">❓ Cos'è l'ISEE e come si fa?</button><div id="iseeAiuto" hidden></div></div>
-        </div>
-      </fieldset>
-      <fieldset class="step" id="passo3" hidden>
-        <legend>Cosa ti riguarda?</legend>
-        <p class="steph">Apri un gruppo e tocca le situazioni che vivi: più ne scegli, più bonus trovi. Puoi cambiarle quando vuoi.</p>
-        <details class="grp"><summary><span class="tx"><b>🏠 Casa</b><small>Affitto, prima casa, mutuo, lavori</small></span><span class="cnt" hidden></span></summary><div class="opts">
+        <p class="lab2">Cosa ti interessa? <small>Tocca tutte quelle che ti riguardano</small></p>
+        <div class="opts" id="principali">
           <label class="opt"><input type="checkbox" id="affitto"><i>🔑</i><span>Vivo in affitto</span></label>
-          <label class="opt"><input type="checkbox" id="sfratto"><i>😟</i><span>Faccio fatica a pagare l'affitto</span></label>
           <label class="opt"><input type="checkbox" id="compra"><i>🏡</i><span>Vorrei comprare la mia prima casa</span></label>
-          <label class="opt"><input type="checkbox" id="mutuo"><i>🏦</i><span>Ho già un mutuo sulla casa</span></label>
-          <label class="opt"><input type="checkbox" id="lavori"><i>🔨</i><span>Ristrutturo o ristrutturerò casa</span></label>
-          <label class="opt"><input type="checkbox" id="caldaia"><i>🔥</i><span>Vorrei cambiare caldaia o mettere i pannelli solari</span></label>
-        </div></details>
-        <details class="grp"><summary><span class="tx"><b>👨‍👩‍👧 Famiglia</b><small>Gravidanza, figli, scuola, sport</small></span><span class="cnt" hidden></span></summary><div class="opts">
           <label class="opt"><input type="checkbox" id="attesa"><i>🤰</i><span>Aspetto un bambino</span></label>
-          <label class="opt"><input type="checkbox" id="nato"><i>👶</i><span>Ho avuto o adottato un figlio dal 2025</span></label>
           <label class="opt"><input type="checkbox" id="under3"><i>🍼</i><span>Ho un figlio sotto i 3 anni</span></label>
           <label class="opt"><input type="checkbox" id="scuola"><i>🎒</i><span>Ho figli che vanno a scuola</span></label>
+          <label class="opt"><input type="checkbox" id="uni"><i>🎓</i><span>Io o un mio figlio studiamo all'università</span></label>
+          <label class="opt"><input type="checkbox" id="impresa"><i>💡</i><span>Vorrei aprire un'attività</span></label>
+          <label class="opt"><input type="checkbox" id="lavori"><i>🔨</i><span>Ristrutturo o ristrutturerò casa</span></label>
+          <label class="opt"><input type="checkbox" id="cura"><i>🧓</i><span>Assisto un familiare anziano o non autosufficiente</span></label>
+          <label class="opt"><input type="checkbox" id="mezzi"><i>🚌</i><span>Uso bus, treni o metro</span></label>
+        </div>
+        <details class="grp" id="altreSit"><summary><span class="tx"><b>➕ Altre situazioni</b><small>Mutuo, sport, salute, debiti, auto e altro</small></span><span class="cnt" hidden></span></summary><div class="opts">
+          <label class="opt"><input type="checkbox" id="sfratto"><i>😟</i><span>Faccio fatica a pagare l'affitto</span></label>
+          <label class="opt"><input type="checkbox" id="mutuo"><i>🏦</i><span>Ho già un mutuo sulla casa</span></label>
+          <label class="opt"><input type="checkbox" id="caldaia"><i>🔥</i><span>Vorrei cambiare caldaia o mettere i pannelli solari</span></label>
+          <label class="opt"><input type="checkbox" id="nato"><i>👶</i><span>Ho avuto o adottato un figlio dal 2025</span></label>
           <label class="opt"><input type="checkbox" id="sport"><i>⚽</i><span>I miei figli fanno sport o vanno ai centri estivi</span></label>
           <label class="opt"><input type="checkbox" id="solo"><i>👩‍👧</i><span>Sono un genitore solo</span></label>
           <label class="opt"><input type="checkbox" id="casalinga"><i>🧺</i><span>Non lavoro: mi occupo della casa e della famiglia</span></label>
-        </div></details>
-        <details class="grp"><summary><span class="tx"><b>💼 Lavoro e studio</b><small>Aprire un'attività, assumere, corsi, università</small></span><span class="cnt" hidden></span></summary><div class="opts">
-          <label class="opt"><input type="checkbox" id="impresa"><i>💡</i><span>Vorrei aprire un'attività</span></label>
           <label class="opt"><input type="checkbox" id="assumo"><i>🤝</i><span>Vorrei assumere qualcuno</span></label>
           <label class="opt"><input type="checkbox" id="agri"><i>🌾</i><span>Vorrei lavorare in agricoltura</span></label>
           <label class="opt"><input type="checkbox" id="corso"><i>📚</i><span>Vorrei fare un corso per trovare lavoro</span></label>
-          <label class="opt"><input type="checkbox" id="uni"><i>🎓</i><span>Io o un mio figlio studiamo all'università</span></label>
           <label class="opt"><input type="checkbox" id="estero"><i>✈️</i><span>Vorrei fare un'esperienza all'estero</span></label>
           <label class="opt"><input type="checkbox" id="docente"><i>🍎</i><span>Sono un insegnante</span></label>
-        </div></details>
-        <details class="grp"><summary><span class="tx"><b>❤️ Salute e assistenza</b><small>Familiari da assistere, disabilità, psicologo</small></span><span class="cnt" hidden></span></summary><div class="opts">
-          <label class="opt"><input type="checkbox" id="cura"><i>🧓</i><span>Assisto un familiare anziano o non autosufficiente</span></label>
           <label class="opt"><input type="checkbox" id="disab"><i>♿</i><span>In famiglia c'è una persona con disabilità</span></label>
           <label class="opt"><input type="checkbox" id="psico"><i>🧠</i><span>Vorrei andare dallo psicologo</span></label>
           <label class="opt"><input type="checkbox" id="malattia"><i>💊</i><span>Ho una malattia cronica o rara</span></label>
-        </div></details>
-        <details class="grp"><summary><span class="tx"><b>🆘 Situazioni difficili</b><small>Debiti, avvocato, violenza</small></span><span class="cnt" hidden></span></summary><div class="opts">
           <label class="opt"><input type="checkbox" id="debiti"><i>💸</i><span>Ho debiti che faccio fatica a pagare</span></label>
           <label class="opt"><input type="checkbox" id="legale"><i>⚖️</i><span>Mi serve un avvocato ma ho un reddito basso</span></label>
           <label class="opt"><input type="checkbox" id="violenza"><i>💜</i><span>Sto uscendo da una situazione di violenza</span></label>
-        </div></details>
-        <details class="grp"><summary><span class="tx"><b>🚌 Spostamenti</b><small>Mezzi pubblici, auto, elettrico</small></span><span class="cnt" hidden></span></summary><div class="opts">
-          <label class="opt"><input type="checkbox" id="mezzi"><i>🚌</i><span>Uso bus, treni o metro</span></label>
           <label class="opt"><input type="checkbox" id="auto"><i>🚗</i><span>Devo cambiare la mia auto</span></label>
           <label class="opt"><input type="checkbox" id="elettrico"><i>⚡</i><span>Penso a moto, scooter o auto elettrica</span></label>
-        </div></details>
-        <details class="grp"><summary><span class="tx"><b>🐾 Altro</b><small>Animali, trasferirsi, tornare in Italia</small></span><span class="cnt" hidden></span></summary><div class="opts">
           <label class="opt"><input type="checkbox" id="animale"><i>🐶</i><span>Ho un animale domestico</span></label>
           <label class="opt"><input type="checkbox" id="trasf"><i>🏘️</i><span>Vorrei trasferirmi in un piccolo Comune o al Sud</span></label>
           <label class="opt"><input type="checkbox" id="rientro"><i>🧳</i><span>Vivo all'estero e vorrei tornare in Italia</span></label>
         </div></details>
       </fieldset>
       <p class="err" id="formErr" role="alert" hidden></p>
-      <div class="nav2">
-        <button type="button" class="back2" id="prev" hidden>‹ Indietro</button>
-        <button type="button" class="cta" id="next">Avanti</button>
-        <button type="submit" class="cta" id="go" hidden>Mostrami cosa mi spetta</button>
-      </div>
-      <button type="submit" class="link" id="salva" hidden>Salva e mostrami i bonus</button>
+      <button type="submit" class="cta" id="go">Scopri i bonus per me</button>
+      <details class="grp appro" id="approfondita"><summary><span class="tx"><b>🎯 Ricerca approfondita</b><small>Lavoro, famiglia e ISEE: risultati più precisi</small></span><span class="cnt" hidden></span></summary><div class="appro-in">
+        <p class="lab2">Cosa fai? <small>Puoi sceglierne più di uno</small></p>
+        <div class="pills" id="lavoroPills"><button type="button" class="pillb" data-lav="dipendente" aria-pressed="false">Dipendente</button><button type="button" class="pillb" data-lav="autonomo" aria-pressed="false">Autonomo / P. IVA</button><button type="button" class="pillb" data-lav="disoccupato" aria-pressed="false">Senza lavoro</button><button type="button" class="pillb" data-lav="studente" aria-pressed="false">Studente</button><button type="button" class="pillb" data-lav="pensionato" aria-pressed="false">Pensionato</button></div>
+        <input type="hidden" id="lavoro">
+        <div class="grid">
+          <div><label for="nucleo">Persone in famiglia</label><div class="stepper"><button type="button" data-dec="nucleo" aria-label="Una persona in meno">−</button><input id="nucleo" type="number" inputmode="numeric" min="1" max="15" value="1"><button type="button" data-inc="nucleo" aria-label="Una persona in più">+</button></div></div>
+          <div><label for="figli">Figli a carico</label><div class="stepper"><button type="button" data-dec="figli" aria-label="Un figlio in meno">−</button><input id="figli" type="number" inputmode="numeric" min="0" max="12" value="0"><button type="button" data-inc="figli" aria-label="Un figlio in più">+</button></div></div>
+        </div>
+        <p class="lab2">ISEE del nucleo familiare <small>Le fasce bastano: se un limite cade nella tua fascia, il bonus resta con "ISEE da verificare"</small></p>
+        <div class="pills" id="iseePills"><button type="button" class="pillb" data-f="0-8000" aria-pressed="false">Fino a 8.000 €</button><button type="button" class="pillb" data-f="8001-15000" aria-pressed="false">8.001 – 15.000 €</button><button type="button" class="pillb" data-f="15001-25000" aria-pressed="false">15.001 – 25.000 €</button><button type="button" class="pillb" data-f="25001-35000" aria-pressed="false">25.001 – 35.000 €</button><button type="button" class="pillb" data-f="35001-50000" aria-pressed="false">35.001 – 50.000 €</button><button type="button" class="pillb" data-f="50001-" aria-pressed="false">Oltre 50.000 €</button><button type="button" class="pillb" data-f="preciso" aria-pressed="false">Inserisco il valore preciso</button><button type="button" class="pillb" data-f="nonso" aria-pressed="false">Non lo conosco</button></div>
+        <input type="hidden" id="iseeFascia">
+        <div id="iseeEsatto" hidden><label for="isee">ISEE esatto in euro</label><input id="isee" type="number" inputmode="decimal" min="0" step="500" placeholder="es. 18000"></div>
+        <button type="button" class="link2" id="iseeQ" aria-expanded="false">❓ Cos'è l'ISEE e come si fa?</button><div id="iseeAiuto" hidden></div>
+        <div class="grid" style="margin-top:12px"><div><label for="genere">Genere <small>(serve solo per alcuni bonus)</small></label><select id="genere"><option value="">Non lo dico</option><option value="f">Donna</option><option value="m">Uomo</option></select></div></div>
+        <button type="submit" class="cta">Aggiorna i risultati</button>
+      </div></details>
       <button type="button" class="link" id="clear">Cancella i miei dati da questo telefono</button>
     </form>
   </section>
@@ -376,7 +372,7 @@
     <div id="listNews"></div>
   </section>
 
-  <p class="foot" id="foot">Spicci è un servizio indipendente e gratuito: <b>non è un sito della Pubblica Amministrazione</b> e non rappresenta nessun ente pubblico. Le informazioni vengono dai siti ufficiali di Unione europea, Stato, Regioni e Comuni, indicati in ogni scheda e nella pagina <a href="fonti.html">Fonti</a>. Catalogo aggiornato al 18 novembre 2026. "Potresti averne diritto" non è una conferma: prima di fare domanda controlla sempre il bando ufficiale, l'ente indicato o un CAF.<span class="legal"><a href="bonus/">Elenco di tutti i bonus</a><a href="regioni/">Regioni e Comuni</a><a href="scadenze.html">Scadenze</a><a href="fonti.html">Fonti ufficiali</a><a href="chi-siamo.html">Chi siamo</a><a href="aiuto.html">Aiuto</a><a href="contatti.html">Contatti</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a><a href="termini.html">Termini</a><a href="#" data-preferenze-cookie>Preferenze cookie</a></span></p>
+  <p class="foot" id="foot">Spicci è un servizio indipendente e gratuito: <b>non è un sito della Pubblica Amministrazione</b> e non rappresenta nessun ente pubblico. Le informazioni vengono dai siti ufficiali di Unione europea, Stato, Regioni e Comuni, indicati in ogni scheda e nella pagina <a href="fonti.html">Fonti</a>. Catalogo aggiornato al <span id="dataCat">14 dicembre 2026</span>. "Potresti averne diritto" non è una conferma: prima di fare domanda controlla sempre il bando ufficiale, l'ente indicato o un CAF.<span class="legal"><a href="bonus/">Elenco di tutti i bonus</a><a href="regioni/">Regioni e Comuni</a><a href="scadenze.html">Scadenze</a><a href="fonti.html">Fonti ufficiali</a><a href="chi-siamo.html">Chi siamo</a><a href="aiuto.html">Aiuto</a><a href="contatti.html">Contatti</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a><a href="termini.html">Termini</a><a href="#" data-preferenze-cookie>Preferenze cookie</a></span></p>
 </div>
 
 <nav><div class="in" role="tablist">
@@ -396,7 +392,7 @@
   REGIONI.forEach(function(r){ var o=document.createElement('option'); o.value=r; o.textContent=r; $('regione').appendChild(o); });
 
   var KEY='contochiaro-profilo-v3';
-  var FIELDS=['eta','genere','regione','provincia','lavoro','nucleo','figli','isee','comune'];
+  var FIELDS=['eta','genere','regione','provincia','lavoro','nucleo','figli','isee','iseeFascia','comune'];
   var CHECKS=['affitto','sfratto','compra','mutuo','lavori','caldaia','attesa','nato','under3','scuola','sport','solo','casalinga','impresa','assumo','agri','corso','uni','estero','docente','cura','disab','psico','malattia','debiti','legale','violenza','mezzi','auto','elettrico','animale','trasf','rientro'];
   var ICO={Impresa:'💡',Famiglia:'👶',Casa:'🏠',Giovani:'🚀',Reddito:'🛒',Lavoro:'💼',Mobilità:'🛵',Salute:'🩺',Animali:'🐶',Europa:'🇪🇺',Studio:'🎓'};
   var profilo=null;
@@ -409,25 +405,27 @@
 
   function read(){
     var p={};
-    p.eta=parseInt($('eta').value,10)||0; p.genere=$('genere').value; p.regione=$('regione').value; p.lavoro=$('lavoro').value;
+    p.eta=parseInt($('eta').value,10)||0; p.genere=$('genere').value; p.regione=$('regione').value; p.lavs=String($('lavoro').value||'').split(',').filter(function(v){return !!v;}); p.lavoro=p.lavs[0]||'';
     p.nucleo=parseInt($('nucleo').value,10)||1; p.figli=parseInt($('figli').value,10)||0;
-    var i=parseFloat(String($('isee').value).replace(',','.')); p.isee=(isFinite(i)&&$('isee').value!=='')?i:null;
+    var fa=$('iseeFascia').value, i=parseFloat(String($('isee').value).replace(',','.')); p.isee=null;
+    if(fa&&fa!=='preciso'&&fa!=='nonso'){ var fb=fa.split('-'); p.isee=+fb[0]; p.iseeMax=fb[1]?+fb[1]:Infinity; } else if(fa!=='nonso'){ p.isee=(isFinite(i)&&$('isee').value!=='')?i:null; }
     CHECKS.forEach(function(c){ p[c]=$(c).checked; });
     if(p.sfratto) p.affitto=true;
-    if(p.lavoro==='studente'&&p.eta<20) p.scuola=true;
-    if(p.lavoro==='studente'&&p.eta>=18) p.uni=true;
+    var stud=p.lavs.indexOf('studente')>=0; if(stud&&p.eta<20) p.scuola=true;
+    if(stud&&p.eta>=18) p.uni=true;
     p.comune=String($('comune').value||'').toLowerCase().trim(); p.er=p.regione==='Emilia-Romagna';
     p.loc=trovaLoc(p.comune); if(p.loc&&LOC[p.loc].reg!==p.regione) p.loc=null; p.rub=p.loc==='Rubicone e Mare'; p.prov=$('provincia').value;
     return p;
   }
   function save(){ try{ var raw={}; FIELDS.forEach(function(f){raw[f]=$(f).value;}); CHECKS.forEach(function(c){raw[c]=$(c).checked;}); localStorage.setItem(KEY,JSON.stringify(raw)); }catch(e){} }
   function load(){ try{ var raw=JSON.parse(localStorage.getItem(KEY)||'null'); if(!raw) return false;
-      FIELDS.forEach(function(f){ if(raw[f]!==undefined) $(f).value=raw[f]; }); CHECKS.forEach(function(c){ $(c).checked=!!raw[c]; }); return true; }catch(e){ return false; } }
+      FIELDS.forEach(function(f){ if(raw[f]!==undefined) $(f).value=raw[f]; }); CHECKS.forEach(function(c){ $(c).checked=!!raw[c]; });
+      if(!raw.iseeFascia&&raw.isee) $('iseeFascia').value='preciso'; return true; }catch(e){ return false; } }
 
   function eur(n){ return new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n); }
   var OK=function(why,amount){ return {s:'ok',why:why,amount:amount}; };
   var CHK=function(why,amount){ return {s:'check',why:why,amount:amount}; };
-  function isee(p,max,why){ if(p.isee===null) return CHK(why+" Serve un ISEE fino a "+eur(max)+": se non lo hai, fallo."); return p.isee<=max ? OK(why+" Il tuo ISEE rientra nel limite di "+eur(max)+".") : null; }
+  function isee(p,max,why){ if(p.isee===null) return CHK(why+" Serve un ISEE fino a "+eur(max)+": se non lo hai, fallo."); if(p.iseeMax!==undefined&&p.isee<=max&&p.iseeMax>max) return CHK(why+" ISEE da verificare: il limite è "+eur(max)+" e cade nella tua fascia."); return p.isee<=max ? OK(why+" Il tuo ISEE rientra nel limite di "+eur(max)+".") : null; }
   function giovane(p,sud){ if(!p.impresa||p.eta<18||p.eta>=35||(!!SUD[p.regione])!==sud) return null;
     if(p.lavoro==='disoccupato'||p.lavoro==='studente') return OK("Hai meno di 35 anni, vuoi aprire un'attività e non hai un'occupazione.");
     if(p.lavoro==='dipendente') return CHK("Hai meno di 35 anni e vuoi aprire un'attività. Vale per disoccupati, inattivi o lavoratori a basso reddito: verifica se rientri."); return null; }
@@ -1345,7 +1343,10 @@
     x.m=function(p){ return abitaIn(p,z) ? f(p) : (L===ATTIVI?null:false); }; }); });
   [ATTIVI,ARRIVO].forEach(function(L){ L.forEach(function(x){ if(!x.k||!x.m) return; var f=x.m, ks=x.k.split('|');
     x.m=function(p){ for(var i=0;i<ks.length;i++){ if(p[ks[i]]) return f(p); } return L===ATTIVI?null:false; }; }); });
-  function match(x){ return (profilo&&x.m) ? x.m(profilo) : null; }
+  // Più lavori scelti: prova la misura con ognuno e tiene il risultato migliore.
+  function valuta(x,p){ if(!x.m) return null; if(!p.lavs||p.lavs.length<2) return x.m(p); var best=null;
+    for(var i=0;i<p.lavs.length;i++){ var q={}; for(var k in p) q[k]=p[k]; q.lavoro=p.lavs[i]; var r=x.m(q); if(r&&(!best||(r.s==='ok'&&best.s!=='ok'))) best=r; } return best; }
+  function match(x){ return profilo ? valuta(x,profilo) : null; }
   function altrove(x){ if(!profilo||!x.z) return false; if(LOC[x.z]) return profilo.loc!==x.z; return x.z!==profilo.regione; }
 
 
@@ -1686,27 +1687,35 @@
     box.appendChild(W);
     var all=el('button','link','Vedi tutte le situazioni →'); all.type='button'; all.addEventListener('click',function(){ show('profilo'); vaiPasso(3); }); box.appendChild(all);
     return box; }
-  // PROFILO IN 3 PASSI
+  // PROFILO: RICERCA RAPIDA (Comune, età, situazioni) + RICERCA APPROFONDITA (lavoro, famiglia, ISEE, genere)
   var passo=1;
   function errore(t){ var e=$('formErr'); e.textContent=t||''; e.hidden=!t; }
-  function controllo1(){ var e=parseInt($('eta').value,10); if(!(e>=16&&e<=110)) return 'Scrivi la tua età (da 16 anni in su).';
-    if(!$('regione').value) return 'Scegli la Regione in cui vivi.'; if(!$('lavoro').value) return 'Scegli cosa fai: lavoro, studio o pensione.'; return ''; }
-  function aggiornaPassi(){ for(var i=1;i<=3;i++) $('passo'+i).hidden=(i!==passo);
-    var st=document.querySelectorAll('.st'); for(var j=0;j<st.length;j++){ var k=+st[j].getAttribute('data-step'); st[j].className='st'+(k<passo?' fatto':''); if(k===passo) st[j].setAttribute('aria-current','step'); else st[j].removeAttribute('aria-current'); }
-    $('prev').hidden=passo===1; $('next').hidden=passo===3; $('go').hidden=passo!==3; $('salva').hidden=(passo===3||!profilo); }
-  function vaiPasso(n){ if(n>1){ var er=controllo1(); if(er){ passo=1; aggiornaPassi(); errore(er); return false; } }
-    passo=Math.max(1,Math.min(3,n)); aggiornaPassi(); errore('');
-    try{ var f=$('form'); if(f.getBoundingClientRect&&f.getBoundingClientRect().top<0) f.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} return true; }
-  function aggiornaGruppi(){ var G=document.querySelectorAll('.grp'); for(var i=0;i<G.length;i++){ var I=G[i].querySelectorAll('input[type=checkbox]'), n=0;
+  function controllo1(){ var e=parseInt($('eta').value,10);
+    if(!$('regione').value) return 'Scrivi il tuo Comune, oppure scegli la Regione in cui vivi.';
+    if(!(e>=16&&e<=110)) return 'Scrivi la tua età (da 16 anni in su).'; return ''; }
+  function aggiornaPassi(){}
+  function vaiPasso(n){ var d=n===3?$('altreSit'):$('form'); try{ if(n===3) d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} return true; }
+  function syncPills(){ var lv=String($('lavoro').value||'').split(','), B=document.querySelectorAll('#lavoroPills .pillb');
+    for(var i=0;i<B.length;i++) B[i].setAttribute('aria-pressed',String(lv.indexOf(B[i].getAttribute('data-lav'))>=0));
+    var fa=$('iseeFascia').value, F=document.querySelectorAll('#iseePills .pillb');
+    for(var j=0;j<F.length;j++) F[j].setAttribute('aria-pressed',String(F[j].getAttribute('data-f')===fa));
+    $('iseeEsatto').hidden=fa!=='preciso'; }
+  var contaT=null;
+  function contaLive(){ clearTimeout(contaT); contaT=setTimeout(function(){ var p=read(), n=0;
+      ATTIVI.forEach(function(x){ try{ if(valuta(x,p)) n++; }catch(e){} });
+      $('contaN').textContent=String(n); $('contaL').textContent=(n===1?'bonus aperto potrebbe riguardarti':'bonus aperti potrebbero riguardarti')+($('regione').value&&$('eta').value?'':': aggiungi Comune ed età'); },120); }
+  function aggiornaGruppi(){ var Pr=document.querySelectorAll('#principali input[type=checkbox]'); for(var pi=0;pi<Pr.length;pi++){ if(Pr[pi].checked) Pr[pi].parentNode.classList.add('on'); else Pr[pi].parentNode.classList.remove('on'); }
+    var G=document.querySelectorAll('.grp'); for(var i=0;i<G.length;i++){ var I=G[i].querySelectorAll('input[type=checkbox]'), n=0;
       for(var j=0;j<I.length;j++){ var lab=I[j].parentNode; if(I[j].checked){ n++; lab.classList.add('on'); } else lab.classList.remove('on'); }
       var cn=G[i].querySelector('.cnt'); if(cn){ cn.textContent=n?String(n):''; cn.hidden=!n; } } }
   function hintComune(pieno){ var v=String($('comune').value||'').toLowerCase().trim(), H=$('comuneHint');
-    if(!v){ H.hidden=true; H.textContent=''; return; } var k=trovaLoc(v);
-    if(k){ var r=LOC[k].reg; if(!$('regione').value){ $('regione').value=r; provToggle(); }
+    if(!v){ H.hidden=true; H.textContent=''; $('regBox').hidden=false; return; } var k=trovaLoc(v);
+    if(k){ var r=LOC[k].reg; if($('regione').value!==r){ $('regione').value=r; provToggle(); } $('regBox').hidden=true;
       if($('regione').value===r){ H.className='hint'; H.textContent='✓ Trovato: '+k+'. Vedrai anche i suoi bonus.'; }
       else { H.className='hint no'; H.textContent='Attenzione: '+k+' è in '+r+'. Controlla la Regione.'; }
       H.hidden=false; return; }
-    if(pieno){ H.className='hint no'; H.textContent='I bonus di questo Comune non sono ancora in catalogo: vedrai quelli nazionali e della tua Regione.'; H.hidden=false; } else H.hidden=true; }
+    $('regBox').hidden=false;
+    if(pieno){ H.className='hint no'; H.textContent='I bonus di questo Comune non sono ancora in catalogo: scegli la Regione e vedrai quelli nazionali e regionali.'; H.hidden=false; } else H.hidden=true; }
   function renderAll(){ renderPerte(); renderChips(); renderTutti(); renderRegioni(); renderImprese(); renderPensione(); renderArrivo(); renderNews(); }
 
   var VIEWS=['perte','tutti','sezioni','regioni','imprese','pensione','arrivo','news','miei','profilo'];
@@ -1723,20 +1732,26 @@
   var gs=document.querySelectorAll('[data-go]'); for(var gi=0;gi<gs.length;gi++){ (function(g){ g.addEventListener('click',function(){ show(g.getAttribute('data-go')); }); })(gs[gi]); }
   $('q').addEventListener('input',renderTutti);
   $('form').addEventListener('submit',function(e){ e.preventDefault(); var er=controllo1(); if(er){ passo=1; aggiornaPassi(); errore(er); return; }
-    if(passo<3&&!profilo){ vaiPasso(passo+1); return; }
-    profilo=read(); save(); passo=1; aggiornaPassi(); renderAll(); show('perte'); });
-  $('next').addEventListener('click',function(){ vaiPasso(passo+1); });
-  $('prev').addEventListener('click',function(){ vaiPasso(passo-1); });
-  var stb=document.querySelectorAll('.st'); for(var si=0;si<stb.length;si++){ (function(b){ b.addEventListener('click',function(){ vaiPasso(+b.getAttribute('data-step')); }); })(stb[si]); }
+    profilo=read(); save(); renderAll(); show('perte'); });
+  $('form').addEventListener('input',contaLive); $('form').addEventListener('change',contaLive);
+  var lp=document.querySelectorAll('#lavoroPills .pillb'); for(var li=0;li<lp.length;li++){ (function(b){ b.addEventListener('click',function(){
+    var v=b.getAttribute('data-lav'), L=String($('lavoro').value||'').split(',').filter(function(x){return !!x;}), k=L.indexOf(v);
+    if(k>=0) L.splice(k,1); else L.push(v); $('lavoro').value=L.join(','); syncPills(); contaLive(); }); })(lp[li]); }
+  var ip=document.querySelectorAll('#iseePills .pillb'); for(var ii=0;ii<ip.length;ii++){ (function(b){ b.addEventListener('click',function(){
+    var v=b.getAttribute('data-f'); $('iseeFascia').value=($('iseeFascia').value===v?'':v); syncPills(); contaLive(); if(v==='preciso'&&!$('iseeEsatto').hidden) try{ $('isee').focus(); }catch(e){} }); })(ip[ii]); }
+  var sp=document.querySelectorAll('[data-inc],[data-dec]'); for(var sj=0;sj<sp.length;sj++){ (function(b){ b.addEventListener('click',function(){
+    var id=b.getAttribute('data-inc')||b.getAttribute('data-dec'), I=$(id), d=b.getAttribute('data-inc')?1:-1, v=(parseInt(I.value,10)||0)+d;
+    v=Math.max(+I.min||0,Math.min(+I.max||99,v)); I.value=v; if(id==='figli'&&+$('nucleo').value<=v) $('nucleo').value=Math.min(15,v+1); contaLive(); }); })(sp[sj]); }
+  (function(){ var D=$('comuniList'); Object.keys(LOC).forEach(function(k){ LOC[k].nomi.forEach(function(n,ix){ if(ix>0&&!LOC[k].parz) return; var o=document.createElement('option'); o.value=n.replace(/(^|[\s'-])([a-zà-ù])/g,function(m,a,b){return a+b.toUpperCase();}); D.appendChild(o); }); }); })();
   CHECKS.forEach(function(c){ $(c).addEventListener('change',aggiornaGruppi); });
-  $('clear').addEventListener('click',function(){ try{ localStorage.removeItem(KEY); localStorage.removeItem(KMIEI); }catch(e){} $('form').reset(); $('regione').value=''; provToggle(); profilo=null; passo=1; aggiornaGruppi(); aggiornaPassi(); hintComune(false); renderAll(); avviso('Dati cancellati da questo telefono'); });
+  $('clear').addEventListener('click',function(){ try{ localStorage.removeItem(KEY); localStorage.removeItem(KMIEI); }catch(e){} $('form').reset(); $('regione').value=''; $('lavoro').value=''; $('iseeFascia').value=''; syncPills(); provToggle(); profilo=null; aggiornaGruppi(); hintComune(false); contaLive(); renderAll(); avviso('Dati cancellati da questo telefono'); });
   $('regione').addEventListener('change',function(){ provToggle(); hintComune(true); });
   $('comune').addEventListener('input',function(){ hintComune(false); });
   $('comune').addEventListener('change',function(){ hintComune(true); });
   $('iseeAiuto').appendChild(spiegazione('ISEE valido'));
   $('iseeQ').addEventListener('click',function(){ var A=$('iseeAiuto'); A.hidden=!A.hidden; $('iseeQ').setAttribute('aria-expanded',String(!A.hidden)); });
 
-  var caricato=load(); provToggle(); aggiornaGruppi(); hintComune(true);
+  var caricato=load(); provToggle(); syncPills(); aggiornaGruppi(); hintComune(true); contaLive();
   if(caricato){ profilo=read(); renderAll(); show('perte'); } else { renderAll(); }
   aggiornaPassi();
 })();
