@@ -59,7 +59,7 @@
   // ---------- app installata: nessun banner, nessuna statistica, nessuna pubblicità ----------
   function inApp() {
     try {
-      if (/[?&]source=app\b/.test(location.search)) sessionStorage.setItem('spicci-app', '1');
+      if (/[?&]source=app\b/.test(location.search)) { sessionStorage.setItem('spicci-app', '1'); return true; }
       if (sessionStorage.getItem('spicci-app') === '1') return true;
     } catch (e) {}
     return (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches)) ||
@@ -126,71 +126,170 @@
     sospeso = false;
     if (!vista && !document.hidden) { vista = true; registra('page_view'); }
   }
+  // Solo campagne approvate per una pagina pubblica. Il profilo non viene letto.
+  var CHIAVE_SP = 'spicci-sponsor', edizione = 'contesto-1', offerta = C.sponsor;
+  var inserzione = null, timerSponsor = 0;
+  function libero() { return !APP && window.top === window && navigator.globalPrivacyControl !== true; }
+  function campagna() {
+    if (!offerta || !/^[a-f0-9]{20}$/.test(offerta.versione) || location.origin !== 'https://spiccibonus.it' || root.origin !== location.origin ||
+        offerta.tipo !== edizione || !Array.isArray(offerta.pagine) ||
+        !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/[a-zA-Z0-9._~/-]*)?$/.test(offerta.sito)) return false;
+    return offerta.dal <= ora() && ora() < offerta.fino;
+  }
+  function paginaSponsor() {
+    var p = location.pathname.replace(/\/index\.html$/,'/');
+    return libero() && pagina === 'sito' && campagna() && !location.search &&
+      /^\/(?:bonus\/|scadenze\.html|regioni\/(?:[a-z-]+\.html)?)$/.test(p) && offerta.pagine.indexOf(p) !== -1;
+  }
+  function sceltaSponsor() {
+    try {
+      var z = JSON.parse(localStorage.getItem(CHIAVE_SP) || 'null');
+      if (z && z.v === edizione && typeof z.si === 'boolean' && (!z.si || (offerta && offerta.versione === z.camp)) &&
+          Number.isSafeInteger(z.t) && z.t <= ora() && scadenza(z.t) > ora()) return z;
+    } catch (e) {}
+    return null;
+  }
+  function rimuoviSponsor() {
+    if (inserzione) inserzione.remove();
+    inserzione = null;
+  }
+  function mostraSponsor() {
+    clearTimeout(timerSponsor);
+    if (!campagna()) {
+      if (offerta && offerta.fino <= ora()) {
+        try { var vecchia=JSON.parse(localStorage.getItem(CHIAVE_SP)); if(vecchia && vecchia.si && vecchia.camp===offerta.versione)localStorage.removeItem(CHIAVE_SP); } catch(e) {}
+      }
+      rimuoviSponsor(); return;
+    }
+    var z = sceltaSponsor();
+    if (!z) { try { var scaduta=JSON.parse(localStorage.getItem(CHIAVE_SP)); if (scaduta && !(scadenza(scaduta.t) > ora())) localStorage.removeItem(CHIAVE_SP); } catch(e) {} }
+    if (!paginaSponsor() || !z || !z.si) { rimuoviSponsor(); return; }
+    timerSponsor = setTimeout(mostraSponsor,Math.max(1,Math.min(86400000,scadenza(z.t)-ora()+5,offerta.fino-ora()+5)));
+    if (inserzione) return;
+    var zona = document.querySelector('main');
+    if (!zona) return;
+    inserzione = document.createElement('aside');
+    inserzione.className = 'sp-spot';
+    inserzione.setAttribute('aria-label','Pubblicità');
+    function testo(tag,t) {
+      var n = document.createElement(tag); n.textContent = t; inserzione.appendChild(n); return n;
+    }
+    testo('small','Pubblicità · '+offerta.nome);
+    testo('strong',offerta.titolo);
+    testo('p',offerta.testo);
+    var link = testo('a','Visita il sito di '+offerta.nome+' ↗');
+    link.href=offerta.sito; link.target='_blank'; link.rel='sponsored nofollow noopener noreferrer';
+    link.referrerPolicy='no-referrer';
+    var b=testo('button','Gestisci preferenze'); b.type='button'; b.onclick=function(){ preferenze(true); };
+    zona.appendChild(inserzione);
+  }
   function chiudi() {
     if (!dialogo) return;
+    if (dialogo.open && dialogo.close) dialogo.close();
     dialogo.remove(); dialogo = null;
     if (precedente && precedente.focus) precedente.focus();
     precedente = null;
   }
-  function scegli(si) {
-    var salvato = false;
-    try {
-      if (attivo) {
-        if (si && consentito()) { chiudi(); return; }
-        localStorage.setItem(CHIAVE,JSON.stringify({v:VERSIONE,t:ora(),stat:si,dest:id}));
-        var s = scelta(); salvato = !!s && s.stat === si;
-      } else localStorage.removeItem(CHIAVE);
-    } catch (e) {}
-    if (!salvato || !si) { spegni(); pulisci(); }
-    if (!salvato && !si && attivo) { try { localStorage.removeItem(CHIAVE); } catch (e) {} }
-    if (salvato) applica();
-    if (!salvato && si) {
-      dialogo.querySelector('[role=status]').textContent = 'Il browser non ha salvato la scelta. Le statistiche restano disattivate.';
+  function salva(stat,spot) {
+    var errore = false;
+    function registraScelta(k,oggetto) {
+      try {
+        var t = JSON.stringify(oggetto);
+        localStorage.setItem(k,t);
+        if (localStorage.getItem(k) !== t) throw Error();
+      } catch (e) {
+        errore = true;
+        try { localStorage.removeItem(k); } catch (ignora) {}
+      }
+    }
+    var s = scelta(), z = sceltaSponsor();
+    if (attivo && stat !== null && (!s || s.stat !== stat)) {
+      registraScelta(CHIAVE,{v:VERSIONE,t:ora(),stat:stat,dest:id});
+    }
+    if ((campagna() || z) && spot !== null && (!z || z.si !== spot)) {
+      registraScelta(CHIAVE_SP,{v:edizione,t:ora(),si:spot,camp:spot?offerta.versione:null});
+    }
+    if (errore) {
+      try {localStorage.removeItem(CHIAVE);localStorage.removeItem(CHIAVE_SP);} catch (e) {}
+      spegni(); pulisci(); rimuoviSponsor();
+      dialogo.querySelector('[role=status]').textContent = 'Impossibile salvare. Le opzioni sono sospese in questa pagina. Verifica le impostazioni del browser.';
       return;
     }
+    if (stat === false) { spegni(); pulisci(); }
+    if (attivo) applica();
+    mostraSponsor();
     chiudi();
   }
   function preferenze(manuale) {
     if (dialogo) { if (manuale) dialogo.focus(); return; }
-    var opt = attivo && !APP && navigator.globalPrivacyControl !== true && window.top === window;
-    var s = scelta();
-    precedente = manuale ? document.activeElement : null;
-    dialogo = document.createElement('aside');
-    dialogo.className = 'sp-cons'; dialogo.tabIndex = -1;
-    dialogo.setAttribute('role','dialog'); dialogo.setAttribute('aria-labelledby','sp-cons-t');
+    var s=scelta(), z=sceltaSponsor();
+    var stat=attivo && libero(), spot=libero() && campagna() && (manuale || paginaSponsor());
+    var revStat=!stat && attivo && s && s.stat, revSpot=!spot && z && z.si && manuale;
+    var opz=stat || spot;
+    precedente=document.activeElement;
+    dialogo=document.createElement('dialog');
+    dialogo.className='sp-cons'; dialogo.tabIndex=-1;
+    dialogo.setAttribute('aria-labelledby','sp-cons-t');
     dialogo.setAttribute('aria-describedby','sp-cons-p');
-    dialogo.innerHTML = '<button type="button" class="sp-close" aria-label="Chiudi">×</button>' +
-      '<h2 id="sp-cons-t">Preferenze cookie</h2><p id="sp-cons-p"></p>' +
-      '<p><a class="sp-policy">Cookie</a> · <a class="sp-privacy">Privacy</a></p>' +
+    dialogo.innerHTML='<div class="sp-top"><span class="sp-eyebrow">'+
+      '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l8.5 3v6c0 5-4 9-8.5 11C7.5 20 3.5 16 3.5 11V5z"/><path d="m8 12 3 3 5-6"/></svg> SPICCI · PRIVACY</span>'+
+      '<button type="button" class="sp-close" aria-label="Chiudi">×</button></div>'+
+      '<h2 id="sp-cons-t">Le tue preferenze</h2><p id="sp-cons-p"></p>'+
+      '<div class="sp-elenco"></div><p class="sp-altro"><a class="sp-policy">Cookie</a><a class="sp-privacy">Privacy</a><a class="sp-come">Come funzionano gli sponsor</a></p>'+
       '<div class="sp-azioni"></div><small role="status"></small>';
-    var p = dialogo.querySelector('#sp-cons-p'), x = dialogo.querySelector('.sp-close');
-    var bottoni = dialogo.querySelector('.sp-azioni');
-    function azione(testo,f) {
-      var b = document.createElement('button'); b.type='button'; b.textContent=testo; b.onclick=f; bottoni.appendChild(b);
+    var p=dialogo.querySelector('#sp-cons-p'), x=dialogo.querySelector('.sp-close');
+    var lista=dialogo.querySelector('.sp-elenco'),bottoni=dialogo.querySelector('.sp-azioni');
+    var iniziale = (stat && !s) || (spot && !z);
+    p.textContent = opz ? 'Puoi usare Spicci gratis anche se rifiuti. Puoi cambiare scelta in qualsiasi momento dal fondo della pagina.'+
+      (iniziale?' La X lascia disattivate le opzioni ancora da scegliere.':'') :
+      'Le tue risposte restano nel browser. Puoi cercare i bonus gratis, senza pubblicità personalizzata.';
+    function riga(t,descr,stato,sceltaAttiva) {
+      var d=document.createElement(stato ? 'div' : 'label');
+      d.className='sp-riga';
+      var testo=document.createElement('span'),nome=document.createElement('strong'),spiega=document.createElement('small');
+      nome.textContent=t; spiega.textContent=descr;
+      testo.appendChild(nome);testo.appendChild(spiega);d.appendChild(testo);
+      var v=document.createElement(stato ? 'span' : 'input');
+      if (stato) {v.className='sp-stato';v.textContent=stato;}
+      else {v.type='checkbox';v.setAttribute('role','switch');v.setAttribute('aria-label',t);v.checked=!!sceltaAttiva;}
+      d.appendChild(v); lista.appendChild(d); return v;
     }
-    if (opt) {
-      p.textContent = 'Spicci funziona anche se rifiuti. Se accetti, usiamo la memoria del browser e il server di Spicci in Germania per stimare browser mensili, visite e provenienza, contare ricerche completate e clic verso enti o contatto Pro. Non inviamo le risposte o il nome del bonus al contatore. Puoi cambiare scelta in fondo alla pagina.';
-      if (s) dialogo.querySelector('[role=status]').textContent = 'Scelta salvata il ' + new Date(s.t).toLocaleDateString('it-IT') + (s.stat ? ' · Statistiche accettate' : ' · Statistiche rifiutate');
-      azione(s && s.stat ? 'Revoca il consenso' : 'Rifiuta',function(){ scegli(false); });
-      azione('Accetta statistiche',function(){ scegli(true); });
+    riga('Funzioni essenziali','Ricordano sul dispositivo il profilo e i preferiti che salvi.','Sempre attive');
+    var a=riga('Statistiche',stat ? 'Con la memoria del browser stimiamo visite, provenienza, ricerche completate e clic. Il contatore di Spicci in Germania non riceve le risposte.' : 'Nessun invio al contatore di Spicci da questa pagina.',stat?null:'Non attive',s && s.stat);
+    var b=riga('Sponsor',spot ? 'Mostra i messaggi di '+offerta.nome+' in base alla pagina pubblica che apri. Nessun uso del profilo o tracciamento del partner.' : 'Le aziende non ricevono le tue ricerche, il tuo ISEE o i tuoi recapiti.',spot?null:'Non attivi',z && z.si);
+    function azione(testo,f) {
+      var n=document.createElement('button'); n.type='button'; n.textContent=testo; n.onclick=f; bottoni.appendChild(n);
+    }
+    function tutto(si) { salva(stat?si:(revStat?false:null),spot?si:(revSpot?false:null)); }
+    if (opz) {
+      azione(stat && spot ? 'Rifiuta tutto' : ((stat && s && s.stat)||(spot && z && z.si)?'Revoca il consenso':'Rifiuta'),function(){tutto(false);});
+      azione(stat && spot ? 'Accetta tutto' : (stat ? 'Accetta statistiche':'Accetta sponsor'),function(){tutto(true);});
+      azione('Salva le mie scelte',function(){salva(stat?a.checked:null,spot?b.checked:null);});
     } else {
-      p.textContent = 'Statistiche e pubblicità disattivate. Il profilo e i preferiti restano in questo browser. Puoi eliminarli dalla sezione Profilo.';
       azione('Chiudi',chiudi);
-      if (s && s.stat) azione('Revoca il consenso', function(){ scegli(false); });
+      if (revStat || revSpot) azione('Revoca il consenso',function(){tutto(false);});
     }
     dialogo.querySelector('.sp-policy').href=new URL('cookie.html',root).href;
     dialogo.querySelector('.sp-privacy').href=new URL('privacy.html',root).href;
-    x.onclick=function(){ if (opt && !s) scegli(false); else chiudi(); };
-    x.setAttribute('aria-label',opt && !s?'Chiudi e rifiuta':'Chiudi senza modifiche');
-    dialogo.addEventListener('keydown', function(e){ if (e.key==='Escape') x.onclick(); });
+    dialogo.querySelector('.sp-come').href=new URL('pubblicita.html',root).href;
+    x.onclick=function(){
+      if (iniziale) salva(stat && !s ? false : null,spot && !z ? false : null);
+      if (dialogo) chiudi();
+    };
+    x.setAttribute('aria-label',iniziale?'Chiudi senza accettare nuove opzioni':'Chiudi senza modifiche');
+    dialogo.addEventListener('cancel',function(e){e.preventDefault();x.onclick();});
+    dialogo.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();x.onclick();}});
     document.body.appendChild(dialogo);
-    if (manuale) dialogo.focus();
+    if (dialogo.showModal) dialogo.showModal();
+    else {dialogo.setAttribute('open',''); dialogo.setAttribute('role','dialog');}
+    dialogo.focus();
   }
+
   window.spicciPreferenzeCookie=function(){ preferenze(true); };
-  function aggiorna() { chiudi(); applica(); }
-  window.addEventListener('storage',function(e){ if (e.key===CHIAVE || e.key===null) aggiorna(); });
+  function aggiorna() { chiudi(); if (attivo) applica(); mostraSponsor(); }
+  window.addEventListener('storage',function(e){ if (e.key===CHIAVE || e.key===CHIAVE_SP || e.key===null) aggiorna(); });
   window.addEventListener('pageshow',function(e){ if (e.persisted) aggiorna(); });
-  document.addEventListener('visibilitychange',function(){ if (!document.hidden) applica(); });
+  document.addEventListener('visibilitychange',function(){ if (!document.hidden) { if (attivo) applica(); mostraSponsor(); } });
   document.addEventListener('submit',function(e){
     if (!e.isTrusted || !e.target || e.target.id !== 'form') return;
     var risultati=document.getElementById('v-perte');
@@ -208,14 +307,49 @@
   pronto(function(){
     togliSpazi();
     var css=document.createElement('style');
-    css.textContent='.sp-cons{position:fixed;inset:auto 12px 16px;z-index:10000;max-width:570px;max-height:80vh;overflow:auto;box-sizing:border-box;margin:auto;background:#fff;color:#112f36;box-shadow:0 12px 58px #092f3640;border:1px solid #c5dcd5;border-radius:20px;padding:20px;font:15px/1.45 DM,system-ui,sans-serif}.sp-cons h2{margin:0 32px 8px 0!important;font-size:20px!important}.sp-cons p{margin:6px 0 12px}.sp-cons a{font-weight:bold;color:#036653}.sp-cons button{cursor:pointer;font:inherit;color:#036653;background:white;border:1px solid #087465;padding:9px 12px;border-radius:11px;min-height:44px;font-weight:bold}.sp-cons .sp-close{position:absolute;top:7px;right:8px;width:44px;border:0;font:24px/1 sans-serif}.sp-azioni{display:flex;flex-wrap:wrap;gap:8px}.sp-azioni button{flex:1 1 176px}.sp-azioni button:hover{background:#e2f5ee}.sp-cons small:not(:empty){display:block;color:#52666b;margin-top:10px}@media(max-width:900px){.app .sp-cons{bottom:calc(76px + env(safe-area-inset-bottom));max-height:calc(94vh - 82px)}}';
+    css.textContent=`dialog.sp-cons{box-sizing:border-box;position:fixed;inset:0;max-height:calc(100vh - 26px);max-height:calc(100dvh - 26px);width:min(535px,calc(100vw - 26px));max-width:none;padding:22px 24px;margin:auto;border-radius:22px;background:#fff;color:#103831;border:1px solid #d5e5dc;box-shadow:0 12px 64px #0e373340;font:15px/1.44 DM,system-ui,sans-serif;overflow:auto;overscroll-behavior:contain;z-index:10000}
+.sp-cons::backdrop{background:#072b294f;backdrop-filter:blur(2px)}
+.sp-cons *{box-sizing:border-box}
+.sp-cons .sp-top,.sp-cons .sp-eyebrow,.sp-cons .sp-riga,.sp-cons .sp-altro,.sp-cons .sp-azioni{display:flex;align-items:center;gap:10px}
+.sp-cons .sp-top{justify-content:space-between;margin:-8px -8px 0 0}
+.sp-cons .sp-eyebrow{font-size:11px;font-weight:700;letter-spacing:1.55px;color:#00725e;gap:7px}
+.sp-cons h2#sp-cons-t{margin:0 0 6px;padding:0;letter-spacing:-.6px;font-size:25px;line-height:1.16;color:#112f36}
+.sp-cons p#sp-cons-p{color:#405e5b;font-size:14px;line-height:1.45;margin:0 0 16px}
+.sp-cons .sp-elenco{border:1px solid #dbe8e2;border-radius:16px;background:#fafcfb}
+.sp-cons .sp-riga{padding:13px 15px;justify-content:space-between;margin:0;min-height:60px;text-align:left;color:#163b36;line-height:1.35}
+.sp-cons .sp-riga+.sp-riga{border-top:1px solid #dfece5}
+.sp-cons label.sp-riga{cursor:pointer}
+.sp-cons .sp-riga strong{display:block;font-size:14px}
+.sp-cons .sp-riga small{display:block;color:#46605c;font-weight:400;font-size:13px;margin-top:3px}
+.sp-cons .sp-stato{font-size:11.5px;flex-shrink:0;font-weight:700;color:#526566;background:#eaf0ee;padding:4px 8px;border-radius:10px}
+.sp-cons .sp-riga:first-child .sp-stato{background:#d9f4e8;color:#006451}
+.sp-cons input[role=switch]{appearance:none;display:block;position:relative;flex:0 0 46px;cursor:pointer;width:46px;min-height:0;height:26px;margin:0;border:1px solid #758f88;border-radius:24px;padding:0;background:#687f7c}
+.sp-cons input[role=switch]:before{display:block;content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:white}
+.sp-cons input[role=switch]:checked{background:#006b57;border-color:#006b57}
+.sp-cons input[role=switch]:checked:before{left:23px}
+.sp-cons .sp-altro{flex-wrap:wrap;gap:7px 17px;margin:15px 0 17px}
+.sp-cons a,.sp-spot a{color:#006751;text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:700}
+.sp-cons button,.sp-spot button{border:1px solid #006b58;border-radius:12px;background:white;color:#006651;min-height:44px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:9px 10px}
+.sp-cons button.sp-close{min-width:44px;width:44px;height:44px;min-height:44px;font:24px/1 system-ui;padding:0;border:none;background:#f1f6f3}
+.sp-cons .sp-azioni{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sp-cons .sp-azioni button:only-child,.sp-cons .sp-azioni button:nth-child(3){grid-column:1 / -1;color:#fff;background:#006752}
+.sp-cons button:hover{box-shadow:inset 0 0 0 2px #009477}
+.sp-cons :focus-visible,.sp-spot :focus-visible{outline:3px solid #c16a00;outline-offset:3px}
+.sp-cons [role=status]:not(:empty){display:block;font-size:13px;margin-top:9px;color:#864125}
+.sp-spot{border:1px solid #d7e3de;padding:18px;margin:32px 0 16px;border-radius:16px;text-align:left;background:#f4f8f6;color:#153835}
+.sp-spot small,.sp-spot strong{display:block}
+.sp-spot small{font-size:12px;color:#415c57;letter-spacing:.6px}
+.sp-spot strong{font-size:19px;margin:7px 0}
+.sp-spot button{margin-left:14px;border:0;background:transparent;font-size:12px;text-decoration:underline}
+@media(max-width:540px){dialog.sp-cons{width:calc(100vw - 16px);padding:16px 15px;border-radius:19px;margin:auto auto max(8px,env(safe-area-inset-bottom));max-height:calc(100dvh - 18px - env(safe-area-inset-bottom))}.sp-cons .sp-riga{padding:11px;gap:6px}.sp-cons h2#sp-cons-t{font-size:22px}.sp-cons .sp-altro{gap:7px 12px}.sp-cons .sp-stato{font-size:11px}.sp-cons .sp-azioni button{font-size:13px;min-height:48px}}
+@media(forced-colors:active){.sp-cons input[role=switch]{appearance:auto}.sp-cons input[role=switch]:before{display:none}}
+`;
     document.head.appendChild(css);
     var b=document.querySelectorAll('[data-preferenze-cookie]');
     for (var i=0;i<b.length;i++) b[i].addEventListener('click',function(e){e.preventDefault(); preferenze(true);});
     if (!attivo && C.criterio === VERSIONE && C.statistiche === '') { pulisci(); }
-    if (attivo) {
-      applica();
-      if (!esclusa && !scelta()) preferenze(false);
-    }
+    if (attivo) applica();
+    mostraSponsor();
+    if ((attivo && !esclusa && !scelta()) || (paginaSponsor() && !sceltaSponsor())) preferenze(false);
   });
 })();

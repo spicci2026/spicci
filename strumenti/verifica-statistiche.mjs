@@ -6,7 +6,7 @@ const sorgente=fs.readFileSync('sito.js','utf8');
 const host='https://spiccibonus.it';
 const endpoint='https://stat.spiccibonus.it/v1/evento';
 const chiave='spicci-consenso';
-function prova({url=host+'/?privato=segreto',id=endpoint,v='sp1',gpc=false,app=false,embedded=false,mem=new Map(),blocco=false}={}) {
+function prova({url=host+'/?privato=segreto',id=endpoint,v='sp1',gpc=false,app=false,embedded=false,mem=new Map(),blocco=false,sponsor=null,pagina='app'}={}) {
   const segnali={}, richieste=[]; let tempo=Date.UTC(2026,1,1,13);
   function listen(k,f){segnali[k]=f;}
   function el(tipo) {
@@ -14,23 +14,25 @@ function prova({url=host+'/?privato=segreto',id=endpoint,v='sp1',gpc=false,app=f
     return {tipo,children:[],appendChild(n){this.children.push(n);},setAttribute(){},addEventListener:listen,
       focus(){},remove(){this.rimosso=true;},querySelector(k){return q[k] ||= el(k);}};
   }
-  const corpo=el('body'),ris={hidden:false};
+  const main=el('main'),corpo=el('body'),ris={hidden:false};
   const W={Date:class extends Date {static now(){return tempo;}},Intl,URL,navigator:{globalPrivacyControl:gpc,standalone:app},
     addEventListener:listen, location:new URL(url), setTimeout(){return 2;}, clearTimeout(){},
-    SPICCI_CONFIG:{statistiche:id,criterio:v}, sessionStorage:{getItem(){},setItem(){}},
+    SPICCI_CONFIG:{statistiche:id,criterio:v,sponsor}, sessionStorage:{getItem(){},setItem(){}},
     localStorage:{getItem(k){if(blocco) throw Error();return mem.get(k)||null;},removeItem(k){mem.delete(k);},
       setItem(k,t){if(blocco)throw Error();mem.set(k,t);}},
     fetch:(a,b)=>{richieste.push({a,b,j:JSON.parse(b.body)});return Promise.resolve();},
-    document:{currentScript:{src:host+'/sito.js',getAttribute(){return 'app';}},referrer:'https://www.google.it/search?q=segreto',
-      title:'segreto',readyState:'complete',body:corpo,head:el('head'),createElement:el,querySelectorAll(){return [];},
+    document:{currentScript:{src:host+'/sito.js',getAttribute(){return pagina;}},referrer:'https://www.google.it/search?q=segreto',
+      title:'segreto',readyState:'complete',body:corpo,head:el('head'),createElement:el,querySelector(q){return q==='main'?main:null;},querySelectorAll(){return [];},
       getElementById(k){return k==='v-perte'?ris:null;},addEventListener:listen}};
   W.window=W; W.top=embedded?{}:W;
   vm.runInNewContext(sorgente,W);
-  function dialogo(){return corpo.children.find(t=>t.tipo==='aside' && !t.rimosso);}
+  function dialogo(){return corpo.children.find(t=>t.tipo==='dialog' && !t.rimosso);}
   function bottoni(){return dialogo().querySelector('.sp-azioni').children;}
   function click(){segnali.click({isTrusted:true,target:{closest:()=>({protocol:'https:',origin:'https://ente.example',href:'https://ente.example/segreto',matches:()=>true})}});}
   function form(valido=true){ris.hidden=!valido;segnali.submit({target:{id:'form',value:'segreto'},isTrusted:true,defaultPrevented:true});}
-  return {W,mem,segnali,richieste,click,form,dialogo,bottoni,avanza(x){tempo+=x;},apri:W.spicciPreferenzeCookie};
+  return {W,mem,segnali,richieste,click,form,dialogo,bottoni,
+      spot:()=>main.children.find(c=>!c.rimosso),
+      check:i=>dialogo().querySelector('.sp-elenco').children[i].children[1],avanza(x){tempo+=x;},apri:W.spicciPreferenzeCookie};
 }
 for(const opt of [{id:''},{id:'https://altro.invalid/'},{v:'vecchia'},{gpc:true},{app:true},{embedded:true},{url:'http://spiccibonus.it/'},{url:host+'/privacy.html'}]){
   const t=prova(opt); assert(!t.dialogo());t.click();t.form();assert.equal(t.richieste.length,0);
@@ -62,4 +64,35 @@ altra.segnali.storage({key:chiave});altra.click();assert.equal(altra.richieste.l
 assert(!t.mem.has('spicci-misura'));
 const sc=prova();sc.bottoni()[1].onclick();sc.avanza(190*86400000);sc.segnali.visibilitychange();sc.click();
 assert.equal(sc.richieste.length,1);assert(!sc.mem.has('spicci-misura'));
-console.log('Statistiche facoltative: controlli superati.');
+const sponsor = {versione:'abcdef0123456789abcd',tipo:'contesto-1', nome:'Prova', titolo:'Titolo', testo:'Testo',
+  sito:'https://example.org/',dal:Date.UTC(2026,0,1),fino:Date.UTC(2026,2,1),pagine:['/scadenze.html','/regioni/emilia-romagna.html']};
+const opz={url:host+'/scadenze.html',pagina:'sito',sponsor};
+const pub=prova({...opz,id:''});
+assert(pub.dialogo() && !pub.spot() && !pub.check(2).checked);
+pub.bottoni()[1].onclick();
+assert.equal(pub.richieste.length,0);
+assert(!pub.mem.has(chiave));assert(pub.mem.has('spicci-sponsor'));
+assert.equal(pub.spot().children[3].referrerPolicy,'no-referrer');
+assert.equal(pub.spot().children[3].rel,'sponsored nofollow noopener noreferrer');
+assert.equal(pub.spot().children[3].href,sponsor.sito);
+for (const opt of [{app:true},{gpc:true},{embedded:true},{pagina:'app'},{url:host+'/'},{url:host+'/bonus/salute.html'},{url:host+'/scadenze.html?q=prova'},{url:host+'/comuni/bologna.html'},{url:host+'/privacy.html'},{sponsor:{...sponsor,sito:'https://example.org/?id=123'}},{sponsor:{...sponsor,fino:0}}]){
+  const r=prova({...opz,id:'',mem:new Map(pub.mem),...opt});assert(!r.spot()&&!r.dialogo());assert.equal(r.richieste.length,0);
+}
+const seconda=prova({...opz,id:'',mem:new Map(pub.mem),sponsor:{...sponsor,versione:'cccccccccccccccccccc'}});
+assert(seconda.dialogo() && !seconda.spot());
+const reg=prova({...opz,id:'',url:host+'/regioni/emilia-romagna.html',mem:new Map(pub.mem)});
+assert(reg.spot());reg.avanza(32*86400000);reg.segnali.visibilitychange();assert(!reg.spot());
+pub.apri();pub.bottoni()[0].onclick();assert(!pub.spot());assert(!JSON.parse(pub.mem.get('spicci-sponsor')).si);
+const doppio=prova(opz);assert(!doppio.check(1).checked && !doppio.check(2).checked);
+doppio.check(2).checked=true;doppio.bottoni()[2].onclick();doppio.click();assert.equal(doppio.richieste.length,0);assert(doppio.spot());
+doppio.apri();doppio.check(1).checked=true;doppio.check(2).checked=false;doppio.bottoni()[2].onclick();
+assert.equal(doppio.richieste.length,1);assert(!doppio.spot());
+const solo=prova(opz);solo.bottoni()[1].onclick();assert(solo.spot());assert.equal(solo.richieste.length,1);
+solo.apri();solo.bottoni()[0].onclick();solo.click();assert.equal(solo.richieste.length,1);assert(!solo.spot());
+const fermer=prova(opz);fermer.dialogo().querySelector('.sp-close').onclick();
+assert(!fermer.spot() && !fermer.richieste.length && !prova({...opz,mem:fermer.mem}).dialogo());
+const primaStat=prova();primaStat.bottoni()[1].onclick();
+const poiSponsor=prova({...opz,mem:primaStat.mem});poiSponsor.dialogo().querySelector('.sp-close').onclick();
+assert(JSON.parse(poiSponsor.mem.get(chiave)).stat);assert(!poiSponsor.spot());
+console.log('Consenso, statistiche e sponsor contestuali controllati.');
+

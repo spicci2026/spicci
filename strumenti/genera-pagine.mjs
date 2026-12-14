@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -268,7 +269,7 @@ function paginaChiSiamo() {
 <li><b>Linguaggio prudente</b>: scriviamo "potresti averne diritto", mai "ti spetta". La conferma la danno solo l'ente, un CAF o un patronato.</li>
 <li><b>Correzioni</b>: se trovi un errore scrivici a ${MAIL}. Lo correggiamo il prima possibile.</li></ul>
 <h2>Indipendenza</h2>
-<p>${esc(CFG.nome)} non è un sito della Pubblica Amministrazione e non agisce per conto di nessun ente. Il sito si sostiene con annunci pubblicitari discreti, sempre indicati come "Pubblicità", e con il servizio per professionisti <a href="pro.html">Spicci Pro</a>. I link agli enti ufficiali non sono mai a pagamento e nessun inserzionista decide quali bonus pubblicare.</p>
+<p>${esc(CFG.nome)} non è un sito della Pubblica Amministrazione e non agisce per conto di nessun ente. Stiamo preparando <a href="pro.html">Spicci Pro</a> per professionisti e raccogliamo <a href="pubblicita.html">proposte di sponsorizzazione</a>. Chi finanzia uno spazio non può cambiare requisiti e risultati. I link agli enti ufficiali non sono mai a pagamento e nessun inserzionista decide quali bonus pubblicare.</p>
 ${cta('./')}`;
   const org = ld({ '@context': 'https://schema.org', '@type': 'Organization', name: CFG.nome, url: BASE, logo: BASE + 'icons/icon-512.png', slogan: CFG.slogan, email: CFG.email, founder: { '@type': 'Person', name: CFG.titolare }, ...(CFG.piva ? { vatID: 'IT' + CFG.piva } : {}) });
   return pagina({ titolo: `Chi siamo e come lavoriamo | ${CFG.nome}`, descr: `${CFG.nome} raccoglie bonus e contributi di Stato, Regioni e Comuni da fonti ufficiali, aggiornati tre volte a settimana. Chi siamo, metodo e indipendenza.`, canon: `${BASE}chi-siamo.html`, corpo, dati: [org], briciole: [[CFG.nome, ''], ['Chi siamo', null]] });
@@ -278,6 +279,7 @@ function paginaContatti() {
 <p>Scrivici a ${MAIL}. Rispondiamo di solito entro pochi giorni lavorativi.</p>
 <div class="card"><h2>Hai trovato un errore o manca un bonus?</h2><p>Indica il nome del bonus e, se puoi, il link alla pagina ufficiale dell'ente. Controlliamo e correggiamo il catalogo.</p></div>
 <div class="card"><h2>Sei un CAF, un patronato o uno studio professionale?</h2><p>Scopri <a href="pro.html">Spicci Pro</a>, lo strumento per seguire i bandi dei tuoi clienti.</p></div>
+<div class="card"><h2>Vuoi diventare sponsor?</h2><p>Scopri <a href="pubblicita.html">come proporre una sponsorizzazione</a> su una pagina pubblica di Spicci.</p></div>
 <div class="card"><h2>Enti, aziende e collaborazioni</h2><p>Per Comuni che vogliono segnalare un bando, aziende di welfare, banche, stampa e partnership scrivi con oggetto "Collaborazione".</p></div>
 <p class="muted">${esc(CFG.nome)} non può presentare domande per tuo conto né dirti se un bonus ti spetta: per questo rivolgiti all'ente indicato nella scheda, a un CAF o a un patronato.</p>`;
   return pagina({ titolo: `Contatti | ${CFG.nome}`, descr: `Come contattare ${CFG.nome}: segnalazioni di errori, nuovi bonus, professionisti, enti e collaborazioni.`, canon: `${BASE}contatti.html`, corpo, briciole: [[CFG.nome, ''], ['Contatti', null]] });
@@ -290,10 +292,52 @@ if (CFG.ga4 || CFG.adsense || CFG.cmp !== 'spicci' || (abilita && BASE !== 'http
   throw new Error('Configurazione non compatibile con le statistiche di Spicci.');
 }
 const statoStat = abilita ? 'facoltative' : 'disattivate';
+// I dati dell'inserzionista provengono esclusivamente da un accordo approvato dal titolare.
+// Il file non deve contenere dati dei lettori o recapiti privati.
+function leggiSponsor() {
+  const camp = JSON.parse(fs.readFileSync(path.join(ROOT, 'strumenti', 'sponsor.json'), 'utf8'));
+  if (!camp || camp.attiva !== true) return null;
+  const pagine = new Set(['/bonus/', '/regioni/', '/scadenze.html', ...REG.map(r => '/regioni/'+slugReg(r)+'.html')]);
+  const requisiti = {nome:60,titolo:85,testo:180};
+  const testoOK = Object.entries(requisiti).every(([k,n]) =>
+    typeof camp[k] === 'string' && camp[k].trim().length > 1 && camp[k].length <= n && !/[<>\x00-\x1f]/.test(camp[k]));
+  const data = s => typeof s === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s) && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().replace('.000Z','Z') === s;
+  if (BASE !== 'https://spiccibonus.it/' || camp.tipo !== 'contesto-1' || !testoOK ||
+      !data(camp.dal) || !data(camp.fino) || Date.parse(camp.dal) >= Date.parse(camp.fino) ||
+      !Array.isArray(camp.pagine) || !camp.pagine.length || !camp.pagine.every(k=>pagine.has(k)) ||
+      typeof camp.sito !== 'string' || !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/[a-zA-Z0-9._~/-]*)?$/.test(camp.sito) ||
+      new URL(camp.sito).origin === new URL(BASE).origin || Object.keys(camp).sort().join()!=='attiva,dal,fino,nome,pagine,sito,testo,tipo,titolo') {
+    throw Error('Sponsorizzazione non valida. Verificare date UTC, pagine, testo e indirizzo HTTPS privo di parametri.');
+  }
+  return {versione:createHash('sha256').update(JSON.stringify(camp)).digest('hex').slice(0,20),tipo:camp.tipo,nome:camp.nome,titolo:camp.titolo,testo:camp.testo,sito:camp.sito,
+          dal:Date.parse(camp.dal),fino:Date.parse(camp.fino),pagine:camp.pagine};
+}
+const sponsor = leggiSponsor();
+const statoSponsor = sponsor ? 'Sponsor facoltativi sulle pagine interessate.' : 'Nessuna campagna pubblicitaria attiva.';
+const infoSponsor = sponsor ? `<p>Nel periodo della campagna di <b>${esc(sponsor.nome)}</b> puoi scegliere di vedere un messaggio pubblicitario in alcune pagine pubbliche. Spicci lo mostra in base alla pagina, con il tuo consenso. La scelta è indipendente dalle statistiche. Nessuno script o pixel dell’inserzionista viene caricato. I dati del profilo non vengono usati per selezionare la pubblicità. Se apri volontariamente il suo sito, il destinatario riceve dati tecnici di connessione secondo la propria informativa. Non trasmettiamo la pagina di provenienza.</p>` : '<p>Non sono attivi messaggi degli sponsor e non raccogliamo consensi per campagne future.</p>';
+function paginaPubblicita() {
+  const corpo=`<h1>Diventa sponsor di Spicci</h1>
+<p>Aiuta a mantenere gratuita la ricerca dei bonus. Puoi proporre una sponsorizzazione a durata definita su una pagina pubblica di Spicci.</p>
+<div class="card"><h2>Dove può comparire il tuo messaggio</h2>
+<p>Puoi scegliere il <a href="scadenze.html">calendario delle scadenze</a>, l’<a href="bonus/">indice dei bonus</a> o una <a href="regioni/">pagina regionale</a>. Chi apre la stessa pagina e sceglie di vedere gli sponsor trova lo stesso messaggio, indipendentemente da dove vive.</p>
+<p>Un solo spazio in fondo alla pagina, separato dai bandi, con la dicitura <b>Pubblicità</b>, il nome dello sponsor, un testo breve e il collegamento al suo sito.</p></div>
+<h2>Cosa resta indipendente</h2>
+<ul><li>I risultati personali, il questionario e le schede dei bonus restano senza annunci.</li>
+<li>Chi sponsorizza una pagina non può cambiare requisiti, scadenze, ordine dei risultati o link agli enti.</li>
+<li>Non cediamo contatti, ricerche, ISEE o profili dei cittadini. Nei messaggi non accettiamo pixel, moduli o strumenti di tracciamento del partner.</li></ul>
+<h2>Proponi una collaborazione</h2>
+<p>Indica la tua organizzazione, il servizio, la pagina e il periodo che ti interessano. Valutiamo ogni proposta prima di concordare contenuto, durata e compenso. Non garantiamo un numero di visualizzazioni o di contatti.</p>
+<a class="btn" href="mailto:${esc(CFG.email)}?subject=${encodeURIComponent('Sponsorizzazione su Spicci')}&amp;body=${encodeURIComponent('Organizzazione\n\nServizio proposto\n\nPagina di interesse\n\nPeriodo desiderato\n\nSito web\n')}" rel="noreferrer">Scrivi a Spicci</a>
+<p class="muted">Si apre la tua app di posta. Usa solo dati di lavoro, senza inviare informazioni o documenti di chi cerca un bonus. Leggi l’<a href="privacy.html">informativa privacy</a>.</p>
+<h2>Se usi Spicci per cercare un bonus</h2>
+<p>${statoSponsor} Il servizio resta gratuito qualunque sia la tua scelta. Puoi controllare le opzioni da <button type="button" class="linkbtn" data-preferenze-cookie>Preferenze cookie</button>.</p>`;
+  return pagina({titolo:'Diventa sponsor di Spicci',descr:'Proponi una sponsorizzazione sulle pagine pubbliche di Spicci. Il catalogo resta indipendente e i profili dei cittadini restano privati.',corpo,canon:BASE+'pubblicita.html',briciole:[[CFG.nome,''],['Sponsorizzazioni',null]]});
+}
+
 function paginaPrivacy() {
   const corpo = `<h1>Informativa privacy</h1>
 <p class="muted">Versione del 14 dicembre 2026 · Regolamento UE 2016/679, articoli 13 e 14.</p>
-<p>Puoi consultare Spicci senza creare un account. Le risposte per suggerire i bonus restano nel browser. <b>Statistiche ${statoStat}. Pubblicità disattivata.</b></p>
+<p>Puoi consultare Spicci senza creare un account. Le risposte per suggerire i bonus restano nel browser. <b>Statistiche ${statoStat}. ${statoSponsor}</b></p>
 <h2>Titolare del trattamento</h2><p>${esc(CFG.titolare)}${CFG.piva ? ', P. IVA ' + esc(CFG.piva) : ''}. Contatto: ${MAIL}.</p>
 <h2>1. Ricerca e profilo</h2><p>Puoi sfogliare il catalogo senza compilare il profilo. Se chiedi suggerimenti, il browser confronta le misure con età e territorio ed eventualmente con lavoro, famiglia, ISEE e situazioni personali che scegli di indicare. Le risposte, i preferiti e le attività spuntate sono conservati nel browser per ritrovarli quando torni.</p>
 <p>Per eliminarli apri <a href="./?v=profilo">Profilo</a> e premi “Cancella i dati salvati”. Se il dispositivo è condiviso, elimina il profilo dopo l’uso. Puoi omettere le informazioni sulla salute. Non inviare certificati, documenti o credenziali.</p>
@@ -301,7 +345,7 @@ function paginaPrivacy() {
 ${abilita ? `<p>Solo col consenso (art. 6.1.a GDPR) usiamo la memoria del browser e il server di Spicci in Germania per misurare l’uso, migliorare il servizio e documentarne i risultati. Stimiamo browser per mese, visite, ritorni e canali generali di provenienza. Contiamo pagine viste, ricerche completate e clic verso enti e contatto Pro.</p>
 <p>Il contatore riceve eventi prestabiliti e indicatori sì/no. Non gli inviamo URL delle schede, destinazioni, risposte, parole cercate o identificativi dei visitatori. Il server riceve anche dati di rete e browser. Per sicurezza limita le richieste usando in memoria un codice derivato dall’IP per finestre di un minuto. L’archivio statistico conserva solo totali giornalieri per il mese corrente e i 35 precedenti. Le copie di sicurezza possono persistere fino alla loro rotazione.</p>
 <p>Rifiutare non limita il servizio. Puoi revocare il consenso da “Preferenze cookie” in qualsiasi momento. La revoca interrompe le nuove misure su questo browser e non modifica la liceità dei trattamenti precedenti né i totali già elaborati. Vedi la <a href="cookie.html">cookie policy</a>.</p>` : '<p>Le statistiche facoltative sono disattivate. Il sito non invia eventi al contatore e non usa strumenti di profilazione pubblicitaria.</p>'}
-<h2>3. Pubblicità e vendita di dati</h2><p>Non carichiamo annunci di terze parti. Non vendiamo profili, risposte, preferiti, identificativi dei visitatori o elenchi di contatti. L’eventuale presentazione dei risultati del progetto a potenziali partner o acquirenti è limitata a riepiloghi anonimi che non consentano di identificare persone.</p>
+<h2>3. Pubblicità e vendita di dati</h2>${infoSponsor}<p>Non vendiamo profili, risposte, preferiti, identificativi dei visitatori o elenchi di contatti. L’eventuale presentazione dei risultati del progetto a potenziali partner o acquirenti è limitata a riepiloghi anonimi che non consentano di identificare persone.</p>
 <h2>4. Contatti via email</h2><p>Se ci scrivi, usiamo il tuo indirizzo e il contenuto del messaggio solo per risponderti. Base giuridica: risposta a una tua richiesta (art. 6.1.b GDPR). Conserviamo i messaggi per il tempo necessario a gestire la richiesta, e comunque non oltre 24 mesi.</p>
 <h2>5. Dati tecnici dell'hosting</h2><p>Il servizio che ospita il sito (GitHub Pages, di GitHub Inc.) può registrare per sicurezza dati tecnici come indirizzo IP, data e browser. Base giuridica: legittimo interesse alla sicurezza del servizio (art. 6.1.f GDPR).</p>
 <p>Il gestore dell’hosting riceve la richiesta della pagina che apri. I siti degli enti che visiti tramite i link di Spicci trattano i dati in base alle loro informative.</p>
@@ -314,7 +358,7 @@ ${abilita ? `<p>Solo col consenso (art. 6.1.a GDPR) usiamo la memoria del browse
 function paginaCookie() {
   const corpo = `<h1>Cookie e memoria del browser</h1>
 <p class="muted">Versione del 14 dicembre 2026</p>
-<p><b>Statistiche ${statoStat}. Pubblicità disattivata.</b> Puoi usare la ricerca e aprire i bandi anche senza accettare strumenti facoltativi.</p>
+<p><b>Statistiche ${statoStat}. ${statoSponsor}</b> Puoi usare la ricerca e aprire i bandi anche senza accettare strumenti facoltativi.</p>
 <h2>Funzioni tecniche</h2>
 <p>Le seguenti funzioni usano la memoria locale del dispositivo per erogare le funzioni che richiedi. Da un browser condiviso altre persone potrebbero ritrovare le tue scelte.</p>
 <table><thead><tr><th>Nome</th><th>Scopo</th><th>Durata</th></tr></thead><tbody>
@@ -327,7 +371,10 @@ ${abilita ? '<tr><td>spicci-consenso</td><td>Memorizza scelta, orario, versione 
 <h2>Statistiche facoltative</h2>
 ${abilita ? `<p>Dopo l’accettazione, <b>spicci-misura</b> nella memoria locale conserva mese, istante dell’ultima attività e indicatori di ricerca e clic. Non contiene un codice personale. La visita termina dopo 30 minuti di inattività o a fine mese. Il ritorno considera al massimo i 30 giorni precedenti. La validità termina con il consenso, la pulizia avviene alla revoca o alla prima apertura dopo la scadenza.</p>
 <p>Al contatore di Spicci in Germania inviamo eventi senza indirizzo della pagina, risposte o nomi dei bonus. I dati servono a stimare browser mensili, visite e canali, contare ricerche completate e clic verso enti o sul contatto Pro. Non impostiamo cookie pubblicitari.</p>
-<p>Accetta o rifiuta nel banner. La X alla prima richiesta equivale a rifiutare. Puoi cambiare scelta dal pulsante qui sotto o in fondo alle pagine. La revoca blocca le nuove statistiche su questo browser e cancella la memoria facoltativa. I totali già elaborati restano aggregati. Nell’app installata la misurazione è disabilitata.</p>` : '<p>Le statistiche non sono attive. Non impostiamo cookie statistici o pubblicitari. “Preferenze cookie” mostra lo stato del servizio.</p>'}
+<p>Accetta o rifiuta nel banner. La X alla prima richiesta equivale a rifiutare. Puoi cambiare scelta dal pulsante qui sotto o in fondo alle pagine. La revoca blocca le nuove statistiche su questo browser e cancella la memoria facoltativa. I totali già elaborati restano aggregati. Nell’app installata la misurazione è disabilitata.</p>` : '<p>Le statistiche non sono attive. Non impostiamo cookie statistici o pubblicitari. Puoi controllare lo stato da “Preferenze cookie”.</p>'}
+<h2>Sponsorizzazioni</h2>${infoSponsor}
+${sponsor ? '<p>La voce <b>spicci-sponsor</b> nella memoria locale ricorda per sei mesi la tua scelta, la data e la versione. L’accettazione vale per questa campagna. Puoi rifiutare, accettare o revocare da “Preferenze cookie”. Alla prima richiesta la X lascia spente le nuove opzioni. Nessuna pubblicità nell’app installata, nei profili o nei risultati personali. Il rifiuto non modifica il catalogo.</p>' : ''}
+<p><a href="pubblicita.html">Come funzionano le sponsorizzazioni</a></p>
 <p><button class="btn" type="button" data-preferenze-cookie>Preferenze cookie</button></p>
 <p>Puoi cancellare profilo e preferiti dalla sezione Profilo. Le impostazioni del browser permettono di rimuovere tutti i dati del sito, comprese le copie offline. Leggi anche l’<a href="privacy.html">informativa privacy</a>.</p>`;
   return pagina({ titolo: `Cookie policy | ${CFG.nome}`, descr: 'Come gestire le preferenze statistiche, il profilo e i dati salvati nel browser da Spicci.', canon: `${BASE}cookie.html`, corpo, briciole: [[CFG.nome, ''], ['Cookie', null]] });
@@ -339,7 +386,7 @@ function paginaTermini() {
 <h2>Che cosa fa</h2><p>${esc(CFG.nome)} raccoglie in un unico posto informazioni pubbliche su bonus, contributi e agevolazioni, le riassume in parole semplici e indica per ognuna l'ente responsabile e la pagina ufficiale. In base ai dati che inserisci sul tuo dispositivo, segnala le misure che potrebbero riguardarti.</p>
 <h2>Nessuna garanzia</h2><p>"Potresti averne diritto" e "Da verificare" sono indicazioni, non conferme. Requisiti, importi e scadenze sono decisi dagli enti e cambiano spesso: fa fede solo il bando o la pagina ufficiale. Prima di fare domanda verifica sempre sul sito dell'ente, con un CAF o con un patronato. Le date delle misure "In arrivo" sono stime.</p>
 <h2>Responsabilità</h2><p>Aggiorniamo il catalogo con cura, ma possono esserci errori o ritardi. ${esc(CFG.nome)} non è responsabile di decisioni prese solo sulla base delle informazioni del sito o dell'app, né di domande non presentate o respinte. Se trovi un errore scrivi a ${MAIL}: lo correggiamo il prima possibile.</p>
-<h2>Pubblicità e partner</h2><p>Spicci non carica annunci pubblicitari. I link agli enti sono gratuiti. Le informazioni sulle misure si basano sui requisiti dei bandi.</p>
+<h2>Pubblicità e partner</h2><p>${statoSponsor} Le <a href="pubblicita.html">sponsorizzazioni</a> non modificano i risultati. I link agli enti sono gratuiti. Le informazioni sulle misure si basano sui requisiti dei bandi.</p>
 <h2>Uso del servizio</h2><p>Il servizio è gratuito e non richiede registrazione. Puoi usarlo per scopi personali. Non è consentito copiare i contenuti in modo massivo, anche con programmi automatici, per ripubblicarli o rivenderli. Per usi professionali c'è <a href="pro.html">Spicci Pro</a>.</p>
 <h2>Contenuti e licenze</h2><p>I diritti sui materiali originali di Spicci sono riservati ai rispettivi titolari. Le informazioni pubbliche, il materiale degli enti e i componenti di terzi restano soggetti alle rispettive condizioni. Consulta la <a href="dm-sans-license.txt">licenza del carattere DM Sans</a>.</p>
 <h2>Legge applicabile</h2><p>Questi termini sono regolati dalla legge italiana. Restano salvi i diritti che ti riconosce la normativa a tutela dei consumatori.</p>`;
@@ -352,7 +399,7 @@ function pagina404() {
 }
 
 // ---------- file tecnici ----------
-const sitoConfig = () => `/* Generato da strumenti/genera-pagine.mjs a partire da strumenti/sito.json: non modificare a mano. */\nwindow.SPICCI_CONFIG=${JSON.stringify({ aggiornato: DATA_IT, base: BASE, statistiche: abilita ? endpoint : '', criterio: versioneConsenso })};\n`;
+const sitoConfig = () => `/* Generato da strumenti/genera-pagine.mjs a partire da strumenti/sito.json: non modificare a mano. */\nwindow.SPICCI_CONFIG=${JSON.stringify({ aggiornato: DATA_IT, base: BASE, statistiche: abilita ? endpoint : '', criterio: versioneConsenso, sponsor })};\n`;
 const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`;
 const adsTxt = () => `google.com, ${CFG.adsense.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`;
 
@@ -360,7 +407,7 @@ function sitemap() {
   const u = (p, f, pr) => `  <url><loc>${BASE}${p}</loc><lastmod>${DATA_ISO}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`;
   const righe = [u('', 'daily', '1.0'), u('bonus/', 'daily', '0.9'), u('regioni/', 'daily', '0.9'), u('scadenze.html', 'daily', '0.8'),
     u('fonti.html', 'weekly', '0.5'), u('chi-siamo.html', 'monthly', '0.5'), u('contatti.html', 'yearly', '0.4'), u('aiuto.html', 'monthly', '0.4'), u('pro.html', 'monthly', '0.5'),
-    u('privacy.html', 'yearly', '0.2'), u('cookie.html', 'yearly', '0.2'), u('termini.html', 'yearly', '0.2')];
+    u('pubblicita.html', 'monthly', '0.4'), u('privacy.html', 'yearly', '0.2'), u('cookie.html', 'yearly', '0.2'), u('termini.html', 'yearly', '0.2')];
   for (const r of REG) righe.push(u(`regioni/${slugReg(r)}.html`, 'weekly', '0.8'));
   for (const z of COMUNI) righe.push(u(`comuni/${slugCom(z)}.html`, 'weekly', '0.8'));
   for (const m of misure) righe.push(u(`bonus/${m.slug}.html`, 'weekly', m.stato === 'attivo' ? '0.7' : '0.5'));
@@ -379,6 +426,7 @@ for (const z of COMUNI) { const f = P('comuni', slugCom(z) + '.html'); if (visti
 atteso.set(P('scadenze.html'), paginaScadenze());
 atteso.set(P('chi-siamo.html'), paginaChiSiamo());
 atteso.set(P('contatti.html'), paginaContatti());
+atteso.set(P('pubblicita.html'), paginaPubblicita());
 atteso.set(P('privacy.html'), paginaPrivacy());
 atteso.set(P('cookie.html'), paginaCookie());
 atteso.set(P('termini.html'), paginaTermini());
