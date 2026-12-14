@@ -130,5 +130,35 @@ avvisi.forEach((a) => console.log('AVVISO: ' + a));
   if (r.status !== 0) errori.push((r.stdout || r.stderr || 'Pagine dei bonus non aggiornate').trim());
   else console.log(r.stdout.trim());
 }
+// Sito: configurazione, consenso, statistiche e pubblicità (regole del titolare del 14/12/2026)
+{
+  let cfg = null;
+  try { cfg = JSON.parse(fs.readFileSync('strumenti/sito.json', 'utf8')); } catch (e) { errori.push('strumenti/sito.json mancante o non valido: ' + e.message); }
+  if (cfg) {
+    if (!/^https:\/\/[^\s]+\/$/.test(cfg.base || '')) errori.push('sito.json: "base" deve essere un indirizzo https che finisce con /');
+    if (!/^(G-[A-Z0-9]{4,})?$/.test(cfg.ga4 || '')) errori.push('sito.json: "ga4" non valido (atteso G-XXXXXXX o vuoto)');
+    if (!/^(ca-pub-\d{16})?$/.test(cfg.adsense || '')) errori.push('sito.json: "adsense" non valido (atteso ca-pub- e 16 cifre, o vuoto)');
+    if (!['spicci', 'google'].includes(cfg.cmp)) errori.push('sito.json: "cmp" deve essere "spicci" o "google"');
+  }
+  const terzi = /googletagmanager\.com|googlesyndication\.com|google-analytics\.com|doubleclick\.net|facebook\.net|connect\.facebook|hotjar|clarity\.ms/;
+  const pagineSito = ['chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html'];
+  for (const d of ['bonus', 'regioni', 'comuni']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) pagineSito.push(d + '/' + f);
+  let senzaScript = 0, senzaAvvertenza = 0;
+  for (const f of pagineSito) {
+    if (!fs.existsSync(f)) { errori.push(`Pagina mancante: ${f}`); continue; }
+    const t = fs.readFileSync(f, 'utf8');
+    if (terzi.test(t)) errori.push(`${f}: contiene uno script di terze parti scritto nella pagina (statistiche e pubblicità passano solo da sito.js)`);
+    if (!/sito\.js"/.test(t) || !/sito-config\.js"/.test(t)) senzaScript++;
+    if (!/non è un sito della Pubblica Amministrazione/.test(t) || !/privacy\.html/.test(t) || !/data-preferenze-cookie/.test(t)) senzaAvvertenza++;
+  }
+  if (senzaScript) errori.push(`${senzaScript} pagine senza sito.js/sito-config.js (banner dei cookie)`);
+  if (senzaAvvertenza) errori.push(`${senzaAvvertenza} pagine senza avvertenza, link alla privacy o "Preferenze cookie"`);
+  if (terzi.test(html)) errori.push('index.html: contiene script di terze parti (statistiche e pubblicità passano solo da sito.js)');
+  if (!/<script src="sito\.js" data-pagina="app"><\/script>/.test(html)) errori.push('index.html: manca <script src="sito.js" data-pagina="app"> (banner e regole dell\'app)');
+  if (/class="adv"/.test(html)) errori.push('index.html: nell\'app non ci sono spazi pubblicitari');
+  for (const f of pagineSito) { const n = (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').match(/class="adv"/g) || [] : []).length; if (n > 2) errori.push(`${f}: ${n} spazi pubblicitari (massimo 2)`); }
+  const sj = fs.existsSync('sito.js') ? fs.readFileSync('sito.js', 'utf8') : '';
+  if (!/consent', 'default'/.test(sj) || !/inApp\(\)/.test(sj)) errori.push('sito.js mancante o senza Consent Mode e controllo dell\'app installata');
+}
 if (errori.length) { errori.forEach((e) => console.error('ERRORE: ' + e)); console.error(`\n${errori.length} errori: NON pubblicare.`); process.exit(1); }
 console.log('Verifica superata.');
