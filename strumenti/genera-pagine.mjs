@@ -126,7 +126,7 @@ ${corpo}
 </div><script src="${su}sito-config.js"></script><script src="${su}sito.js" data-pagina="sito"></script></body></html>
 `;
 }
-// spazio pubblicitario: compare solo se AdSense è configurato in sito.json; sito.js lo riempie dopo il consenso
+// Gli spazi restano esclusi finché non sarà adottato un controllo separato per gli annunci.
 const adv = (nome) => (CFG.adsense && CFG.slot && CFG.slot[nome] ? `<aside class="adv" data-adv="${nome}" aria-label="Pubblicità"><span>Pubblicità</span></aside>` : '');
 const cta = (su) => `<a class="btn alt" href="${su}">Scopri in un minuto quali bonus fanno per te</a><p class="muted">Spicci è gratuita e il tuo profilo resta sul tuo telefono.</p>`;
 const voce = (m, su, conLuogo) => `<li><a href="${su}bonus/${m.slug}.html">${esc(m.x.t)}</a> <span class="muted">· ${esc(m.x.a)}${conLuogo && m.ter.comune ? ' · ' + esc(nomeLuogo(m.ter.comune)) : ''}</span></li>`;
@@ -282,47 +282,55 @@ function paginaContatti() {
 <p class="muted">${esc(CFG.nome)} non può presentare domande per tuo conto né dirti se un bonus ti spetta: per questo rivolgiti all'ente indicato nella scheda, a un CAF o a un patronato.</p>`;
   return pagina({ titolo: `Contatti | ${CFG.nome}`, descr: `Come contattare ${CFG.nome}: segnalazioni di errori, nuovi bonus, professionisti, enti e collaborazioni.`, canon: `${BASE}contatti.html`, corpo, briciole: [[CFG.nome, ''], ['Contatti', null]] });
 }
-const statoStat = CFG.ga4 ? 'attive' : 'non ancora attive';
-const statoPub = CFG.adsense ? 'attiva' : 'non ancora attiva';
+// L'attivazione esplicita richiede prima il collaudo del server. Vedi misurazione.md.
+const versioneConsenso = 'sp1';
+const endpoint = 'https://stat.spiccibonus.it/v1/evento';
+const abilita = CFG.statisticheApprovate === versioneConsenso;
+if (CFG.ga4 || CFG.adsense || CFG.cmp !== 'spicci' || (abilita && BASE !== 'https://spiccibonus.it/')) {
+  throw new Error('Configurazione non compatibile con le statistiche di Spicci.');
+}
+const statoStat = abilita ? 'facoltative' : 'disattivate';
 function paginaPrivacy() {
   const corpo = `<h1>Informativa privacy</h1>
-<p class="muted">Ultimo aggiornamento: ${esc(DATA_IT)}. Informativa ai sensi degli articoli 13 e 14 del Regolamento UE 2016/679 (GDPR).</p>
-<p><b>In breve</b>: il tuo profilo nell'app (età, ISEE, situazioni) resta solo sul tuo dispositivo e non viene mai inviato. Sul sito usiamo statistiche e pubblicità solo se ci dai il consenso, e puoi cambiare idea quando vuoi da "Preferenze cookie" in fondo a ogni pagina. Nell'app installata dagli store non ci sono né statistiche né pubblicità.</p>
+<p class="muted">Versione del 14 dicembre 2026 · Regolamento UE 2016/679, articoli 13 e 14.</p>
+<p>Puoi consultare Spicci senza creare un account. Le risposte per suggerire i bonus restano nel browser. <b>Statistiche ${statoStat}. Pubblicità disattivata.</b></p>
 <h2>Titolare del trattamento</h2><p>${esc(CFG.titolare)}${CFG.piva ? ', P. IVA ' + esc(CFG.piva) : ''}. Contatto: ${MAIL}.</p>
-<h2>1. Profilo nell'app</h2><p>Per mostrarti i bonus adatti, l'app ti chiede alcune informazioni facoltative: età, genere, Regione, Comune, lavoro, persone in famiglia, figli, ISEE e alcune situazioni. Ricorda anche i bonus salvati con la stellina e i passaggi segnati come fatti. Questi dati restano <b>solo sul tuo dispositivo</b> e non vengono mai inviati a ${esc(CFG.nome)} né a terzi, nemmeno agli strumenti di statistica. Li cancelli dal Profilo con "Cancella i miei dati da questo telefono".</p>
-<h2>2. Statistiche (Google Analytics 4) · ${statoStat}</h2><p>Con il tuo consenso usiamo Google Analytics 4, fornito da Google Ireland Limited, per contare le visite e capire quali pagine sono più utili. Raccoglie dati di navigazione: pagine viste, provenienza della visita, tipo di dispositivo e browser, città approssimativa, clic sui link agli enti. Google Analytics 4 non registra l'indirizzo IP completo. Abbiamo disattivato i segnali pubblicitari e la condivisione con Google Ads. Base giuridica: consenso (art. 6.1.a GDPR). Conservazione: 14 mesi.</p>
-<h2>3. Pubblicità (Google AdSense) · ${statoPub}</h2><p>Sulle pagine pubbliche del sito, non nell'app, possono comparire annunci di Google AdSense, forniti da Google Ireland Limited. Con il tuo consenso gli annunci possono essere personalizzati in base alla navigazione; senza consenso vedi solo annunci non personalizzati o limitati. Base giuridica: consenso (art. 6.1.a GDPR). Come Google usa i dati: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
+<h2>1. Ricerca e profilo</h2><p>Puoi sfogliare il catalogo senza compilare il profilo. Se chiedi suggerimenti, il browser confronta le misure con età e territorio ed eventualmente con lavoro, famiglia, ISEE e situazioni personali che scegli di indicare. Le risposte, i preferiti e le attività spuntate sono conservati nel browser per ritrovarli quando torni.</p>
+<p>Per eliminarli apri <a href="./?v=profilo">Profilo</a> e premi “Cancella i dati salvati”. Se il dispositivo è condiviso, elimina il profilo dopo l’uso. Puoi omettere le informazioni sulla salute. Non inviare certificati, documenti o credenziali.</p>
+<h2>2. Statistiche web · ${statoStat}</h2>
+${abilita ? `<p>Solo col consenso (art. 6.1.a GDPR) usiamo la memoria del browser e il server di Spicci in Germania per misurare l’uso, migliorare il servizio e documentarne i risultati. Stimiamo browser per mese, visite, ritorni e canali generali di provenienza. Contiamo pagine viste, ricerche completate e clic verso enti e contatto Pro.</p>
+<p>Il contatore riceve eventi prestabiliti e indicatori sì/no. Non gli inviamo URL delle schede, destinazioni, risposte, parole cercate o identificativi dei visitatori. Il server riceve anche dati di rete e browser. Per sicurezza limita le richieste usando in memoria un codice derivato dall’IP per finestre di un minuto. L’archivio statistico conserva solo totali giornalieri per il mese corrente e i 35 precedenti. Le copie di sicurezza possono persistere fino alla loro rotazione.</p>
+<p>Rifiutare non limita il servizio. Puoi revocare il consenso da “Preferenze cookie” in qualsiasi momento. La revoca interrompe le nuove misure su questo browser e non modifica la liceità dei trattamenti precedenti né i totali già elaborati. Vedi la <a href="cookie.html">cookie policy</a>.</p>` : '<p>Le statistiche facoltative sono disattivate. Il sito non invia eventi al contatore e non usa strumenti di profilazione pubblicitaria.</p>'}
+<h2>3. Pubblicità e vendita di dati</h2><p>Non carichiamo annunci di terze parti. Non vendiamo profili, risposte, preferiti, identificativi dei visitatori o elenchi di contatti. L’eventuale presentazione dei risultati del progetto a potenziali partner o acquirenti è limitata a riepiloghi anonimi che non consentano di identificare persone.</p>
 <h2>4. Contatti via email</h2><p>Se ci scrivi, usiamo il tuo indirizzo e il contenuto del messaggio solo per risponderti. Base giuridica: risposta a una tua richiesta (art. 6.1.b GDPR). Conserviamo i messaggi per il tempo necessario a gestire la richiesta, e comunque non oltre 24 mesi.</p>
 <h2>5. Dati tecnici dell'hosting</h2><p>Il servizio che ospita il sito (GitHub Pages, di GitHub Inc.) può registrare per sicurezza dati tecnici come indirizzo IP, data e browser. Base giuridica: legittimo interesse alla sicurezza del servizio (art. 6.1.f GDPR).</p>
-<h2>Trasferimenti fuori dall'Unione europea</h2><p>Google e GitHub possono trattare dati negli Stati Uniti. I trasferimenti avvengono sulla base dell'EU-U.S. Data Privacy Framework e, dove serve, delle clausole contrattuali standard della Commissione europea.</p>
-<h2>Chi riceve i dati</h2><p>Solo i fornitori indicati sopra, come responsabili o titolari autonomi del trattamento. Non vendiamo dati a nessuno.</p>
+<p>Il gestore dell’hosting riceve la richiesta della pagina che apri. I siti degli enti che visiti tramite i link di Spicci trattano i dati in base alle loro informative.</p>
+<h2>Destinatari e trasferimenti</h2><p>Per le rispettive attività possono intervenire il fornitore di hosting, il gestore della posta in caso di contatto${abilita ? ' e Hetzner Online GmbH per l’infrastruttura delle statistiche autorizzate' : ''}. Alcuni servizi possono comportare trattamenti fuori dallo Spazio economico europeo. Consulta le <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">informazioni sui trasferimenti di GitHub</a>. Puoi chiedere al titolare dettagli sulle garanzie applicabili e una copia delle misure pertinenti.</p>
 <h2>I tuoi diritti</h2><p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione, e revocare il consenso in ogni momento da "Preferenze cookie", senza conseguenze sull'uso del sito. Scrivi a ${MAIL}. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
 <h2>Minori</h2><p>Il servizio è pensato per persone maggiorenni.</p>
 <h2>Modifiche</h2><p>Le nuove versioni di questa informativa sono pubblicate in questa pagina con la data di aggiornamento. Dettagli sui cookie nella <a href="cookie.html">cookie policy</a>.</p>`;
-  return pagina({ titolo: `Informativa privacy | ${CFG.nome}`, descr: `Come ${CFG.nome} tratta i dati: profilo solo sul dispositivo, statistiche e pubblicità solo con il consenso.`, canon: `${BASE}privacy.html`, corpo, briciole: [[CFG.nome, ''], ['Privacy', null]] });
+  return pagina({ titolo: `Informativa privacy | ${CFG.nome}`, descr: 'Come funziona il profilo locale, le preferenze, i servizi tecnici e i diritti di chi visita Spicci.', canon: `${BASE}privacy.html`, corpo, briciole: [[CFG.nome, ''], ['Privacy', null]] });
 }
 function paginaCookie() {
-  const corpo = `<h1>Cookie policy</h1>
-<p class="muted">Ultimo aggiornamento: ${esc(DATA_IT)}.</p>
-<p>I cookie sono piccoli file che il sito salva nel tuo browser. Usiamo cookie e strumenti simili (memoria locale del browser) in tre gruppi. Statistiche e pubblicità si attivano solo dopo il tuo consenso: chiudendo il banner con la X rifiuti tutto tranne i tecnici. Puoi cambiare scelta quando vuoi da "Preferenze cookie" in fondo a ogni pagina, o qui: <button type="button" class="linkbtn" data-preferenze-cookie>apri le preferenze</button>. Ti chiederemo di nuovo il consenso dopo 6 mesi.</p>
-<h2>Tecnici · sempre attivi</h2>
-<table><thead><tr><th>Nome</th><th>A cosa serve</th><th>Durata</th></tr></thead><tbody>
-<tr><td>spicci-consenso</td><td>Ricorda le tue scelte sui cookie (memoria locale)</td><td>6 mesi</td></tr>
-<tr><td>contochiaro-profilo-v3, spicci-miei-v1</td><td>Il tuo profilo e i bonus salvati, solo sul dispositivo (memoria locale)</td><td>Finché non li cancelli</td></tr>
-<tr><td>cc_ioshint</td><td>Ricorda che hai già visto il suggerimento per installare l'app su iPhone (memoria locale)</td><td>Finché non lo cancelli</td></tr>
-<tr><td>spicci-app</td><td>Riconosce l'app installata, per non mostrare banner e pubblicità (memoria di sessione)</td><td>Fino alla chiusura</td></tr>
+  const corpo = `<h1>Cookie e memoria del browser</h1>
+<p class="muted">Versione del 14 dicembre 2026</p>
+<p><b>Statistiche ${statoStat}. Pubblicità disattivata.</b> Puoi usare la ricerca e aprire i bandi anche senza accettare strumenti facoltativi.</p>
+<h2>Funzioni tecniche</h2>
+<p>Le seguenti funzioni usano la memoria locale del dispositivo per erogare le funzioni che richiedi. Da un browser condiviso altre persone potrebbero ritrovare le tue scelte.</p>
+<table><thead><tr><th>Nome</th><th>Scopo</th><th>Durata</th></tr></thead><tbody>
+<tr><td style="overflow-wrap:anywhere">contochiaro-profilo-v3<br>spicci-miei-v1</td><td>Risposte, preferiti e passi completati</td><td>Fino a quando li cancelli</td></tr>
+<tr><td>cc_ioshint</td><td>Ricorda la chiusura del consiglio di installazione</td><td>Fino alla cancellazione</td></tr>
+<tr><td>spicci-app</td><td>Riconosce l’avvio come app</td><td>Sessione della scheda</td></tr>
+<tr><td>spicci-*</td><td>Cache del sito per l’utilizzo senza connessione</td><td>Fino all’aggiornamento o alla cancellazione</td></tr>
+${abilita ? '<tr><td>spicci-consenso</td><td>Memorizza scelta, orario, versione e servizio locale</td><td>6 mesi di validità</td></tr>' : ''}
 </tbody></table>
-<h2>Statistiche · solo con consenso · ${statoStat}</h2>
-<table><thead><tr><th>Nome</th><th>Fornitore</th><th>A cosa serve</th><th>Durata</th></tr></thead><tbody>
-<tr><td>_ga, _ga_*</td><td>Google Analytics 4 (Google Ireland Ltd)</td><td>Distinguere le visite e contare le pagine viste, senza dati del profilo</td><td>13 mesi</td></tr>
-</tbody></table>
-<h2>Pubblicità · ${statoPub}</h2>
-<table><thead><tr><th>Nome</th><th>Fornitore</th><th>A cosa serve</th><th>Durata</th></tr></thead><tbody>
-<tr><td>__gads, __gpi, __eoi e altri di Google</td><td>Google AdSense (Google Ireland Ltd)</td><td>Mostrare e misurare gli annunci; personalizzarli solo con il tuo consenso</td><td>Fino a 13 mesi</td></tr>
-</tbody></table>
-<p>Elenco completo dei cookie di Google: <a href="https://policies.google.com/technologies/cookies" rel="noopener">policies.google.com/technologies/cookies</a>. Per altre informazioni leggi l'<a href="privacy.html">informativa privacy</a>.</p>
-<p>Puoi anche bloccare o cancellare i cookie dalle impostazioni del browser; i cookie tecnici servono però al funzionamento del sito.</p>`;
-  return pagina({ titolo: `Cookie policy | ${CFG.nome}`, descr: `Quali cookie usa ${CFG.nome}, a cosa servono e come cambiare le tue scelte.`, canon: `${BASE}cookie.html`, corpo, briciole: [[CFG.nome, ''], ['Cookie', null]] });
+<h2>Statistiche facoltative</h2>
+${abilita ? `<p>Dopo l’accettazione, <b>spicci-misura</b> nella memoria locale conserva mese, istante dell’ultima attività e indicatori di ricerca e clic. Non contiene un codice personale. La visita termina dopo 30 minuti di inattività o a fine mese. Il ritorno considera al massimo i 30 giorni precedenti. La validità termina con il consenso, la pulizia avviene alla revoca o alla prima apertura dopo la scadenza.</p>
+<p>Al contatore di Spicci in Germania inviamo eventi senza indirizzo della pagina, risposte o nomi dei bonus. I dati servono a stimare browser mensili, visite e canali, contare ricerche completate e clic verso enti o sul contatto Pro. Non impostiamo cookie pubblicitari.</p>
+<p>Accetta o rifiuta nel banner. La X alla prima richiesta equivale a rifiutare. Puoi cambiare scelta dal pulsante qui sotto o in fondo alle pagine. La revoca blocca le nuove statistiche su questo browser e cancella la memoria facoltativa. I totali già elaborati restano aggregati. Nell’app installata la misurazione è disabilitata.</p>` : '<p>Le statistiche non sono attive. Non impostiamo cookie statistici o pubblicitari. “Preferenze cookie” mostra lo stato del servizio.</p>'}
+<p><button class="btn" type="button" data-preferenze-cookie>Preferenze cookie</button></p>
+<p>Puoi cancellare profilo e preferiti dalla sezione Profilo. Le impostazioni del browser permettono di rimuovere tutti i dati del sito, comprese le copie offline. Leggi anche l’<a href="privacy.html">informativa privacy</a>.</p>`;
+  return pagina({ titolo: `Cookie policy | ${CFG.nome}`, descr: 'Come gestire le preferenze statistiche, il profilo e i dati salvati nel browser da Spicci.', canon: `${BASE}cookie.html`, corpo, briciole: [[CFG.nome, ''], ['Cookie', null]] });
 }
 function paginaTermini() {
   const corpo = `<h1>Termini d'uso e avvertenze</h1>
@@ -331,9 +339,9 @@ function paginaTermini() {
 <h2>Che cosa fa</h2><p>${esc(CFG.nome)} raccoglie in un unico posto informazioni pubbliche su bonus, contributi e agevolazioni, le riassume in parole semplici e indica per ognuna l'ente responsabile e la pagina ufficiale. In base ai dati che inserisci sul tuo dispositivo, segnala le misure che potrebbero riguardarti.</p>
 <h2>Nessuna garanzia</h2><p>"Potresti averne diritto" e "Da verificare" sono indicazioni, non conferme. Requisiti, importi e scadenze sono decisi dagli enti e cambiano spesso: fa fede solo il bando o la pagina ufficiale. Prima di fare domanda verifica sempre sul sito dell'ente, con un CAF o con un patronato. Le date delle misure "In arrivo" sono stime.</p>
 <h2>Responsabilità</h2><p>Aggiorniamo il catalogo con cura, ma possono esserci errori o ritardi. ${esc(CFG.nome)} non è responsabile di decisioni prese solo sulla base delle informazioni del sito o dell'app, né di domande non presentate o respinte. Se trovi un errore scrivi a ${MAIL}: lo correggiamo il prima possibile.</p>
-<h2>Pubblicità e partner</h2><p>Il sito si sostiene anche con annunci di Google AdSense, sempre indicati come "Pubblicità": non scegliamo i singoli annunci e non li approviamo. Eventuali link a partner commerciali sono sempre indicati come "Partner". I link agli enti ufficiali non sono mai a pagamento e nessun inserzionista influisce sul catalogo.</p>
+<h2>Pubblicità e partner</h2><p>Spicci non carica annunci pubblicitari. I link agli enti sono gratuiti. Le informazioni sulle misure si basano sui requisiti dei bandi.</p>
 <h2>Uso del servizio</h2><p>Il servizio è gratuito e non richiede registrazione. Puoi usarlo per scopi personali. Non è consentito copiare i contenuti in modo massivo, anche con programmi automatici, per ripubblicarli o rivenderli. Per usi professionali c'è <a href="pro.html">Spicci Pro</a>.</p>
-<h2>Proprietà</h2><p>Testi, catalogo, marchio, grafica e codice di ${esc(CFG.nome)} appartengono a ${esc(CFG.titolare)}. Le informazioni pubbliche degli enti restano degli enti.</p>
+<h2>Contenuti e licenze</h2><p>I diritti sui materiali originali di Spicci sono riservati ai rispettivi titolari. Le informazioni pubbliche, il materiale degli enti e i componenti di terzi restano soggetti alle rispettive condizioni. Consulta la <a href="dm-sans-license.txt">licenza del carattere DM Sans</a>.</p>
 <h2>Legge applicabile</h2><p>Questi termini sono regolati dalla legge italiana. Restano salvi i diritti che ti riconosce la normativa a tutela dei consumatori.</p>`;
   return pagina({ titolo: `Termini d'uso e avvertenze | ${CFG.nome}`, descr: `Termini d'uso di ${CFG.nome}: cosa fa il servizio, limiti, pubblicità e partner, uso dei contenuti.`, canon: `${BASE}termini.html`, corpo, briciole: [[CFG.nome, ''], ['Termini', null]] });
 }
@@ -344,7 +352,7 @@ function pagina404() {
 }
 
 // ---------- file tecnici ----------
-const sitoConfig = () => `/* Generato da strumenti/genera-pagine.mjs a partire da strumenti/sito.json: non modificare a mano. */\nwindow.SPICCI_CONFIG=${JSON.stringify({ aggiornato: DATA_IT, base: BASE, ga4: CFG.ga4 || '', adsense: CFG.adsense || '', slot: CFG.slot || {}, cmp: CFG.cmp || 'spicci' })};\n`;
+const sitoConfig = () => `/* Generato da strumenti/genera-pagine.mjs a partire da strumenti/sito.json: non modificare a mano. */\nwindow.SPICCI_CONFIG=${JSON.stringify({ aggiornato: DATA_IT, base: BASE, statistiche: abilita ? endpoint : '', criterio: versioneConsenso })};\n`;
 const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`;
 const adsTxt = () => `google.com, ${CFG.adsense.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`;
 

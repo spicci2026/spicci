@@ -3,6 +3,7 @@
 // Esce con codice 1 se trova un errore: in quel caso NON si pubblica.
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
 
 const MIN_ATTIVI = 110;   // soglie anti-cancellazione: alzale solo di proposito
 const MIN_ARRIVO = 80;
@@ -138,9 +139,11 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
   try { cfg = JSON.parse(fs.readFileSync('strumenti/sito.json', 'utf8')); } catch (e) { errori.push('strumenti/sito.json mancante o non valido: ' + e.message); }
   if (cfg) {
     if (!/^https:\/\/[^\s]+\/$/.test(cfg.base || '')) errori.push('sito.json: "base" deve essere un indirizzo https che finisce con /');
-    if (!/^(G-[A-Z0-9]{4,})?$/.test(cfg.ga4 || '')) errori.push('sito.json: "ga4" non valido (atteso G-XXXXXXX o vuoto)');
-    if (!/^(ca-pub-\d{16})?$/.test(cfg.adsense || '')) errori.push('sito.json: "adsense" non valido (atteso ca-pub- e 16 cifre, o vuoto)');
-    if (!['spicci', 'google'].includes(cfg.cmp)) errori.push('sito.json: "cmp" deve essere "spicci" o "google"');
+    if (cfg.ga4 || cfg.adsense || cfg.cmp !== 'spicci') errori.push('sito.json: servizi esterni non consentiti');
+    if (cfg.statisticheApprovate && cfg.statisticheApprovate !== 'sp1') errori.push('Versione della misurazione sconosciuta');
+    const config = {};
+    vm.runInNewContext(fs.readFileSync('sito-config.js','utf8'), {window:config});
+    if (config.SPICCI_CONFIG.criterio !== 'sp1' || config.SPICCI_CONFIG.statistiche !== (cfg.statisticheApprovate === 'sp1' ? 'https://stat.spiccibonus.it/v1/evento' : '')) errori.push('Rigenerare sito-config.js e informative');
   }
   const terzi = /googletagmanager\.com|googlesyndication\.com|google-analytics\.com|doubleclick\.net|facebook\.net|connect\.facebook|hotjar|clarity\.ms/;
   const pagineSito = ['chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html'];
@@ -160,7 +163,9 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
   if (/class="adv"/.test(html)) errori.push('index.html: nell\'app non ci sono spazi pubblicitari');
   for (const f of pagineSito) { const n = (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').match(/class="adv"/g) || [] : []).length; if (n > 2) errori.push(`${f}: ${n} spazi pubblicitari (massimo 2)`); }
   const sj = fs.existsSync('sito.js') ? fs.readFileSync('sito.js', 'utf8') : '';
-  if (!/consent', 'default'/.test(sj) || !/inApp\(\)/.test(sj)) errori.push('sito.js mancante o senza Consent Mode e controllo dell\'app installata');
+  if (terzi.test(sj) || !sj.includes('inApp()') || !sj.includes("referrerPolicy:'no-referrer'") ||
+      !sj.includes("credentials:'omit'") || !sj.includes('!consentito()')) errori.push('Controllare consenso, origine e riservatezza');
+  execFileSync(process.execPath,['strumenti/verifica-statistiche.mjs'],{stdio:'inherit'});
 }
 if (errori.length) { errori.forEach((e) => console.error('ERRORE: ' + e)); console.error(`\n${errori.length} errori: NON pubblicare.`); process.exit(1); }
 console.log('Verifica superata.');

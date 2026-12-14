@@ -1,15 +1,30 @@
-/* Spicci · consenso ai cookie, statistiche e pubblicità.
-   - Legge la configurazione da sito-config.js (generato da strumenti/sito.json).
-   - Niente statistiche né pubblicità prima di una scelta dell'utente (linee guida del Garante, 10 giugno 2021).
-   - Google Consent Mode v2: tutto "negato" finché l'utente non accetta.
-   - Nell'app installata (Google Play, Microsoft Store, schermata Home) non mostra banner, statistiche né pubblicità.
-   - Il profilo dell'utente (età, ISEE, caselle) non viene mai inviato: le statistiche ricevono solo pagine viste e clic sui link ufficiali.
-   Non modificare a mano gli ID: stanno in strumenti/sito.json. */
+/* Spicci | Conteggi facoltativi sul server di Spicci. Vedi strumenti/misurazione.md. */
 (function () {
+  'use strict';
   var C = window.SPICCI_CONFIG || {};
-  var CHIAVE = 'spicci-consenso', VERSIONE = 1, DURATA_GIORNI = 180;
+  var CHIAVE = 'spicci-consenso', VERSIONE = 'sp1';
   var pagina = (document.currentScript && document.currentScript.getAttribute('data-pagina')) || 'sito';
-
+  var root = new URL('./', document.currentScript.src);
+  var id = 'https://stat.spiccibonus.it/v1/evento';
+  var attivo = location.origin === 'https://spiccibonus.it' && root.origin === location.origin &&
+    C.statistiche === id && C.criterio === VERSIONE;
+  var eventi = ['page_view', 'sp_ricerca_completata', 'sp_apri_ente', 'sp_contatto_pro'];
+  var ora = function () { return Date.now(); };
+  function scadenza(t) {
+    var d = new Date(t), giorno = d.getUTCDate();
+    d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + 6);
+    var fine = new Date(d.getTime()); fine.setUTCMonth(fine.getUTCMonth() + 1, 0);
+    d.setUTCDate(Math.min(giorno, fine.getUTCDate())); return d.getTime();
+  }
+  function scelta() {
+    try {
+      var s = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+      if (!s || s.v !== VERSIONE || s.dest !== id || typeof s.stat !== 'boolean' ||
+          !Number.isSafeInteger(s.t) || s.t > ora() || !(scadenza(s.t) > ora())) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function consentito() { var s = scelta(); return !!(attivo && s && s.stat); }
   // Un solo foglio di stile per le schede, le pagine locali e il calendario.
   // I percorsi restano validi anche in una sottocartella di GitHub Pages.
   if (pagina !== 'app' && document.currentScript && document.currentScript.src) {
@@ -62,134 +77,145 @@
   }
   function pronto(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
 
-  if (APP) { pronto(function () { togliSpazi(); var b = document.querySelectorAll('[data-preferenze-cookie]'); for (var i = 0; i < b.length; i++) b[i].style.display = 'none'; }); return; }
-
-  // ---------- Consent Mode v2: valori predefiniti, tutto negato ----------
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = window.gtag || gtag;
-  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
-
-  function leggi() {
+  var timer = 0, dialogo = null, precedente = null, vista = false, sospeso = false;
+  var pagineInfo = /\/(cookie|privacy|termini|404)\.html$/.test(location.pathname);
+  var esclusa = APP || pagineInfo || window.top !== window || navigator.globalPrivacyControl === true;
+  var MISURA = 'spicci-misura';
+  function pulisci() { try { localStorage.removeItem(MISURA); } catch (e) {} }
+  function spegni() { sospeso = true; if (!consentito()) pulisci(); }
+  function canale() {
     try {
-      var s = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
-      if (!s || s.v !== VERSIONE) return null;
-      if (Date.now() - Date.parse(s.data) > DURATA_GIORNI * 864e5) return null; // si richiede di nuovo dopo 6 mesi
-      return s;
-    } catch (e) { return null; }
+      if (!document.referrer) return 'diretto';
+      var h = new URL(document.referrer).hostname;
+      if (h === location.hostname) return 'diretto';
+      if (/(^|\.)(google\.(it|com)|bing\.com|duckduckgo\.com|search\.yahoo\.com)$/.test(h)) return 'ricerca';
+      if (/(^|\.)(facebook\.com|instagram\.com|tiktok\.com|t\.co|linkedin\.com|youtube\.com)$/.test(h)) return 'social';
+    } catch (e) {}
+    return 'altro';
   }
-  function salva(stat, pub) {
-    var s = { v: VERSIONE, stat: !!stat, pub: !!pub, data: new Date().toISOString() };
-    try { localStorage.setItem(CHIAVE, JSON.stringify(s)); } catch (e) {}
-    return s;
+  // Nessun identificativo. Il browser calcola solo indicatori sì/no.
+  function registra(nome) {
+    if (esclusa || sospeso || eventi.indexOf(nome) < 0 || !consentito() || navigator.globalPrivacyControl === true) return;
+    try {
+      var t = ora(), m = new Intl.DateTimeFormat('sv-SE', {year:'numeric', month:'2-digit',timeZone:'Europe/Rome'}).format(t);
+      var p;
+      try { p = JSON.parse(localStorage.getItem(MISURA)); } catch (e) {}
+      if (!p || !Number.isSafeInteger(p.ultimo) || p.ultimo > t || p.ultimo < scelta().t) p = {};
+      var nuovo = p.mese !== m, delta = t - p.ultimo;
+      var visita = nuovo || delta >= 1800000;
+      var ritorno = visita && delta >= 1800000 && delta <= 2592000000;
+      if (visita) p = {};
+      var ricerca = nome === 'sp_ricerca_completata', ente = nome === 'sp_apri_ente';
+      var azione = {v:VERSIONE,e:nome,browser:nuovo,visita:visita,ritorno:ritorno,
+        prima_ricerca:ricerca && !p.r,primo_ente:ente && !p.a,
+        percorso:ente && !!p.r && !p.f,fonte:visita ? canale() : 'nessuna'};
+      var stato = {mese:m,ultimo:t,r:!!p.r || ricerca,a:!!p.a || ente,f:!!p.f || azione.percorso};
+      if (!consentito()) return;
+      localStorage.setItem(MISURA, JSON.stringify(stato));
+      fetch(id,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',
+        redirect:'error',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},
+        body:JSON.stringify(azione)}).catch(function(){});
+    } catch (e) {} // Memoria bloccata o rete assente. Nessuna coda né recupero retroattivo.
   }
-
-  function carica(src, attr) {
-    var s = document.createElement('script'); s.async = true; s.src = src;
-    if (attr) for (var k in attr) s.setAttribute(k, attr[k]);
-    document.head.appendChild(s); return s;
+  function applica() {
+    clearTimeout(timer);
+    var s = scelta();
+    if (!s && attivo) { try { localStorage.removeItem(CHIAVE); } catch (e) {} }
+    if (s) timer = setTimeout(applica,Math.min(86400000,Math.max(1,scadenza(s.t)-ora()+5)));
+    if (!s || !s.stat || esclusa || !attivo) { spegni(); return; }
+    sospeso = false;
+    if (!vista && !document.hidden) { vista = true; registra('page_view'); }
   }
-
-  var gaCaricato = false, adsCaricato = false;
-  function avviaStatistiche() {
-    if (!C.ga4 || gaCaricato) return; gaCaricato = true;
-    carica('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga4));
-    gtag('js', new Date());
-    gtag('config', C.ga4, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 34128000, page_title: document.title, spicci_pagina: pagina });
+  function chiudi() {
+    if (!dialogo) return;
+    dialogo.remove(); dialogo = null;
+    if (precedente && precedente.focus) precedente.focus();
+    precedente = null;
   }
-  function avviaPubblicita(personalizzata) {
-    var spazi = document.querySelectorAll('.adv');
-    if (!C.adsense || !spazi.length || pagina === 'app') { togliSpazi(); return; }
-    if (!adsCaricato) {
-      adsCaricato = true;
-      window.adsbygoogle = window.adsbygoogle || [];
-      if (!personalizzata) window.adsbygoogle.requestNonPersonalizedAds = 1;
-      carica('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(C.adsense), { crossorigin: 'anonymous' });
-    }
-    for (var i = 0; i < spazi.length; i++) {
-      var box = spazi[i], slot = (C.slot || {})[box.getAttribute('data-adv')];
-      if (!slot) { box.parentNode.removeChild(box); continue; }
-      if (box.getAttribute('data-pronto')) continue;
-      box.setAttribute('data-pronto', '1'); box.className += ' on';
-      var ins = document.createElement('ins');
-      ins.className = 'adsbygoogle'; ins.style.display = 'block';
-      ins.setAttribute('data-ad-client', C.adsense); ins.setAttribute('data-ad-slot', slot);
-      ins.setAttribute('data-ad-format', 'auto'); ins.setAttribute('data-full-width-responsive', 'true');
-      box.appendChild(ins);
-      try { window.adsbygoogle.push({}); } catch (e) {}
-    }
-  }
-  function applica(s) {
-    gtag('consent', 'update', {
-      analytics_storage: s.stat ? 'granted' : 'denied',
-      ad_storage: s.pub ? 'granted' : 'denied', ad_user_data: s.pub ? 'granted' : 'denied', ad_personalization: s.pub ? 'granted' : 'denied'
-    });
-    if (s.stat) avviaStatistiche();
-    avviaPubblicita(s.pub); // dopo una scelta: con "Rifiuta" solo annunci non personalizzati
-  }
-
-  // ---------- banner ----------
-  var CSS = '.spc-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:620px;margin:0 auto;background:#fff;color:#22252b;border:1px solid #f1e2c6;border-radius:18px;box-shadow:0 10px 40px rgba(34,37,43,.18);padding:16px 16px 14px;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
-    '.spc-banner h2{font-size:17px;margin:0 0 6px}.spc-banner p{margin:0 0 10px}.spc-banner a{color:#c2410c}' +
-    '.spc-x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:22px;line-height:1;color:#666b73;cursor:pointer;padding:6px}' +
-    '.spc-btns{display:flex;flex-wrap:wrap;gap:8px}.spc-btns button{flex:1 1 140px;min-height:44px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;border:2px solid #f4511e;background:#fff;color:#c2410c;padding:8px 12px}' +
-    '.spc-btns button.spc-si{background:#f4511e;color:#fff}.spc-opz{display:none;margin:6px 0 12px}.spc-opz.on{display:block}' +
-    '.spc-opz label{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.spc-opz input{margin-top:4px;width:18px;height:18px;accent-color:#f4511e}.spc-opz small{color:#666b73;display:block}' +
-    '.adv{margin:22px 0;text-align:center}.adv.on{min-height:120px}.adv>span{display:block;font:12px system-ui,sans-serif;color:#666b73;text-align:left;margin-bottom:4px}';
-  var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-
-  var banner = null;
-  function mostraBanner(apriOpzioni) {
-    if (banner) banner.parentNode.removeChild(banner);
-    var s = leggi() || { stat: false, pub: false };
-    var cookieUrl = (C.base || '') + 'cookie.html';
-    banner = document.createElement('div');
-    banner.className = 'spc-banner'; banner.setAttribute('role', 'dialog'); banner.setAttribute('aria-labelledby', 'spc-t'); banner.setAttribute('aria-live', 'polite');
-    banner.innerHTML = '<button type="button" class="spc-x" aria-label="Chiudi e rifiuta">×</button>' +
-      '<h2 id="spc-t">Cookie e privacy</h2>' +
-      '<p>Usiamo cookie tecnici per far funzionare il sito. Con il tuo consenso usiamo anche cookie di <b>statistica</b>, per capire quali pagine servono di più, e di <b>pubblicità</b>, per mostrare annunci più adatti e tenere Spicci gratuito. Il tuo profilo (età, ISEE, situazioni) non viene mai inviato. <a href="' + cookieUrl + '">Cookie policy</a></p>' +
-      '<div class="spc-opz' + (apriOpzioni ? ' on' : '') + '">' +
-      '<label><input type="checkbox" disabled checked> <span><b>Tecnici</b> · sempre attivi<small>Ricordano le tue scelte e il profilo sul tuo dispositivo.</small></span></label>' +
-      '<label><input type="checkbox" id="spc-stat"' + (s.stat ? ' checked' : '') + '> <span><b>Statistiche</b><small>Google Analytics 4: pagine viste e clic, senza dati del profilo.</small></span></label>' +
-      '<label><input type="checkbox" id="spc-pub"' + (s.pub ? ' checked' : '') + '> <span><b>Pubblicità personalizzata</b><small>Google AdSense. Se la rifiuti vedrai comunque pochi annunci, non personalizzati.</small></span></label>' +
-      '</div>' +
-      '<div class="spc-btns"><button type="button" class="spc-no">Rifiuta</button><button type="button" class="spc-pers">' + (apriOpzioni ? 'Salva le scelte' : 'Personalizza') + '</button><button type="button" class="spc-si">Accetta tutto</button></div>';
-    document.body.appendChild(banner);
-    var opz = banner.querySelector('.spc-opz'), pers = banner.querySelector('.spc-pers');
-    function chiudi(stat, pub) { var x = salva(stat, pub); banner.parentNode.removeChild(banner); banner = null; applica(x); }
-    banner.querySelector('.spc-x').onclick = function () { chiudi(false, false); };
-    banner.querySelector('.spc-no').onclick = function () { chiudi(false, false); };
-    banner.querySelector('.spc-si').onclick = function () { chiudi(true, true); };
-    pers.onclick = function () {
-      if (!opz.classList.contains('on')) { opz.classList.add('on'); pers.textContent = 'Salva le scelte'; return; }
-      chiudi(banner.querySelector('#spc-stat').checked, banner.querySelector('#spc-pub').checked);
-    };
-  }
-
-  // Riapre le preferenze (link "Preferenze cookie" in fondo alle pagine)
-  window.spicciPreferenzeCookie = function () {
-    if (C.cmp === 'google' && window.googlefc && window.googlefc.showRevocationMessage) { window.googlefc.showRevocationMessage(); return; }
-    mostraBanner(true);
-  };
-
-  // Evento utile: quante persone aprono la pagina ufficiale di un bonus
-  document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null;
-    if (!a || a.host === location.host) return;
-    gtag('event', 'apri_link_esterno', { link_url: a.href, link_domain: a.host, link_text: (a.textContent || '').slice(0, 80) });
-  }, true);
-
-  pronto(function () {
-    var b = document.querySelectorAll('[data-preferenze-cookie]');
-    for (var i = 0; i < b.length; i++) b[i].addEventListener('click', function (e) { e.preventDefault(); window.spicciPreferenzeCookie(); });
-    if (C.cmp === 'google') {
-      // Banner certificato di Google (AdSense > Privacy e messaggi): carica AdSense, che mostra il messaggio e aggiorna il Consent Mode.
-      if (C.ga4) avviaStatistiche();
-      avviaPubblicita(true);
+  function scegli(si) {
+    var salvato = false;
+    try {
+      if (attivo) {
+        if (si && consentito()) { chiudi(); return; }
+        localStorage.setItem(CHIAVE,JSON.stringify({v:VERSIONE,t:ora(),stat:si,dest:id}));
+        var s = scelta(); salvato = !!s && s.stat === si;
+      } else localStorage.removeItem(CHIAVE);
+    } catch (e) {}
+    if (!salvato || !si) { spegni(); pulisci(); }
+    if (!salvato && !si && attivo) { try { localStorage.removeItem(CHIAVE); } catch (e) {} }
+    if (salvato) applica();
+    if (!salvato && si) {
+      dialogo.querySelector('[role=status]').textContent = 'Il browser non ha salvato la scelta. Le statistiche restano disattivate.';
       return;
     }
-    if (!C.ga4 && !C.adsense) { togliSpazi(); return; } // nulla da chiedere finché statistiche e pubblicità non sono configurate
-    var s = leggi();
-    if (s) applica(s); else mostraBanner(false);
+    chiudi();
+  }
+  function preferenze(manuale) {
+    if (dialogo) { if (manuale) dialogo.focus(); return; }
+    var opt = attivo && !APP && navigator.globalPrivacyControl !== true && window.top === window;
+    var s = scelta();
+    precedente = manuale ? document.activeElement : null;
+    dialogo = document.createElement('aside');
+    dialogo.className = 'sp-cons'; dialogo.tabIndex = -1;
+    dialogo.setAttribute('role','dialog'); dialogo.setAttribute('aria-labelledby','sp-cons-t');
+    dialogo.setAttribute('aria-describedby','sp-cons-p');
+    dialogo.innerHTML = '<button type="button" class="sp-close" aria-label="Chiudi">×</button>' +
+      '<h2 id="sp-cons-t">Preferenze cookie</h2><p id="sp-cons-p"></p>' +
+      '<p><a class="sp-policy">Cookie</a> · <a class="sp-privacy">Privacy</a></p>' +
+      '<div class="sp-azioni"></div><small role="status"></small>';
+    var p = dialogo.querySelector('#sp-cons-p'), x = dialogo.querySelector('.sp-close');
+    var bottoni = dialogo.querySelector('.sp-azioni');
+    function azione(testo,f) {
+      var b = document.createElement('button'); b.type='button'; b.textContent=testo; b.onclick=f; bottoni.appendChild(b);
+    }
+    if (opt) {
+      p.textContent = 'Spicci funziona anche se rifiuti. Se accetti, usiamo la memoria del browser e il server di Spicci in Germania per stimare browser mensili, visite e provenienza, contare ricerche completate e clic verso enti o contatto Pro. Non inviamo le risposte o il nome del bonus al contatore. Puoi cambiare scelta in fondo alla pagina.';
+      if (s) dialogo.querySelector('[role=status]').textContent = 'Scelta salvata il ' + new Date(s.t).toLocaleDateString('it-IT') + (s.stat ? ' · Statistiche accettate' : ' · Statistiche rifiutate');
+      azione(s && s.stat ? 'Revoca il consenso' : 'Rifiuta',function(){ scegli(false); });
+      azione('Accetta statistiche',function(){ scegli(true); });
+    } else {
+      p.textContent = 'Statistiche e pubblicità disattivate. Il profilo e i preferiti restano in questo browser. Puoi eliminarli dalla sezione Profilo.';
+      azione('Chiudi',chiudi);
+      if (s && s.stat) azione('Revoca il consenso', function(){ scegli(false); });
+    }
+    dialogo.querySelector('.sp-policy').href=new URL('cookie.html',root).href;
+    dialogo.querySelector('.sp-privacy').href=new URL('privacy.html',root).href;
+    x.onclick=function(){ if (opt && !s) scegli(false); else chiudi(); };
+    x.setAttribute('aria-label',opt && !s?'Chiudi e rifiuta':'Chiudi senza modifiche');
+    dialogo.addEventListener('keydown', function(e){ if (e.key==='Escape') x.onclick(); });
+    document.body.appendChild(dialogo);
+    if (manuale) dialogo.focus();
+  }
+  window.spicciPreferenzeCookie=function(){ preferenze(true); };
+  function aggiorna() { chiudi(); applica(); }
+  window.addEventListener('storage',function(e){ if (e.key===CHIAVE || e.key===null) aggiorna(); });
+  window.addEventListener('pageshow',function(e){ if (e.persisted) aggiorna(); });
+  document.addEventListener('visibilitychange',function(){ if (!document.hidden) applica(); });
+  document.addEventListener('submit',function(e){
+    if (!e.isTrusted || !e.target || e.target.id !== 'form') return;
+    var risultati=document.getElementById('v-perte');
+    if (e.defaultPrevented && risultati && !risultati.hidden) registra('sp_ricerca_completata');
+  });
+  document.addEventListener('click',function(e){
+    if (!e.isTrusted || e.defaultPrevented || !e.target || !e.target.closest) return;
+    var a=e.target.closest('a');
+    if (!a) return;
+    if (location.pathname==='/pro.html' && a.matches('.cta[href^="mailto:"]')) registra('sp_contatto_pro');
+    else if (a.protocol==='https:' && a.origin!==location.origin &&
+      (a.matches('.item .bt.pri,.fcard .btn,.item .golink') ||
+      (/^\/bonus\/[^/]+\.html$/.test(location.pathname) && a.matches('main a.btn[target="_blank"]')))) registra('sp_apri_ente');
+  });
+  pronto(function(){
+    togliSpazi();
+    var css=document.createElement('style');
+    css.textContent='.sp-cons{position:fixed;inset:auto 12px 16px;z-index:10000;max-width:570px;max-height:80vh;overflow:auto;box-sizing:border-box;margin:auto;background:#fff;color:#112f36;box-shadow:0 12px 58px #092f3640;border:1px solid #c5dcd5;border-radius:20px;padding:20px;font:15px/1.45 DM,system-ui,sans-serif}.sp-cons h2{margin:0 32px 8px 0!important;font-size:20px!important}.sp-cons p{margin:6px 0 12px}.sp-cons a{font-weight:bold;color:#036653}.sp-cons button{cursor:pointer;font:inherit;color:#036653;background:white;border:1px solid #087465;padding:9px 12px;border-radius:11px;min-height:44px;font-weight:bold}.sp-cons .sp-close{position:absolute;top:7px;right:8px;width:44px;border:0;font:24px/1 sans-serif}.sp-azioni{display:flex;flex-wrap:wrap;gap:8px}.sp-azioni button{flex:1 1 176px}.sp-azioni button:hover{background:#e2f5ee}.sp-cons small:not(:empty){display:block;color:#52666b;margin-top:10px}@media(max-width:900px){.app .sp-cons{bottom:calc(76px + env(safe-area-inset-bottom));max-height:calc(94vh - 82px)}}';
+    document.head.appendChild(css);
+    var b=document.querySelectorAll('[data-preferenze-cookie]');
+    for (var i=0;i<b.length;i++) b[i].addEventListener('click',function(e){e.preventDefault(); preferenze(true);});
+    if (!attivo && C.criterio === VERSIONE && C.statistiche === '') { pulisci(); }
+    if (attivo) {
+      applica();
+      if (!esclusa && !scelta()) preferenze(false);
+    }
   });
 })();
