@@ -2,6 +2,7 @@
 
 Le righe più recenti in alto. Formato: data — modifica — fonte ufficiale.
 
+- 2026-12-15 — Pagina Facebook: nome utente spiccibonus, link aggiornato a https://www.facebook.com/spiccibonus/.
 - 2026-12-15 — Pagina Facebook ufficiale "Spicci Bonus" (creata dal titolare): link nel piè di pagina e sameAs nei dati strutturati.
 - 2026-12-15 — Profilo Instagram ufficiale @SpicciBonus (registrato dal titolare con info@spiccibonus.it): link nel piè di pagina di tutte le pagine e dell'app, sameAs nei dati strutturati Organization.
 - 2026-12-15 — Pagine generate: gli script sito.js e sito-config.js hanno un'impronta nell'indirizzo (?v=…), così dopo ogni pubblicazione il banner dei cookie usa subito la versione nuova anche con la cache offline.
