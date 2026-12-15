@@ -2,6 +2,7 @@
 
 Le righe più recenti in alto. Formato: data — modifica — fonte ufficiale.
 
+- 2026-12-15 — Motori di ricerca: dominio verificato in Google Search Console (record TXT su OVH) con sitemap inviata; aggiunto in index.html il tag di verifica di Bing Webmaster Tools (msvalidate.01). Account dei servizi: info@spiccibonus.it.
 - 2026-12-15 — Indirizzo di contatto del sito cambiato in info@spiccibonus.it (casella Zimbra Starter inclusa con il dominio OVHcloud, organizzazione "Spicci"): niente più indirizzo personale nelle pagine. Cambiato in strumenti/sito.json e nelle pagine scritte a mano (aiuto, fonti, pro); le altre si rigenerano.
 - 2026-12-15 — Farsi trovare su Google (richiesta del titolare): nuove pagine per tema generate dal catalogo in `temi/` (bonus famiglia e figli, casa, affitto, prima casa e mutuo, ristrutturazione ed energia, giovani, studenti, lavoro, imprese e partite IVA, reddito basso, pensionati, disabilità e caregiver, salute, trasporti) più "Nuovi bonus" e un indice con domande frequenti; voce "Per tema" nel menu, collegamento al tema in ogni scheda, sitemap aggiornata (604 indirizzi); dati strutturati WebSite e WebApplication nella pagina dell'app. Nessuna modifica alle misure.
 - 2026-12-15 — Regole dell'aggiornamento automatico (richiesta del titolare: più bonus, scopo finale la vendita): almeno 5 misure nuove per esecuzione (punto 3b), fino a 6 Comuni e 25 modifiche per esecuzione; aggiunta in CLAUDE.md la sezione "Scopo finale: vendita".
