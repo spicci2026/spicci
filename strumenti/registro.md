@@ -2,6 +2,7 @@
 
 Le righe più recenti in alto. Formato: data — modifica — fonte ufficiale.
 
+- 2026-12-15 — Canale YouTube ufficiale @spiccibonus (account Google del sito): link nel piè di pagina e sameAs nei dati strutturati.
 - 2026-12-15 — Pagina Facebook: nome utente spiccibonus, link aggiornato a https://www.facebook.com/spiccibonus/.
 - 2026-12-15 — Pagina Facebook ufficiale "Spicci Bonus" (creata dal titolare): link nel piè di pagina e sameAs nei dati strutturati.
 - 2026-12-15 — Profilo Instagram ufficiale @SpicciBonus (registrato dal titolare con info@spiccibonus.it): link nel piè di pagina di tutte le pagine e dell'app, sameAs nei dati strutturati Organization.
