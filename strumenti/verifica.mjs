@@ -147,7 +147,7 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
   }
   const terzi = /googletagmanager\.com|googlesyndication\.com|google-analytics\.com|doubleclick\.net|facebook\.net|connect\.facebook|hotjar|clarity\.ms/;
   const pagineSito = ['chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html', 'pubblicita.html'];
-  for (const d of ['bonus', 'regioni', 'comuni']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) pagineSito.push(d + '/' + f);
+  for (const d of ['bonus', 'regioni', 'comuni', 'temi']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) pagineSito.push(d + '/' + f);
   let senzaScript = 0, senzaAvvertenza = 0;
   for (const f of pagineSito) {
     if (!fs.existsSync(f)) { errori.push(`Pagina mancante: ${f}`); continue; }
