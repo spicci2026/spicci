@@ -7,7 +7,57 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- (elenco dei capoluoghi finito: dalla prossima esecuzione proseguire con gli altri Comuni sopra i 50.000 abitanti, dal più popoloso)
+- Lecco (Lombardia) — capoluogo mancante, circa 48.000 abitanti
+- Guidonia Montecelio (Lazio) — circa 88.000 abitanti
+- Busto Arsizio (Lombardia) — circa 83.000 abitanti
+- Torre del Greco (Campania) — circa 82.000 abitanti
+- Fiumicino (Lazio) — circa 81.000 abitanti
+- Marsala (Sicilia) — circa 80.000 abitanti
+- Sesto San Giovanni (Lombardia) — circa 79.000 abitanti
+- Pozzuoli (Campania) — circa 75.000 abitanti
+- Cinisello Balsamo (Lombardia) — circa 75.000 abitanti
+- Corigliano-Rossano (Calabria) — circa 74.000 abitanti
+- Aprilia (Lazio) — circa 74.000 abitanti
+- Casoria (Campania) — circa 73.000 abitanti
+- Gela (Sicilia) — circa 71.000 abitanti
+- Altamura (Puglia) — circa 70.000 abitanti
+- Imola (Emilia-Romagna) — circa 70.000 abitanti
+- Quartu Sant'Elena (Sardegna) — circa 69.000 abitanti
+- Lamezia Terme (Calabria) — circa 67.000 abitanti
+- Pomezia (Lazio) — circa 64.000 abitanti
+- Vittoria (Sicilia) — circa 64.000 abitanti
+- Afragola (Campania) — circa 63.000 abitanti
+- Castellammare di Stabia (Campania) — circa 62.000 abitanti
+- Vigevano (Lombardia) — circa 62.000 abitanti
+- Viareggio (Toscana) — circa 60.000 abitanti
+- Carrara (Toscana) — circa 60.000 abitanti
+- Fano (Marche) — circa 60.000 abitanti
+- Legnano (Lombardia) — circa 60.000 abitanti
+- Acerra (Campania) — circa 59.000 abitanti
+- Anzio (Lazio) — circa 59.000 abitanti
+- Faenza (Emilia-Romagna) — circa 58.000 abitanti
+- Molfetta (Puglia) — circa 57.000 abitanti
+- Moncalieri (Piemonte) — circa 57.000 abitanti
+- Cerignola (Puglia) — circa 57.000 abitanti
+- Marano di Napoli (Campania) — circa 57.000 abitanti
+- Foligno (Umbria) — circa 56.000 abitanti
+- Montesilvano (Abruzzo) — circa 54.000 abitanti
+- Bisceglie (Puglia) — circa 54.000 abitanti
+- Tivoli (Lazio) — circa 54.000 abitanti
+- Manfredonia (Puglia) — circa 54.000 abitanti
+- Sanremo (Liguria) — circa 53.000 abitanti
+- Bagheria (Sicilia) — circa 53.000 abitanti
+- Modica (Sicilia) — circa 53.000 abitanti
+- Gallarate (Lombardia) — circa 53.000 abitanti
+- Bitonto (Puglia) — circa 53.000 abitanti
+- Velletri (Lazio) — circa 52.000 abitanti
+- Portici (Campania) — circa 52.000 abitanti
+- Civitavecchia (Lazio) — circa 51.000 abitanti
+- Ercolano (Campania) — circa 51.000 abitanti
+- Rho (Lombardia) — circa 51.000 abitanti
+
+Vicini alla soglia dei 50.000 abitanti (controllare il dato ISTAT prima di aggiungerli, dopo quelli sopra): Acireale, Cava de' Tirreni, Battipaglia, Scafati, Ardea, Scandicci, Mazara del Vallo, Empoli, Sesto Fiorentino, Misterbianco, San Severo.
+Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo per l'ordine: se un Comune risulta sotto i 50.000 abitanti, saltalo.
 
 ## Fatti
 - Isernia (Molise) — 2026-12-14
