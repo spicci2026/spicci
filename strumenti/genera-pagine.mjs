@@ -88,6 +88,10 @@ const diReg = (r) => misure.filter((m) => m.ter.regione === r);
 const diCom = (z) => misure.filter((m) => m.ter.comune === z);
 
 // ---------- pezzi comuni ----------
+// Impronta dei file nei link agli script: dopo ogni pubblicazione il browser e la cache offline prendono subito la versione nuova.
+const impronta = (t) => createHash('sha256').update(t).digest('hex').slice(0, 10);
+const VER_SITO = impronta(fs.readFileSync(path.join(ROOT, 'sito.js'), 'utf8'));
+let VER_CONFIG = '';
 const CSS = `:root{--bg:#fff8ec;--card:#fff;--ink:#22252b;--muted:#666b73;--line:#f1e2c6;--a1:#f4511e;--a2:#c2410c;--ok:#e8f6ec;--warn:#fff4d6}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:16px 18px 60px}a{color:var(--a2)}h1{font-size:28px;line-height:1.2;margin:12px 0 8px}
@@ -125,7 +129,7 @@ ${corpo}
 <p><a href="${su}">App Spicci</a> · <a href="${su}bonus/">Tutti i bonus</a> · <a href="${su}temi/">Bonus per tema</a> · <a href="${su}temi/nuovi-bonus.html">Nuovi bonus</a> · <a href="${su}regioni/">Regioni e Comuni</a> · <a href="${su}scadenze.html">Scadenze</a> · <a href="${su}fonti.html">Fonti</a> · <a href="${su}chi-siamo.html">Chi siamo</a> · <a href="${su}contatti.html">Contatti</a> · <a href="${su}aiuto.html">Aiuto</a> · <a href="${su}pro.html">Per professionisti</a></p>
 <p><a href="${su}privacy.html">Privacy</a> · <a href="${su}cookie.html">Cookie</a> · <a href="${su}termini.html">Termini</a> · <button type="button" class="linkbtn" data-preferenze-cookie>Preferenze cookie</button></p>
 <p>© ${ANNO} ${esc(CFG.nome)} · ${esc(CFG.titolare)}${CFG.piva ? ' · P. IVA ' + esc(CFG.piva) : ''}</p></footer>
-</div><script src="${su}sito-config.js"></script><script src="${su}sito.js" data-pagina="sito"></script></body></html>
+</div><script src="${su}sito-config.js?v=${VER_CONFIG}"></script><script src="${su}sito.js?v=${VER_SITO}" data-pagina="sito"></script></body></html>
 `;
 }
 // Gli spazi restano esclusi finché non sarà adottato un controllo separato per gli annunci.
@@ -518,6 +522,7 @@ function sitemap() {
 }
 
 // ---------- scrittura o controllo ----------
+VER_CONFIG = impronta(sitoConfig());
 const atteso = new Map();
 const P = (...a) => path.join(ROOT, ...a);
 for (const m of misure) atteso.set(P('bonus', m.slug + '.html'), paginaBonus(m));

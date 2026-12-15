@@ -2,6 +2,7 @@
 
 Le righe più recenti in alto. Formato: data — modifica — fonte ufficiale.
 
+- 2026-12-15 — Pagine generate: gli script sito.js e sito-config.js hanno un'impronta nell'indirizzo (?v=…), così dopo ogni pubblicazione il banner dei cookie usa subito la versione nuova anche con la cache offline.
 - 2026-12-15 — Statistiche (decisione del titolare): Google Analytics 4 (G-PF66EELP9N, account info@spiccibonus.it) al posto del contatore sp1 mai messo in servizio. Parte solo dopo il consenso, mai nella schermata dell'app; pubblicità e Google Signals negati; indirizzi senza parametri; revoca con cancellazione dei cookie. Aggiornati sito.js, privacy, cookie policy, verifiche e strumenti/misurazione.md.
 - 2026-12-15 — Motori di ricerca: dominio verificato in Google Search Console (record TXT su OVH) con sitemap inviata; aggiunto in index.html il tag di verifica di Bing Webmaster Tools (msvalidate.01). Account dei servizi: info@spiccibonus.it.
 - 2026-12-15 — Indirizzo di contatto del sito cambiato in info@spiccibonus.it (casella Zimbra Starter inclusa con il dominio OVHcloud, organizzazione "Spicci"): niente più indirizzo personale nelle pagine. Cambiato in strumenti/sito.json e nelle pagine scritte a mano (aiuto, fonti, pro); le altre si rigenerano.

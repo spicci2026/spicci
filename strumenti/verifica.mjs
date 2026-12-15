@@ -153,7 +153,7 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
     if (!fs.existsSync(f)) { errori.push(`Pagina mancante: ${f}`); continue; }
     const t = fs.readFileSync(f, 'utf8');
     if (terzi.test(t)) errori.push(`${f}: contiene uno script di terze parti scritto nella pagina (statistiche e pubblicità passano solo da sito.js)`);
-    if (!/sito\.js"/.test(t) || !/sito-config\.js"/.test(t)) senzaScript++;
+    if (!/sito\.js(\?v=[a-f0-9]+)?"/.test(t) || !/sito-config\.js(\?v=[a-f0-9]+)?"/.test(t)) senzaScript++;
     if (!/non è un sito della Pubblica Amministrazione/.test(t) || !/privacy\.html/.test(t) || !/data-preferenze-cookie/.test(t)) senzaAvvertenza++;
   }
   if (senzaScript) errori.push(`${senzaScript} pagine senza sito.js/sito-config.js (banner dei cookie)`);
