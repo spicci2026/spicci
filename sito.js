@@ -78,7 +78,9 @@
   function pronto(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
 
   var timer = 0, dialogo = null, precedente = null, vista = false, sospeso = false;
-  var pagineInfo = /\/(cookie|privacy|termini|404)\.html$/.test(location.pathname);
+  // La pagina 404 di GitHub Pages conserva nel browser il percorso richiesto.
+  var pagineInfo = /\/(cookie|privacy|termini|404)(?:\.html)?\/?$/i.test(location.pathname) ||
+    !!document.querySelector('meta[name="robots"][content="noindex"]');
   var esclusa = APP || pagineInfo || window.top !== window || navigator.globalPrivacyControl === true;
   var MISURA = 'spicci-misura';
   function pulisci() { try { localStorage.removeItem(MISURA); } catch (e) {} }

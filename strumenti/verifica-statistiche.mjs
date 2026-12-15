@@ -6,7 +6,7 @@ const sorgente=fs.readFileSync('sito.js','utf8');
 const host='https://spiccibonus.it';
 const endpoint='https://stat.spiccibonus.it/v1/evento';
 const chiave='spicci-consenso';
-function prova({url=host+'/?privato=segreto',id=endpoint,v='sp1',gpc=false,app=false,embedded=false,mem=new Map(),blocco=false,sponsor=null,pagina='app'}={}) {
+function prova({url=host+'/?privato=segreto',id=endpoint,v='sp1',gpc=false,app=false,embedded=false,errore=false,mem=new Map(),blocco=false,sponsor=null,pagina='app'}={}) {
   const segnali={}, richieste=[]; let tempo=Date.UTC(2026,1,1,13);
   function listen(k,f){segnali[k]=f;}
   function el(tipo) {
@@ -22,7 +22,7 @@ function prova({url=host+'/?privato=segreto',id=endpoint,v='sp1',gpc=false,app=f
       setItem(k,t){if(blocco)throw Error();mem.set(k,t);}},
     fetch:(a,b)=>{richieste.push({a,b,j:JSON.parse(b.body)});return Promise.resolve();},
     document:{currentScript:{src:host+'/sito.js',getAttribute(){return pagina;}},referrer:'https://www.google.it/search?q=segreto',
-      title:'segreto',readyState:'complete',body:corpo,head:el('head'),createElement:el,querySelector(q){return q==='main'?main:null;},querySelectorAll(){return [];},
+      title:'segreto',readyState:'complete',body:corpo,head:el('head'),createElement:el,querySelector(q){return q==='main'?main:(errore&&q==='meta[name="robots"][content="noindex"]'?{}:null);},querySelectorAll(){return [];},
       getElementById(k){return k==='v-perte'?ris:k==='sp-stato-locale'?avviso:k==='sp-revoca'?revoca:null;},addEventListener:listen}};
   W.window=W; W.top=embedded?{}:W;
   vm.runInNewContext(sorgente,W);
@@ -126,3 +126,8 @@ const old=new Map(decisione.mem);old.set(chiave,JSON.stringify({...JSON.parse(ol
 const obsoleta=prova({mem:old});assert(obsoleta.dialogo());assert.equal(obsoleta.richieste.length,0);
 const offline=prova({blocco:true});offline.bottoni()[1].onclick();offline.click();assert.equal(offline.richieste.length,0);
 console.log('Cookie, revoca diretta, preferenza scaduta, assenza di invii prima della scelta e sulle pagine informative verificati.');
+
+for(const opt of [{url:host+'/percorso-inesistente',errore:true},{url:host+'/cookie'},{url:host+'/privacy/'},{url:host+'/termini'}]){
+ const r=prova({...opt,pagina:'sito'});assert(!r.dialogo());r.apri();r.bottoni()[1].onclick();r.click();r.form();assert.equal(r.richieste.length,0);
+}
+console.log('Pagine di errore su indirizzo arbitrario e informative senza estensione escluse.');
