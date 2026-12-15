@@ -1,13 +1,14 @@
-/* Spicci | Conteggi facoltativi sul server di Spicci. Vedi strumenti/misurazione.md. */
+/* Spicci | Statistiche facoltative con Google Analytics 4, solo dopo il consenso. Vedi strumenti/misurazione.md. */
 (function () {
   'use strict';
   var C = window.SPICCI_CONFIG || {};
-  var CHIAVE = 'spicci-consenso', VERSIONE = 'sp1', INFORMATIVA = '2026-12-15.1';
+  var CHIAVE = 'spicci-consenso', VERSIONE = 'ga1', INFORMATIVA = '2026-12-15.2';
   var pagina = (document.currentScript && document.currentScript.getAttribute('data-pagina')) || 'sito';
   var root = new URL('./', document.currentScript.src);
-  var id = 'https://stat.spiccibonus.it/v1/evento';
+  // ID di misurazione di Google Analytics 4 (da strumenti/sito.json, campo ga4)
+  var id = typeof C.statistiche === 'string' && /^G-[A-Z0-9]{4,15}$/.test(C.statistiche) ? C.statistiche : '';
   var attivo = location.origin === 'https://spiccibonus.it' && root.origin === location.origin &&
-    C.statistiche === id && C.criterio === VERSIONE;
+    !!id && C.criterio === VERSIONE;
   var eventi = ['page_view', 'sp_ricerca_completata', 'sp_apri_ente', 'sp_contatto_pro'];
   var ora = function () { return Date.now(); };
   function scadenza(t) {
@@ -81,43 +82,56 @@
   // La pagina 404 di GitHub Pages conserva nel browser il percorso richiesto.
   var pagineInfo = /\/(cookie|privacy|termini|404)(?:\.html)?\/?$/i.test(location.pathname) ||
     !!document.querySelector('meta[name="robots"][content="noindex"]');
-  var esclusa = APP || pagineInfo || window.top !== window || navigator.globalPrivacyControl === true;
-  var MISURA = 'spicci-misura';
-  function pulisci() { try { localStorage.removeItem(MISURA); } catch (e) {} }
-  function spegni() { sospeso = true; if (!consentito()) pulisci(); }
-  function canale() {
+  // Mai nella schermata dell'app (index.html): lì ci sono le risposte del profilo.
+  var esclusa = APP || pagina === 'app' || pagineInfo || window.top !== window || navigator.globalPrivacyControl === true;
+  var MISURA = 'spicci-misura', caricato = false;
+  // Cancella anche la memoria della vecchia misurazione sp1, non più usata.
+  function pulisci() {
+    try { localStorage.removeItem(MISURA); } catch (e) {}
     try {
-      if (!document.referrer) return 'diretto';
-      var h = new URL(document.referrer).hostname;
-      if (h === location.hostname) return 'diretto';
-      if (/(^|\.)(google\.(it|com)|bing\.com|duckduckgo\.com|search\.yahoo\.com)$/.test(h)) return 'ricerca';
-      if (/(^|\.)(facebook\.com|instagram\.com|tiktok\.com|t\.co|linkedin\.com|youtube\.com)$/.test(h)) return 'social';
+      var nomi = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); })
+        .filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0; });
+      nomi.forEach(function (n) {
+        ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (d) {
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      });
     } catch (e) {}
-    return 'altro';
   }
-  // Nessun identificativo. Il browser calcola solo indicatori sì/no.
+  function spegni() {
+    sospeso = true;
+    if (caricato && typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    }
+    if (id) window['ga-disable-' + id] = true;
+    if (!consentito()) pulisci();
+  }
+  // Indirizzo della pagina senza parametri né frammenti: nessun dato digitato arriva a Google.
+  function indirizzo() { return location.origin + location.pathname; }
+  // Carica Google Analytics solo dopo il consenso; pubblicità e segnali di Google sempre negati.
+  function carica() {
+    if (caricato) { window['ga-disable-' + id] = false; window.gtag('consent', 'update', {analytics_storage:'granted'}); return; }
+    caricato = true;
+    window['ga-disable-' + id] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('set', 'ads_data_redaction', true);
+    window.gtag('js', new Date());
+    window.gtag('config', id, {send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,
+      page_location:indirizzo(),page_referrer:''});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s);
+  }
+  // Solo eventi prestabiliti, senza parametri personali.
   function registra(nome) {
     if (esclusa || sospeso || eventi.indexOf(nome) < 0 || !consentito() || navigator.globalPrivacyControl === true) return;
     try {
-      var t = ora(), m = new Intl.DateTimeFormat('sv-SE', {year:'numeric', month:'2-digit',timeZone:'Europe/Rome'}).format(t);
-      var p;
-      try { p = JSON.parse(localStorage.getItem(MISURA)); } catch (e) {}
-      if (!p || !Number.isSafeInteger(p.ultimo) || p.ultimo > t || p.ultimo < scelta().t) p = {};
-      var nuovo = p.mese !== m, delta = t - p.ultimo;
-      var visita = nuovo || delta >= 1800000;
-      var ritorno = visita && delta >= 1800000 && delta <= 2592000000;
-      if (visita) p = {};
-      var ricerca = nome === 'sp_ricerca_completata', ente = nome === 'sp_apri_ente';
-      var azione = {v:VERSIONE,e:nome,browser:nuovo,visita:visita,ritorno:ritorno,
-        prima_ricerca:ricerca && !p.r,primo_ente:ente && !p.a,
-        percorso:ente && !!p.r && !p.f,fonte:visita ? canale() : 'nessuna'};
-      var stato = {mese:m,ultimo:t,r:!!p.r || ricerca,a:!!p.a || ente,f:!!p.f || azione.percorso};
-      if (!consentito()) return;
-      localStorage.setItem(MISURA, JSON.stringify(stato));
-      fetch(id,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',
-        redirect:'error',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},
-        body:JSON.stringify(azione)}).catch(function(){});
-    } catch (e) {} // Memoria bloccata o rete assente. Nessuna coda né recupero retroattivo.
+      carica();
+      window.gtag('event', nome, nome === 'page_view' ? {page_location:indirizzo(),page_title:document.title} : {});
+    } catch (e) {}
   }
   function statoLocale() {
     var msg=document.getElementById('sp-stato-locale'), rev=document.getElementById('sp-revoca');
@@ -277,7 +291,7 @@
     }
     riga('Funzioni essenziali','Profilo e preferiti restano in questo browser.','Sempre attive');
     var unica=stat && !spot;
-    var a=riga('Statistiche',stat ? 'Con il tuo consenso usiamo la memoria del browser per contare visite, pagine viste, ricerche e clic. Il server di Spicci in Germania non riceve le risposte né i nomi dei bonus.' : 'Nessun invio al contatore di Spicci da questa pagina.',stat?(unica?(s?(s.stat?'Accettate':'Rifiutate'):'Facoltative'):null):'Non attive',s && s.stat);
+    var a=riga('Statistiche',stat ? 'Con il tuo consenso usiamo Google Analytics (cookie _ga) per contare visite, pagine viste e clic verso gli enti. Google non riceve le risposte del profilo.' : 'Nessuna statistica da questa pagina.',stat?(unica?(s?(s.stat?'Accettate':'Rifiutate'):'Facoltative'):null):'Non attive',s && s.stat);
     var b=(spot || revSpot || !stat) ? riga('Sponsor',spot ? 'Mostra i messaggi di '+offerta.nome+' in base alla pagina pubblica che apri. Nessun uso del profilo o tracciamento del partner.' : 'Le aziende non ricevono le tue ricerche, il tuo ISEE o i tuoi recapiti.',spot?null:'Non attivi',z && z.si) : null;
     if(unica){dialogo.querySelector('.sp-come').hidden=true;dialogo.querySelector('.sp-come').setAttribute('hidden','');}
     function azione(testo,f) {

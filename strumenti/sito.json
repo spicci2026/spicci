@@ -1,17 +1,16 @@
 {
-  "_nota": "Statistiche Spicci via scelta esplicita sul sito. Rimuovere statisticheApprovate per sospendere gli invii e rigenerare. Non configurare servizi esterni. Vedi misurazione.md.",
+  "_nota": "Statistiche: Google Analytics 4 solo con il consenso (sito.js); per attivarle metti in ga4 l'ID di misurazione G-… e rigenera, per sospenderle lascia ga4 vuoto. AdSense non ancora previsto. Vedi strumenti/misurazione.md.",
   "base": "https://spiccibonus.it/",
   "nome": "Spicci",
   "slogan": "Bonus e aiuti per te, in un minuto",
   "titolare": "Nicolas Vigorelli",
   "email": "info@spiccibonus.it",
   "piva": "",
-  "ga4": "",
+  "ga4": "G-PF66EELP9N",
   "adsense": "",
   "slot": {
     "sotto-scheda": "",
     "fondo-pagina": ""
   },
-  "cmp": "spicci",
-  "statisticheApprovate": "sp1"
+  "cmp": "spicci"
 }

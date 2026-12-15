@@ -139,11 +139,11 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
   try { cfg = JSON.parse(fs.readFileSync('strumenti/sito.json', 'utf8')); } catch (e) { errori.push('strumenti/sito.json mancante o non valido: ' + e.message); }
   if (cfg) {
     if (!/^https:\/\/[^\s]+\/$/.test(cfg.base || '')) errori.push('sito.json: "base" deve essere un indirizzo https che finisce con /');
-    if (cfg.ga4 || cfg.adsense || cfg.cmp !== 'spicci') errori.push('sito.json: servizi esterni non consentiti');
-    if (cfg.statisticheApprovate && cfg.statisticheApprovate !== 'sp1') errori.push('Versione della misurazione sconosciuta');
+    if (cfg.ga4 && !/^G-[A-Z0-9]{4,15}$/.test(cfg.ga4)) errori.push('sito.json: ga4 deve essere un ID di misurazione G-…');
+    if (cfg.adsense || cfg.cmp !== 'spicci') errori.push('sito.json: AdSense non ancora previsto');
     const config = {};
     vm.runInNewContext(fs.readFileSync('sito-config.js','utf8'), {window:config});
-    if (config.SPICCI_CONFIG.criterio !== 'sp1' || config.SPICCI_CONFIG.statistiche !== (cfg.statisticheApprovate === 'sp1' ? 'https://stat.spiccibonus.it/v1/evento' : '')) errori.push('Rigenerare sito-config.js e informative');
+    if (config.SPICCI_CONFIG.criterio !== 'ga1' || config.SPICCI_CONFIG.statistiche !== (cfg.ga4 || '')) errori.push('Rigenerare sito-config.js e informative');
   }
   const terzi = /googletagmanager\.com|googlesyndication\.com|google-analytics\.com|doubleclick\.net|facebook\.net|connect\.facebook|hotjar|clarity\.ms/;
   const pagineSito = ['chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html', 'pubblicita.html'];
@@ -163,8 +163,10 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
   if (/class="adv"/.test(html)) errori.push('index.html: nell\'app non ci sono spazi pubblicitari');
   for (const f of pagineSito) { const n = (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').match(/class="adv"/g) || [] : []).length; if (n > 2) errori.push(`${f}: ${n} spazi pubblicitari (massimo 2)`); }
   const sj = fs.existsSync('sito.js') ? fs.readFileSync('sito.js', 'utf8') : '';
-  if (terzi.test(sj) || !sj.includes('inApp()') || !sj.includes("referrerPolicy:'no-referrer'") ||
-      !sj.includes("credentials:'omit'") || !sj.includes('!consentito()')) errori.push('Controllare consenso, origine e riservatezza');
+  // sito.js è l'unico file che può caricare Google Analytics, e solo dopo il consenso, mai nell'app.
+  if (!sj.includes('inApp()') || !sj.includes("pagina === 'app'") || !sj.includes('!consentito()') ||
+      !sj.includes("ad_storage:'denied'") || !sj.includes('allow_google_signals:false') ||
+      /googlesyndication|doubleclick|facebook|hotjar|clarity/.test(sj)) errori.push('Controllare consenso, origine e riservatezza');
   execFileSync(process.execPath,['strumenti/verifica-statistiche.mjs'],{stdio:'inherit'});
 }
 if (errori.length) { errori.forEach((e) => console.error('ERRORE: ' + e)); console.error(`\n${errori.length} errori: NON pubblicare.`); process.exit(1); }
