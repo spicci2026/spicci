@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var C = window.SPICCI_CONFIG || {};
-  var CHIAVE = 'spicci-consenso', VERSIONE = 'sp1';
+  var CHIAVE = 'spicci-consenso', VERSIONE = 'sp1', INFORMATIVA = '2026-12-15.1';
   var pagina = (document.currentScript && document.currentScript.getAttribute('data-pagina')) || 'sito';
   var root = new URL('./', document.currentScript.src);
   var id = 'https://stat.spiccibonus.it/v1/evento';
@@ -19,7 +19,7 @@
   function scelta() {
     try {
       var s = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
-      if (!s || s.v !== VERSIONE || s.dest !== id || typeof s.stat !== 'boolean' ||
+      if (!s || s.v !== VERSIONE || s.dest !== id || (s.stat === true && s.info !== INFORMATIVA) || typeof s.stat !== 'boolean' ||
           !Number.isSafeInteger(s.t) || s.t > ora() || !(scadenza(s.t) > ora())) return null;
       return s;
     } catch (e) { return null; }
@@ -117,7 +117,24 @@
         body:JSON.stringify(azione)}).catch(function(){});
     } catch (e) {} // Memoria bloccata o rete assente. Nessuna coda né recupero retroattivo.
   }
+  function statoLocale() {
+    var msg=document.getElementById('sp-stato-locale'), rev=document.getElementById('sp-revoca');
+    if(!msg) return;
+    var s=scelta();
+    var testo = !attivo ? 'Le statistiche sono disattivate.' :
+      !libero() ? 'La misurazione è sospesa in questa modalità del browser.' :
+      !s ? 'Statistiche disattivate. Non hai ancora espresso una scelta valida in questo browser.' :
+      s.stat ? 'Hai accettato le statistiche. Puoi revocarle qui in qualsiasi momento.' :
+      'Hai rifiutato le statistiche. Puoi continuare a usare tutte le funzioni del sito.';
+    if(attivo && s) testo+=' Scelta valida fino al '+new Date(scadenza(s.t)).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})+'.';
+    msg.textContent=testo;
+    if(rev) {
+      rev.hidden=!(attivo && s && s.stat);
+      rev.onclick=function(){salva(false,null);};
+    }
+  }
   function applica() {
+    statoLocale();
     clearTimeout(timer);
     var s = scelta();
     if (!s && attivo) { try { localStorage.removeItem(CHIAVE); } catch (e) {} }
@@ -204,7 +221,7 @@
     }
     var s = scelta(), z = sceltaSponsor();
     if (attivo && stat !== null && (!s || s.stat !== stat)) {
-      registraScelta(CHIAVE,{v:VERSIONE,t:ora(),stat:stat,dest:id});
+      registraScelta(CHIAVE,{v:VERSIONE,t:ora(),stat:stat,dest:id,info:INFORMATIVA});
     }
     if ((campagna() || z) && spot !== null && (!z || z.si !== spot)) {
       registraScelta(CHIAVE_SP,{v:edizione,t:ora(),si:spot,camp:spot?offerta.versione:null});
@@ -212,7 +229,9 @@
     if (errore) {
       try {localStorage.removeItem(CHIAVE);localStorage.removeItem(CHIAVE_SP);} catch (e) {}
       spegni(); pulisci(); rimuoviSponsor();
-      dialogo.querySelector('[role=status]').textContent = 'Impossibile salvare. Le opzioni sono sospese in questa pagina. Verifica le impostazioni del browser.';
+      statoLocale();
+      var err=dialogo?dialogo.querySelector('[role=status]'):document.getElementById('sp-stato-locale');
+      if(err)err.textContent = 'Impossibile salvare. Le opzioni sono sospese in questa pagina. Verifica le impostazioni del browser.';
       return;
     }
     if (stat === false) { spegni(); pulisci(); }
@@ -234,14 +253,14 @@
     dialogo.innerHTML='<div class="sp-top"><span class="sp-eyebrow">'+
       '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l8.5 3v6c0 5-4 9-8.5 11C7.5 20 3.5 16 3.5 11V5z"/><path d="m8 12 3 3 5-6"/></svg> SPICCI · PRIVACY</span>'+
       '<button type="button" class="sp-close" aria-label="Chiudi">×</button></div>'+
-      '<h2 id="sp-cons-t">Le tue preferenze</h2><p id="sp-cons-p"></p>'+
-      '<div class="sp-elenco"></div><p class="sp-altro"><a class="sp-policy">Cookie</a><a class="sp-privacy">Privacy</a><a class="sp-come">Come funzionano gli sponsor</a></p>'+
+      '<h2 id="sp-cons-t">Cookie e preferenze</h2><p id="sp-cons-p"></p>'+
+      '<div class="sp-elenco"></div><p class="sp-altro"><a class="sp-policy">Cookie policy</a><a class="sp-privacy">Privacy</a><a class="sp-come">Come funzionano gli sponsor</a></p>'+
       '<div class="sp-azioni"></div><small role="status"></small>';
     var p=dialogo.querySelector('#sp-cons-p'), x=dialogo.querySelector('.sp-close');
     var lista=dialogo.querySelector('.sp-elenco'),bottoni=dialogo.querySelector('.sp-azioni');
     var iniziale = (stat && !s) || (spot && !z);
-    p.textContent = opz ? 'Puoi usare Spicci gratis anche se rifiuti. Puoi cambiare scelta in qualsiasi momento dal fondo della pagina.'+
-      (iniziale?' La X lascia disattivate le opzioni ancora da scegliere.':'') :
+    p.textContent = opz ? 'Puoi cercare i bonus anche se rifiuti. Cambia idea in qualsiasi momento da “Preferenze cookie” a fondo pagina.'+
+      (iniziale?' Con la X rifiuti le nuove opzioni.':'') :
       'Le tue risposte restano nel browser. Puoi cercare i bonus gratis, senza pubblicità personalizzata.';
     function riga(t,descr,stato,sceltaAttiva) {
       var d=document.createElement(stato ? 'div' : 'label');
@@ -254,9 +273,11 @@
       else {v.type='checkbox';v.setAttribute('role','switch');v.setAttribute('aria-label',t);v.checked=!!sceltaAttiva;}
       d.appendChild(v); lista.appendChild(d); return v;
     }
-    riga('Funzioni essenziali','Ricordano sul dispositivo il profilo e i preferiti che salvi.','Sempre attive');
-    var a=riga('Statistiche',stat ? 'Con la memoria del browser stimiamo visite, provenienza, ricerche completate e clic. Il contatore di Spicci in Germania non riceve le risposte.' : 'Nessun invio al contatore di Spicci da questa pagina.',stat?null:'Non attive',s && s.stat);
-    var b=riga('Sponsor',spot ? 'Mostra i messaggi di '+offerta.nome+' in base alla pagina pubblica che apri. Nessun uso del profilo o tracciamento del partner.' : 'Le aziende non ricevono le tue ricerche, il tuo ISEE o i tuoi recapiti.',spot?null:'Non attivi',z && z.si);
+    riga('Funzioni essenziali','Profilo e preferiti restano in questo browser.','Sempre attive');
+    var unica=stat && !spot;
+    var a=riga('Statistiche',stat ? 'Con il tuo consenso usiamo la memoria del browser per contare visite, pagine viste, ricerche e clic. Il server di Spicci in Germania non riceve le risposte né i nomi dei bonus.' : 'Nessun invio al contatore di Spicci da questa pagina.',stat?(unica?(s?(s.stat?'Accettate':'Rifiutate'):'Facoltative'):null):'Non attive',s && s.stat);
+    var b=(spot || revSpot || !stat) ? riga('Sponsor',spot ? 'Mostra i messaggi di '+offerta.nome+' in base alla pagina pubblica che apri. Nessun uso del profilo o tracciamento del partner.' : 'Le aziende non ricevono le tue ricerche, il tuo ISEE o i tuoi recapiti.',spot?null:'Non attivi',z && z.si) : null;
+    if(unica){dialogo.querySelector('.sp-come').hidden=true;dialogo.querySelector('.sp-come').setAttribute('hidden','');}
     function azione(testo,f) {
       var n=document.createElement('button'); n.type='button'; n.textContent=testo; n.onclick=f; bottoni.appendChild(n);
     }
@@ -264,7 +285,7 @@
     if (opz) {
       azione(stat && spot ? 'Rifiuta tutto' : ((stat && s && s.stat)||(spot && z && z.si)?'Revoca il consenso':'Rifiuta'),function(){tutto(false);});
       azione(stat && spot ? 'Accetta tutto' : (stat ? 'Accetta statistiche':'Accetta sponsor'),function(){tutto(true);});
-      azione('Salva le mie scelte',function(){salva(stat?a.checked:null,spot?b.checked:null);});
+      if(!unica) azione('Salva le mie scelte',function(){salva(stat?a.checked:null,spot?b.checked:null);});
     } else {
       azione('Chiudi',chiudi);
       if (revStat || revSpot) azione('Revoca il consenso',function(){tutto(false);});
@@ -342,13 +363,19 @@
 .sp-spot strong{font-size:19px;margin:7px 0}
 .sp-spot button{margin-left:14px;border:0;background:transparent;font-size:12px;text-decoration:underline}
 @media(max-width:540px){dialog.sp-cons{width:calc(100vw - 16px);padding:16px 15px;border-radius:19px;margin:auto auto max(8px,env(safe-area-inset-bottom));max-height:calc(100dvh - 18px - env(safe-area-inset-bottom))}.sp-cons .sp-riga{padding:11px;gap:6px}.sp-cons h2#sp-cons-t{font-size:22px}.sp-cons .sp-altro{gap:7px 12px}.sp-cons .sp-stato{font-size:11px}.sp-cons .sp-azioni button{font-size:13px;min-height:48px}}
+.sp-cons [hidden]{display:none!important}
+.sp-cons .sp-azioni button{line-height:1.26;min-height:48px;display:flex;align-items:center;justify-content:center;letter-spacing:0;border-width:1.5px}
+.sp-cons .sp-azioni button:first-child:not(:only-child),.sp-cons .sp-azioni button:nth-child(2){color:#005d50;background:#eef9f4;border-color:#0a7060}
+.sp-cons .sp-azioni button:first-child:not(:only-child):hover,.sp-cons .sp-azioni button:nth-child(2):hover{background:#d7f0e5}
+.sp-cons .sp-altro{flex-wrap:wrap}.sp-cons .sp-stato{white-space:normal;text-align:right;max-width:100px}
+@media(max-width:390px){.sp-cons .sp-riga{align-items:flex-start}.sp-cons .sp-stato{max-width:94px}.sp-cons .sp-azioni{gap:7px}.sp-cons .sp-azioni button{font-size:13px;padding:8px 4px}}
 @media(forced-colors:active){.sp-cons input[role=switch]{appearance:auto}.sp-cons input[role=switch]:before{display:none}}
 `;
     document.head.appendChild(css);
     var b=document.querySelectorAll('[data-preferenze-cookie]');
     for (var i=0;i<b.length;i++) b[i].addEventListener('click',function(e){e.preventDefault(); preferenze(true);});
     if (!attivo && C.criterio === VERSIONE && C.statistiche === '') { pulisci(); }
-    if (attivo) applica();
+    if (attivo) applica(); else statoLocale();
     mostraSponsor();
     if ((attivo && !esclusa && !scelta()) || (paginaSponsor() && !sceltaSponsor())) preferenze(false);
   });

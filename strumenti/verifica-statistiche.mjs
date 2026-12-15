@@ -14,7 +14,7 @@ function prova({url=host+'/?privato=segreto',id=endpoint,v='sp1',gpc=false,app=f
     return {tipo,children:[],appendChild(n){this.children.push(n);},setAttribute(){},addEventListener:listen,
       focus(){},remove(){this.rimosso=true;},querySelector(k){return q[k] ||= el(k);}};
   }
-  const main=el('main'),corpo=el('body'),ris={hidden:false};
+  const main=el('main'),corpo=el('body'),ris={hidden:false},avviso=el('p'),revoca=el('button');
   const W={Date:class extends Date {static now(){return tempo;}},Intl,URL,navigator:{globalPrivacyControl:gpc,standalone:app},
     addEventListener:listen, location:new URL(url), setTimeout(){return 2;}, clearTimeout(){},
     SPICCI_CONFIG:{statistiche:id,criterio:v,sponsor}, sessionStorage:{getItem(){},setItem(){}},
@@ -23,14 +23,14 @@ function prova({url=host+'/?privato=segreto',id=endpoint,v='sp1',gpc=false,app=f
     fetch:(a,b)=>{richieste.push({a,b,j:JSON.parse(b.body)});return Promise.resolve();},
     document:{currentScript:{src:host+'/sito.js',getAttribute(){return pagina;}},referrer:'https://www.google.it/search?q=segreto',
       title:'segreto',readyState:'complete',body:corpo,head:el('head'),createElement:el,querySelector(q){return q==='main'?main:null;},querySelectorAll(){return [];},
-      getElementById(k){return k==='v-perte'?ris:null;},addEventListener:listen}};
+      getElementById(k){return k==='v-perte'?ris:k==='sp-stato-locale'?avviso:k==='sp-revoca'?revoca:null;},addEventListener:listen}};
   W.window=W; W.top=embedded?{}:W;
   vm.runInNewContext(sorgente,W);
   function dialogo(){return corpo.children.find(t=>t.tipo==='dialog' && !t.rimosso);}
   function bottoni(){return dialogo().querySelector('.sp-azioni').children;}
   function click(){segnali.click({isTrusted:true,target:{closest:()=>({protocol:'https:',origin:'https://ente.example',href:'https://ente.example/segreto',matches:()=>true})}});}
   function form(valido=true){ris.hidden=!valido;segnali.submit({target:{id:'form',value:'segreto'},isTrusted:true,defaultPrevented:true});}
-  return {W,mem,segnali,richieste,click,form,dialogo,bottoni,
+  return {W,avviso,revoca,mem,segnali,richieste,click,form,dialogo,bottoni,
       spot:()=>main.children.find(c=>!c.rimosso),
       check:i=>dialogo().querySelector('.sp-elenco').children[i].children[1],avanza(x){tempo+=x;},apri:W.spicciPreferenzeCookie};
 }
@@ -96,3 +96,33 @@ const poiSponsor=prova({...opz,mem:primaStat.mem});poiSponsor.dialogo().querySel
 assert(JSON.parse(poiSponsor.mem.get(chiave)).stat);assert(!poiSponsor.spot());
 console.log('Consenso, statistiche e sponsor contestuali controllati.');
 
+
+// Verifica la configurazione generata e il collegamento diretto di revoca.
+const conf={window:{}};vm.runInNewContext(fs.readFileSync('sito-config.js','utf8'),conf);
+const configurata=conf.window.SPICCI_CONFIG;
+const baseAttiva=prova({id:configurata.statistiche,v:configurata.criterio});
+assert.equal(!!baseAttiva.dialogo(),configurata.statistiche===endpoint);
+assert.equal(baseAttiva.richieste.length,0);
+const decisione=prova();
+assert.equal(decisione.bottoni().length,2);
+assert.equal(decisione.bottoni()[0].textContent,'Rifiuta');
+assert.equal(decisione.bottoni()[1].textContent,'Accetta statistiche');
+decisione.bottoni()[1].onclick();
+assert.equal(JSON.parse(decisione.mem.get(chiave)).info,'2026-12-15.1');
+const gestione=prova({mem:decisione.mem,pagina:'sito',url:host+'/cookie.html'});
+assert.equal(gestione.revoca.hidden,false);
+assert.equal(gestione.richieste.length,0);
+gestione.revoca.onclick();
+assert(gestione.revoca.hidden && !gestione.mem.has('spicci-misura'));
+assert(!JSON.parse(gestione.mem.get(chiave)).stat);
+decisione.form();decisione.click();assert.equal(decisione.richieste.length,1);
+assert(!prova({mem:decisione.mem}).dialogo());
+for(const path of ['/privacy.html','/termini.html','/cookie.html','/404.html']){
+ const t=prova({url:host+path,pagina:'sito'});
+ assert(!t.dialogo());t.apri();t.bottoni()[1].onclick();t.form();t.click();
+ assert.equal(t.richieste.length,0);
+}
+const old=new Map(decisione.mem);old.set(chiave,JSON.stringify({...JSON.parse(old.get(chiave)),stat:true,info:'prima'}));
+const obsoleta=prova({mem:old});assert(obsoleta.dialogo());assert.equal(obsoleta.richieste.length,0);
+const offline=prova({blocco:true});offline.bottoni()[1].onclick();offline.click();assert.equal(offline.richieste.length,0);
+console.log('Cookie, revoca diretta, preferenza scaduta, assenza di invii prima della scelta e sulle pagine informative verificati.');

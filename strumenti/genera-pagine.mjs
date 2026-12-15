@@ -336,18 +336,18 @@ function paginaPubblicita() {
 
 function paginaPrivacy() {
   const corpo = `<h1>Informativa privacy</h1>
-<p class="muted">Versione del 14 dicembre 2026 · Regolamento UE 2016/679, articoli 13 e 14.</p>
+<p class="muted">Versione del 15 dicembre 2026 · Regolamento UE 2016/679, articoli 13 e 14.</p>
 <p>Puoi consultare Spicci senza creare un account. Le risposte per suggerire i bonus restano nel browser. <b>Statistiche ${statoStat}. ${statoSponsor}</b></p>
-<h2>Titolare del trattamento</h2><p>${esc(CFG.titolare)}${CFG.piva ? ', P. IVA ' + esc(CFG.piva) : ''}. Contatto: ${MAIL}.</p>
-<h2>1. Ricerca e profilo</h2><p>Puoi sfogliare il catalogo senza compilare il profilo. Se chiedi suggerimenti, il browser confronta le misure con età e territorio ed eventualmente con lavoro, famiglia, ISEE e situazioni personali che scegli di indicare. Le risposte, i preferiti e le attività spuntate sono conservati nel browser per ritrovarli quando torni.</p>
+<h2>Titolare del trattamento</h2><p>${esc(CFG.titolare)}${CFG.piva ? ', P. IVA ' + esc(CFG.piva) : ''}. Puoi scriverci a ${MAIL}.</p>
+<h2>1. Ricerca e profilo</h2><p>Puoi sfogliare il catalogo senza compilare il profilo. Se chiedi suggerimenti, il browser confronta le misure con età e territorio ed eventualmente con lavoro, famiglia, ISEE e situazioni personali che scegli di indicare. Le risposte, i preferiti e le attività spuntate sono conservati nel browser per ritrovarli quando torni. Questa funzione serve a fornire il servizio che chiedi. Le indicazioni sono orientative e non decidono l’accesso ad alcuna prestazione.</p>
 <p>Per eliminarli apri <a href="./?v=profilo">Profilo</a> e premi “Cancella i dati salvati”. Se il dispositivo è condiviso, elimina il profilo dopo l’uso. Puoi omettere le informazioni sulla salute. Non inviare certificati, documenti o credenziali.</p>
 <h2>2. Statistiche web · ${statoStat}</h2>
 ${abilita ? `<p>Solo col consenso (art. 6.1.a GDPR) usiamo la memoria del browser e il server di Spicci in Germania per misurare l’uso, migliorare il servizio e documentarne i risultati. Stimiamo browser per mese, visite, ritorni e canali generali di provenienza. Contiamo pagine viste, ricerche completate e clic verso enti e contatto Pro.</p>
-<p>Il contatore riceve eventi prestabiliti e indicatori sì/no. Non gli inviamo URL delle schede, destinazioni, risposte, parole cercate o identificativi dei visitatori. Il server riceve anche dati di rete e browser. Per sicurezza limita le richieste usando in memoria un codice derivato dall’IP per finestre di un minuto. L’archivio statistico conserva solo totali giornalieri per il mese corrente e i 35 precedenti. Le copie di sicurezza possono persistere fino alla loro rotazione.</p>
-<p>Rifiutare non limita il servizio. Puoi revocare il consenso da “Preferenze cookie” in qualsiasi momento. La revoca interrompe le nuove misure su questo browser e non modifica la liceità dei trattamenti precedenti né i totali già elaborati. Vedi la <a href="cookie.html">cookie policy</a>.</p>` : '<p>Le statistiche facoltative sono disattivate. Il sito non invia eventi al contatore e non usa strumenti di profilazione pubblicitaria.</p>'}
+<p>Il contatore riceve eventi prestabiliti, indicatori sì/no e il canale generale di ingresso. Le stime riguardano chi ha accettato. Il browser conserva la scelta per sei mesi. Non gli inviamo URL delle schede, destinazioni, risposte, parole cercate o identificativi dei visitatori. Il server riceve anche dati di rete e browser. Per sicurezza limita le richieste usando in memoria un codice derivato dall’IP per finestre di un minuto. L’archivio statistico conserva solo totali giornalieri per il mese corrente e i 35 precedenti. Le copie di sicurezza possono persistere fino alla loro rotazione.</p>
+<p>Rifiutare non limita il servizio. Puoi revocare il consenso da “Preferenze cookie” in qualsiasi momento. La revoca interrompe le nuove misure su questo browser e non modifica la liceità dei trattamenti precedenti né i totali già elaborati. Per controllare lo stato della tua scelta e le durate, apri la <a href="cookie.html">cookie policy</a>.</p><p><button class="btn" type="button" data-preferenze-cookie>Gestisci le preferenze</button></p>` : '<p>Le statistiche facoltative sono disattivate. Il sito non invia eventi al contatore e non usa strumenti di profilazione pubblicitaria.</p>'}
 <h2>3. Pubblicità e vendita di dati</h2>${infoSponsor}<p>Non vendiamo profili, risposte, preferiti, identificativi dei visitatori o elenchi di contatti. L’eventuale presentazione dei risultati del progetto a potenziali partner o acquirenti è limitata a riepiloghi anonimi che non consentano di identificare persone.</p>
-<h2>4. Contatti via email</h2><p>Se ci scrivi, usiamo il tuo indirizzo e il contenuto del messaggio solo per risponderti. Base giuridica: risposta a una tua richiesta (art. 6.1.b GDPR). Conserviamo i messaggi per il tempo necessario a gestire la richiesta, e comunque non oltre 24 mesi.</p>
-<h2>5. Dati tecnici dell'hosting</h2><p>Il servizio che ospita il sito (GitHub Pages, di GitHub Inc.) può registrare per sicurezza dati tecnici come indirizzo IP, data e browser. Base giuridica: legittimo interesse alla sicurezza del servizio (art. 6.1.f GDPR).</p>
+<h2>4. Contatti via email</h2><p>Se ci scrivi, usiamo il tuo indirizzo e il contenuto del messaggio solo per risponderti. Per le richieste precontrattuali rispondiamo su tua iniziativa (art. 6.1.b GDPR). Per le altre comunicazioni valutiamo il nostro legittimo interesse a rispondere (art. 6.1.f GDPR). Conserviamo i messaggi per il tempo necessario a gestire la richiesta, e comunque non oltre 24 mesi.</p>
+<h2>5. Dati tecnici dell'hosting</h2><p>GitHub Pages ospita il sito e registra l’indirizzo IP per sicurezza anche se rifiuti le statistiche. Per la sicurezza del servizio la base giuridica è il legittimo interesse (art. 6.1.f GDPR).</p>
 <p>Il gestore dell’hosting riceve la richiesta della pagina che apri. I siti degli enti che visiti tramite i link di Spicci trattano i dati in base alle loro informative.</p>
 <h2>Destinatari e trasferimenti</h2><p>Per le rispettive attività possono intervenire il fornitore di hosting, il gestore della posta in caso di contatto${abilita ? ' e Hetzner Online GmbH per l’infrastruttura delle statistiche autorizzate' : ''}. Alcuni servizi possono comportare trattamenti fuori dallo Spazio economico europeo. Consulta le <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">informazioni sui trasferimenti di GitHub</a>. Puoi chiedere al titolare dettagli sulle garanzie applicabili e una copia delle misure pertinenti.</p>
 <h2>I tuoi diritti</h2><p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione, e revocare il consenso in ogni momento da "Preferenze cookie", senza conseguenze sull'uso del sito. Scrivi a ${MAIL}. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
@@ -356,27 +356,54 @@ ${abilita ? `<p>Solo col consenso (art. 6.1.a GDPR) usiamo la memoria del browse
   return pagina({ titolo: `Informativa privacy | ${CFG.nome}`, descr: 'Come funziona il profilo locale, le preferenze, i servizi tecnici e i diritti di chi visita Spicci.', canon: `${BASE}privacy.html`, corpo, briciole: [[CFG.nome, ''], ['Privacy', null]] });
 }
 function paginaCookie() {
-  const corpo = `<h1>Cookie e memoria del browser</h1>
-<p class="muted">Versione del 14 dicembre 2026</p>
-<p><b>Statistiche ${statoStat}. ${statoSponsor}</b> Puoi usare la ricerca e aprire i bandi anche senza accettare strumenti facoltativi.</p>
-<h2>Funzioni tecniche</h2>
-<p>Le seguenti funzioni usano la memoria locale del dispositivo per erogare le funzioni che richiedi. Da un browser condiviso altre persone potrebbero ritrovare le tue scelte.</p>
-<table><thead><tr><th>Nome</th><th>Scopo</th><th>Durata</th></tr></thead><tbody>
-<tr><td style="overflow-wrap:anywhere">contochiaro-profilo-v3<br>spicci-miei-v1</td><td>Risposte, preferiti e passi completati</td><td>Fino a quando li cancelli</td></tr>
-<tr><td>cc_ioshint</td><td>Ricorda la chiusura del consiglio di installazione</td><td>Fino alla cancellazione</td></tr>
-<tr><td>spicci-app</td><td>Riconosce l’avvio come app</td><td>Sessione della scheda</td></tr>
-<tr><td>spicci-*</td><td>Cache del sito per l’utilizzo senza connessione</td><td>Fino all’aggiornamento o alla cancellazione</td></tr>
-${abilita ? '<tr><td>spicci-consenso</td><td>Memorizza scelta, orario, versione e servizio locale</td><td>6 mesi di validità</td></tr>' : ''}
-</tbody></table>
-<h2>Statistiche facoltative</h2>
-${abilita ? `<p>Dopo l’accettazione, <b>spicci-misura</b> nella memoria locale conserva mese, istante dell’ultima attività e indicatori di ricerca e clic. Non contiene un codice personale. La visita termina dopo 30 minuti di inattività o a fine mese. Il ritorno considera al massimo i 30 giorni precedenti. La validità termina con il consenso, la pulizia avviene alla revoca o alla prima apertura dopo la scadenza.</p>
-<p>Al contatore di Spicci in Germania inviamo eventi senza indirizzo della pagina, risposte o nomi dei bonus. I dati servono a stimare browser mensili, visite e canali, contare ricerche completate e clic verso enti o sul contatto Pro. Non impostiamo cookie pubblicitari.</p>
-<p>Accetta o rifiuta nel banner. La X alla prima richiesta equivale a rifiutare. Puoi cambiare scelta dal pulsante qui sotto o in fondo alle pagine. La revoca blocca le nuove statistiche su questo browser e cancella la memoria facoltativa. I totali già elaborati restano aggregati. Nell’app installata la misurazione è disabilitata.</p>` : '<p>Le statistiche non sono attive. Non impostiamo cookie statistici o pubblicitari. Puoi controllare lo stato da “Preferenze cookie”.</p>'}
-<h2>Sponsorizzazioni</h2>${infoSponsor}
-${sponsor ? '<p>La voce <b>spicci-sponsor</b> nella memoria locale ricorda per sei mesi la tua scelta, la data e la versione. L’accettazione vale per questa campagna. Puoi rifiutare, accettare o revocare da “Preferenze cookie”. Alla prima richiesta la X lascia spente le nuove opzioni. Nessuna pubblicità nell’app installata, nei profili o nei risultati personali. Il rifiuto non modifica il catalogo.</p>' : ''}
-<p><a href="pubblicita.html">Come funzionano le sponsorizzazioni</a></p>
-<p><button class="btn" type="button" data-preferenze-cookie>Preferenze cookie</button></p>
-<p>Puoi cancellare profilo e preferiti dalla sezione Profilo. Le impostazioni del browser permettono di rimuovere tutti i dati del sito, comprese le copie offline. Leggi anche l’<a href="privacy.html">informativa privacy</a>.</p>`;
+  const corpo = `<article class="sp-policy-page">
+<style>
+.sp-policy-page{overflow-wrap:anywhere;line-height:1.55}.sp-policy-page .sp-kicker{display:flex;align-items:center;gap:8px;font-size:.79rem;letter-spacing:.055em;font-weight:720;color:#11624f;text-transform:uppercase;margin:0 0 10px}
+.sp-policy-page h1{margin-top:0;letter-spacing:-.04em}.sp-policy-page h2{margin-top:30px;font-size:1.38rem;line-height:1.18}
+.sp-policy-page .sp-panel{margin:23px 0 28px;background:#ecf7f1;border-radius:20px;border:1px solid #c6e4d7;padding:clamp(16px,4vw,25px);color:#163d34}
+.sp-policy-page .sp-panel h2{margin:0 0 8px}.sp-policy-page .sp-panel p{margin:7px 0 14px}.sp-policy-page .sp-panel button{cursor:pointer;min-height:44px;border:1px solid #006858;border-radius:11px;padding:10px 16px;font:inherit;font-weight:700;color:white;background:#006858}
+.sp-policy-page .sp-panel button+button{background:white;color:#006858}.sp-policy-page .sp-panel button:focus-visible{outline:3px solid #ce8b20;outline-offset:3px}
+.sp-policy-page .sp-panel [hidden]{display:none!important}.sp-policy-page .sp-controls{display:flex;gap:10px;flex-wrap:wrap}
+.sp-policy-page dl{margin:16px 0 22px}.sp-policy-page dl>div{border-top:1px solid #d5e4de;padding:13px 0;display:grid;grid-template-columns: minmax(0,32%) 1fr;gap:16px}
+.sp-policy-page dt{font-weight:690;color:#11463e}.sp-policy-page dd{margin:0}.sp-policy-page code{font-size:.92em;overflow-wrap:anywhere}.sp-policy-page .sp-note{font-size:.93rem;color:#476464}
+@media(max-width:570px){.sp-policy-page dl>div{grid-template-columns:1fr;gap:4px}.sp-policy-page .sp-controls button{width:100%}}
+</style>
+<p class="sp-kicker">Spicci · 15 dicembre 2026</p>
+<h1>Cookie e preferenze</h1>
+<p>Puoi cercare i bonus, salvarli e aprire i bandi anche se rifiuti le statistiche. Le risposte al questionario, compresi l’ISEE e il Comune, restano nel browser. ${statoSponsor}</p>
+<section class="sp-panel" aria-labelledby="titolo-scelte">
+<h2 id="titolo-scelte">La tua scelta su questo dispositivo</h2>
+<p id="sp-stato-locale" role="status">${abilita?'Le statistiche richiedono la tua autorizzazione.':'Le statistiche sono disattivate.'}</p>
+<div class="sp-controls"><button type="button" data-preferenze-cookie>Gestisci le preferenze</button><button type="button" id="sp-revoca" hidden>Revoca le statistiche</button></div>
+<noscript><p>JavaScript è disattivato. In questa pagina non vengono inviati eventi statistici. Puoi eliminare i dati del sito dal browser.</p></noscript>
+</section>
+<h2>Che cosa misuriamo</h2>
+${abilita?`<p>Se accetti, usiamo la memoria del browser e un contatore di Spicci ospitato da Hetzner in Germania. Ci servono per migliorare il sito e documentare quanto viene usato. Non creiamo una cronologia per persona.</p>
+<dl><div><dt>Visite e ritorni</dt><dd>Stimiamo quanti browser usano il sito ogni mese. Una nuova visita inizia dopo 30 minuti di inattività o a inizio mese. Il ritorno considera un intervallo da 30 minuti a 30 giorni. Cambiare dispositivo o cancellare la memoria può alterare la stima.</dd></div>
+<div><dt>Provenienza</dt><dd>Raggruppiamo gli accessi per motore di ricerca, social, accesso diretto o sconosciuto e altri siti. Il contatore non riceve l’indirizzo della pagina di provenienza.</dd></div>
+<div><dt>Pagine e ricerche</dt><dd>Contiamo le pagine aperte e le ricerche completate. Non trasmettiamo parole digitate, importi, età, dati sanitari, risposte, nomi dei bonus o risultati personali.</dd></div>
+<div><dt>Link e contatti</dt><dd>Contiamo i clic verso gli enti, anche dopo una ricerca, e le aperture del collegamento email per Spicci Pro. Il clic non indica che tu abbia inviato una richiesta o un messaggio.</dd></div></dl>
+<p>Al momento contiamo i totali. Le classifiche delle singole pagine e destinazioni sono disattivate. Il contatore non riceve URL completi, parametri, identificativi pubblicitari o un codice personale. Nessuna misurazione nell’app installata, nelle pagine su cookie, privacy e termini o nella pagina di errore.</p>
+<p>Il browser invia al contatore il tipo di evento e pochi indicatori. Durante la connessione il server riceve anche dati di rete, come l’IP, e informazioni tecniche del browser. Per limitare gli abusi usa in memoria un valore derivato dall’IP, rinnovato al cambio della finestra di un minuto. Nel database statistico restano soltanto totali giornalieri per il mese corrente e i 35 precedenti. Le copie di sicurezza seguono la loro rotazione.</p>`:'<p>Il sito non invia eventi al contatore di Spicci. Le statistiche sono disattivate.</p>'}
+<h2>Che cosa rimane nel browser</h2>
+<p>Spicci usa soprattutto la memoria locale del dispositivo e la cache. Questi strumenti, come i cookie, possono conservare informazioni tra una visita e l’altra. Puoi rimuoverle dalle impostazioni del browser.</p>
+<dl>
+<div><dt>Profilo e preferiti</dt><dd>Se li usi, <code>contochiaro-profilo-v3</code> e <code>spicci-miei-v1</code> conservano risposte, preferiti e passaggi spuntati fino alla cancellazione. Da <a href="./?v=profilo">Profilo</a> scegli “Cancella i dati salvati”.</dd></div>
+<div><dt>Avvio e uso offline</dt><dd><code>spicci-app</code> riconosce l’app per la sessione della scheda. <code>cc_ioshint</code> ricorda che hai chiuso il suggerimento di installazione fino alla cancellazione. La cache <code>spicci-*</code> conserva le risorse del sito fino all’aggiornamento o alla rimozione.</dd></div>
+${abilita?`<div><dt>Scelta tecnica</dt><dd><code>spicci-consenso</code> ricorda accettazione o rifiuto, data, versione dell’informativa e servizio per sei mesi su questo browser. Alla prima richiesta, chiudere con la X o con Esc lascia disattivate le opzioni ancora da scegliere.</dd></div>
+<div><dt>Statistiche facoltative</dt><dd>Solo dopo il consenso, <code>spicci-misura</code> ricorda il mese, l’istante dell’ultima attività e se sono già avvenuti ricerca e clic. Si elimina alla revoca o alla prima apertura dopo la scadenza del consenso.</dd></div>`:''}
+${sponsor?'<div><dt>Sponsor facoltativi</dt><dd><code>spicci-sponsor</code> ricorda per sei mesi la scelta separata, la data e la versione della campagna. Puoi modificarla dalle preferenze.</dd></div>':''}
+</dl>
+<h2>Come cambiare idea</h2>
+<p>Apri “Preferenze cookie” in fondo a qualsiasi pagina. Se revochi il consenso, interrompi i nuovi invii da quel browser e cancelli la memoria della misurazione. Rimane il rifiuto per ricordare la scelta. La revoca non modifica i totali già elaborati e non incide sulla liceità dei trattamenti precedenti.</p>
+<p>Se cancelli tutti i dati del sito, perdi anche il profilo e le preferenze. Se il browser segnala Global Privacy Control o impedisce di salvare la scelta, la misurazione resta sospesa.</p>
+<h2>Sponsor e siti esterni</h2>${infoSponsor}
+<p>Non vendiamo profili, recapiti o ricerche individuali. Il consenso alle statistiche non autorizza pubblicità personalizzata. Quando segui un link si applica l’informativa del sito di destinazione.</p>
+<p>Il sito è ospitato su GitHub Pages. GitHub registra l’indirizzo IP per la sicurezza del servizio anche quando rifiuti le statistiche di Spicci. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">Informazioni sull’hosting</a>.</p>
+<h2>Contatti e diritti</h2>
+<p>Il titolare del trattamento è ${esc(CFG.titolare)}. Per domande o per esercitare i tuoi diritti scrivi a ${MAIL}. Per basi giuridiche, fornitori, trasferimenti e reclami consulta l’<a href="privacy.html">informativa privacy</a>.</p>
+<p class="sp-note"><a href="https://www.garanteprivacy.it/faq/cookie" rel="noreferrer">Guida del Garante sui cookie</a> · <a href="pubblicita.html">Come funzionano gli sponsor</a></p>
+</article>`;
   return pagina({ titolo: `Cookie policy | ${CFG.nome}`, descr: 'Come gestire le preferenze statistiche, il profilo e i dati salvati nel browser da Spicci.', canon: `${BASE}cookie.html`, corpo, briciole: [[CFG.nome, ''], ['Cookie', null]] });
 }
 function paginaTermini() {
