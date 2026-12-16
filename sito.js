@@ -107,6 +107,7 @@
     if (!consentito()) pulisci();
   }
   // Indirizzo della pagina senza parametri né frammenti: nessun dato digitato arriva a Google.
+  // La provenienza (es. Google, Instagram) resta visibile: serve a sapere da dove arrivano le visite.
   function indirizzo() { return location.origin + location.pathname; }
   // Carica Google Analytics solo dopo il consenso; pubblicità e segnali di Google sempre negati.
   function carica() {
@@ -119,7 +120,7 @@
     window.gtag('set', 'ads_data_redaction', true);
     window.gtag('js', new Date());
     window.gtag('config', id, {send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,
-      page_location:indirizzo(),page_referrer:''});
+      page_location:indirizzo()});
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
