@@ -7,12 +7,6 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Lecco (Lombardia) — capoluogo mancante, circa 48.000 abitanti
-- Guidonia Montecelio (Lazio) — circa 88.000 abitanti
-- Busto Arsizio (Lombardia) — circa 83.000 abitanti
-- Torre del Greco (Campania) — circa 82.000 abitanti
-- Fiumicino (Lazio) — circa 81.000 abitanti
-- Marsala (Sicilia) — circa 80.000 abitanti
 - Sesto San Giovanni (Lombardia) — circa 79.000 abitanti
 - Pozzuoli (Campania) — circa 75.000 abitanti
 - Cinisello Balsamo (Lombardia) — circa 75.000 abitanti
@@ -60,6 +54,11 @@ Vicini alla soglia dei 50.000 abitanti (controllare il dato ISTAT prima di aggiu
 Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo per l'ordine: se un Comune risulta sotto i 50.000 abitanti, saltalo.
 
 ## Fatti
+- Lecco (Lombardia) — 2026-12-16
+- Guidonia Montecelio (Lazio) — 2026-12-16
+- Busto Arsizio (Lombardia) — 2026-12-16
+- Fiumicino (Lazio) — 2026-12-16
+- Marsala (Sicilia) — 2026-12-16
 - Isernia (Molise) — 2026-12-14
 - Sondrio (Lombardia) — 2026-12-14
 - Urbino (Marche) — 2026-12-14
@@ -110,6 +109,7 @@ Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo 
 - Ragusa (Sicilia) — 2026-11-23
 
 ## Rimandati
+- Torre del Greco (Campania) — 2026-12-16: sito ufficiale non leggibile in automatico; nei risultati compaiono voucher sportivo minori, trasporto scolastico alunni con disabilità e centri estivi: riprovare più avanti
 - Gorizia (Friuli-Venezia Giulia) — 2026-12-11: sito ufficiale non leggibile in automatico; nei risultati compaiono contributi affitto, rette nidi e spese veterinarie 2026: buon candidato, riprovare più avanti
 - Vibo Valentia (Calabria) — 2026-12-11: poco attivo: negli ultimi 12 mesi solo buoni libro 2025/26, avviso affitto 2025 senza dettagli e definizione agevolata dei tributi; riprovare più avanti
 - Enna (Sicilia) — 2026-12-11: sito ufficiale non leggibile in automatico (le notizie mostrano solo il titolo): riprovare più avanti
