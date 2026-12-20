@@ -130,7 +130,7 @@ ${bc}
 ${corpo}
 </main>
 <footer><p><b>${esc(CFG.nome)} non è un sito della Pubblica Amministrazione</b> e non rappresenta nessun ente pubblico: fa sempre fede il bando ufficiale dell'ente. Le informazioni possono cambiare; controlla sempre sulla pagina ufficiale prima di fare domanda. I link agli enti non sono mai a pagamento. Catalogo aggiornato al ${esc(DATA_IT)}.</p>
-<p><a href="${su}">App Spicci</a> · <a href="${su}bonus/">Tutti i bonus</a> · <a href="${su}temi/">Bonus per tema</a> · <a href="${su}temi/nuovi-bonus.html">Nuovi bonus</a> · <a href="${su}guide/">Guide: cosa fare quando</a> · <a href="${su}regioni/">Regioni e Comuni</a> · <a href="${su}scadenze.html">Scadenze</a> · <a href="${su}fonti.html">Fonti</a> · <a href="${su}chi-siamo.html">Chi siamo</a> · <a href="${su}contatti.html">Contatti</a> · <a href="${su}aiuto.html">Aiuto</a> · <a href="${su}pro.html">Per professionisti</a>${SOCIAL.map(([k, u]) => ` · <a href="${esc(u)}" rel="me noopener">${esc(NOMI_SOCIAL[k] || k)}</a>`).join('')}</p>
+<p><a href="${su}">App Spicci</a> · <a href="${su}bonus/">Tutti i bonus</a> · <a href="${su}temi/">Bonus per tema</a> · <a href="${su}temi/nuovi-bonus.html">Nuovi bonus</a> · <a href="${su}guide/">Guide: cosa fare quando</a> · <a href="${su}strumenti-utili.html">Strumenti utili</a> · <a href="${su}regioni/">Regioni e Comuni</a> · <a href="${su}scadenze.html">Scadenze</a> · <a href="${su}fonti.html">Fonti</a> · <a href="${su}chi-siamo.html">Chi siamo</a> · <a href="${su}contatti.html">Contatti</a> · <a href="${su}aiuto.html">Aiuto</a> · <a href="${su}pro.html">Per professionisti</a>${SOCIAL.map(([k, u]) => ` · <a href="${esc(u)}" rel="me noopener">${esc(NOMI_SOCIAL[k] || k)}</a>`).join('')}</p>
 <p><a href="${su}privacy.html">Privacy</a> · <a href="${su}cookie.html">Cookie</a> · <a href="${su}termini.html">Termini</a> · <button type="button" class="linkbtn" data-preferenze-cookie>Preferenze cookie</button></p>
 <p>© ${ANNO} ${esc(CFG.nome)} · ${esc(CFG.titolare)}${CFG.piva ? ' · P. IVA ' + esc(CFG.piva) : ''}</p></footer>
 </div><script src="${su}sito-config.js?v=${VER_CONFIG}"></script><script src="${su}sito.js?v=${VER_SITO}" data-pagina="sito"></script></body></html>
@@ -284,7 +284,7 @@ const TEMI = [
   { slug: 'bonus-pensionati-anziani', nome: 'Bonus pensionati e over 65', breve: 'Pensionati e anziani', intro: 'aiuti per pensionati, assistenza agli anziani, sconti e agevolazioni per gli over 65', f: (x) => !!x.pens },
   { slug: 'bonus-disabilita-caregiver', nome: 'Bonus disabilità e caregiver', breve: 'Disabilità e caregiver', intro: 'contributi per persone con disabilità, per chi assiste un familiare non autosufficiente e per le famiglie', f: (x) => haK(x, 'disab', 'cura') || parole(x, /disabil|caregiver|non autosufficien/i) },
   { slug: 'bonus-salute', nome: 'Bonus salute', breve: 'Salute', intro: 'bonus psicologo, detrazioni per spese mediche, aiuti per malattie croniche e rare, contributi per cure', f: (x) => x.c === 'Salute' || haK(x, 'psico', 'malattia') },
-  { slug: 'esenzioni-sconti-servizi-gratuiti', nome: 'Esenzioni, sconti e servizi gratuiti', breve: 'Esenzioni e sconti', intro: 'diritti che non passano da un bando: esenzioni dal ticket, bollette e telefono scontati, conto gratuito, certificati online, conciliazioni gratuite, screening', f: (x) => !!x.dir },
+  { slug: 'esenzioni-sconti-servizi-gratuiti', nome: 'Esenzioni, sconti e servizi gratuiti', breve: 'Esenzioni e sconti', intro: 'diritti che non passano da un bando: esenzioni dal ticket, bollette e telefono scontati, conto gratuito, certificati online, conciliazioni gratuite, screening, e le scadenze da ricordare come il rinnovo dell’ISEE', f: (x) => !!x.dir },
   { slug: 'bonus-trasporti-auto', nome: 'Bonus trasporti, auto e mobilità', breve: 'Trasporti e auto', intro: 'abbonamenti gratuiti o scontati a bus e treni, incentivi per auto, moto, bici elettriche e colonnine di ricarica', f: (x) => x.c === 'Mobilità' || haK(x, 'mezzi', 'auto', 'elettrico') },
 ];
 for (const T of TEMI) { T.att = attive.filter((m) => T.f(m.x)); T.arr = inArrivo.filter((m) => T.f(m.x)); }
@@ -387,6 +387,38 @@ ${adv('sotto-scheda')}
 <p>Cerchi per argomento? Vai ai <a href="../temi/">bonus per tema</a>. Per sapere cosa fa per te, ${`<a href="../">compila il profilo nell'app</a>`}.</p>
 ${cta('../')}`;
   return pagina({ titolo: `Cosa fare quando…: guide pratiche su bonus e aiuti | ${CFG.nome}`, descr: 'Guide pratiche per i momenti della vita: nascita di un figlio, perdita del lavoro, affitto, prima casa, università, partita IVA, pensione. Con i passi da fare e i link ufficiali.', canon: `${BASE}guide/`, corpo, livello: 1, briciole: [[CFG.nome, ''], ['Guide', null]] });
+}
+
+// ---------- strumenti utili: rata del mutuo e lettere pronte ----------
+// Il calcolo avviene nel browser: i numeri scritti non vengono inviati a nessuno.
+const LETTERE = [
+  { t: 'Reclamo per una bolletta sbagliata', quando: 'Da mandare al fornitore di luce, gas o acqua prima di chiedere la conciliazione gratuita.', testo: `Oggetto: reclamo per la fattura n. [numero] del [data] – cliente [codice cliente]\n\nBuongiorno,\nsono [nome e cognome], intestatario della fornitura in [indirizzo], codice POD/PDR [codice].\nContesto la fattura in oggetto per questo motivo: [spiega il problema: consumi non reali, doppia fatturazione, importo non dovuto].\nChiedo la verifica dei dati, la rettifica della fattura e, se ho già pagato, il rimborso della somma non dovuta.\nAllego copia della fattura e [foto del contatore / altri documenti].\nResto in attesa di una risposta scritta entro i termini previsti.\n\n[luogo e data]\n[firma]\n[telefono ed email]` },
+  { t: 'Reclamo all’operatore di telefono o internet', quando: 'Da mandare all’operatore prima di aprire una pratica su ConciliaWeb.', testo: `Oggetto: reclamo – linea [numero di telefono], contratto [codice]\n\nBuongiorno,\nsono [nome e cognome], titolare della linea in oggetto.\nSegnalo questo problema: [addebiti non richiesti / servizio non funzionante dal … / mancata disattivazione / altro].\nChiedo [lo storno degli addebiti / il ripristino del servizio / la chiusura del contratto senza costi] e gli indennizzi previsti dalla vostra Carta dei servizi.\nAllego [fatture, schermate, comunicazioni precedenti].\nIn assenza di risposta mi rivolgerò alla procedura di conciliazione.\n\n[luogo e data]\n[firma]\n[telefono ed email]` },
+  { t: 'Richiesta di pagare a rate', quando: 'Per chiedere a un fornitore o a un ente di dividere un importo in più rate.', testo: `Oggetto: richiesta di rateizzazione – [fattura / avviso] n. [numero] del [data]\n\nBuongiorno,\nsono [nome e cognome], codice fiscale [codice], codice cliente [codice].\nIn questo periodo non riesco a pagare in un’unica soluzione l’importo di € [importo].\nChiedo di poterlo pagare in [numero] rate mensili, a partire dal [data].\nResto a disposizione per i documenti necessari e chiedo una risposta scritta.\n\n[luogo e data]\n[firma]\n[telefono ed email]` },
+];
+function paginaStrumenti() {
+  const corpo = `<h1>Strumenti utili: rata del mutuo e lettere pronte</h1>
+<p>Due aiuti pratici, gratuiti. Il calcolo avviene sul tuo dispositivo: i numeri che scrivi non vengono inviati a nessuno.</p>
+<h2>Calcola la rata del mutuo</h2>
+<div class="card"><p><label>Importo del mutuo (€)<br><input id="mImp" type="number" inputmode="decimal" min="1000" step="1000" value="120000" style="width:100%;padding:10px;font:inherit;border:1px solid var(--line);border-radius:10px"></label></p>
+<p><label>Tasso annuo (%)<br><input id="mTas" type="number" inputmode="decimal" min="0" step="0.05" value="3.5" style="width:100%;padding:10px;font:inherit;border:1px solid var(--line);border-radius:10px"></label></p>
+<p><label>Durata (anni)<br><input id="mAnn" type="number" inputmode="numeric" min="1" max="40" step="1" value="25" style="width:100%;padding:10px;font:inherit;border:1px solid var(--line);border-radius:10px"></label></p>
+<div class="amount" id="mRata" role="status">—</div><p class="muted" id="mTot"></p>
+<noscript><p class="muted">Per il calcolo serve JavaScript.</p></noscript></div>
+<p class="muted">Calcolo indicativo a rata costante e tasso fisso, senza spese, assicurazioni e imposte. La rata vera la comunica la banca.</p>
+<p>Stai comprando casa? Guarda la guida <a href="guide/compri-la-prima-casa.html">Compri la prima casa</a>.</p>
+${adv('sotto-scheda')}
+<h2>Lettere pronte da copiare</h2>
+<p>Sostituisci le parti tra parentesi quadre con i tuoi dati. Invia la lettera in modo da avere una prova: PEC, raccomandata o il modulo online del fornitore.</p>
+${LETTERE.map((l) => `<h3>${esc(l.t)}</h3><p class="muted">${esc(l.quando)}</p><pre class="card" style="white-space:pre-wrap;font:inherit;font-size:15px">${esc(l.testo)}</pre>`).join('')}
+<p>Se il reclamo non basta, ci sono le conciliazioni gratuite: le trovi tra <a href="temi/esenzioni-sconti-servizi-gratuiti.html">esenzioni, sconti e servizi gratuiti</a>.</p>
+<p class="note">I modelli sono esempi generali e non sostituiscono il parere di un professionista o di un’associazione di consumatori.</p>
+${cta('./')}
+<script>(function(){var g=function(i){return document.getElementById(i)};function f(n){return n.toLocaleString('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0})}
+function c(){var P=+g('mImp').value,t=+g('mTas').value/100/12,n=Math.round(+g('mAnn').value*12);if(!(P>0)||!(n>0)||t<0){g('mRata').textContent='—';g('mTot').textContent='';return}
+var r=t===0?P/n:P*t/(1-Math.pow(1+t,-n));g('mRata').textContent=f(r)+' al mese';g('mTot').textContent='In '+n+' rate restituisci in tutto '+f(r*n)+', di cui '+f(r*n-P)+' di interessi.'}
+['mImp','mTas','mAnn'].forEach(function(i){g(i).addEventListener('input',c)});c()})();</script>`;
+  return pagina({ titolo: `Calcolo rata mutuo e lettere di reclamo pronte | ${CFG.nome}`, descr: 'Calcola la rata del mutuo in un attimo e copia le lettere pronte per reclami su bollette, telefono e richieste di rateizzazione. Gratis, senza registrazione.', canon: `${BASE}strumenti-utili.html`, corpo, briciole: [[CFG.nome, ''], ['Strumenti utili', null]] });
 }
 
 // ---------- pagine istituzionali e legali ----------
@@ -525,7 +557,7 @@ ${abilita?`<p>Se accetti, usiamo <b>Google Analytics 4</b> (Google Ireland Limit
 <p>Spicci usa soprattutto la memoria locale del dispositivo e la cache. Questi strumenti, come i cookie, possono conservare informazioni tra una visita e l’altra. Puoi rimuoverle dalle impostazioni del browser.</p>
 <dl>
 <div><dt>Profilo e preferiti</dt><dd>Se li usi, <code>contochiaro-profilo-v3</code> e <code>spicci-miei-v1</code> conservano risposte, preferiti e passaggi spuntati fino alla cancellazione. Da <a href="./?v=profilo">Profilo</a> scegli “Cancella i dati salvati”.</dd></div>
-<div><dt>Avvio e uso offline</dt><dd><code>spicci-app</code> riconosce l’app per la sessione della scheda. <code>cc_ioshint</code> ricorda che hai chiuso il suggerimento di installazione fino alla cancellazione. La cache <code>spicci-*</code> conserva le risorse del sito fino all’aggiornamento o alla rimozione.</dd></div>
+<div><dt>Avvio e uso offline</dt><dd><code>spicci-app</code> riconosce l’app per la sessione della scheda. <code>spicci-ultima</code> ricorda il giorno dell’ultima visita, per mostrarti le novità arrivate nel frattempo. Se cerchi per un’altra persona, <code>contochiaro-profilo-v3-mio</code> tiene da parte il tuo profilo finché non torni al tuo. <code>cc_ioshint</code> ricorda che hai chiuso il suggerimento di installazione fino alla cancellazione. La cache <code>spicci-*</code> conserva le risorse del sito fino all’aggiornamento o alla rimozione.</dd></div>
 ${abilita?`<div><dt>Scelta tecnica</dt><dd><code>spicci-consenso</code> ricorda accettazione o rifiuto, data, versione dell’informativa e servizio per sei mesi su questo browser. Alla prima richiesta, chiudere con la X o con Esc lascia disattivate le opzioni ancora da scegliere.</dd></div>
 <div><dt>Google Analytics (statistiche facoltative)</dt><dd>Solo dopo il consenso, i cookie <code>_ga</code> e <code>_ga_*</code> di Google distinguono un browser dall’altro per contare le visite. Durano fino a 2 anni, ma li cancelliamo alla revoca o alla scadenza della tua scelta.</dd></div>`:''}
 ${sponsor?'<div><dt>Sponsor facoltativi</dt><dd><code>spicci-sponsor</code> ricorda per sei mesi la scelta separata, la data e la versione della campagna. Puoi modificarla dalle preferenze.</dd></div>':''}
@@ -568,7 +600,7 @@ const adsTxt = () => `google.com, ${CFG.adsense.replace(/^ca-/, '')}, DIRECT, f0
 
 function sitemap() {
   const u = (p, f, pr) => `  <url><loc>${BASE}${p}</loc><lastmod>${DATA_ISO}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`;
-  const righe = [u('', 'daily', '1.0'), u('bonus/', 'daily', '0.9'), u('regioni/', 'daily', '0.9'), u('scadenze.html', 'daily', '0.8'), u('temi/', 'daily', '0.9'), u('temi/nuovi-bonus.html', 'daily', '0.8'), u('guide/', 'weekly', '0.9'),
+  const righe = [u('', 'daily', '1.0'), u('bonus/', 'daily', '0.9'), u('regioni/', 'daily', '0.9'), u('scadenze.html', 'daily', '0.8'), u('temi/', 'daily', '0.9'), u('temi/nuovi-bonus.html', 'daily', '0.8'), u('guide/', 'weekly', '0.9'), u('strumenti-utili.html', 'monthly', '0.7'),
     u('fonti.html', 'weekly', '0.5'), u('chi-siamo.html', 'monthly', '0.5'), u('contatti.html', 'yearly', '0.4'), u('aiuto.html', 'monthly', '0.4'), u('pro.html', 'monthly', '0.5'),
     u('pubblicita.html', 'monthly', '0.4'), u('privacy.html', 'yearly', '0.2'), u('cookie.html', 'yearly', '0.2'), u('termini.html', 'yearly', '0.2')];
   for (const G of GUIDE) righe.push(u(`guide/${G.slug}.html`, 'weekly', '0.9'));
@@ -590,6 +622,7 @@ for (const r of REG) atteso.set(P('regioni', slugReg(r) + '.html'), paginaRegion
 const visti = new Set();
 for (const z of COMUNI) { const f = P('comuni', slugCom(z) + '.html'); if (visti.has(f)) throw new Error('Due Comuni con lo stesso nome di pagina: ' + z); visti.add(f); atteso.set(f, paginaComune(z)); }
 atteso.set(P('scadenze.html'), paginaScadenze());
+atteso.set(P('strumenti-utili.html'), paginaStrumenti());
 atteso.set(P('temi', 'index.html'), paginaTemi());
 atteso.set(P('guide', 'index.html'), paginaGuide());
 for (const G of GUIDE) atteso.set(P('guide', G.slug + '.html'), paginaGuida(G));
