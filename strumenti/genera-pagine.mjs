@@ -3,6 +3,7 @@
 //   regioni/…          una pagina per Regione + regioni/index.html
 //   comuni/…           una pagina per ogni Comune o area locale coperta
 //   temi/…             una pagina per tema (famiglia, casa, affitto, giovani…) + nuovi bonus + temi/index.html
+//   guide/…            una guida per ogni momento della vita ("Cosa fare quando…") + guide/index.html
 //   scadenze.html      bonus che chiudono nei prossimi 60 giorni
 //   chi-siamo.html, contatti.html, privacy.html, cookie.html, termini.html, 404.html
 //   sito-config.js     configurazione letta da sito.js (statistiche, pubblicità, consenso)
@@ -123,13 +124,13 @@ function pagina({ titolo, descr, canon, corpo, livello = 0, dati = [], briciole 
 <meta property="og:type" content="${tipo}"><meta property="og:site_name" content="${esc(CFG.nome)}"><meta property="og:locale" content="it_IT"><meta property="og:title" content="${esc(titolo)}"><meta property="og:description" content="${esc(descr)}">${canon ? `<meta property="og:url" content="${esc(canon)}">` : ''}<meta property="og:image" content="${BASE}icons/icon-512.png"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#f4511e"><link rel="icon" href="${su}favicon.ico"><link rel="apple-touch-icon" href="${su}icons/apple-touch-icon.png">
 <style>${CSS}</style>${[...ldPag, ...ldBc, ...dati].join('')}</head><body><div class="wrap">
-<header class="top"><a class="logo" href="${su}">${esc(CFG.nome)}<small>${esc(CFG.slogan)}</small></a><nav class="nav" aria-label="Menu principale"><a href="${su}bonus/">Tutti i bonus</a><a href="${su}temi/">Per tema</a><a href="${su}regioni/">Regioni e Comuni</a><a href="${su}scadenze.html">Scadenze</a></nav></header>
+<header class="top"><a class="logo" href="${su}">${esc(CFG.nome)}<small>${esc(CFG.slogan)}</small></a><nav class="nav" aria-label="Menu principale"><a href="${su}bonus/">Tutti i bonus</a><a href="${su}temi/">Per tema</a><a href="${su}guide/">Guide</a><a href="${su}regioni/">Regioni e Comuni</a><a href="${su}scadenze.html">Scadenze</a></nav></header>
 ${bc}
 <main>
 ${corpo}
 </main>
 <footer><p><b>${esc(CFG.nome)} non è un sito della Pubblica Amministrazione</b> e non rappresenta nessun ente pubblico: fa sempre fede il bando ufficiale dell'ente. Le informazioni possono cambiare; controlla sempre sulla pagina ufficiale prima di fare domanda. I link agli enti non sono mai a pagamento. Catalogo aggiornato al ${esc(DATA_IT)}.</p>
-<p><a href="${su}">App Spicci</a> · <a href="${su}bonus/">Tutti i bonus</a> · <a href="${su}temi/">Bonus per tema</a> · <a href="${su}temi/nuovi-bonus.html">Nuovi bonus</a> · <a href="${su}regioni/">Regioni e Comuni</a> · <a href="${su}scadenze.html">Scadenze</a> · <a href="${su}fonti.html">Fonti</a> · <a href="${su}chi-siamo.html">Chi siamo</a> · <a href="${su}contatti.html">Contatti</a> · <a href="${su}aiuto.html">Aiuto</a> · <a href="${su}pro.html">Per professionisti</a>${SOCIAL.map(([k, u]) => ` · <a href="${esc(u)}" rel="me noopener">${esc(NOMI_SOCIAL[k] || k)}</a>`).join('')}</p>
+<p><a href="${su}">App Spicci</a> · <a href="${su}bonus/">Tutti i bonus</a> · <a href="${su}temi/">Bonus per tema</a> · <a href="${su}temi/nuovi-bonus.html">Nuovi bonus</a> · <a href="${su}guide/">Guide: cosa fare quando</a> · <a href="${su}regioni/">Regioni e Comuni</a> · <a href="${su}scadenze.html">Scadenze</a> · <a href="${su}fonti.html">Fonti</a> · <a href="${su}chi-siamo.html">Chi siamo</a> · <a href="${su}contatti.html">Contatti</a> · <a href="${su}aiuto.html">Aiuto</a> · <a href="${su}pro.html">Per professionisti</a>${SOCIAL.map(([k, u]) => ` · <a href="${esc(u)}" rel="me noopener">${esc(NOMI_SOCIAL[k] || k)}</a>`).join('')}</p>
 <p><a href="${su}privacy.html">Privacy</a> · <a href="${su}cookie.html">Cookie</a> · <a href="${su}termini.html">Termini</a> · <button type="button" class="linkbtn" data-preferenze-cookie>Preferenze cookie</button></p>
 <p>© ${ANNO} ${esc(CFG.nome)} · ${esc(CFG.titolare)}${CFG.piva ? ' · P. IVA ' + esc(CFG.piva) : ''}</p></footer>
 </div><script src="${su}sito-config.js?v=${VER_CONFIG}"></script><script src="${su}sito.js?v=${VER_SITO}" data-pagina="sito"></script></body></html>
@@ -283,6 +284,7 @@ const TEMI = [
   { slug: 'bonus-pensionati-anziani', nome: 'Bonus pensionati e over 65', breve: 'Pensionati e anziani', intro: 'aiuti per pensionati, assistenza agli anziani, sconti e agevolazioni per gli over 65', f: (x) => !!x.pens },
   { slug: 'bonus-disabilita-caregiver', nome: 'Bonus disabilità e caregiver', breve: 'Disabilità e caregiver', intro: 'contributi per persone con disabilità, per chi assiste un familiare non autosufficiente e per le famiglie', f: (x) => haK(x, 'disab', 'cura') || parole(x, /disabil|caregiver|non autosufficien/i) },
   { slug: 'bonus-salute', nome: 'Bonus salute', breve: 'Salute', intro: 'bonus psicologo, detrazioni per spese mediche, aiuti per malattie croniche e rare, contributi per cure', f: (x) => x.c === 'Salute' || haK(x, 'psico', 'malattia') },
+  { slug: 'esenzioni-sconti-servizi-gratuiti', nome: 'Esenzioni, sconti e servizi gratuiti', breve: 'Esenzioni e sconti', intro: 'diritti che non passano da un bando: esenzioni dal ticket, bollette e telefono scontati, conto gratuito, certificati online, conciliazioni gratuite, screening', f: (x) => !!x.dir },
   { slug: 'bonus-trasporti-auto', nome: 'Bonus trasporti, auto e mobilità', breve: 'Trasporti e auto', intro: 'abbonamenti gratuiti o scontati a bus e treni, incentivi per auto, moto, bici elettriche e colonnine di ricarica', f: (x) => x.c === 'Mobilità' || haK(x, 'mezzi', 'auto', 'elettrico') },
 ];
 for (const T of TEMI) { T.att = attive.filter((m) => T.f(m.x)); T.arr = inArrivo.filter((m) => T.f(m.x)); }
@@ -333,6 +335,58 @@ ${adv('sotto-scheda')}
 ${cta('../')}`;
   const faq = ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: domande.map(([d, r]) => ({ '@type': 'Question', name: d, acceptedAnswer: { '@type': 'Answer', text: r } })) });
   return pagina({ titolo: `Bonus ${ANNI}: tutti gli aiuti per tema | ${CFG.nome}`, descr: taglia(`Tutti i bonus ${ANNI} di Stato, Regioni e Comuni divisi per tema: famiglia, casa, affitto, giovani, studenti, lavoro, imprese, pensionati. ${attive.length} aperti ora.`, 158), canon: `${BASE}temi/`, corpo, livello: 1, dati: [faq], briciole: [[CFG.nome, ''], ['Bonus per tema', null]] });
+}
+
+// ---------- guide "Cosa fare quando…" (guide/…) ----------
+// Una pagina per ogni momento della vita: mette in fila le misure del catalogo che servono in quel momento, con i passi da fare (campo todo).
+// Si aggiornano da sole dal catalogo. Una nuova guida si aggiunge qui e nell'elenco dei link di v-guide in index.html.
+const GUIDE = [
+  { slug: 'aspetti-un-bambino', ic: '🤰', nome: 'Aspetti un bambino', intro: 'Dalla gravidanza al parto: congedi, assegni e aiuti da chiedere, e quando chiederli.', f: (x) => haK(x, 'attesa') },
+  { slug: 'e-nato-un-figlio', ic: '👶', nome: 'È nato un figlio', intro: 'Assegni, nido, congedi e detrazioni per i primi anni del bambino.', f: (x) => haK(x, 'nato', 'under3') || (!x.z && parole(x, /nido|nuovi nati|Assegno unico|Congedo parentale|paternit|Riposi giornalieri|malattia del figlio/i)) },
+  { slug: 'hai-perso-il-lavoro', ic: '🧾', nome: 'Hai perso il lavoro', intro: 'Indennità di disoccupazione, percorsi gratuiti per ritrovare lavoro e aiuti al reddito.', f: (x) => haK(x, 'corso') || /NASpI|DIS-COLL|ISCRO|Programma GOL|Assegno di inclusione|Supporto per la formazione|TFR/i.test(x.t) },
+  { slug: 'vai-a-vivere-in-affitto', ic: '🔑', nome: 'Vai a vivere in affitto', intro: 'Detrazioni, contributi per il canone e aiuti per chi fa fatica a pagare.', f: (x) => haK(x, 'affitto', 'sfratto') },
+  { slug: 'compri-la-prima-casa', ic: '🏠', nome: 'Compri la prima casa', intro: 'Garanzie sul mutuo, imposte ridotte, contributi e detrazioni per chi compra.', f: (x) => haK(x, 'compra', 'mutuo') || /prima casa/i.test(x.t) },
+  { slug: 'vai-all-universita', ic: '🎓', nome: "Vai all'università", intro: 'Borse di studio, esonero dalle tasse, alloggi, affitto e trasporti per chi studia.', f: (x) => haK(x, 'uni') },
+  { slug: 'apri-una-partita-iva', ic: '💼', nome: 'Apri una partita IVA', intro: 'Incentivi per avviare un’attività, prestiti agevolati e tutele per chi lavora in proprio.', f: (x) => haK(x, 'impresa') || !!x.imp || (x.c === 'Impresa' && parole(x, /aprir|apri |nuov|start|avvi|Autoimpiego|Resto al Sud|Microcredito|mettersi in proprio/i)) || /Gestione separata|lavoratrici autonome|ISCRO|NASpI anticipata/i.test(x.t) },
+  { slug: 'assisti-un-familiare', ic: '🤝', nome: 'Assisti un familiare', intro: 'Permessi dal lavoro, contributi e servizi per chi si prende cura di una persona anziana o con disabilità.', f: (x) => haK(x, 'cura', 'disab') },
+  { slug: 'vai-in-pensione', ic: '🧓', nome: 'Vai in pensione', intro: 'Aumenti, integrazioni, esenzioni e sconti per pensionati e over 65.', f: (x) => !!x.pens },
+  { slug: 'hai-debiti-o-serve-un-avvocato', ic: '⚖️', nome: 'Hai debiti o ti serve un avvocato', intro: 'Rateizzazioni, procedure per uscire dai debiti, avvocato pagato dallo Stato e conciliazioni gratuite.', f: (x) => haK(x, 'debiti', 'legale') || /oncilia/.test(x.t) },
+];
+for (const G of GUIDE) { G.att = attive.filter((m) => G.f(m.x)); G.arr = inArrivo.filter((m) => G.f(m.x)); }
+const passi = (x) => String(x.todo || '').split(/(?<=[.!?])\s+/).map((t) => t.trim()).filter(Boolean);
+function schedaGuida(m) {
+  const x = m.x, P = passi(x);
+  let ts = null; try { ts = S.serve ? S.serve(x) : null; } catch { ts = null; }
+  return `<div class="card"><h3 style="margin-top:0">${x.i ? esc(x.i) + ' ' : ''}<a href="../bonus/${m.slug}.html">${esc(x.t)}</a></h3>
+<div class="amount" style="font-size:19px">${esc(x.a)}</div><p>${esc(x.r)}</p>
+${P.length ? `<ol>${P.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
+<p class="muted">${ts ? 'Ti serve: ' + esc(ts) + ' · ' : ''}${esc(x.s)}${x.e ? ' · ' + esc(x.e) : ''}</p></div>`;
+}
+function paginaGuida(G) {
+  const naz = G.att.filter((m) => !m.x.z), loc = G.att.filter((m) => m.x.z);
+  const reg = [...new Set(loc.map((m) => m.ter.regione))].sort((a, b) => a.localeCompare(b, 'it'));
+  const corpo = `<h1>${esc(G.ic)} ${esc(G.nome)}: cosa fare e quali aiuti chiedere</h1>
+<p>${esc(G.intro)} Qui trovi <b>${pl(naz.length, 'misura valida', 'misure valide')} in tutta Italia</b>, con i passi da fare, e ${pl(loc.length, 'misura', 'misure')} di Regioni e Comuni. Ogni scheda porta alla pagina ufficiale.</p>
+${cta('../')}
+<h2>In tutta Italia: cosa puoi chiedere</h2>
+${naz.length ? naz.map(schedaGuida).join('\n') : '<p class="muted">Nessuna misura nazionale in questo momento.</p>'}
+${adv('sotto-scheda')}
+${reg.length ? `<h2>Nella tua Regione e nel tuo Comune</h2>${reg.map((r) => `<h3><a href="../regioni/${slugReg(r)}.html">${esc(r)}</a></h3>${elenco(loc.filter((m) => m.ter.regione === r), '../', true)}`).join('')}` : ''}
+${G.arr.length ? `<h2>In arrivo</h2>${elenco(G.arr, '../', true)}` : ''}
+<h2>Altre guide</h2><ul class="cols">${GUIDE.filter((o) => o !== G).map((o) => `<li><a href="${o.slug}.html">${esc(o.nome)}</a></li>`).join('')}</ul>
+<p class="note">Le indicazioni sono generali: requisiti e scadenze si verificano sempre sulla pagina ufficiale di ogni misura, oppure con un CAF o un patronato.</p>
+${adv('fondo-pagina')}`;
+  const howto = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: G.nome, numberOfItems: naz.length, itemListElement: naz.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: `${BASE}bonus/${m.slug}.html`, name: m.x.t })) });
+  return pagina({ titolo: `${G.nome}: cosa fare e quali aiuti chiedere (${ANNI}) | ${CFG.nome}`, descr: taglia(`${G.nome}: ${G.intro} ${G.att.length} misure aperte, con i passi da fare e i link ufficiali.`, 158), canon: `${BASE}guide/${G.slug}.html`, corpo, livello: 1, dati: [howto], briciole: [[CFG.nome, ''], ['Guide', 'guide/'], [G.nome, null]] });
+}
+function paginaGuide() {
+  const corpo = `<h1>Cosa fare quando…: le guide di ${esc(CFG.nome)}</h1>
+<p>Per ogni momento della vita, gli aiuti che puoi chiedere e i passi da fare, in ordine e con il link alla pagina ufficiale. Le guide si aggiornano insieme al catalogo, tre volte a settimana.</p>
+<table><thead><tr><th>Guida</th><th>Misure aperte</th></tr></thead><tbody>${GUIDE.map((G) => `<tr><td>${esc(G.ic)} <a href="${G.slug}.html"><b>${esc(G.nome)}</b></a><br><span class="muted">${esc(G.intro)}</span></td><td>${G.att.length}</td></tr>`).join('')}</tbody></table>
+${adv('sotto-scheda')}
+<p>Cerchi per argomento? Vai ai <a href="../temi/">bonus per tema</a>. Per sapere cosa fa per te, ${`<a href="../">compila il profilo nell'app</a>`}.</p>
+${cta('../')}`;
+  return pagina({ titolo: `Cosa fare quando…: guide pratiche su bonus e aiuti | ${CFG.nome}`, descr: 'Guide pratiche per i momenti della vita: nascita di un figlio, perdita del lavoro, affitto, prima casa, università, partita IVA, pensione. Con i passi da fare e i link ufficiali.', canon: `${BASE}guide/`, corpo, livello: 1, briciole: [[CFG.nome, ''], ['Guide', null]] });
 }
 
 // ---------- pagine istituzionali e legali ----------
@@ -514,9 +568,10 @@ const adsTxt = () => `google.com, ${CFG.adsense.replace(/^ca-/, '')}, DIRECT, f0
 
 function sitemap() {
   const u = (p, f, pr) => `  <url><loc>${BASE}${p}</loc><lastmod>${DATA_ISO}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`;
-  const righe = [u('', 'daily', '1.0'), u('bonus/', 'daily', '0.9'), u('regioni/', 'daily', '0.9'), u('scadenze.html', 'daily', '0.8'), u('temi/', 'daily', '0.9'), u('temi/nuovi-bonus.html', 'daily', '0.8'),
+  const righe = [u('', 'daily', '1.0'), u('bonus/', 'daily', '0.9'), u('regioni/', 'daily', '0.9'), u('scadenze.html', 'daily', '0.8'), u('temi/', 'daily', '0.9'), u('temi/nuovi-bonus.html', 'daily', '0.8'), u('guide/', 'weekly', '0.9'),
     u('fonti.html', 'weekly', '0.5'), u('chi-siamo.html', 'monthly', '0.5'), u('contatti.html', 'yearly', '0.4'), u('aiuto.html', 'monthly', '0.4'), u('pro.html', 'monthly', '0.5'),
     u('pubblicita.html', 'monthly', '0.4'), u('privacy.html', 'yearly', '0.2'), u('cookie.html', 'yearly', '0.2'), u('termini.html', 'yearly', '0.2')];
+  for (const G of GUIDE) righe.push(u(`guide/${G.slug}.html`, 'weekly', '0.9'));
   for (const T of TEMI) righe.push(u(`temi/${T.slug}.html`, 'daily', '0.9'));
   for (const r of REG) righe.push(u(`regioni/${slugReg(r)}.html`, 'weekly', '0.8'));
   for (const z of COMUNI) righe.push(u(`comuni/${slugCom(z)}.html`, 'weekly', '0.8'));
@@ -536,6 +591,8 @@ const visti = new Set();
 for (const z of COMUNI) { const f = P('comuni', slugCom(z) + '.html'); if (visti.has(f)) throw new Error('Due Comuni con lo stesso nome di pagina: ' + z); visti.add(f); atteso.set(f, paginaComune(z)); }
 atteso.set(P('scadenze.html'), paginaScadenze());
 atteso.set(P('temi', 'index.html'), paginaTemi());
+atteso.set(P('guide', 'index.html'), paginaGuide());
+for (const G of GUIDE) atteso.set(P('guide', G.slug + '.html'), paginaGuida(G));
 atteso.set(P('temi', 'nuovi-bonus.html'), paginaNuovi());
 for (const T of TEMI) atteso.set(P('temi', T.slug + '.html'), paginaTema(T));
 atteso.set(P('chi-siamo.html'), paginaChiSiamo());
@@ -550,7 +607,7 @@ atteso.set(P('robots.txt'), robots());
 atteso.set(P('sitemap.xml'), sitemap());
 if (CFG.adsense) atteso.set(P('ads.txt'), adsTxt());
 
-const cartelle = ['bonus', 'regioni', 'comuni', 'temi'];
+const cartelle = ['bonus', 'regioni', 'comuni', 'temi', 'guide'];
 const presenti = cartelle.flatMap((d) => (fs.existsSync(P(d)) ? fs.readdirSync(P(d)).filter((f) => f.endsWith('.html')).map((f) => P(d, f)) : []));
 if (!CFG.adsense && fs.existsSync(P('ads.txt'))) presenti.push(P('ads.txt'));
 const daTogliere = presenti.filter((f) => !atteso.has(f));
