@@ -571,3 +571,29 @@ dialog.sp-cons{position:fixed;inset:0;margin:auto;width:min(560px,calc(100vw - 2
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.mast nav,.tools,.piede .voci,.azioni,.invita{display:none}}
+
+/* ---------- Tutto bianco (richiesta del titolare, 23/12/2026) ----------
+   Nessun fondo colorato dietro ai testi: le categorie non hanno più un colore di fondo. Restano a colori solo il logo,
+   le monete e i cerchi di stato. Pulsanti e barra in basso restano scuri. Non rimettere fondi colorati. */
+:root,[class*="c-"],[style*="--c"]{--c:#fff!important}
+.fascia,.arrivo{background:#fff;border-bottom:2px solid var(--linea)}
+.scelta,.striscia-dito,.gruppi summary{background:#fff;border-bottom:2px solid var(--linea)}
+.l-n{background:#fff;border-bottom:0}
+.testata.piena,.opt.on,.tot,.invita,.ioshint,.calcolo,.pannello,.note,.lettera,#iseeAiuto .aiuto,.perche-box{background:#fff}
+.tot,.invita,.calcolo{border-top:4px solid var(--ink);border-bottom:2px solid var(--linea)}
+.ioshint{border-bottom:2px solid var(--linea)}
+.pannello,.note,.lettera,#iseeAiuto .aiuto{border:2px solid var(--ink)}
+.opt.on{font-weight:600}
+.chip{background:#fff;border:2px solid var(--ink)}
+.chip[aria-pressed=true],.pillb[aria-pressed=true]{background:var(--ink);color:#fff}
+.result-bar,.result-bar:has(.cta:hover){background:#fff;border-top:4px solid var(--ink)}
+.cta{background:var(--ink);color:#fff}
+.cta:hover{background:#000}
+.f-scade b.urg{background:#fff;color:var(--rosso);box-shadow:inset 0 0 0 2px var(--rosso)}
+.err{background:#fff;color:var(--rosso);border:2px solid var(--rosso)}
+.app input[type=search],.app input[type=number],.app select,.campo,.app input:focus,.app select:focus,.campo:focus{background-color:#fff}
+.app input:focus,.app select:focus,.campo:focus{outline:3px solid var(--ink);outline-offset:2px}
+.piede{background:#fff;color:var(--ink);border-top:4px solid var(--ink)}
+.piede a,.piede .linkbtn{color:var(--ink)}
+.piede .voci{border-top-color:var(--linea)}
+.piede :focus-visible{outline-color:var(--ink)}
