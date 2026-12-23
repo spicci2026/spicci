@@ -105,11 +105,11 @@ const VER_SITO = impronta(fs.readFileSync(path.join(ROOT, 'sito.js'), 'utf8'));
 let VER_CONFIG = '';
 const VER_CSS = impronta(fs.readFileSync(path.join(ROOT, 'spicci.css'), 'utf8'));
 
-// ---------- la veste: vedi spicci.css (buco pieno = aperto, buco vuoto = non ancora, colore = categoria) ----------
+// ---------- la veste: vedi spicci.css (cerchio pieno = aperto, vuoto = non ancora, colore = categoria) ----------
 const buco = (stato = '') => `<span class="buco${stato ? ' ' + stato : ''}" aria-hidden="true"></span>`;
 const moneta = (r, grande) => `<span class="moneta${grande ? ' grande' : ''}" aria-hidden="true">${S.SC.svg(r, grande)}</span>`;
 const col = (x) => S.classeC(x.c);
-// numero in Spicciola: i centesimi in piccolo, come sui cartellini, e la larghezza in em per tenerlo su una riga
+// numero in grande: i centesimi in piccolo, come sui cartellini, e la larghezza in em per tenerlo su una riga
 function numero(n, tag, classe) {
   const m = /^([\d.]+)(,\d+)([^\d]*)$/.exec(n);
   const w = m ? S.largo(m[1] + m[3]) + S.largo(m[2]) * 0.55 : S.largo(n);
@@ -126,7 +126,7 @@ function etichetta(x) {
   // un numero da solo non dice niente: "6 mesi", "10 giorni"
   if (c.n !== undefined) { const u = /^\d+$/.test(c.n) && /^(mesi|mese|giorni|giorno|anni|anno|ore|settimane)\b/.exec(c.post); return numero(u ? `${c.n} ${u[1]}` : c.n, 'b'); }
   const t = /\b(gratis|gratuit[oaie])\b/i.test(c.parole) && !/^(Retta|Libri|Sconti|Una|Mesi|Orientamento|Affitto)|in parte|semigrat|rimborso/i.test(c.parole) ? 'Gratis' : (TIPI.exec(c.parole) || [x.c === 'Scadenze' ? 'Da fare' : 'Aiuto'])[0];
-  return `<b style="--w:${(t.length * 0.62).toFixed(2)};--max:23px">${t}</b>`;
+  return `<b style="--w:${(t.length * 0.58).toFixed(2)};--max:19px">${t}</b>`;
 }
 
 function pagina({ titolo, descr, canon, corpo, livello = 0, dati = [], briciole = null, tipo = 'website', assoluto = false, noindex = false, qui = '' }) {
@@ -139,7 +139,7 @@ function pagina({ titolo, descr, canon, corpo, livello = 0, dati = [], briciole 
 <title>${esc(titolo)}</title><meta name="description" content="${esc(descr)}">${canon ? `<link rel="canonical" href="${esc(canon)}">` : ''}${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:type" content="${tipo}"><meta property="og:site_name" content="${esc(CFG.nome)}"><meta property="og:locale" content="it_IT"><meta property="og:title" content="${esc(titolo)}"><meta property="og:description" content="${esc(descr)}">${canon ? `<meta property="og:url" content="${esc(canon)}">` : ''}<meta property="og:image" content="${BASE}condividi.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="${su}favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="${su}icons/favicon-32.png"><link rel="apple-touch-icon" href="${su}icons/apple-touch-icon.png">
-<link rel="preload" href="${su}spicciola.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${su}aleo-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${su}spicci.css?v=${VER_CSS}">
+<link rel="preload" href="${su}inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${su}spicci.css?v=${VER_CSS}">
 ${[...ldPag, ...ldBc, ...dati].join('')}</head><body>
 <header class="mast"><div class="brand"><a class="logo" href="${su}" aria-label="${esc(CFG.nome)}, pagina iniziale"><span class="coin" aria-hidden="true">€</span>${esc(CFG.nome)}</a><nav aria-label="Menu principale"><div class="in">${voce('bonus', 'bonus/', 'Tutti<span class="esteso"> i bonus</span>')}${voce('temi', 'temi/', 'Temi')}${voce('guide', 'guide/', 'Guide')}${voce('regioni', 'regioni/', 'Regioni<span class="esteso"> e Comuni</span>')}${voce('scadenze', 'scadenze.html', 'Scadenze')}</div></nav></div></header>
 ${bc}
@@ -153,7 +153,8 @@ ${corpo}
 `;
 }
 // titolo di pagina: più è lungo, più è piccolo
-const h1 = (t, extra = '') => `<h1 class="titolone ${t.length > 46 ? 'lungo' : 'medio'}"${extra}>${esc(t)}</h1>`;
+// "2026-2027" resta sulla stessa riga
+const h1 = (t, extra = '') => `<h1 class="titolone ${t.length > 46 ? 'lungo' : 'medio'}"${extra}>${esc(t).replace(/\d{4}-\d{4}/g, '<span class="nb">$&</span>')}</h1>`;
 const testata = (t, testo = '', r = null) => `<div class="testata">${r ? `<div class="con-moneta">${h1(t)}${moneta(r, true)}</div>` : h1(t)}${testo ? `<p class="guida-testo">${testo}</p>` : ''}</div>`;
 // Gli spazi restano esclusi finché non sarà adottato un controllo separato per gli annunci.
 const adv = (nome) => (CFG.adsense && CFG.slot && CFG.slot[nome] ? `<aside class="adv" data-adv="${nome}" aria-label="Pubblicità"><span>Pubblicità</span></aside>` : '');
@@ -644,7 +645,7 @@ function paginaTermini() {
 <h2>Responsabilità</h2><p>Aggiorniamo il catalogo con cura, ma possono esserci errori o ritardi. ${esc(CFG.nome)} non è responsabile di decisioni prese solo sulla base delle informazioni del sito o dell'app, né di domande non presentate o respinte. Se trovi un errore scrivi a ${MAIL}: lo correggiamo il prima possibile.</p>
 <h2>Pubblicità e partner</h2><p>${statoSponsor} Le <a href="pubblicita.html">sponsorizzazioni</a> non modificano i risultati. I link agli enti sono gratuiti. Le informazioni sulle misure si basano sui requisiti dei bandi.</p>
 <h2>Uso del servizio</h2><p>Il servizio è gratuito e non richiede registrazione. Puoi usarlo per scopi personali. Non è consentito copiare i contenuti in modo massivo, anche con programmi automatici, per ripubblicarli o rivenderli. Per usi professionali c'è <a href="pro.html">Spicci Pro</a>.</p>
-<h2>Contenuti e licenze</h2><p>I diritti sui materiali originali di Spicci sono riservati ai rispettivi titolari. Le informazioni pubbliche, il materiale degli enti e i componenti di terzi restano soggetti alle rispettive condizioni. Il carattere dei titoli, Spicciola, è stato disegnato per Spicci. I testi usano Aleo e il logo DM Sans: ecco le licenze di <a href="aleo-license.txt">Aleo</a> e di <a href="dm-sans-license.txt">DM Sans</a>.</p>
+<h2>Contenuti e licenze</h2><p>I diritti sui materiali originali di Spicci sono riservati ai rispettivi titolari. Le informazioni pubbliche, il materiale degli enti e i componenti di terzi restano soggetti alle rispettive condizioni. I testi usano il carattere Inter, il logo DM Sans: ecco le licenze di <a href="inter-license.txt">Inter</a> e di <a href="dm-sans-license.txt">DM Sans</a>.</p>
 <h2>Legge applicabile</h2><p>Questi termini sono regolati dalla legge italiana. Restano salvi i diritti che ti riconosce la normativa a tutela dei consumatori.</p></div>`;
   return pagina({ titolo: `Termini d'uso e avvertenze | ${CFG.nome}`, descr: `Termini d'uso di ${CFG.nome}: cosa fa il servizio, limiti, pubblicità e partner, uso dei contenuti.`, canon: `${BASE}termini.html`, corpo, briciole: [[CFG.nome, ''], ['Termini', null]] });
 }
@@ -757,11 +758,12 @@ if (CFG.adsense) atteso.set(P('ads.txt'), adsTxt());
 // Lo stesso per l'anno nei link "Bonus 2027" dell'app.
 for (const f of ['index.html', 'sw.js']) atteso.set(P(f), fs.readFileSync(P(f), 'utf8').replace(/spicci\.css\?v=[a-f0-9]+/g, `spicci.css?v=${VER_CSS}`).replace(/(href="bonus-)20\d\d(\.html"[^>]*>(?:<b>)?Bonus )20\d\d/g, `$1${AP}$2${AP}`));
 
-// Giorno in cui ogni pagina è cambiata davvero: conta il contenuto (titolo, descrizione e <main>), non il piè di pagina né le versioni dei file.
+// Giorno in cui ogni pagina è cambiata davvero: conta il contenuto (titolo, descrizione, testi e link di <main>), non il piè di pagina, le versioni dei file
+// o la grafica (classi, stili, disegni): cambiare un carattere o un colore non è un aggiornamento.
 // Google si fida di lastmod solo se è vero, e l'avviso ai motori (strumenti/avvisa-motori.mjs) manda solo gli indirizzi con l'impronta cambiata.
 const F_IMPRONTE = P('strumenti', 'impronte.json');
 const VECCHIE = fs.existsSync(F_IMPRONTE) ? JSON.parse(fs.readFileSync(F_IMPRONTE, 'utf8')) : {};
-const sostanza = (f, h) => { const c = /<main>([\s\S]*?)<\/main>/.exec(h); return (c && f !== P('index.html') ? [/<title>([\s\S]*?)<\/title>/.exec(h)[1], (/<meta name="description" content="([^"]*)"/.exec(h) || [])[1], c[1]].join('\n') : h).replace(/\?v=[a-f0-9]+/g, ''); };
+const sostanza = (f, h) => { const c = /<main>([\s\S]*?)<\/main>/.exec(h); return (c && f !== P('index.html') ? [/<title>([\s\S]*?)<\/title>/.exec(h)[1], (/<meta name="description" content="([^"]*)"/.exec(h) || [])[1], c[1].replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/ (?:class|style|aria-hidden)="[^"]*"/g, '').replace(/<\/?span>/g, '')].join('\n') : h).replace(/\?v=[a-f0-9]+/g, ''); };
 const IMPRONTE = {};
 for (const [f, h] of [...atteso].sort(([a], [b]) => (a < b ? -1 : 1))) {
   if (!f.endsWith('.html') || f === P('404.html') || /http-equiv="refresh"/.test(h)) continue;

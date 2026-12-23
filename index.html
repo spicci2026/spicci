@@ -9,8 +9,7 @@
 <link rel="canonical" href="https://spiccibonus.it/">
 <meta name="msvalidate.01" content="B4DC6AE5D72F75C9DBB664FC9E405B2A">
 <meta property="og:url" content="https://spiccibonus.it/">
-<link rel="preload" href="spicciola.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="aleo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -26,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://spiccibonus.it/#sito","name":"Spicci","alternateName":"Spicci Bonus","url":"https://spiccibonus.it/","inLanguage":"it-IT","description":"Bonus, contributi e agevolazioni di Stato, Regioni e Comuni scelti per te in un minuto."},{"@type":"Organization","@id":"https://spiccibonus.it/#org","name":"Spicci","url":"https://spiccibonus.it/","logo":"https://spiccibonus.it/icons/icon-512.png","email":"info@spiccibonus.it","sameAs":["https://www.instagram.com/spiccibonus/","https://www.facebook.com/spiccibonus/","https://www.youtube.com/@spiccibonus"]},{"@type":"WebApplication","name":"Spicci","url":"https://spiccibonus.it/","applicationCategory":"FinanceApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"it-IT"}]}</script>
-<link href="spicci.css?v=23d9f9e44d" rel="stylesheet">
+<link href="spicci.css?v=f83aeca6df" rel="stylesheet">
 </head>
 <body class="app">
 <header class="mast"><div class="brand">
@@ -185,8 +184,8 @@
   </section>
 
   <section id="v-arrivo" hidden>
-    <div class="testata"><h2 role="heading" aria-level="1" class="titolone medio" style="font-family:var(--vuota)">In arrivo</h2>
-    <p class="guida-testo">Misure annunciate, o chiuse e attese di nuovo. I buchi sono vuoti perché la domanda non si può ancora fare. Quelle della manovra possono cambiare: le trovi tutte insieme in <a href="bonus-2027.html">Bonus 2027</a>.</p></div>
+    <div class="testata"><h2 role="heading" aria-level="1" class="titolone medio">In arrivo</h2>
+    <p class="guida-testo">Misure annunciate, o chiuse e attese di nuovo. Il cerchio è vuoto perché la domanda non si può ancora fare. Quelle della manovra possono cambiare: le trovi tutte insieme in <a href="bonus-2027.html">Bonus 2027</a>.</p></div>
     <div id="listArrivo"></div>
   </section>
 
@@ -1572,7 +1571,7 @@
   function bott(cls,text,f){ var b=el('button',cls,text); b.type='button'; b.addEventListener('click',f); return b; }
   function linkEnte(u,text){ var a=el('a','bott',text); a.href=u; a.target='_blank'; a.rel='noopener'; return a; }
   function row(label,text){ var r=el('div','row'); r.appendChild(el('b',null,label)); r.appendChild(document.createTextNode(text)); return r; }
-  // I segni di Spicci sono cerchi: buco pieno = c'è, mezzo = da verificare, vuoto = non ancora. Le Regioni sono monete con il loro disegno (SC).
+  // I segni di Spicci sono cerchi: pieno = c'è, mezzo = da verificare, vuoto = non ancora. Le Regioni sono monete con il loro disegno (SC).
   function buco(stato){ var b=el('span','buco'+(stato?' '+stato:'')); b.setAttribute('aria-hidden','true'); return b; }
   function moneta(r,grande){ var d=el('span','moneta'+(grande?' grande':'')); d.setAttribute('aria-hidden','true'); d.innerHTML=SC.svg(r,grande); return d; }
   function classeC(c){ return 'c-'+String(c||'').toLowerCase().replace(/à/g,'a').replace(/[^a-z]+/g,'-'); }
@@ -1594,9 +1593,9 @@
       return ris(f-(m[4]+m[0].slice(m[0].lastIndexOf(m[4])+m[4].length)).length,m[4]+u,f); }
     if(a.length>50) for(var s=[' (','; ',': ',', '],j=0,k,best=-1;j<s.length;j++){ k=a.indexOf(s[j],14); while(k>0&&/ (?:e|ed|o|di|a|da|in|con|per|su|al|il|lo|la|le|i|gli|un|una)$/i.test(a.slice(0,k))) k=a.indexOf(s[j],k+1); if(k>0&&k<=60&&(best<0||k<best)){ best=k; } if(j===3&&best>0) return {parole:a.slice(0,best)+(/ISEE/.test(a.slice(0,best))&&a.charAt(best)===','?',':''),post:a.slice(best+1).trim()}; }
     return {parole:a,post:''}; }
-  // Larghezza dei caratteri di Spicciola in em: serve a tenere ogni importo su una riga sola (vedi .cifra in spicci.css).
-  var LARGO={'0':.79,'1':.4,'2':.58,'3':.54,'4':.65,'5':.55,'6':.61,'7':.54,'8':.58,'9':.61,'.':.24,',':.24,'%':.83,'€':.73,'-':.34,'–':.5,'o':.61};
-  function largo(t){ for(var w=0,i=0;i<t.length;i++) w+=LARGO[t.charAt(i)]||.23; return w; }
+  // Larghezza in em delle cifre di Inter a peso 700, spaziatura compresa: serve a tenere ogni importo su una riga sola (vedi .cifra in spicci.css).
+  var LARGO={'0':.62,'1':.36,'2':.57,'3':.59,'4':.63,'5':.57,'6':.59,'7':.52,'8':.585,'9':.59,'.':.215,',':.215,'%':.91,'€':.63,'-':.415,'–':.47,'o':.55};
+  function largo(t){ for(var w=0,i=0;i<t.length;i++) w+=LARGO[t.charAt(i)]||.19; return w; }
   function elNumero(n){ var s=el('span','n'), m=/^([\d.]+)(,\d+)(.*)$/.exec(n), w=m?largo(m[1]+m[3])+largo(m[2])*.52:largo(n);
     if(m&&!/\d/.test(m[3])){ s.appendChild(document.createTextNode(m[1])); s.appendChild(el('small',null,m[2])); s.appendChild(document.createTextNode(m[3])); } else { s.textContent=n; w=largo(n); }
     if(s.style.setProperty) s.style.setProperty('--w',Math.max(2.4,w).toFixed(2)); return s; }
@@ -2003,15 +2002,6 @@
   function show(v){ vai({v:v}); }
   try{ window.addEventListener('popstate',function(e){ mostra(e.state||{v:profilo?'perte':'profilo'}); }); }catch(e){}
 
-  // MONETE — cadono nei buchi delle lettere. Centro e raggio di ogni buco, in em, vengono da strumenti/carattere.py.
-  var BUCHI={o:[.304,.29,.09],a:[.304,.29,.09],b:[.324,.29,.09],d:[.304,.29,.09],p:[.324,.29,.09],q:[.304,.29,.09],g:[.304,.29,.09],e:[.304,.384,.072],'à':[.304,.29,.09],A:[.36,.338,.08],P:[.34,.492,.092],R:[.34,.492,.092],D:[.332,.372,.13],Q:[.394,.372,.172],'0':[.394,.372,.178],'4':[.31,.366,.072],'6':[.304,.29,.09],'9':[.304,.454,.09]};
-  function monete(E,modo){ try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var fs=parseFloat(getComputedStyle(E).fontSize), box=E.getBoundingClientRect(), W=document.createTreeWalker(E,NodeFilter.SHOW_TEXT), r=document.createRange(), t, C=[];
-      while((t=W.nextNode())) for(var i=0;i<t.length;i++){ var b=BUCHI[t.data.charAt(i)]; if(!b) continue; r.setStart(t,i); r.setEnd(t,i+1); var q=r.getBoundingClientRect(); if(q.width) C.push([q.left-box.left+b[0]*fs,q.top-box.top+(.96-b[1])*fs,b[2]*fs]); }
-      if(!C.length) return; var ritmo=Math.min(85,720/C.length); E.style.position='relative'; E.classList.add('senza-monete',modo); C.forEach(function(c,i){ var g=el('span','gettone'); g.setAttribute('aria-hidden','true'); g.style.cssText='left:'+(c[0]-c[2])+'px;top:'+(c[1]-c[2])+'px;width:'+2*c[2]+'px;height:'+2*c[2]+'px;--da:-'+Math.round(box.top+c[1]+40)+'px;animation-delay:'+(modo==='cade'?120+i*ritmo:0)+'ms'; E.appendChild(g); C[i]=g; });
-      setTimeout(function(){ E.classList.remove('senza-monete',modo); C.forEach(function(g){ g.remove(); }); },modo==='cade'?800+C.length*ritmo:270);
-    }catch(e){ E.classList.remove('senza-monete',modo); } }
-
   var bs=document.querySelectorAll('.mast nav button');
   for(var i=0;i<bs.length;i++){ (function(b){ b.addEventListener('click',function(){ show(b.getAttribute('data-v')); }); })(bs[i]); }
   var gs=document.querySelectorAll('[data-go]'); for(var gi=0;gi<gs.length;gi++){ (function(g){ g.addEventListener('click',function(e){ e.preventDefault(); show(g.getAttribute('data-go')); }); })(gs[gi]); }
@@ -2026,7 +2016,7 @@
   $('form').addEventListener('submit',function(e){ e.preventDefault(); hintComune(true); var er=controllo1(); if(er){
       if(er.indexOf('ISEE')>=0||er.indexOf('famiglia')>=0) $('approfondita').open=true;
       errore(er); $('formErr').scrollIntoView({block:'center'}); return; }
-    profilo=read(); $('tutteZone').checked=false; filtroPerte='Tutte'; save(); renderAll(); show('perte'); monete($('heroT'),'cade'); });
+    profilo=read(); $('tutteZone').checked=false; filtroPerte='Tutte'; save(); renderAll(); show('perte'); var mr=$('heroM').querySelector('.moneta'); if(mr) mr.className+=' entra'; });
   $('form').addEventListener('input',contaLive); $('form').addEventListener('change',contaLive);
   var lp=document.querySelectorAll('#lavoroPills .pillb'); for(var li=0;li<lp.length;li++){ (function(b){ b.addEventListener('click',function(){
     var v=b.getAttribute('data-lav'), L=String($('lavoro').value||'').split(',').filter(function(x){return !!x;}), k=L.indexOf(v);
@@ -2037,7 +2027,7 @@
     var id=b.getAttribute('data-inc')||b.getAttribute('data-dec'), I=$(id), d=b.getAttribute('data-inc')?1:-1, v=(parseInt(I.value,10)||0)+d;
     v=Math.max(+I.min||0,Math.min(+I.max||99,v)); I.value=v; if(id==='figli'&&+$('nucleo').value<=v) $('nucleo').value=Math.min(15,v+1); contaLive(); }); })(sp[sj]); }
   // Carica i suggerimenti anche per i profili già salvati.
-  CHECKS.forEach(function(c){ $(c).addEventListener('change',function(){ aggiornaGruppi(); if($(c).checked&&$(c).parentNode.parentNode.id==='principali') monete($(c).parentNode.querySelector('span'),'salta'); }); });
+  CHECKS.forEach(function(c){ $(c).addEventListener('change',function(){ aggiornaGruppi(); }); });
   // Secondo profilo: mette da parte il tuo (sempre e solo sul dispositivo) per cercare per un familiare o un amico.
   var KMIO=KEY+'-mio';
   try{ var haMio=!!localStorage.getItem(KMIO); $('perAltro').hidden=!haMio; $('altro').hidden=haMio; }catch(e){}
@@ -2061,7 +2051,6 @@
   if(caricato) profilo=read();
   var inizio=caricato?'perte':'profilo'; try{ var v=new URLSearchParams(location.search).get('v'); if(VIEWS.indexOf(v)>=0) inizio=v; if(v==='tutti'&&profilo) $('tutteZone').checked=true; history.replaceState({v:inizio},''); }catch(e){}
   mostra({v:inizio});
-  if(inizio==='profilo') try{ document.fonts.load('40px Spicciola').then(function(){ monete($('apertura'),'cade'); }); }catch(e){}
 })();
 </script>
 <script>

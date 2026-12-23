@@ -103,17 +103,17 @@ let ANNO_NOVITA = 0;
   for (const [lista, L] of [['ATTIVI', S.ATTIVI], ['ARRIVO', S.ARRIVO]]) L.forEach((x, i) => { if (x.an !== undefined && !(Number.isInteger(x.an) && x.an >= 2027 && x.an < 2100)) errori.push(`${lista}[${i}] "${x.t}": campo an non valido (serve l'anno, es. an:2027): ${x.an}`); });
 }
 // Grafica (dal 23/12/2026). L'importo in grande si ricava dal testo di `a`: nessuna parola deve andare persa nel passaggio.
-// Titoli e importi usano il carattere Spicciola, disegnato per Spicci: un segno che non c'è compare con il carattere di riserva.
+// Il carattere (inter.woff2) contiene le lettere europee, la punteggiatura e pochi simboli: un segno che non c'è compare con il carattere di riserva.
 {
   const piatto = (t) => String(t).replace(/\u00a0/g, ' ').replace(/[\s,:;]+/g, '');
-  const SEGNI = new Set(' !"%&\'()*+,-./0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\u00a0«°·»ÀÁÄÇÈÉÌÒÓÖ×ÙÚÜàáâäçèéêëìíîïñòóôöùúûüčıšž–—‘’“”…€');
+  const SEGNI = /^[\u0020-\u007e\u00a0-\u017f\u0218-\u021b\u2010-\u2015\u2018-\u201e\u2020-\u2022\u2026\u2030\u2032\u2033\u2039\u203a\u20ac\u2122\u2212\u2248\u2260\u2264\u2265]$/;
   const mancano = new Map();
   for (const [lista, L] of [['ATTIVI', S.ATTIVI], ['ARRIVO', S.ARRIVO]]) L.forEach((x, i) => {
     const c = S.cifra(x.a), ric = c.n !== undefined ? `${c.pre} ${c.n} ${c.post}` : `${c.parole} ${c.post}`;
     if (piatto(ric) !== piatto(x.a)) errori.push(`${lista}[${i}] "${x.t}": l'importo mostrato in grande perde del testo: "${x.a}" diventa "${ric}"`);
-    for (const ch of `${x.t} ${x.a} ${x.c}`) if (!SEGNI.has(ch) && !mancano.has(ch)) mancano.set(ch, x.t);
+    for (const ch of `${x.t} ${x.a} ${x.c} ${x.r || ''} ${x.todo || ''} ${x.s || ''} ${x.w || ''}`) if (!SEGNI.test(ch) && !mancano.has(ch)) mancano.set(ch, x.t);
   });
-  for (const [ch, t] of mancano) avvisi.push(`"${t}": il segno "${ch}" non è nel carattere Spicciola (riscrivilo, oppure aggiungilo in strumenti/carattere.py)`);
+  for (const [ch, t] of mancano) avvisi.push(`"${t}": il segno "${ch}" non è in inter.woff2 (riscrivilo, oppure aggiungilo in strumenti/carattere.py)`);
 }
 for (const [nome, url] of S.SITI) if (!/^https:\/\//.test(url)) errori.push(`SITI: link non https per "${nome}": ${url}`);
 
