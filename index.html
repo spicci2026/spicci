@@ -26,7 +26,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://spiccibonus.it/#sito","name":"Spicci","alternateName":"Spicci Bonus","url":"https://spiccibonus.it/","inLanguage":"it-IT","description":"Bonus, contributi e agevolazioni di Stato, Regioni e Comuni scelti per te in un minuto."},{"@type":"Organization","@id":"https://spiccibonus.it/#org","name":"Spicci","url":"https://spiccibonus.it/","logo":"https://spiccibonus.it/icons/icon-512.png","email":"info@spiccibonus.it","sameAs":["https://www.instagram.com/spiccibonus/","https://www.facebook.com/spiccibonus/","https://www.youtube.com/@spiccibonus"]},{"@type":"WebApplication","name":"Spicci","url":"https://spiccibonus.it/","applicationCategory":"FinanceApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"it-IT"}]}</script>
-<link href="spicci.css?v=e32b737922" rel="stylesheet">
+<link href="spicci.css?v=eda3f976fd" rel="stylesheet">
 </head>
 <body class="app">
 <header class="mast"><div class="brand">
@@ -1572,7 +1572,7 @@
       if(/^( o |[-–])$/.test(m[3])) return ris(i,m[0],f);
       if(x>y&&u==='%') return ris(i,m[1]+u,i+m[1].length+(m[2]?m[0].slice(m[1].length).indexOf(m[2])+m[2].length:0));
       return ris(f-(m[4]+m[0].slice(m[0].lastIndexOf(m[4])+m[4].length)).length,m[4]+u,f); }
-    if(a.length>50) for(var s=[' (','; ',': ',', '],j=0,k,best=-1;j<s.length;j++){ k=a.indexOf(s[j],14); if(k>0&&k<=60&&(best<0||k<best)){ best=k; } if(j===3&&best>0) return {parole:a.slice(0,best)+(/ISEE/.test(a.slice(0,best))&&a.charAt(best)===','?',':''),post:a.slice(best+1).trim()}; }
+    if(a.length>50) for(var s=[' (','; ',': ',', '],j=0,k,best=-1;j<s.length;j++){ k=a.indexOf(s[j],14); while(k>0&&/ (?:e|ed|o|di|a|da|in|con|per|su|al|il|lo|la|le|i|gli|un|una)$/i.test(a.slice(0,k))) k=a.indexOf(s[j],k+1); if(k>0&&k<=60&&(best<0||k<best)){ best=k; } if(j===3&&best>0) return {parole:a.slice(0,best)+(/ISEE/.test(a.slice(0,best))&&a.charAt(best)===','?',':''),post:a.slice(best+1).trim()}; }
     return {parole:a,post:''}; }
   // Larghezza dei caratteri di Spicciola in em: serve a tenere ogni importo su una riga sola (vedi .cifra in spicci.css).
   var LARGO={'0':.79,'1':.4,'2':.58,'3':.54,'4':.65,'5':.55,'6':.61,'7':.54,'8':.58,'9':.61,'.':.24,',':.24,'%':.83,'€':.73,'-':.34,'–':.5,'o':.61};

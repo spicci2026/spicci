@@ -319,8 +319,8 @@ body.app .piede{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .corpo li::marker{font-weight:700}
 .muted{color:var(--grigio)}
 .testata.piena{background:var(--c);padding-block:26px 28px}
-.testata.piena .cifra{--max:clamp(76px,15vw,190px);--maxp:clamp(30px,5vw,56px);margin-top:24px}
-.testata.piena .cifra .pre,.testata.piena .cifra .post{font-size:clamp(19px,2.1vw,27px)}
+.testata:is(.piena,.vuota) .cifra{--max:clamp(76px,15vw,190px);--maxp:clamp(30px,5vw,56px);margin-top:26px}
+.testata:is(.piena,.vuota) .cifra :is(.pre,.post){font-size:clamp(19px,2.1vw,27px)}
 .testata.vuota .titolone,.testata.vuota .cifra .n{font-family:var(--vuota)}
 .testata.vuota{background:#fff;border-bottom:10px solid var(--c)}
 .etichette{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:0 0 16px;font-weight:700}
