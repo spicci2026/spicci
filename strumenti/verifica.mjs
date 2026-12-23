@@ -20,7 +20,7 @@ const m = html.match(/<script>([\s\S]*?)<\/script>/);
 if (!m) { console.error('Script principale non trovato'); process.exit(1); }
 let js = m[1];
 const fine = js.lastIndexOf('})');
-const esporta = "\n;globalThis.__S={ATTIVI:ATTIVI,ARRIVO:ARRIVO,NEWS:NEWS,SITI:SITI,LOC:LOC,REGIONI:REGIONI,match:match,urlFor:urlFor,profilo:profilo};\n";
+const esporta = "\n;globalThis.__S={ATTIVI:ATTIVI,ARRIVO:ARRIVO,NEWS:NEWS,SITI:SITI,LOC:LOC,REGIONI:REGIONI,match:match,urlFor:urlFor,profilo:profilo,cifra:cifra,DISEGNA:DISEGNA};\n";
 js = js.slice(0, fine) + esporta + js.slice(fine);
 
 function mk() {
@@ -45,6 +45,7 @@ function carica(profilo) {
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   vm.runInContext(js, ctx, { filename: 'index.html<script>' });
+  ctx.__S.testi = () => { const t = [], gira = (n) => { if (!n) return; if (n.textContent) t.push(String(n.textContent)); (n.children || []).forEach(gira); }; Object.values(els).forEach(gira); return t; };
   return ctx.__S;
 }
 
@@ -80,6 +81,19 @@ S.NEWS.forEach((x, i) => {
   for (const c of ['d', 't', 'p', 'src']) if (typeof x[c] !== 'string' || !x[c].trim()) errori.push(`NEWS[${i}] "${x.t}": campo "${c}" mancante`);
   if (x.reg && !regioni.has(x.reg)) errori.push(`NEWS[${i}]: regione "${x.reg}" sconosciuta`);
 });
+// Grafica (dal 23/12/2026). L'importo in grande si ricava dal testo di `a`: nessuna parola deve andare persa nel passaggio.
+// Titoli e importi usano il carattere Spicciola, disegnato per Spicci: un segno che non c'è compare con il carattere di riserva.
+{
+  const piatto = (t) => String(t).replace(/\u00a0/g, ' ').replace(/[\s,:;]+/g, '');
+  const SEGNI = new Set(' !"%&\'()*+,-./0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\u00a0«°·»ÀÁÄÇÈÉÌÒÓÖ×ÙÚÜàáâäçèéêëìíîïñòóôöùúûüčıšž–—‘’“”…€');
+  const mancano = new Map();
+  for (const [lista, L] of [['ATTIVI', S.ATTIVI], ['ARRIVO', S.ARRIVO]]) L.forEach((x, i) => {
+    const c = S.cifra(x.a), ric = c.n !== undefined ? `${c.pre} ${c.n} ${c.post}` : `${c.parole} ${c.post}`;
+    if (piatto(ric) !== piatto(x.a)) errori.push(`${lista}[${i}] "${x.t}": l'importo mostrato in grande perde del testo: "${x.a}" diventa "${ric}"`);
+    for (const ch of `${x.t} ${x.a} ${x.c}`) if (!SEGNI.has(ch) && !mancano.has(ch)) mancano.set(ch, x.t);
+  });
+  for (const [ch, t] of mancano) avvisi.push(`"${t}": il segno "${ch}" non è nel carattere Spicciola (riscrivilo, oppure aggiungilo in strumenti/carattere.py)`);
+}
 for (const [nome, url] of S.SITI) if (!/^https:\/\//.test(url)) errori.push(`SITI: link non https per "${nome}": ${url}`);
 
 if (S.ATTIVI.length < MIN_ATTIVI) errori.push(`Solo ${S.ATTIVI.length} misure attive (minimo ${MIN_ATTIVI}): possibile cancellazione accidentale`);
@@ -113,6 +127,9 @@ for (const [nome, over] of profili) {
     r.s === 'ok' ? ok++ : chk++;
   });
   T.ARRIVO.forEach((x) => { if (!x.m) return; try { if (x.m(T.profilo)) arr++; } catch (e) { errori.push(`Profilo "${nome}": in arrivo "${x.t}" va in errore: ${e.message}`); } });
+  // Ogni sezione dell'app deve disegnarsi per ogni profilo, senza errori e senza parole rotte.
+  for (const v of Object.keys(T.DISEGNA)) { try { T.DISEGNA[v](); } catch (e) { errori.push(`Profilo "${nome}": la sezione "${v}" va in errore: ${e.message}`); } }
+  for (const t of T.testi()) if (/undefined|NaN|\[object/.test(t)) errori.push(`Profilo "${nome}": testo rotto nell'app: "${t.slice(0, 80)}"`);
   sintesi.push(`${nome}: ${ok} sì, ${chk} da verificare, ${arr} in arrivo${T.profilo && T.profilo.loc ? ' (' + T.profilo.loc + ')' : ''}`);
   if (ok + chk === 0) avvisi.push(`Profilo "${nome}": nessuna misura trovata`);
 }
