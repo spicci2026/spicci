@@ -45,7 +45,7 @@
 
   <section id="v-profilo">
     <div class="apre">
-      <h1 class="titolone" id="apertura"><span class="riga">Trova i bonus</span> <span class="riga"><span>che fanno</span> <span>per te.</span></span></h1>
+      <h1 class="titolone" id="apertura"><span class="riga" style="white-space:nowrap">Trova i bonus</span> <span class="riga"><span>che fanno</span> <span>per te.</span></span></h1>
       <p class="sotto">Aiuti, sconti e contributi di Stato, Regioni e Comuni. Gratis e senza registrazione.</p>
       <p class="conti"><span id="conti" hidden></span> <a href="?v=tutti" data-go="tutti">Guardali tutti</a></p>
     </div>
@@ -1543,6 +1543,9 @@
   function valuta(x,p){ if(!x.m) return null; if(!p.lavs||p.lavs.length<2) return x.m(p); var best=null;
     for(var i=0;i<p.lavs.length;i++){ var q={}; for(var k in p) q[k]=p[k]; q.lavoro=p.lavs[i]; var r=x.m(q); if(r&&(!best||(r.s==='ok'&&best.s!=='ok'))) best=r; } return best; }
   function match(x){ return profilo ? valuta(x,profilo) : null; }
+  // Dice se una misura compare per qualcosa che la persona ha raccontato (caselle, lavoro, figli) e non solo per età e luogo.
+  function legata(){ var q={}; for(var k in profilo) q[k]=profilo[k]; CHECKS.forEach(function(c){ q[c]=false; });
+    q.lavoro=''; q.lavs=[]; q.nucleo=1; q.figli=0; q.isee=null; q.iseeMax=undefined; return function(x){ return !valuta(x,q); }; }
   function altrove(x){ if(!profilo||!x.z) return false; if(LOC[x.z]) return profilo.loc!==x.z; return x.z!==profilo.regione; }
 
 
@@ -1665,8 +1668,9 @@
     if(!profilo){ dici('','Qui trovi i tuoi bonus.'); HS.appendChild(el('span',null,'Scrivi dove abiti e quanti anni hai: bastano per iniziare.'));
       HS.appendChild(bott('bott grande','Inizia la ricerca',function(){ show('profilo'); })); return; }
     var hits=[]; ATTIVI.forEach(function(x){ var r=match(x); if(r) hits.push({x:x,r:r}); });
-    // Prima le probabili, poi quelle da verificare; a parità, le novità.
-    hits.sort(function(a,b){ return (a.r.s==='ok'?0:1)-(b.r.s==='ok'?0:1)||(nuova(b.x)?1:0)-(nuova(a.x)?1:0); });
+    // Prima ciò che dipende dalle risposte date, poi il resto. A parità: le probabili, poi i bonus, infine servizi e promemoria (dir), con le novità davanti.
+    var sua=legata(); hits.forEach(function(o){ o.p=(sua(o.x)?0:8)+(o.r.s==='ok'?0:4)+(o.x.dir?2:0)+(nuova(o.x)?0:1); });
+    hits.sort(function(a,b){ return a.p-b.p; });
     ultimiHits=hits.length;
     var gia=hits.map(function(o){ return o.x; }), nome=String($('comune').value||'').trim();
     var tuttiAll=ATTIVI.filter(function(x){ return x.tutti && gia.indexOf(x)<0 && !altrove(x); });
