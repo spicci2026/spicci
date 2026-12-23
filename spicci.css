@@ -13,6 +13,7 @@
   --oro:#ffcb4b; --oro-chiaro:#ffe89e; --oro-scuro:#e59824;
   --rosa:#ffa3b9; --celeste:#8fcff6; --arancio:#ffab69; --verde:#addc79; --acqua:#80dac5; --lilla:#c2aff4; --zucchero:#a3bce3; --paglia:#f6e26c; --glicine:#eaa6e4; --perla:#d2dcde;
   --c:var(--perla);
+  --st-aperto:#2e8540; --st-scade:#f2c014; --st-fondi:#f07a16; --st-attesa:#2a64c9; --st-proposta:#fff; --st-chiuso:#c8261b;
   --testo:Inter,"Inter attesa",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --lato:max(18px,calc(50% - 600px))}
 .c-famiglia{--c:var(--rosa)} .c-casa{--c:var(--celeste)} .c-impresa{--c:var(--arancio)} .c-reddito{--c:var(--verde)} .c-salute{--c:var(--acqua)}
@@ -91,6 +92,23 @@ button,a,input,select,summary,label{touch-action:manipulation}
 .f-stato{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-weight:600;font-size:14.5px;line-height:1.3}
 .f-stato .nuovo{background:var(--ink);color:#fff;padding:3px 8px;font-size:13.5px}
 .f-perche{margin:6px 0 0;line-height:1.45}
+.f-sit{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 8px;font-size:14.5px;line-height:1.3}
+.f-sit .sit{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.f-sit .tipo{color:var(--ink);border-left:3px solid var(--ink);padding-left:10px}
+.pallino{flex:none;display:inline-block;width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:var(--st-aperto)}
+.st-sempre{background:var(--st-aperto)} .st-scade{background:var(--st-scade)} .st-fondi{background:var(--st-fondi)}
+.st-attesa{background:var(--st-attesa)} .st-proposta{background:var(--st-proposta)} .st-chiuso{background:var(--st-chiuso)}
+.f-dove b{font-weight:700}
+.f-verifica{margin:8px 0 0;font-size:15px;color:#3d5257;line-height:1.35}
+.perche-box{margin-top:16px;padding:14px 16px;background:#fff;border-left:6px solid var(--ink)}
+.perche-box>b{display:block;margin-top:6px}
+.elenco{margin:6px 0 0;padding-left:20px}
+.elenco li{margin:3px 0}
+.nota-pic{margin:4px 0 0;color:var(--grigio)}
+.scelte-seg{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.chips.tipi{padding:10px 0 0;flex-wrap:wrap}
+.chips.tipi .chip{background:#fff;border:2px solid var(--ink);min-height:40px;padding:7px 12px;font-size:14.5px}
+.chips.tipi .chip[aria-pressed=true]{background:var(--ink)}
 .f-dove{display:flex;align-items:center;gap:11px;margin:11px 0 0;font-weight:600;line-height:1.25}
 .f-scade{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:12px 0 0}
 .f-scade b{background:var(--ink);color:#fff;padding:5px 10px;line-height:1.2}
@@ -140,7 +158,7 @@ button.nd{font-weight:600;text-decoration:underline;text-decoration-thickness:3p
 #miaMoneta{position:absolute;right:2px;bottom:10px;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 4px var(--ink)}
 #miaMoneta:has(.moneta){box-shadow:none}
 .entra{animation:salta .34s cubic-bezier(.3,1.6,.6,1) both}
-.app input[type=search],.app input[type=number],.app select,.campo{width:100%;min-width:0;height:58px;margin:0;padding:4px 2px 2px;border:0;border-bottom:4px solid var(--ink);background:#fff;font:600 22px/1.2 var(--testo);letter-spacing:-.02em;color:var(--ink);appearance:none;-webkit-appearance:none}
+.app input[type=search],.app input[type=number],.app select,.campo{width:100%;min-width:0;height:58px;margin:0;padding:4px 10px 2px;border:2px solid var(--ink);border-bottom-width:4px;background:#f4f7f7;font:600 22px/1.2 var(--testo);letter-spacing:-.02em;color:var(--ink);appearance:none;-webkit-appearance:none}
 .app input:focus,.app select:focus,.campo:focus{outline:0;background:#fff3cd}
 .app input::placeholder,.campo::placeholder{font-weight:400;color:#62777d;opacity:1}
 .app input[type=search]::-webkit-search-decoration{appearance:none;-webkit-appearance:none}
@@ -150,6 +168,12 @@ button.nd{font-weight:600;text-decoration:underline;text-decoration-thickness:3p
 .app select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M0 0h24L12 14z' fill='%23112f36'/%3E%3C/svg%3E") no-repeat right 4px center/16px;padding-right:30px;font-size:20px;cursor:pointer}
 .frase .age input{flex:none;width:2.6em;text-align:center;font-size:27px}
 .sotto-frase{padding:0 var(--lato);display:grid;gap:12px}
+.avanz{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 18px;padding:0 var(--lato);list-style:none;font-size:15px;font-weight:600}
+.avanz li{display:flex;align-items:center;gap:8px;color:var(--grigio)}
+.avanz li[aria-current=true]{color:var(--ink)}
+.avanz .buco{width:18px;height:18px;border-width:3px}
+.seguito{margin-top:6px}
+.seguito .lab2{padding-top:18px}
 .sotto-frase .hint{font-size:15.5px;line-height:1.4;font-weight:600}
 .sotto-frase .hint.no{color:var(--rosso)}
 .sotto-frase .campo-reg label{display:block;font-weight:600;margin-bottom:2px}
@@ -214,7 +238,7 @@ button.nd{font-weight:600;text-decoration:underline;text-decoration-thickness:3p
 .riepilogo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:16px 0 0;font-size:16px}
 .riepilogo span{display:inline-flex;align-items:center;gap:9px}
 .con-moneta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
-#heroT{font-size:calc((100vw - 36px)/8.2)}
+#heroT{font-size:min(54px,calc((100vw - 36px)/11))}
 #v-perte .testata{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding-bottom:20px}
 #v-perte .con-moneta{display:contents}
 #heroT{grid-column:1/-1}
@@ -462,30 +486,30 @@ dialog.sp-cons{position:fixed;inset:0;margin:auto;width:min(560px,calc(100vw - 2
   body{font-size:17px}
   .esteso{display:inline;margin-left:-5px}
   .mast .brand{min-height:80px}
-  .titolone{font-size:min(104px,calc((100vw - 60px)/11.4))}
+  .titolone{font-size:min(76px,calc((100vw - 60px)/14))}
   .apre .titolone span{display:inline}
   .apre .titolone span.riga{display:block}
-  .testata{padding-block:52px 34px}
-  .apre{padding-top:52px}
+  .testata{padding-block:38px 26px}
+  .apre{padding-top:38px}
   .testata .guida-testo,.sotto,.conti{font-size:19px}
   .apre .sotto{margin-top:30px}
   #v-perte .testata{display:block}
   #v-perte .con-moneta{display:grid}
-  #heroT{grid-column:auto;font-size:min(76px,calc((100vw - 60px)/14))}
-  #heroM .moneta{width:160px;height:160px;margin:0;box-shadow:-5px 5px 0 var(--oro-scuro)}
+  #heroT{grid-column:auto;font-size:min(58px,calc((100vw - 60px)/18))}
+  #heroM .moneta{width:128px;height:128px;margin:0;box-shadow:-5px 5px 0 var(--oro-scuro)}
   #heroM .moneta::after{box-shadow:inset 0 0 0 11px var(--oro),inset 0 0 0 14.5px var(--oro-chiaro)}
   #heroS{gap:8px 26px}
-  .f-testa{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}
-  .f-testa.con-reg{grid-template-columns:minmax(0,5fr) minmax(0,5fr) 92px}
-  .fascia{padding-block:30px 26px;--max:66px;--maxp:29px}
+  .f-testa{grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:32px;align-items:start}
+  .f-testa.con-reg{grid-template-columns:minmax(0,3fr) minmax(0,8fr) 92px}
+  .fascia{padding-block:24px 22px;--max:54px;--maxp:26px}
   .f-tit{font-size:21px}
   .f-reg{display:block}
   .f-dove .moneta{display:none}
   .f-reg .moneta{width:92px;height:92px;box-shadow:-3px 3px 0 var(--oro-scuro)}
   .f-reg .moneta::after{box-shadow:inset 0 0 0 6px var(--oro),inset 0 0 0 8px var(--oro-chiaro)}
-  .f-azioni,.f-det{margin-left:calc(45.4545% + 26px)}
-  .fascia:has(.con-reg) .f-azioni,.fascia:has(.con-reg) .f-det{margin-left:calc(50% - 46px + 0px)}
-  .capo{padding-top:60px}
+  .f-azioni,.f-det,.perche-box{margin-left:calc((100% - 32px)*3/11 + 32px)}
+  .fascia:has(.con-reg) .f-azioni,.fascia:has(.con-reg) .f-det,.fascia:has(.con-reg) .perche-box{margin-left:calc((100% - 156px)*3/11 + 32px);margin-right:124px}
+  .capo{padding-top:42px}
   .chips{flex-wrap:wrap;overflow:visible}
   .toast{bottom:30px}
   .scad{grid-template-columns:200px 1fr auto}
@@ -508,10 +532,10 @@ dialog.sp-cons{position:fixed;inset:0;margin:auto;width:min(560px,calc(100vw - 2
   .conta b{font-size:36px}
   .appro-in>.cta{font-size:19px;min-height:64px}
   #v-profilo .apre{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-  .frase{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 18px;font-size:38px}
+  .frase{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 18px;font-size:32px}
   .frase .place{flex:1 1 520px;flex-wrap:nowrap}
   .frase .age{flex:none;flex-wrap:nowrap}
-  .app .frase .place input,.app .frase .age input{height:66px;font-size:38px}
+  .app .frase .place input,.app .frase .age input{height:62px;font-size:32px}
   .frase .age input{width:2.2em}
   .sotto-frase{margin-top:10px}
   .lab2{padding-top:46px}

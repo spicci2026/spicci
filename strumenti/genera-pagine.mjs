@@ -34,7 +34,7 @@ const CONTROLLA = process.argv.includes('--controlla');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 let js = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const fine = js.lastIndexOf('})');
-js = js.slice(0, fine) + "\n;globalThis.__S={ATTIVI,ARRIVO,LOC,REGIONI,serve,cifra,largo,classeC,SC,passi,SITI};\n" + js.slice(fine);
+js = js.slice(0, fine) + "\n;globalThis.__S={ATTIVI,ARRIVO,LOC,REGIONI,serve,cifra,largo,classeC,SC,passi,SITI,requisiti,tipoDi,situazione,SIT,livello,verificata,dataIt,tipoScad};\n" + js.slice(fine);
 const stub = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => '' : stub), apply: () => stub, construct: () => stub });
 const ctx = { console, Intl, JSON, Math, Date, Number, String, Array, Object, RegExp, document: stub, window: stub, navigator: stub, location: stub,
   localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, setTimeout() {}, clearTimeout() {}, URLSearchParams,
@@ -174,14 +174,25 @@ function paginaBonus(m) {
   const { x, stato, ter, slug, nome } = m;
   const aperto = stato === 'attivo';
   const titolo = `${nome}: requisiti, importo e come fare domanda | ${CFG.nome}`;
-  const descr = taglia(`${nome} (${ter.nome}). ${x.a}. ${x.r}`.replace(/\s+/g, ' '), 158);
+  const descr = taglia(`${nome} (${ter.nome}). ${x.a}.${aperto && x.s ? ' ' + x.s + '.' : ''} ${x.r}`.replace(/\s+/g, ' ').replace(/\.\./g, '.'), 158);
   let ts = null; try { ts = S.serve ? S.serve(x) : null; } catch { ts = null; }
   const righe = [], voceS = (t, h) => righe.push(`<div><dt>${t}</dt><dd>${h}</dd></div>`);
-  voceS('Per chi', esc(x.r));
+  const R = S.requisiti(x), ul = (a, vuoto) => (a.length ? `<ul>${a.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : esc(vuoto));
+  voceS('Requisiti obbligatori', ul(R.obbl, 'Leggi i requisiti sulla pagina ufficiale.'));
+  voceS('Documenti necessari', ts ? esc(ts) : 'La scheda non indica documenti particolari: controlla sulla pagina ufficiale.');
+  voceS('Per ottenere un importo maggiore', ul(R.piu, 'La scheda non indica maggiorazioni.'));
+  voceS('Casi di esclusione', ul(R.escl, 'La scheda non indica esclusioni particolari: controlla sulla pagina ufficiale.'));
   if (aperto && x.todo) { const P = S.passi(x.todo); voceS('Cosa fare', P.length > 1 ? `<ol>${P.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : esc(x.todo)); }
-  if (ts) voceS('Ti serve', esc(ts));
   voceS(aperto ? 'Scadenza' : 'Quando', esc(aperto ? x.s : x.w));
-  if (x.e) voceS('Ente', esc(x.e));
+  const sit = S.situazione(x, !aperto);
+  voceS('Stato', esc(S.SIT[sit]));
+  voceS('Tipo di agevolazione', esc(S.tipoDi(x)));
+  voceS('Livello', esc(S.livello(x) + (x.z ? ', ' + x.z : ', tutta Italia')));
+  if (x.e) voceS('Ente responsabile', esc(x.e));
+  if (x.u) { let h = ''; try { h = new URL(x.u).hostname.replace(/^www\./, ''); } catch { h = x.u; } voceS('Fonte ufficiale', `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(h)}</a>`); }
+  const vd = S.verificata(x); if (vd) voceS('Ultima verifica', esc(S.dataIt(vd)));
+  const SEG = ['Importo errato', 'Requisiti errati', 'Bonus scaduto', 'Collegamento non funzionante', 'Informazioni mancanti'];
+  voceS('Segnala un’informazione sbagliata', SEG.map((k) => `<a href="mailto:${esc(CFG.email)}?subject=${encodeURIComponent('Spicci, ' + k.toLowerCase() + ': ' + x.t)}&amp;body=${encodeURIComponent('Bonus: ' + x.t + (x.z ? ' (' + x.z + ')' : '') + '\nPagina: ' + BASE + 'bonus/' + slug + '.html\nProblema: ' + k + '\n\nCosa hai notato:\n\n')}" rel="noreferrer">${esc(k)}</a>`).join(', '));
   const simili = misure.filter((o) => o !== m && o.x.c === x.c && (o.ter.regione === ter.regione) && o.stato === 'attivo').slice(0, 6);
   const briciole = [[CFG.nome, ''], ['Tutti i bonus', 'bonus/']];
   if (ter.regione) briciole.push([ter.regione, `regioni/${slugReg(ter.regione)}.html`]);
