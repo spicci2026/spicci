@@ -1,6 +1,7 @@
 // Avvisa i motori di ricerca delle pagine nuove, cambiate o tolte, con il protocollo IndexNow (Bing, Yandex, Seznam, Naver e altri; Google non lo usa: per Google c'è sitemap.xml con le date vere).
 // Lo esegue GitHub dopo ogni pubblicazione: .github/workflows/avvisa-motori.yml. Non serve nessun account e non manda dati di chi usa il sito.
-// Uso:  PRIMA=<commit> node strumenti/avvisa-motori.mjs  → le pagine cambiate rispetto a quel commit (senza PRIMA, o al primo giro: tutte)
+// PRIMA è il commit dell'ultimo avviso riuscito: se un avviso non parte, le sue pagine rientrano da sole in quello dopo.
+// Uso:  PRIMA=<commit> node strumenti/avvisa-motori.mjs  → le pagine cambiate rispetto a quel commit (senza PRIMA: tutte)
 //       TUTTO=true node strumenti/avvisa-motori.mjs      → tutte le pagine del sito
 //       PROVA=true node strumenti/avvisa-motori.mjs      → mostra l'elenco e non manda niente
 import fs from 'node:fs';
@@ -33,13 +34,22 @@ for (let i = 0; i < 40 && !online; i++) { online = (await leggi('sw.js')).includ
 if (!online) { dire(`Dopo dieci minuti il sito non mostra ancora la versione ${V}: avviso non mandato.`); process.exit(1); }
 if ((await leggi(`${CHIAVE}.txt`)).trim() !== CHIAVE) { dire(`Il file ${CHIAVE}.txt non è leggibile sul sito: avviso non mandato.`); process.exit(1); }
 
-let errore = false;
-for (let i = 0; i < elenco.length; i += 5000) {
-  const urlList = elenco.slice(i, i + 5000);
-  const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ host: new URL(BASE).host, key: CHIAVE, keyLocation: `${BASE}${CHIAVE}.txt`, urlList }) });
-  const testo = (await r.text()).slice(0, 300);
-  dire(`Versione ${V}: ${urlList.length} indirizzi mandati (${cambiate.length} nuovi o cambiati, ${tolte.length} tolti). Risposta ${r.status}${testo ? ': ' + testo : ''}.`);
-  if (r.status !== 200 && r.status !== 202) errore = true;
+// La prima volta, o dopo un cambio di chiave, il servizio deve finire di verificare il sito e risponde 403: si riprova ogni minuto. Lo stesso se è occupato.
+async function manda(urlList) {
+  for (let prova = 1; ; prova++) {
+    let stato = 0, testo = '';
+    try {
+      const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({ host: new URL(BASE).host, key: CHIAVE, keyLocation: `${BASE}${CHIAVE}.txt`, urlList }) });
+      stato = r.status; testo = (await r.text()).slice(0, 300);
+    } catch (e) { testo = e.message; }
+    if (stato === 200 || stato === 202) { dire(`Versione ${V}: ${urlList.length} indirizzi mandati (in tutto ${cambiate.length} nuovi o cambiati, ${tolte.length} tolti). Risposta ${stato}, al tentativo ${prova}.`); return true; }
+    const riprova = stato === 0 || stato === 429 || stato >= 500 || (stato === 403 && /VerificationNotCompleted/i.test(testo));
+    console.log(`Tentativo ${prova}: risposta ${stato}. ${testo}`);
+    if (!riprova || prova >= 20) { dire(`Avviso non accettato: risposta ${stato}. ${testo} Le stesse pagine rientrano nel prossimo avviso.`); return false; }
+    await attesa(60000);
+  }
 }
-process.exit(errore ? 1 : 0);
+let riuscito = true;
+for (let i = 0; i < elenco.length; i += 5000) riuscito = (await manda(elenco.slice(i, i + 5000))) && riuscito;
+process.exit(riuscito ? 0 : 1);

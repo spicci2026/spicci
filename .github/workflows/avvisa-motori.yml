@@ -1,10 +1,11 @@
 name: Avviso ai motori di ricerca
 # Dopo ogni pubblicazione manda a Bing e agli altri motori che usano IndexNow gli indirizzi delle pagine nuove, cambiate o tolte.
-# Le trova confrontando strumenti/impronte.json con quello del commit precedente. A mano: "Run workflow" con "tutto" per rimandare l'intero sito.
+# Le trova confrontando strumenti/impronte.json con quello dell'ultimo avviso riuscito: se un avviso non parte, le sue pagine rientrano in quello dopo.
+# A mano: "Run workflow" con "tutto" per rimandare l'intero sito.
 on:
   push:
     branches: [main]
-    paths: ['strumenti/impronte.json']
+    paths: ['strumenti/impronte.json', 'strumenti/avvisa-motori.mjs', '.github/workflows/avvisa-motori.yml']
   workflow_dispatch:
     inputs:
       tutto:
@@ -13,22 +14,28 @@ on:
         default: false
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: avvisa-motori
   cancel-in-progress: false
 jobs:
   avvisa:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
+      - name: Trova l'ultimo avviso riuscito
+        id: prima
+        run: echo "commit=$(gh run list --workflow avvisa-motori.yml --status success --limit 1 --json headSha --jq '.[0].headSha // empty')" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Manda gli indirizzi cambiati
         run: node strumenti/avvisa-motori.mjs
         env:
-          PRIMA: ${{ github.event.before }}
+          PRIMA: ${{ steps.prima.outputs.commit }}
           TUTTO: ${{ inputs.tutto }}
