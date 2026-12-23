@@ -1,0 +1,34 @@
+name: Avviso ai motori di ricerca
+# Dopo ogni pubblicazione manda a Bing e agli altri motori che usano IndexNow gli indirizzi delle pagine nuove, cambiate o tolte.
+# Le trova confrontando strumenti/impronte.json con quello del commit precedente. A mano: "Run workflow" con "tutto" per rimandare l'intero sito.
+on:
+  push:
+    branches: [main]
+    paths: ['strumenti/impronte.json']
+  workflow_dispatch:
+    inputs:
+      tutto:
+        description: 'Manda tutte le pagine del sito'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: avvisa-motori
+  cancel-in-progress: false
+jobs:
+  avvisa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Manda gli indirizzi cambiati
+        run: node strumenti/avvisa-motori.mjs
+        env:
+          PRIMA: ${{ github.event.before }}
+          TUTTO: ${{ inputs.tutto }}

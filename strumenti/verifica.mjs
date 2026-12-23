@@ -81,6 +81,27 @@ S.NEWS.forEach((x, i) => {
   for (const c of ['d', 't', 'p', 'src']) if (typeof x[c] !== 'string' || !x[c].trim()) errori.push(`NEWS[${i}] "${x.t}": campo "${c}" mancante`);
   if (x.reg && !regioni.has(x.reg)) errori.push(`NEWS[${i}]: regione "${x.reg}" sconosciuta`);
 });
+// Novità dell'anno (dal 23/12/2026): campo an:<anno> nel catalogo e stato della legge di bilancio in strumenti/manovra.json, mostrati in bonus-<anno>.html.
+let ANNO_NOVITA = 0;
+{
+  let man = null;
+  try { man = JSON.parse(fs.readFileSync('strumenti/manovra.json', 'utf8')); } catch (e) { errori.push('strumenti/manovra.json mancante o non valido: ' + e.message); }
+  if (man) {
+    ANNO_NOVITA = man.anno;
+    for (const c of ['titolo', 'testo', 'breve', 'fonte', 'link']) if (typeof man[c] !== 'string' || (c !== 'breve' && !man[c].trim())) errori.push(`manovra.json: campo "${c}" mancante`);
+    if (!Number.isInteger(man.anno) || typeof man.legge !== 'boolean' || !/^https:\/\//.test(man.link || '')) errori.push('manovra.json: anno deve essere un numero, legge true o false, link un indirizzo https');
+    const oggi = (sw.match(/spicci-(\d{4}-\d{2}-\d{2})/) || [])[1] || '';
+    if (!man.legge && oggi >= `${man.anno}-01-02` && /31 dicembre/.test(man.testo)) errori.push(`manovra.json dice che la manovra ${man.anno} non è ancora legge, ma siamo al ${oggi}: controlla la Gazzetta Ufficiale e segui il punto 2b della procedura in CLAUDE.md`);
+    if (man.legge && /non è ancora legge/i.test(man.titolo)) errori.push('manovra.json: legge è true ma il titolo dice che non è ancora legge');
+    S.ARRIVO.forEach((x, i) => {
+      const seApprovato = /se approvat/i.test(x.w);
+      if (man.legge && x.an === man.anno && seApprovato) errori.push(`ARRIVO[${i}] "${x.t}": la manovra è legge, "se approvato" non vale più (aggiorna w o sposta la misura in ATTIVI)`);
+      if (!man.legge && x.an === man.anno && !seApprovato) errori.push(`ARRIVO[${i}] "${x.t}": finché la manovra non è legge, w deve dire "se approvato"`);
+      if (seApprovato && x.an === undefined) avvisi.push(`ARRIVO[${i}] "${x.t}": dipende dalla manovra ma non ha il campo an: non compare in bonus-${man.anno}.html`);
+    });
+  }
+  for (const [lista, L] of [['ATTIVI', S.ATTIVI], ['ARRIVO', S.ARRIVO]]) L.forEach((x, i) => { if (x.an !== undefined && !(Number.isInteger(x.an) && x.an >= 2027 && x.an < 2100)) errori.push(`${lista}[${i}] "${x.t}": campo an non valido (serve l'anno, es. an:2027): ${x.an}`); });
+}
 // Grafica (dal 23/12/2026). L'importo in grande si ricava dal testo di `a`: nessuna parola deve andare persa nel passaggio.
 // Titoli e importi usano il carattere Spicciola, disegnato per Spicci: un segno che non c'è compare con il carattere di riserva.
 {
@@ -157,13 +178,14 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
   if (cfg) {
     if (!/^https:\/\/[^\s]+\/$/.test(cfg.base || '')) errori.push('sito.json: "base" deve essere un indirizzo https che finisce con /');
     if (cfg.ga4 && !/^G-[A-Z0-9]{4,15}$/.test(cfg.ga4)) errori.push('sito.json: ga4 deve essere un ID di misurazione G-…');
+    if (cfg.indexnow && !/^[a-f0-9]{32}$/.test(cfg.indexnow)) errori.push('sito.json: indexnow deve essere una chiave di 32 caratteri esadecimali');
     if (cfg.adsense || cfg.cmp !== 'spicci') errori.push('sito.json: AdSense non ancora previsto');
     const config = {};
     vm.runInNewContext(fs.readFileSync('sito-config.js','utf8'), {window:config});
     if (config.SPICCI_CONFIG.criterio !== 'ga1' || config.SPICCI_CONFIG.statistiche !== (cfg.ga4 || '')) errori.push('Rigenerare sito-config.js e informative');
   }
   const terzi = /googletagmanager\.com|googlesyndication\.com|google-analytics\.com|doubleclick\.net|facebook\.net|connect\.facebook|hotjar|clarity\.ms/;
-  const pagineSito = ['chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html', 'pubblicita.html', 'strumenti-utili.html'];
+  const pagineSito = [`bonus-${ANNO_NOVITA}.html`, 'chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html', 'pubblicita.html', 'strumenti-utili.html'];
   for (const d of ['bonus', 'regioni', 'comuni', 'temi', 'guide']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) pagineSito.push(d + '/' + f);
   let senzaScript = 0, senzaAvvertenza = 0;
   for (const f of pagineSito) {

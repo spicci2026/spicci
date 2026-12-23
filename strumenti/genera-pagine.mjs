@@ -4,10 +4,12 @@
 //   comuni/…           una pagina per ogni Comune o area locale coperta
 //   temi/…             una pagina per tema (famiglia, casa, affitto, giovani…) + nuovi bonus + temi/index.html
 //   guide/…            una guida per ogni momento della vita ("Cosa fare quando…") + guide/index.html
+//   bonus-<anno>.html  cosa vale, cosa arriva e cosa scade con il nuovo anno (campo an:<anno> nel catalogo, strumenti/manovra.json)
 //   scadenze.html      bonus che chiudono nei prossimi 60 giorni
 //   chi-siamo.html, contatti.html, aiuto.html, fonti.html, pro.html, pubblicita.html, privacy.html, cookie.html, termini.html, 404.html
 //   sito-config.js     configurazione letta da sito.js (statistiche, pubblicità, consenso)
-//   sitemap.xml, robots.txt, ads.txt (solo se AdSense è configurato)
+//   sitemap.xml, robots.txt, <chiave>.txt per IndexNow, ads.txt (solo se AdSense è configurato)
+//   strumenti/impronte.json  impronta del contenuto di ogni pagina e giorno in cui è cambiato davvero (sitemap e avviso ai motori)
 // Uso:  node strumenti/genera-pagine.mjs             → scrive i file
 //       node strumenti/genera-pagine.mjs --controlla → non scrive, esce con 1 se i file non sono aggiornati
 // Non modificare a mano i file generati: cambia il catalogo, sito.json o questo script.
@@ -23,6 +25,9 @@ const BASE = CFG.base;
 // Profili social ufficiali (sito.json → social): link nel piè di pagina e sameAs nei dati strutturati.
 const SOCIAL = Object.entries(CFG.social || {}).filter(([, u]) => /^https:\/\//.test(u));
 const NOMI_SOCIAL = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube', linkedin: 'LinkedIn' };
+// Stato della legge di bilancio e anno della pagina bonus-<anno>.html.
+const MAN = JSON.parse(fs.readFileSync(path.join(ROOT, 'strumenti', 'manovra.json'), 'utf8'));
+const AP = MAN.anno, PAG_ANNO = `bonus-${AP}.html`;
 const CONTROLLA = process.argv.includes('--controlla');
 
 // ---------- catalogo ----------
@@ -41,6 +46,8 @@ const V = (fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8').match(/const V='spi
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const DATA_ISO = V.length ? `${V[1]}-${V[2]}-${V[3]}` : '2026-01-01';
 const ANNO = +DATA_ISO.slice(0, 4);
+// Da novembre la gente cerca già i bonus dell'anno nuovo: i titoli portano tutti e due gli anni.
+const ANNI = +DATA_ISO.slice(5, 7) >= 11 ? `${ANNO}-${ANNO + 1}` : `${ANNO}`;
 const DATA_IT = V.length ? `${+V[3]} ${MESI[+V[2] - 1]} ${V[1]}` : '';
 const OGGI = Date.parse(DATA_ISO + 'T00:00:00Z');
 
@@ -113,10 +120,11 @@ function importo(a) {
   return `<p class="cifra">${c.pre ? `<span class="pre">${esc(c.pre)}</span> ` : ''}${c.n !== undefined ? numero(c.n, 'span', 'n') : `<span class="n parole">${esc(c.parole)}</span>`}${c.post ? ` <span class="post">${esc(c.post)}</span>` : ''}</p>`;
 }
 // nel listino, quando non c'è una cifra, una parola dice che tipo di aiuto è
-const TIPI = /^(Contribut[oi]|Scont[oi]|Rimborso|Voucher|Buon[oi]|Bors[ae]|Prestito|Assegno|Sussidio|Esenzione|Retta|Tariffa|Abbonamento|Servizio|Trasporto|Viaggi[o]?|Visite|Esami|Carta|Aiuto|Posto|Alloggio|Libri|Premio|Pass|Credito|Integrazione|Garanzia|Incentivi|Tirocinio|Copertura|Pasto|Affitto|Soggiorno|Riduzioni|Detrazione|Avvocato|Stipendio|Gratis|Mutuo)\b/;
+const TIPI = /^(Contribut[oi]|Scont[oi]|Rimborso|Voucher|Buon[oi]|Bors[ae]|Prestito|Assegno|Sussidio|Esenzione|Retta|Tariffa|Abbonamento|Servizio|Trasporto|Viaggi[o]?|Visite|Esami|Carta|Aiuto|Posto|Alloggio|Libri|Premio|Pass|Credito|Integrazione|Garanzia|Incentivi|Tirocinio|Copertura|Pasto|Affitto|Soggiorno|Riduzioni|Detrazione|Avvocato|Stipendio|Gratis|Mutuo|Indennità|Pensione)(?![a-zà-ù])/;
 function etichetta(x) {
   const c = S.cifra(x.a);
-  if (c.n !== undefined) return numero(c.n, 'b');
+  // un numero da solo non dice niente: "6 mesi", "10 giorni"
+  if (c.n !== undefined) { const u = /^\d+$/.test(c.n) && /^(mesi|mese|giorni|giorno|anni|anno|ore|settimane)\b/.exec(c.post); return numero(u ? `${c.n} ${u[1]}` : c.n, 'b'); }
   const t = /\b(gratis|gratuit[oaie])\b/i.test(c.parole) && !/^(Retta|Libri|Sconti|Una|Mesi|Orientamento|Affitto)|in parte|semigrat|rimborso/i.test(c.parole) ? 'Gratis' : (TIPI.exec(c.parole) || [x.c === 'Scadenze' ? 'Da fare' : 'Aiuto'])[0];
   return `<b style="--w:${(t.length * 0.62).toFixed(2)};--max:23px">${t}</b>`;
 }
@@ -125,7 +133,7 @@ function pagina({ titolo, descr, canon, corpo, livello = 0, dati = [], briciole 
   const su = assoluto ? BASE : (livello ? '../' : './');
   const bc = briciole ? `<nav class="bc" aria-label="Percorso">${briciole.map(([t, h]) => (h !== null ? `<a href="${esc(su + h)}">${esc(t)}</a>` : esc(t))).join(' / ')}</nav>` : '';
   const ldBc = briciole ? [ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: briciole.map(([t, h], i) => ({ '@type': 'ListItem', position: i + 1, name: t, ...(h !== null ? { item: BASE + h } : { item: canon }) })) })] : [];
-  const ldPag = canon ? [ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: titolo, description: descr, url: canon, inLanguage: 'it-IT', dateModified: DATA_ISO, isPartOf: { '@type': 'WebSite', name: CFG.nome, url: BASE }, publisher: { '@type': 'Organization', name: CFG.nome, url: BASE } })] : [];
+  const ldPag = canon ? [ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: titolo, description: descr, url: canon, inLanguage: 'it-IT', dateModified: '@@MODIFICATA@@', isPartOf: { '@type': 'WebSite', name: CFG.nome, url: BASE }, publisher: { '@type': 'Organization', name: CFG.nome, url: BASE } })] : [];
   const voce = (k, h, t) => `<a href="${su}${h}"${qui === k ? ' aria-current="page"' : ''}>${t}</a>`;
   return `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titolo)}</title><meta name="description" content="${esc(descr)}">${canon ? `<link rel="canonical" href="${esc(canon)}">` : ''}${noindex ? '<meta name="robots" content="noindex">' : ''}
@@ -139,7 +147,7 @@ ${bc}
 ${corpo}
 </main>
 <footer class="piede"><p class="motto">${esc(CFG.slogan)}.</p><p><b>${esc(CFG.nome)} non è un sito della Pubblica Amministrazione</b> e non rappresenta nessun ente pubblico: fa sempre fede il bando ufficiale dell'ente. Le informazioni possono cambiare; controlla sempre sulla pagina ufficiale prima di fare domanda. I link agli enti non sono mai a pagamento. Catalogo aggiornato al ${esc(DATA_IT)}.</p>
-<div class="voci"><a href="${su}">App Spicci</a><a href="${su}bonus/">Tutti i bonus</a><a href="${su}temi/">Bonus per tema</a><a href="${su}temi/nuovi-bonus.html">Nuovi bonus</a><a href="${su}guide/">Guide: cosa fare quando</a><a href="${su}strumenti-utili.html">Strumenti utili</a><a href="${su}regioni/">Regioni e Comuni</a><a href="${su}scadenze.html">Scadenze</a><a href="${su}fonti.html">Fonti</a><a href="${su}chi-siamo.html">Chi siamo</a><a href="${su}contatti.html">Contatti</a><a href="${su}aiuto.html">Aiuto</a><a href="${su}pro.html">Per professionisti</a>${SOCIAL.map(([k, u]) => `<a href="${esc(u)}" rel="me noopener">${esc(NOMI_SOCIAL[k] || k)}</a>`).join('')}<a href="${su}privacy.html">Privacy</a><a href="${su}cookie.html">Cookie</a><a href="${su}termini.html">Termini</a><button type="button" class="linkbtn" data-preferenze-cookie>Preferenze cookie</button></div>
+<div class="voci"><a href="${su}">App Spicci</a><a href="${su}bonus/">Tutti i bonus</a><a href="${su}${PAG_ANNO}">Bonus ${AP}</a><a href="${su}temi/">Bonus per tema</a><a href="${su}temi/nuovi-bonus.html">Nuovi bonus</a><a href="${su}guide/">Guide: cosa fare quando</a><a href="${su}strumenti-utili.html">Strumenti utili</a><a href="${su}regioni/">Regioni e Comuni</a><a href="${su}scadenze.html">Scadenze</a><a href="${su}fonti.html">Fonti</a><a href="${su}chi-siamo.html">Chi siamo</a><a href="${su}contatti.html">Contatti</a><a href="${su}aiuto.html">Aiuto</a><a href="${su}pro.html">Per professionisti</a>${SOCIAL.map(([k, u]) => `<a href="${esc(u)}" rel="me noopener">${esc(NOMI_SOCIAL[k] || k)}</a>`).join('')}<a href="${su}privacy.html">Privacy</a><a href="${su}cookie.html">Cookie</a><a href="${su}termini.html">Termini</a><button type="button" class="linkbtn" data-preferenze-cookie>Preferenze cookie</button></div>
 <p class="piccolo">© ${ANNO} ${esc(CFG.nome)}, ${esc(CFG.titolare)}${CFG.piva ? ', P. IVA ' + esc(CFG.piva) : ''}</p></footer>
 <script src="${su}sito-config.js?v=${VER_CONFIG}"></script><script src="${su}sito.js?v=${VER_SITO}" data-pagina="sito"></script></body></html>
 `;
@@ -157,6 +165,10 @@ const elenco = (L, su, conLuogo) => (L.length ? listino(L, L.map((m) => voce(m, 
 const doveVale = (m) => (m.ter.gruppo === 'Nazionali' ? 'Tutta Italia' : (m.ter.comune ? nomeLuogo(m.ter.comune) : m.ter.regione));
 
 // ---------- pagina di un bonus ----------
+// La stessa misura in due edizioni ("Bonus mamme 2026" e "Bonus mamme 2027"): ognuna rimanda all'altra.
+const radice = (t) => slugify(t).replace(/-20\d\d.*$/, '');
+const inizia = (a, b) => b.length >= 10 && (a === b || a.startsWith(b + '-'));
+const altreEdizioni = (m) => misure.filter((o) => o !== m && o.x.z === m.x.z && o.stato !== m.stato && (inizia(radice(o.x.t), radice(m.x.t)) || inizia(radice(m.x.t), radice(o.x.t))));
 function paginaBonus(m) {
   const { x, stato, ter, slug, nome } = m;
   const aperto = stato === 'attivo';
@@ -178,14 +190,17 @@ function paginaBonus(m) {
     : ter.regione ? `<p>Vedi anche <a href="../regioni/${slugReg(ter.regione)}.html">tutti i bonus della Regione ${esc(ter.regione)}</a>.</p>` : '';
   const tema = temaDi(x);
   const altriT = tema ? `<p>Altri bonus dello stesso tema: <a href="../temi/${tema.slug}.html">${esc(tema.nome)}</a>.</p>` : '';
+  const ediz = altreEdizioni(m), edizioni = ediz.length ? `<p>Vedi anche ${ediz.map((o) => `<a href="${o.slug}.html">${esc(o.x.t)}</a> (${o.stato === 'attivo' ? 'aperto' : 'in arrivo'})`).join(', ')}.</p>` : '';
+  const novita = x.an === AP ? `<p>Fa parte delle novità del ${AP}: vedi <a href="../${PAG_ANNO}">tutti i bonus ${AP}</a>.</p>` : '';
+  const inAttesa = x.an === AP && !aperto ? `<p class="note"><b>${esc(MAN.titolo)}</b> ${esc(MAN.testo)} La fonte è il <a href="${esc(MAN.link)}" target="_blank" rel="noopener">${esc(MAN.fonte)}</a>.</p>` : '';
   const corpo = `<div class="testata ${aperto ? 'piena' : 'vuota'} ${col(x)}"><p class="etichette"><span>${buco(aperto ? 'pieno' : '')}${aperto ? 'Aperto' : 'In arrivo'}</span><span>${esc(x.c)}</span><span>${esc(ter.nome)}</span></p>
 ${ter.regione ? `<div class="con-moneta">${h1(nome)}${moneta(ter.regione, true)}</div>` : h1(nome)}
 ${importo(x.a)}</div>
 <dl class="scheda">${righe.join('')}</dl>
-${x.dub ? '<p class="note">Le fonti non sono del tutto concordi su alcuni dettagli: controlla sulla pagina ufficiale.</p>' : ''}
-<div class="azioni">${x.u ? `<a class="btn bott grande" href="${esc(x.u)}" target="_blank" rel="noopener">Vai alla pagina ufficiale</a>` : '<p>La pagina ufficiale della prossima edizione non è ancora disponibile.</p>'}</div>
+${inAttesa}${x.dub ? '<p class="note">Le fonti non sono del tutto concordi su alcuni dettagli: controlla sulla pagina ufficiale.</p>' : ''}
+<div class="azioni">${x.u ? `<a class="btn bott grande" href="${esc(x.u)}" target="_blank" rel="noopener">Vai alla pagina ufficiale</a>` : `<p>${x.an === AP ? 'La pagina dell’ente non c’è ancora: arriverà quando si potrà fare domanda.' : 'La pagina ufficiale della prossima edizione non è ancora disponibile.'}</p>`}</div>
 ${adv('sotto-scheda')}
-<div class="corpo">${altri}${altriT}
+<div class="corpo">${edizioni}${novita}${altri}${altriT}
 ${simili.length ? `<h2>Altri bonus simili</h2>${listino(simili, simili.map((o) => voce(o, '../', true)).join(''))}` : ''}</div>
 ${adv('fondo-pagina')}
 ${cta('../')}`;
@@ -208,7 +223,7 @@ function paginaIndice() {
 ${adv('sotto-scheda')}
 <div class="corpo"><h2>Aperti ora</h2>${perGruppo(attive, 'ora')}<h2>In arrivo</h2>${perGruppo(inArrivo, 'poi')}</div>
 ${cta('../')}`;
-  return pagina({ titolo: `Tutti i bonus ${ANNO} di Stato, Regioni e Comuni | ${CFG.nome}`, descr: `Elenco dei bonus e contributi aperti e in arrivo in Italia: ${attive.length} aperti ora, con requisiti, importi e link alla pagina ufficiale.`, canon: `${BASE}bonus/`, corpo, livello: 1, qui: 'bonus', briciole: [[CFG.nome, ''], ['Tutti i bonus', null]] });
+  return pagina({ titolo: `Tutti i bonus ${ANNI} di Stato, Regioni e Comuni | ${CFG.nome}`, descr: `Elenco dei bonus e contributi aperti e in arrivo in Italia: ${attive.length} aperti ora, con requisiti, importi e link alla pagina ufficiale.`, canon: `${BASE}bonus/`, corpo, livello: 1, qui: 'bonus', briciole: [[CFG.nome, ''], ['Tutti i bonus', null]] });
 }
 
 // ---------- Regioni e Comuni ----------
@@ -225,7 +240,7 @@ ${adv('sotto-scheda')}
 <div class="corpo"><p>I numeri contano le misure regionali e comunali. A queste si aggiungono i ${attive.filter((m) => !m.x.z).length} bonus nazionali aperti, validi in tutta Italia.</p>
 <h2>I Comuni seguiti da vicino</h2>${comuni}</div>
 ${cta('../')}`;
-  return pagina({ titolo: `Bonus regionali e comunali ${ANNO}: tutte le Regioni e i Comuni | ${CFG.nome}`, descr: `Bonus e contributi di ${REG.length} Regioni e ${COMUNI.length} Comuni italiani, aperti e in arrivo, con link alla pagina ufficiale.`, canon: `${BASE}regioni/`, corpo, livello: 1, qui: 'regioni', briciole: [[CFG.nome, ''], ['Regioni e Comuni', null]] });
+  return pagina({ titolo: `Bonus regionali e comunali ${ANNI}: tutte le Regioni e i Comuni | ${CFG.nome}`, descr: `Bonus e contributi di ${REG.length} Regioni e ${COMUNI.length} Comuni italiani, aperti e in arrivo, con link alla pagina ufficiale.`, canon: `${BASE}regioni/`, corpo, livello: 1, qui: 'regioni', briciole: [[CFG.nome, ''], ['Regioni e Comuni', null]] });
 }
 function paginaRegione(r) {
   const L = diReg(r), reg = L.filter((m) => !m.ter.comune), com = COMUNI.filter((z) => S.LOC[z].reg === r);
@@ -243,7 +258,7 @@ ${com.length ? `<h2>Dai Comuni, aperti ora</h2>${blocchiCom}` : ''}
 <p>Valgono anche qui i <a href="../bonus/">bonus nazionali</a> per tutta Italia.</p></div>
 ${adv('fondo-pagina')}
 ${cta('../')}`;
-  return pagina({ titolo: `Bonus ${r} ${ANNO}: contributi aperti e in arrivo | ${CFG.nome}`, descr: taglia(`Bonus e contributi della Regione ${r} e dei suoi Comuni: ${a.length} aperti ora, con importi, requisiti, scadenze e link ufficiali.`, 158), canon: `${BASE}regioni/${slugReg(r)}.html`, corpo, livello: 1, qui: 'regioni', briciole: [[CFG.nome, ''], ['Regioni e Comuni', 'regioni/'], [r, null]] });
+  return pagina({ titolo: `Bonus ${r} ${ANNI}: contributi aperti e in arrivo | ${CFG.nome}`, descr: taglia(`Bonus e contributi della Regione ${r} e dei suoi Comuni: ${a.length} aperti ora, con importi, requisiti, scadenze e link ufficiali.`, 158), canon: `${BASE}regioni/${slugReg(r)}.html`, corpo, livello: 1, qui: 'regioni', briciole: [[CFG.nome, ''], ['Regioni e Comuni', 'regioni/'], [r, null]] });
 }
 function paginaComune(z) {
   const r = S.LOC[z].reg, n = nomeLuogo(z), L = diCom(z);
@@ -259,7 +274,7 @@ ${adv('sotto-scheda')}
 <p>Vedi anche <a href="../regioni/${slugReg(r)}.html">tutti i bonus in ${esc(r)}</a> e i <a href="../bonus/">bonus nazionali</a>.</p></div>
 ${adv('fondo-pagina')}
 ${cta('../')}`;
-  return pagina({ titolo: `Bonus ${n} ${ANNO}: contributi ${unione ? 'dell’Unione' : 'del Comune'} aperti e in arrivo | ${CFG.nome}`, descr: taglia(`Bonus e contributi per chi vive ${unione ? "nell’Unione " : "a "}${n}: ${a.length} aperti ora ${unione ? 'dall’Unione' : 'dal Comune'}, più quelli della Regione ${r}. Importi, requisiti, scadenze e link ufficiali.`, 158), canon: `${BASE}comuni/${slugCom(z)}.html`, corpo, livello: 1, qui: 'regioni', briciole: [[CFG.nome, ''], ['Regioni e Comuni', 'regioni/'], [r, `regioni/${slugReg(r)}.html`], [n, null]] });
+  return pagina({ titolo: `Bonus ${n} ${ANNI}: contributi ${unione ? 'dell’Unione' : 'del Comune'} aperti e in arrivo | ${CFG.nome}`, descr: taglia(`Bonus e contributi per chi vive ${unione ? "nell’Unione " : "a "}${n}: ${a.length} aperti ora ${unione ? 'dall’Unione' : 'dal Comune'}, più quelli della Regione ${r}. Importi, requisiti, scadenze e link ufficiali.`, 158), canon: `${BASE}comuni/${slugCom(z)}.html`, corpo, livello: 1, qui: 'regioni', briciole: [[CFG.nome, ''], ['Regioni e Comuni', 'regioni/'], [r, `regioni/${slugReg(r)}.html`], [n, null]] });
 }
 
 // ---------- scadenze ----------
@@ -288,7 +303,6 @@ ${cta('./')}`;
 // ---------- pagine per tema (temi/…) ----------
 // Raggruppano i bonus come li cerca la gente su Google ("bonus famiglia", "bonus affitto"…).
 // Si aggiornano da sole dal catalogo: una misura entra in un tema per categoria (c), caselle (k), pens/imp o parole del titolo.
-const ANNI = +DATA_ISO.slice(5, 7) >= 11 ? `${ANNO}-${ANNO + 1}` : `${ANNO}`;
 const haK = (x, ...v) => String(x.k || '').split('|').some((s) => v.includes(s));
 const parole = (x, re) => re.test(`${x.t} ${x.r || ''}`);
 const TEMI = [
@@ -345,12 +359,12 @@ ${cta('../')}`;
 function paginaTemi() {
   const naz = attive.filter((m) => !m.x.z).length;
   const domande = [
-    ['Quali bonus ci sono nel ' + ANNO + '?', `${CFG.nome} ne segue ${attive.length} aperti ora: ${naz} nazionali e ${attive.length - naz} di Regioni e Comuni, più ${inArrivo.length} in arrivo. Li trovi qui divisi per tema, oppure per territorio nella pagina Regioni e Comuni.`],
+    ['Quali bonus ci sono oggi?', `${CFG.nome} ne segue ${attive.length} aperti ora: ${naz} nazionali e ${attive.length - naz} di Regioni e Comuni, più ${inArrivo.length} in arrivo. Li trovi qui divisi per tema, oppure per territorio nella pagina Regioni e Comuni.`],
     ['Come faccio a sapere quali bonus fanno per me?', `Nell’app ${CFG.nome} indichi Comune, età e qualche situazione (affitto, figli, lavoro, ISEE). In un minuto vedi le misure che potrebbero riguardarti. È gratuita, senza registrazione, e le risposte restano sul tuo dispositivo.`],
     ['Le informazioni sono ufficiali?', `${CFG.nome} non è un sito della Pubblica Amministrazione. Ogni scheda riporta l’ente e il link alla pagina ufficiale del bando: prima di fare domanda controlla sempre lì, perché fa fede solo il bando.`],
   ];
   const corpo = `${testata(`Bonus ${ANNI} per tema: tutti gli aiuti di Stato, Regioni e Comuni`, `Bonus per famiglie, casa, giovani, studenti, lavoratori, imprese e pensionati: <b>${attive.length} aperti ora</b> e ${inArrivo.length} in arrivo, con importi, requisiti, scadenze e link alle pagine ufficiali.`)}
-<div class="scelte">${TEMI.map((T) => `<a class="scelta c-${COL_TEMA[T.slug] || 'servizi'}" href="${T.slug}.html"><b>${esc(T.nome)}</b><span>${T.att.length} aperti, ${T.arr.length} in arrivo</span></a>`).join('')}<a class="scelta" style="--c:var(--oro)" href="nuovi-bonus.html"><b>Nuovi bonus</b><span>${recenti.length} negli ultimi 30 giorni</span></a></div>
+<div class="scelte"><a class="scelta" style="--c:var(--oro)" href="../${PAG_ANNO}"><b>Bonus ${AP}</b><span>${MAN.legge ? 'Cosa è cambiato con il nuovo anno' : 'Cosa vale già e cosa aspetta la manovra'}</span></a>${TEMI.map((T) => `<a class="scelta c-${COL_TEMA[T.slug] || 'servizi'}" href="${T.slug}.html"><b>${esc(T.nome)}</b><span>${T.att.length} aperti, ${T.arr.length} in arrivo</span></a>`).join('')}<a class="scelta" style="--c:var(--oro)" href="nuovi-bonus.html"><b>Nuovi bonus</b><span>${recenti.length} negli ultimi 30 giorni</span></a></div>
 <div class="corpo"><p style="margin-top:26px">Un bonus può comparire in più temi. Cerchi quelli del tuo territorio? Vai a <a href="../regioni/">Regioni e Comuni</a> o al <a href="../scadenze.html">calendario delle scadenze</a>.</p>
 ${adv('sotto-scheda')}
 <h2>Domande frequenti</h2>${domande.map(([d, r]) => `<h3>${esc(d)}</h3><p>${esc(r)}</p>`).join('')}</div>
@@ -358,6 +372,49 @@ ${cta('../')}`;
   const faq = ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: domande.map(([d, r]) => ({ '@type': 'Question', name: d, acceptedAnswer: { '@type': 'Answer', text: r } })) });
   return pagina({ titolo: `Bonus ${ANNI}: tutti gli aiuti per tema | ${CFG.nome}`, descr: taglia(`Tutti i bonus ${ANNI} di Stato, Regioni e Comuni divisi per tema: famiglia, casa, affitto, giovani, studenti, lavoro, imprese, pensionati. ${attive.length} aperti ora.`, 158), canon: `${BASE}temi/`, corpo, livello: 1, qui: 'temi', dati: [faq], briciole: [[CFG.nome, ''], ['Bonus per tema', null]] });
 }
+
+// ---------- pagina dell'anno (bonus-2027.html) ----------
+// Cosa vale già, cosa aspetta la legge di bilancio, cosa chiude e cosa continua con il nuovo anno.
+// Le novità sono le misure con an:<anno>; lo stato della legge sta in strumenti/manovra.json. Il resto si ricava dalle date del catalogo.
+function paginaAnno() {
+  const su = './', naz = (L) => L.filter((m) => !m.x.z), capodanno = Date.UTC(AP, 0, 1), prima = OGGI < capodanno;
+  const chiude = (m) => { const c = chiusura(m.x); return c ? Date.parse(c.iso + 'T00:00:00Z') : null; };
+  const gia = naz(attive).filter((m) => m.x.an === AP), attesa = naz(inArrivo).filter((m) => m.x.an === AP);
+  const scade = naz(attive).filter((m) => m.x.an !== AP && chiude(m) !== null && chiude(m) >= OGGI && chiude(m) < capodanno);
+  const resta = naz(attive).filter((m) => m.x.an !== AP && !m.x.dir && !scade.includes(m) && (chiude(m) === null || chiude(m) >= capodanno));
+  const diritti = naz(attive).filter((m) => m.x.dir && m.x.an !== AP).length;
+  const torna = naz(inArrivo).filter((m) => m.x.an !== AP && String(m.x.w).includes(String(AP)));
+  const quante = (c) => resta.filter((m) => m.x.c === c).length, cat = [...new Set(resta.map((m) => m.x.c))].sort((a, b) => quante(b) - quante(a) || a.localeCompare(b, 'it'));
+  const vuoto = (t) => `<h2 class="attesa">${esc(t)}</h2>`;
+  // domande frequenti: le risposte vengono dalle schede, così restano giuste quando le schede cambiano
+  const una = (re) => misure.find((m) => m.x.an === AP && !m.x.z && re.test(m.x.t));
+  const frase = (m, si) => (si === true ? (MAN.legge || m.stato === 'attivo' ? 'Sì. ' : 'Sì, se la manovra passa. ') : `${si || m.x.a}. `) + m.x.r + (m.stato === 'attivo' || MAN.legge ? '' : ' ' + MAN.breve);
+  const domande = [
+    [`La manovra ${AP} è già legge?`, `${MAN.titolo} ${MAN.testo}`],
+    ...[[`Nel ${AP} si paga il bollo auto?`, /^Niente bollo/, 'Per un veicolo a persona, no'], [`Quanto vale il bonus mamme ${AP}?`, /^Bonus mamme/], [`Il bonus ristrutturazioni resta al 50% nel ${AP}?`, /^Bonus casa e mobili/, true], ['Chi prende i 300 € per gli over 75?', /^Contributo Salute 75/], [`Il bonus elettrodomestici c’è anche nel ${AP}?`, /^Bonus elettrodomestici/, true]]
+      .map(([d, re, si]) => [d, una(re), si]).filter(([, m]) => m).map(([d, m, si]) => [d, frase(m, si)]),
+    ...misure.filter((m) => m.stato === 'attivo' && !m.x.z && m.x.c === 'Scadenze' && /^ISEE/.test(m.x.t)).slice(0, 1).map((m) => [`Per i bonus ${AP} serve un nuovo ISEE?`, `Sì, se il bonus chiede l’ISEE. ${m.x.r}`]),
+  ];
+  const corpo = `<div class="testata"><h1 class="titolone">Bonus ${AP}</h1><p class="guida-testo">${prima ? `Cosa vale già, cosa prevede la manovra e cosa conviene fare prima del 31 dicembre. Ogni scheda ha importi, requisiti e la fonte ufficiale.` : `Cosa è cambiato con il nuovo anno, cosa si può chiedere adesso e cosa sta per arrivare. Ogni scheda ha importi, requisiti e la fonte ufficiale.`}</p></div>
+<div class="corpo"><p class="note"><b>${esc(MAN.titolo)}</b> ${esc(MAN.testo)} La fonte è il <a href="${esc(MAN.link)}" target="_blank" rel="noopener">${esc(MAN.fonte)}</a>.</p>
+${gia.length ? `<h2>Novità già in vigore</h2>${elenco(gia, su)}` : ''}
+${attesa.length ? `${vuoto(MAN.legge ? 'Novità in attesa delle istruzioni' : 'Previsti dalla manovra, manca un voto')}${elenco(attesa, su)}` : ''}
+${ctaBreve(su)}
+${scade.length ? `<h2>Chiudono il 31 dicembre</h2><p>Per questi conta la data della spesa, della domanda o del requisito: controllala nella scheda.</p>${elenco(scade, su)}` : ''}
+<h2>${prima ? `Continuano anche nel ${AP}` : 'Si possono chiedere adesso'}</h2><p>Sono ${resta.length} misure in tutta Italia. Importi e soglie possono essere aggiornati a inizio anno.</p></div>
+<div class="gruppi">${cat.map((c) => `<details class="${S.classeC(c)}"><summary><b>${esc(c)}</b><span>${quante(c)}</span></summary>${elenco(resta.filter((m) => m.x.c === c), su)}</details>`).join('\n')}</div>
+<div class="corpo"><p style="margin-top:22px">In più ci sono <a href="temi/esenzioni-sconti-servizi-gratuiti.html">${diritti} esenzioni, sconti e servizi gratuiti</a> che valgono sempre.</p>
+${adv('sotto-scheda')}
+${torna.length ? `${vuoto(`Attesi di nuovo nel ${AP}`)}${elenco(torna, su)}` : ''}
+<h2>Bonus ${AP} di Regioni e Comuni</h2><p>Ogni Regione e molti Comuni hanno i propri bandi: ${REG.map((r) => `<a href="regioni/${slugReg(r)}.html">${esc(r)}</a>`).join(', ')}.</p>
+<h2>Domande frequenti</h2>${domande.map(([d, r]) => `<h3>${esc(d)}</h3><p>${esc(r)}</p>`).join('')}</div>
+${adv('fondo-pagina')}
+${cta(su)}`;
+  const faq = ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: domande.map(([d, r]) => ({ '@type': 'Question', name: d, acceptedAnswer: { '@type': 'Answer', text: r } })) });
+  return pagina({ titolo: `Bonus ${AP}: quali sono, importi e da quando | ${CFG.nome}`, descr: taglia(`Tutti i bonus ${AP} in una pagina: quelli già in vigore, le novità della manovra con importi e requisiti, le scadenze di fine anno. Con le fonti ufficiali.`, 158), canon: `${BASE}${PAG_ANNO}`, corpo, livello: 0, qui: 'anno', dati: [itemList([...gia, ...attesa, ...scade, ...torna, ...resta], `Bonus ${AP}`), faq], briciole: [[CFG.nome, ''], [`Bonus ${AP}`, null]] });
+}
+// gli indirizzi degli anni passati portano alla pagina dell'anno in corso
+const rimandoAnno = (y) => `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Bonus ${y} | ${esc(CFG.nome)}</title><link rel="canonical" href="${BASE}${PAG_ANNO}"><meta http-equiv="refresh" content="0; url=${PAG_ANNO}"></head><body><p><a href="${PAG_ANNO}">Bonus ${AP}</a></p></body></html>\n`;
 
 // ---------- guide "Cosa fare quando…" (guide/…) ----------
 // Una pagina per ogni momento della vita: mette in fila le misure del catalogo che servono in quel momento, con i passi da fare (campo todo).
@@ -651,8 +708,8 @@ const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`;
 const adsTxt = () => `google.com, ${CFG.adsense.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`;
 
 function sitemap() {
-  const u = (p, f, pr) => `  <url><loc>${BASE}${p}</loc><lastmod>${DATA_ISO}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`;
-  const righe = [u('', 'daily', '1.0'), u('bonus/', 'daily', '0.9'), u('regioni/', 'daily', '0.9'), u('scadenze.html', 'daily', '0.8'), u('temi/', 'daily', '0.9'), u('temi/nuovi-bonus.html', 'daily', '0.8'), u('guide/', 'weekly', '0.9'), u('strumenti-utili.html', 'monthly', '0.7'),
+  const u = (p, f, pr) => { if (!IMPRONTE[p]) throw new Error('Pagina della sitemap senza impronta: ' + p); return `  <url><loc>${BASE}${p}</loc><lastmod>${IMPRONTE[p][1]}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`; };
+  const righe = [u('', 'daily', '1.0'), u('bonus/', 'daily', '0.9'), u(PAG_ANNO, 'daily', '1.0'), u('regioni/', 'daily', '0.9'), u('scadenze.html', 'daily', '0.8'), u('temi/', 'daily', '0.9'), u('temi/nuovi-bonus.html', 'daily', '0.8'), u('guide/', 'weekly', '0.9'), u('strumenti-utili.html', 'monthly', '0.7'),
     u('fonti.html', 'weekly', '0.5'), u('chi-siamo.html', 'monthly', '0.5'), u('contatti.html', 'yearly', '0.4'), u('aiuto.html', 'monthly', '0.4'), u('pro.html', 'monthly', '0.5'),
     u('pubblicita.html', 'monthly', '0.4'), u('privacy.html', 'yearly', '0.2'), u('cookie.html', 'yearly', '0.2'), u('termini.html', 'yearly', '0.2')];
   for (const G of GUIDE) righe.push(u(`guide/${G.slug}.html`, 'weekly', '0.9'));
@@ -673,6 +730,8 @@ atteso.set(P('regioni', 'index.html'), paginaRegioni());
 for (const r of REG) atteso.set(P('regioni', slugReg(r) + '.html'), paginaRegione(r));
 const visti = new Set();
 for (const z of COMUNI) { const f = P('comuni', slugCom(z) + '.html'); if (visti.has(f)) throw new Error('Due Comuni con lo stesso nome di pagina: ' + z); visti.add(f); atteso.set(f, paginaComune(z)); }
+atteso.set(P(PAG_ANNO), paginaAnno());
+for (let y = 2027; y < AP; y++) atteso.set(P(`bonus-${y}.html`), rimandoAnno(y));
 atteso.set(P('scadenze.html'), paginaScadenze());
 atteso.set(P('strumenti-utili.html'), paginaStrumenti());
 atteso.set(P('temi', 'index.html'), paginaTemi());
@@ -692,14 +751,31 @@ atteso.set(P('fonti.html'), paginaFonti());
 atteso.set(P('pro.html'), paginaPro());
 atteso.set(P('sito-config.js'), sitoConfig());
 atteso.set(P('robots.txt'), robots());
-atteso.set(P('sitemap.xml'), sitemap());
+if (CFG.indexnow) atteso.set(P(CFG.indexnow + '.txt'), CFG.indexnow);
 if (CFG.adsense) atteso.set(P('ads.txt'), adsTxt());
 // L'impronta di spicci.css sta anche in index.html e in sw.js: se il foglio di stile cambia, si aggiorna qui da sola.
-for (const f of ['index.html', 'sw.js']) atteso.set(P(f), fs.readFileSync(P(f), 'utf8').replace(/spicci\.css\?v=[a-f0-9]+/g, `spicci.css?v=${VER_CSS}`));
+// Lo stesso per l'anno nei link "Bonus 2027" dell'app.
+for (const f of ['index.html', 'sw.js']) atteso.set(P(f), fs.readFileSync(P(f), 'utf8').replace(/spicci\.css\?v=[a-f0-9]+/g, `spicci.css?v=${VER_CSS}`).replace(/(href="bonus-)20\d\d(\.html"[^>]*>(?:<b>)?Bonus )20\d\d/g, `$1${AP}$2${AP}`));
+
+// Giorno in cui ogni pagina è cambiata davvero: conta il contenuto (titolo, descrizione e <main>), non il piè di pagina né le versioni dei file.
+// Google si fida di lastmod solo se è vero, e l'avviso ai motori (strumenti/avvisa-motori.mjs) manda solo gli indirizzi con l'impronta cambiata.
+const F_IMPRONTE = P('strumenti', 'impronte.json');
+const VECCHIE = fs.existsSync(F_IMPRONTE) ? JSON.parse(fs.readFileSync(F_IMPRONTE, 'utf8')) : {};
+const sostanza = (f, h) => { const c = /<main>([\s\S]*?)<\/main>/.exec(h); return (c && f !== P('index.html') ? [/<title>([\s\S]*?)<\/title>/.exec(h)[1], (/<meta name="description" content="([^"]*)"/.exec(h) || [])[1], c[1]].join('\n') : h).replace(/\?v=[a-f0-9]+/g, ''); };
+const IMPRONTE = {};
+for (const [f, h] of [...atteso].sort(([a], [b]) => (a < b ? -1 : 1))) {
+  if (!f.endsWith('.html') || f === P('404.html') || /http-equiv="refresh"/.test(h)) continue;
+  const p = path.relative(ROOT, f).split(path.sep).join('/').replace(/(^|\/)index\.html$/, '$1'), i = impronta(sostanza(f, h)), v = VECCHIE[p];
+  IMPRONTE[p] = v && v[0] === i ? v : [i, DATA_ISO];
+  atteso.set(f, h.replace('@@MODIFICATA@@', IMPRONTE[p][1]));
+}
+atteso.set(F_IMPRONTE, '{\n' + Object.entries(IMPRONTE).map(([p, v]) => `${JSON.stringify(p)}: ${JSON.stringify(v)}`).join(',\n') + '\n}\n');
+atteso.set(P('sitemap.xml'), sitemap());
 
 const cartelle = ['bonus', 'regioni', 'comuni', 'temi', 'guide'];
 const presenti = cartelle.flatMap((d) => (fs.existsSync(P(d)) ? fs.readdirSync(P(d)).filter((f) => f.endsWith('.html')).map((f) => P(d, f)) : []));
 if (!CFG.adsense && fs.existsSync(P('ads.txt'))) presenti.push(P('ads.txt'));
+presenti.push(...fs.readdirSync(ROOT).filter((f) => /^[a-f0-9]{32}\.txt$/.test(f)).map((f) => P(f)));
 const daTogliere = presenti.filter((f) => !atteso.has(f));
 const diversi = [...atteso].filter(([f, c]) => !fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== c).map(([f]) => f);
 
@@ -708,6 +784,7 @@ if (CONTROLLA) {
     console.log(`Pagine del sito non aggiornate: ${diversi.length} da riscrivere, ${daTogliere.length} da togliere (es. ${path.relative(ROOT, diversi[0] || daTogliere[0])}). Esegui: node strumenti/genera-pagine.mjs`);
     process.exit(1);
   }
+  if (process.argv.includes('--edizioni')) for (const m of misure) for (const o of altreEdizioni(m)) console.log(`${m.nome} [${m.stato}] -> ${o.nome} [${o.stato}]`);
   console.log(`Pagine del sito aggiornate (${misure.length} bonus, ${REG.length} Regioni, ${COMUNI.length} Comuni).`);
 } else {
   for (const d of cartelle) fs.mkdirSync(P(d), { recursive: true });

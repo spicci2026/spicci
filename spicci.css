@@ -312,6 +312,7 @@ body.app .piede{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .corpo{padding-inline:var(--lato)}
 .corpo>p,.corpo>ul,.corpo>ol{max-width:41em}
 .corpo h2{font:400 clamp(27px,7.2vw,44px)/1.02 var(--tit);margin:46px 0 14px;text-wrap:balance}
+.corpo h2.attesa{font-family:var(--vuota)}
 .corpo h3{font-size:21px;margin:28px 0 8px}
 .corpo h4{font-size:17px;margin:20px 0 4px}
 .corpo ul,.corpo ol{padding-left:22px}
@@ -339,6 +340,15 @@ body.app .piede{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .invita p{margin:12px 0 20px;max-width:34em;font-size:18.5px}
 
 /* il listino: a sinistra la cifra, a destra il nome */
+/* gruppi che si aprono: una fascia del colore della categoria, come le scelte */
+.gruppi details{border-bottom:4px solid #fff}
+.gruppi summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 14px;min-height:62px;padding:10px var(--lato);background:var(--c);cursor:pointer;list-style:none;font:400 clamp(24px,6.6vw,36px)/1 var(--tit)}
+.gruppi summary::-webkit-details-marker{display:none}
+.gruppi summary::before{content:"+"}
+.gruppi [open]>summary::before{content:"–"}
+.gruppi summary b{font-weight:400}
+.gruppi summary:focus-visible{outline-offset:-7px}
+.gruppi .listino{margin-top:6px!important;padding-inline:var(--lato)!important}
 .listino{margin:0 0 10px!important;padding:0!important;max-width:none!important;list-style:none}
 .listino li{margin:0!important}
 .listino a{display:grid;grid-template-columns:112px minmax(0,1fr);text-decoration:none;min-height:70px}

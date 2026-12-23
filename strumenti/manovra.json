@@ -1,0 +1,10 @@
+{
+  "_nota": "Stato della legge di bilancio, mostrato nella pagina bonus-<anno>.html e nelle schede con il campo an:<anno>. Quando la legge esce in Gazzetta Ufficiale: legge true, titolo e testo nuovi, fonte e link alla Gazzetta (vedi CLAUDE.md, Procedura, punto 2b).",
+  "anno": 2027,
+  "legge": false,
+  "titolo": "La manovra 2027 non è ancora legge.",
+  "testo": "La Camera l'ha approvata il 22 dicembre 2026. Manca il voto del Senato, atteso entro il 31 dicembre: fino ad allora importi e requisiti possono cambiare.",
+  "breve": "Manca ancora il voto del Senato.",
+  "fonte": "dossier di Camera e Senato sulla legge di bilancio 2027",
+  "link": "https://documenti.camera.it/leg19/dossier/pdf/ID0016d.pdf"
+}

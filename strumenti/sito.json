@@ -1,5 +1,5 @@
 {
-  "_nota": "Statistiche: Google Analytics 4 solo con il consenso (sito.js); per attivarle metti in ga4 l'ID di misurazione G-… e rigenera, per sospenderle lascia ga4 vuoto. AdSense non ancora previsto. Vedi strumenti/misurazione.md.",
+  "_nota": "Statistiche: Google Analytics 4 solo con il consenso (sito.js); per attivarle metti in ga4 l'ID di misurazione G-… e rigenera, per sospenderle lascia ga4 vuoto. AdSense non ancora previsto. Vedi strumenti/misurazione.md. indexnow è una chiave pubblica: serve solo a dimostrare a Bing e agli altri motori che gli avvisi arrivano da questo sito.",
   "base": "https://spiccibonus.it/",
   "nome": "Spicci",
   "slogan": "Bonus e aiuti per te, in un minuto",
@@ -7,6 +7,7 @@
   "email": "info@spiccibonus.it",
   "piva": "",
   "ga4": "G-PF66EELP9N",
+  "indexnow": "e1a6acc392c35604b9cce620a3727785",
   "adsense": "",
   "slot": {
     "sotto-scheda": "",
