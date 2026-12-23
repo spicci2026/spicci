@@ -7,12 +7,6 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Pomezia (Lazio) — circa 64.000 abitanti
-- Vittoria (Sicilia) — circa 64.000 abitanti
-- Afragola (Campania) — circa 63.000 abitanti
-- Castellammare di Stabia (Campania) — circa 62.000 abitanti
-- Vigevano (Lombardia) — circa 62.000 abitanti
-- Viareggio (Toscana) — circa 60.000 abitanti
 - Carrara (Toscana) — circa 60.000 abitanti
 - Fano (Marche) — circa 60.000 abitanti
 - Legnano (Lombardia) — circa 60.000 abitanti
@@ -43,6 +37,10 @@ Vicini alla soglia dei 50.000 abitanti (controllare il dato ISTAT prima di aggiu
 Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo per l'ordine: se un Comune risulta sotto i 50.000 abitanti, saltalo.
 
 ## Fatti
+- Pomezia (Lazio) — 2026-12-23
+- Castellammare di Stabia (Campania) — 2026-12-23
+- Vigevano (Lombardia) — 2026-12-23
+- Viareggio (Toscana) — 2026-12-23
 - Altamura (Puglia) — 2026-12-21
 - Imola (Emilia-Romagna) — 2026-12-21
 - Quartu Sant'Elena (Sardegna) — 2026-12-21
@@ -106,6 +104,8 @@ Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo 
 - Ragusa (Sicilia) — 2026-11-23
 
 ## Rimandati
+- Vittoria (Sicilia) — 2026-12-23: sito ufficiale non leggibile in automatico (0 misure verificate; segnale da un giornale: contributo scuole dell'infanzia paritarie, chiuso il 15 dicembre): riprovare più avanti
+- Afragola (Campania) — 2026-12-23: sito ufficiale non leggibile in automatico, nessuna pagina del Comune nei risultati: riprovare più avanti
 - Gela (Sicilia) — 2026-12-21: sito ufficiale non leggibile in automatico; nei risultati compaiono contributo affitto, trasporto extraurbano studenti, libri di testo e assistenza economica: riprovare più avanti
 - Cinisello Balsamo (Lombardia) — 2026-12-18: le pagine del sito (SPIP) non si leggono in automatico; misure viste: contributo affitto comunale sospeso, Misura abitare di Ambito, VulnerABILITÀ, assegni di studio, PRO.V.I. e Misura B2 di Ambito (insiemeperilsociale.it): riprovare più avanti
 - Corigliano-Rossano (Calabria) — 2026-12-18: il portale del Comune mostra solo titoli e descrizioni (JavaScript), importi e date non verificabili; misure viste: Una casa per tutti, La mia Estate, definizione agevolata tributi, assegno di cura: riprovare più avanti
