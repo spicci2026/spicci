@@ -7,12 +7,6 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Carrara (Toscana) — circa 60.000 abitanti
-- Fano (Marche) — circa 60.000 abitanti
-- Legnano (Lombardia) — circa 60.000 abitanti
-- Acerra (Campania) — circa 59.000 abitanti
-- Anzio (Lazio) — circa 59.000 abitanti
-- Faenza (Emilia-Romagna) — circa 58.000 abitanti
 - Molfetta (Puglia) — circa 57.000 abitanti
 - Moncalieri (Piemonte) — circa 57.000 abitanti
 - Cerignola (Puglia) — circa 57.000 abitanti
@@ -37,6 +31,10 @@ Vicini alla soglia dei 50.000 abitanti (controllare il dato ISTAT prima di aggiu
 Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo per l'ordine: se un Comune risulta sotto i 50.000 abitanti, saltalo.
 
 ## Fatti
+- Carrara (Toscana) — 2026-12-23
+- Fano (Marche) — 2026-12-23
+- Legnano (Lombardia) — 2026-12-23
+- Anzio (Lazio) — 2026-12-23
 - Pomezia (Lazio) — 2026-12-23
 - Castellammare di Stabia (Campania) — 2026-12-23
 - Vigevano (Lombardia) — 2026-12-23
@@ -104,6 +102,8 @@ Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo 
 - Ragusa (Sicilia) — 2026-11-23
 
 ## Rimandati
+- Acerra (Campania) — 2026-12-23: il sito ufficiale blocca la lettura automatica, nessuna misura recente verificabile: riprovare più avanti
+- Faenza (Emilia-Romagna) — 2026-12-23: siti del Comune e dell'Unione Romagna Faentina non leggibili in automatico (contenuti caricati con JavaScript); visto solo il Fondo affitto 2026 dell'Unione, chiuso il 20 ottobre (https://www.acerravenna.it/novita/fondoaffitto2026): riprovare più avanti
 - Vittoria (Sicilia) — 2026-12-23: sito ufficiale non leggibile in automatico (0 misure verificate; segnale da un giornale: contributo scuole dell'infanzia paritarie, chiuso il 15 dicembre): riprovare più avanti
 - Afragola (Campania) — 2026-12-23: sito ufficiale non leggibile in automatico, nessuna pagina del Comune nei risultati: riprovare più avanti
 - Gela (Sicilia) — 2026-12-21: sito ufficiale non leggibile in automatico; nei risultati compaiono contributo affitto, trasporto extraurbano studenti, libri di testo e assistenza economica: riprovare più avanti
