@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://spiccibonus.it/#sito","name":"Spicci","alternateName":"Spicci Bonus","url":"https://spiccibonus.it/","inLanguage":"it-IT","description":"Bonus, contributi e agevolazioni di Stato, Regioni e Comuni scelti per te in un minuto."},{"@type":"Organization","@id":"https://spiccibonus.it/#org","name":"Spicci","url":"https://spiccibonus.it/","logo":"https://spiccibonus.it/icons/icon-512.png","email":"info@spiccibonus.it","sameAs":["https://www.instagram.com/spiccibonus/","https://www.facebook.com/spiccibonus/","https://www.youtube.com/@spiccibonus"]},{"@type":"WebApplication","name":"Spicci","url":"https://spiccibonus.it/","applicationCategory":"FinanceApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"it-IT"}]}</script>
-<link href="spicci.css?v=261b82d5be" rel="stylesheet">
+<link href="spicci.css?v=c9e4de866d" rel="stylesheet">
 </head>
 <body class="app">
 <header class="mast"><div class="brand">
@@ -46,14 +46,14 @@
     <div class="apre">
       <h1 class="titolone" id="apertura"><span class="riga" style="white-space:nowrap">Trova i bonus</span> <span class="riga"><span>che fanno</span> <span>per te.</span></span></h1>
       <p class="sotto">Aiuti, sconti e contributi di Stato, Regioni e Comuni. Gratis e senza registrazione.</p>
-      <p class="conti"><span id="conti" hidden></span> <a href="?v=tutti" data-go="tutti">Guardali tutti</a></p>
+      <p class="conti"><span id="conti" hidden></span> <a href="?v=tutti" data-go="tutti">Vedi tutti i bonus</a></p>
     </div>
     <form id="form" novalidate>
-      <ol class="avanz" id="avanz" aria-label="Avanzamento della ricerca"><li data-p="1"><span class="buco" aria-hidden="true"></span><span>Dove e quanti anni</span></li><li data-p="2"><span class="buco" aria-hidden="true"></span><span>Cosa ti riguarda</span></li><li data-p="3"><span class="buco" aria-hidden="true"></span><span>Affina, se vuoi</span></li></ol>
+      <ol class="avanz" id="avanz" aria-label="Avanzamento della ricerca"><li data-p="1"><span class="buco" aria-hidden="true"></span><span>Comune ed età</span></li><li data-p="2"><span class="buco" aria-hidden="true"></span><span>Cosa ti riguarda</span></li><li data-p="3"><span class="buco" aria-hidden="true"></span><span>Affina la ricerca</span></li></ol>
       <fieldset class="step" id="rapida">
         <legend class="solo-lettore">Ricerca rapida</legend>
         <div class="frase">
-          <div class="place"><label for="comune">Abito a</label><input id="comune" type="search" list="comuniList" placeholder="Rimini" autocomplete="off" aria-label="Il Comune in cui abiti" aria-describedby="comuneHint"><span id="miaMoneta" aria-hidden="true"></span><datalist id="comuniList"></datalist></div>
+          <div class="place"><label for="comune">Abito a</label><input id="comune" type="search" list="comuniList" placeholder="Es. Rimini" autocomplete="off" aria-label="Il Comune in cui abiti" aria-describedby="comuneHint"><span id="miaMoneta" aria-hidden="true" hidden style="pointer-events:none;bottom:4px;right:8px;transform:scale(.88)"></span><datalist id="comuniList"></datalist></div>
           <div class="age"><label for="eta">e ho</label><input id="eta" type="number" inputmode="numeric" min="16" max="110" placeholder="35" aria-label="La tua età, in anni" required><span>anni.</span></div>
         </div>
         <div class="sotto-frase">
@@ -144,9 +144,14 @@
 
   <section id="v-tutti" hidden>
     <div class="testata"><h2 role="heading" aria-level="1" class="titolone medio">Tutti i bonus aperti</h2></div>
-    <div class="cerca"><input id="q" type="search" placeholder="Cerca bonus, luogo, ente" aria-label="Cerca un bonus, un luogo o un ente"></div>
-    <div class="result-meta"><div id="nTutti" role="status" aria-live="polite"></div><label id="areaLabel" hidden><input type="checkbox" id="tutteZone"> Anche gli altri territori</label></div>
-    <div class="chips" id="chips"></div>
+    <div class="cerca"><input id="q" type="search" placeholder="Bonus, luogo o ente" aria-label="Cerca un bonus, un luogo o un ente"></div>
+    <div class="result-meta"><div id="nTutti" role="status" aria-live="polite"></div><label id="areaLabel" hidden><input type="checkbox" id="tutteZone"> Anche gli altri territori</label>
+      <button class="dito" id="azzeraFiltri" type="button" hidden>Azzera filtri</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categoria"></div>
+    <div class="chips" id="rigaTipi" role="group" aria-label="Tipo di agevolazione">
+      <div class="chips tipi" id="tipi" style="display:contents"></div>
+    </div>
     <div id="listTutti"></div>
   </section>
 
@@ -1849,7 +1854,8 @@
 
   function filtri(box,L,scelta,scegli){ var N={}, cats=[]; L.forEach(function(x){ if(!N[x.c]){ N[x.c]=0; cats.push(x.c); } N[x.c]++; });
     cats.sort(function(a,b){ return N[b]-N[a]; });
-    ['Tutte'].concat(cats).forEach(function(k){ var b=bott('chip '+(k==='Tutte'?'':classeC(k)),k,function(){ scegli(k); }); b.appendChild(el('span',null,String(k==='Tutte'?L.length:N[k]))); b.setAttribute('aria-pressed',String(k===scelta)); box.appendChild(b); }); }
+    ['Tutte'].concat(cats).forEach(function(k){ var b=bott('chip '+(k==='Tutte'?'':classeC(k)),k,function(){ scegli(k,b); }); var totale=k==='Tutte'?L.length:N[k];
+      b.appendChild(el('span',null,String(totale))); b.setAttribute('aria-label',k+', '+totale+(totale===1?' misura':' misure'));  b.setAttribute('aria-pressed',String(k===scelta)); box.appendChild(b); }); }
   var filtroPerte='Tutte';
   function renderPerte(){
     var L=$('listPerte'), HS=$('heroS'), HM=$('heroM'); L.textContent=''; HS.textContent=''; HM.textContent=''; mieiBoxEl=null;
@@ -1911,10 +1917,30 @@
   }
   var filtro='Tutte', filtroTipo='';
   function inZona(x){ return $('tutteZone').checked||!altrove(x); }
-  function renderChips(){ var C=$('chips'); C.textContent=''; filtri(C,ATTIVI.filter(inZona),filtro,function(k){ filtro=k; renderChips(); renderTutti(); });
-    var T=el('div','chips tipi'), N={}; ATTIVI.filter(inZona).forEach(function(x){ var t=tipoDi(x); N[t]=(N[t]||0)+1; });
-    [''].concat(TIPI.filter(function(t){ return N[t]; })).forEach(function(t){ var b=bott('chip',t||'Ogni tipo',function(){ filtroTipo=t; renderChips(); renderTutti(); }); b.setAttribute('aria-pressed',String(t===filtroTipo)); T.appendChild(b); });
-    C.appendChild(T); }
+  // Le due righe scorrono indipendentemente. Mantieni il focus e la posizione quando si seleziona un filtro.
+  function selezionaFiltro(gruppo, b){
+    var prima=gruppo.querySelector('[aria-pressed="true"]');
+    if(prima) prima.setAttribute('aria-pressed','false');
+    b.setAttribute('aria-pressed','true');
+    renderTutti();
+  }
+  function renderChips(){
+    var C=$('chips'), T=$('tipi'), zona=ATTIVI.filter(inZona), N={};
+    C.textContent=''; T.textContent='';
+    zona.forEach(function(x){ var t=tipoDi(x); N[t]=(N[t]||0)+1; });
+    if(!N[filtroTipo]) filtroTipo='';
+    if(!zona.some(function(x){return x.c===filtro;})) filtro='Tutte';
+    filtri(C,zona,filtro,function(k,b){ filtro=k; selezionaFiltro(C,b); });
+    [''].concat(TIPI.filter(function(t){ return N[t]; })).forEach(function(t){
+      var b=bott('chip',t||'Ogni tipo',function(){ filtroTipo=t; selezionaFiltro(T,b); });
+      b.setAttribute('aria-pressed',String(t===filtroTipo)); T.appendChild(b);
+    });
+  }
+  $('azzeraFiltri').addEventListener('click',function(){
+    clearTimeout(tCerca); $('q').value=''; filtro='Tutte'; filtroTipo='';
+    renderChips(); renderTutti();
+    $('chips').scrollLeft=0; $('rigaTipi').scrollLeft=0; $('q').focus();
+  });
   function renderTutti(){
     var L=$('listTutti'); L.textContent=''; var q=$('q').value.trim().toLowerCase(), n=0, G={}, ord=[];
     ATTIVI.forEach(function(x){
@@ -1927,7 +1953,8 @@
     ord.forEach(function(k){ G[k].sort(function(a,b){ return (nuova(b)?1:0)-(nuova(a)?1:0); }); gruppo(L,k,G[k]); });
     $('areaLabel').hidden=!profilo;
     $('nTutti').textContent=n+(n===1?' misura':' misure')+(profilo&&!$('tutteZone').checked?', in Italia e nella tua zona':', in tutti i territori');
-    if(!n) L.appendChild(el('p','vuoto','Nessun bonus trovato. Prova con un’altra parola, per esempio il nome del tuo Comune.'));
+    $('azzeraFiltri').hidden=!q && filtro==='Tutte' && !filtroTipo;
+    if(!n) L.appendChild(el('p','vuoto','Nessun bonus trovato. Prova a cambiare la ricerca o ad azzerare i filtri.'));
   }
   function renderArrivo(){
     var L=$('listArrivo'); L.textContent=''; var G={}, ord=[], mie=[];
@@ -2152,9 +2179,9 @@
   $('q').addEventListener('input',function(){ clearTimeout(tCerca); tCerca=setTimeout(renderTutti,140); }); var tCerca=null;
   $('tutteZone').addEventListener('change',function(){ renderChips(); renderTutti(); });
   $('conti').textContent=ATTIVI.length+' aperti oggi, '+ARRIVO.length+' in arrivo.'; $('conti').hidden=false;
-  // Prima schermata: il buco accanto al Comune si riempie con la moneta della Regione; in fondo, tutte le Regioni.
+  // Prima schermata: la moneta compare solo quando conosciamo la Regione; in fondo, tutte le Regioni.
   var miaReg='';
-  function miaMoneta(){ var r=$('regione').value, B=$('miaMoneta'); if(r===miaReg) return; miaReg=r; B.textContent=''; if(r){ var m=moneta(r); m.className+=' entra'; B.appendChild(m); } }
+  function miaMoneta(){ var r=$('regione').value, B=$('miaMoneta'); if(r===miaReg) return; miaReg=r; B.hidden=!r; B.textContent=''; if(r){ var m=moneta(r); m.className+=' entra'; B.appendChild(m); } }
   REGIONI.forEach(function(r){ var li=el('li'), a=el('a','reg'), t=el('span'); a.href='regioni/'+r.toLowerCase().replace(/'/g,'').replace(/[^a-z]+/g,'-')+'.html'; a.appendChild(moneta(r)); t.appendChild(el('b',null,r)); a.appendChild(t);
     a.addEventListener('click',function(e){ e.preventDefault(); vai({v:'regioni',r:r}); }); li.appendChild(a); $('filaRegioni').appendChild(li); });
   $('form').addEventListener('submit',function(e){ e.preventDefault(); hintComune(true); var er=controllo1(); if(er){
@@ -2177,7 +2204,7 @@
   try{ var haMio=!!localStorage.getItem(KMIO); $('perAltro').hidden=!haMio; $('altro').hidden=haMio; }catch(e){}
   $('altro').addEventListener('click',function(){ try{ var mio=localStorage.getItem(KEY); localStorage.setItem(KMIO,mio||'{}'); localStorage.removeItem(KEY); location.reload(); }catch(e){} });
   $('torna').addEventListener('click',function(){ try{ var mio=localStorage.getItem(KMIO); if(mio&&mio!=='{}') localStorage.setItem(KEY,mio); else localStorage.removeItem(KEY); localStorage.removeItem(KMIO); location.reload(); }catch(e){} });
-  $('clear').addEventListener('click',function(){ try{ localStorage.removeItem(KEY); localStorage.removeItem(KMIEI); localStorage.removeItem(KMIO); $('perAltro').hidden=true; $('altro').hidden=false; }catch(e){} $('form').reset(); $('regione').value=''; $('lavoro').value=''; $('iseeFascia').value=''; syncPills(); provToggle(); profilo=null; regAuto=false; $('clear').hidden=true; $('tutteZone').checked=false; $('q').value=''; filtro=filtroPerte='Tutte'; $('approfondita').open=$('altreSit').open=false; errore(''); aggiornaGruppi(); hintComune(false); contaLive(); renderAll(); avviso('Profilo e preferiti cancellati da questo dispositivo'); show('profilo'); });
+  $('clear').addEventListener('click',function(){ try{ localStorage.removeItem(KEY); localStorage.removeItem(KMIEI); localStorage.removeItem(KMIO); $('perAltro').hidden=true; $('altro').hidden=false; }catch(e){} $('form').reset(); $('regione').value=''; $('lavoro').value=''; $('iseeFascia').value=''; syncPills(); provToggle(); profilo=null; regAuto=false; $('clear').hidden=true; $('tutteZone').checked=false; $('q').value=''; filtro=filtroPerte='Tutte'; filtroTipo=''; $('approfondita').open=$('altreSit').open=false; errore(''); aggiornaGruppi(); hintComune(false); contaLive(); renderAll(); avviso('Profilo e preferiti cancellati da questo dispositivo'); show('profilo'); });
   $('soloReg').addEventListener('click',function(){
     $('regBox').hidden=!$('regBox').hidden;
     $('soloReg').setAttribute('aria-expanded', String(!$('regBox').hidden));
