@@ -1,70 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://spiccibonus.it/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/bonus-2027.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://spiccibonus.it/regioni/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/scadenze.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/temi/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/nuovi-bonus.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/guide/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/regioni/</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/scadenze.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/temi/</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/nuovi-bonus.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/guide/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/strumenti-utili.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/fonti.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/chi-siamo.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/fonti.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/chi-siamo.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/contatti.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://spiccibonus.it/aiuto.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://spiccibonus.it/pro.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/pubblicita.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://spiccibonus.it/privacy.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://spiccibonus.it/cookie.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://spiccibonus.it/termini.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://spiccibonus.it/guide/aspetti-un-bambino.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/guide/e-nato-un-figlio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/termini.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://spiccibonus.it/guide/aspetti-un-bambino.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/guide/e-nato-un-figlio.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/guide/hai-perso-il-lavoro.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/guide/vai-a-vivere-in-affitto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/guide/vai-a-vivere-in-affitto.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/guide/compri-la-prima-casa.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/guide/vai-all-universita.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/guide/vai-all-universita.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/guide/apri-una-partita-iva.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/guide/assisti-un-familiare.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/guide/vai-in-pensione.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/guide/assisti-un-familiare.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/guide/vai-in-pensione.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/guide/hai-debiti-o-serve-un-avvocato.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-famiglia-figli.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-casa.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-affitto.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-prima-casa-mutuo.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-ristrutturazione-energia.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-giovani.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-studenti-universita.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-lavoro-disoccupati.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-imprese-partite-iva.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-reddito-isee-basso.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-pensionati-anziani.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-disabilita-caregiver.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-salute.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/esenzioni-sconti-servizi-gratuiti.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/temi/bonus-trasporti-auto.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/regioni/abruzzo.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-famiglia-figli.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-casa.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-affitto.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-prima-casa-mutuo.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-ristrutturazione-energia.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-giovani.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-studenti-universita.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-lavoro-disoccupati.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-imprese-partite-iva.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-reddito-isee-basso.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-pensionati-anziani.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-disabilita-caregiver.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-salute.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/esenzioni-sconti-servizi-gratuiti.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/temi/bonus-trasporti-auto.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/regioni/abruzzo.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/basilicata.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/regioni/calabria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/regioni/campania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/regioni/calabria.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/regioni/campania.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/emilia-romagna.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/friuli-venezia-giulia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/lazio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/liguria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/regioni/lombardia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/regioni/lombardia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/marche.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/molise.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/regioni/piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/regioni/puglia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/regioni/piemonte.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/regioni/puglia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/sardegna.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/regioni/sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/regioni/toscana.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/regioni/trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/regioni/umbria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/regioni/sicilia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/regioni/toscana.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/regioni/trentino-alto-adige.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/regioni/umbria.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/valle-daosta.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/veneto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/agrigento.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/alessandria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/agrigento.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/alessandria.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/altamura.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/ancona.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/andria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -72,33 +72,35 @@
   <url><loc>https://spiccibonus.it/comuni/aosta.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/aprilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/aquila.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/arezzo.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/arezzo.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/bari.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/benevento.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/bergamo.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/biella.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/bergamo.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/biella.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/bologna.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/bolzano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/brescia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/busto-arsizio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/bolzano.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/brescia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/busto-arsizio.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/cagliari.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/caltanissetta.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/caltanissetta.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/campobasso.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/carbonia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/carpi.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/carrara.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/carrara.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/casoria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/castellammare-di-stabia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/catanzaro.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/catanzaro.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/cerignola.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/cesena.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/chieti.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/como.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/como.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/fano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/fermo.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/ferrara.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/firenze.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/firenze.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/fiumicino.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/foggia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/foligno.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/forli.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/frosinone.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/genova.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -107,42 +109,45 @@
   <url><loc>https://spiccibonus.it/comuni/imola.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/imperia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/isernia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/lamezia-terme.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/lamezia-terme.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/latina.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/lecco.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/legnano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/livorno.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/lodi.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/lucca.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/mantova.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/marsala.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/massa.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/lecco.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/legnano.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/livorno.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/lodi.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/lucca.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/mantova.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/marano-di-napoli.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/marsala.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/massa.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/matera.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/messina.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/milano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/messina.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/milano.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/modena.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/monza.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/moncalieri.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/montesilvano.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/monza.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/napoli.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/novara.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/novara.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/olbia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/oristano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/padova.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/palermo.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/palermo.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/parma.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/perugia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/pesaro.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/pescara.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/piacenza.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/pisa.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/pistoia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/pisa.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/pistoia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/pomezia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/pordenone.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/pozzuoli.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/prato.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/prato.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/quartu-santelena.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/ragusa.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/ragusa.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/ravenna.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/reggio-calabria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/reggio-calabria.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/reggio-emilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/rimini.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/roma-capitale.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -150,34 +155,42 @@
   <url><loc>https://spiccibonus.it/comuni/salerno.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/sassari.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/savona.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/sesto-san-giovanni.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/siena.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/siracusa.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/sondrio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/sesto-san-giovanni.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/siena.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/siracusa.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/sondrio.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/taranto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/teramo.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/terni.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/torino.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/torino.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/trani.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/trento.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/trento.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/trieste.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/udine.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/urbino.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/venezia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/verbania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/verbania.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/verona.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/viareggio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/viareggio.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/vicenza.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/vigevano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/vigevano.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributi-aslo-per-laffitto-moncalieri.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/fondo-morosita-incolpevole-moncalieri.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/assegno-di-maternita-dei-comuni-cerignola.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributo-per-lemergenza-abitativa-marano-di-napoli.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/carta-sport-per-persone-con-disabilita-foligno.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/interessi-e-garanzia-pagati-sui-prestiti-bei-eu-blending-toscana.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/talenti-contributo-per-assumere-un-dottore-di-ricerca-lombardia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/efficienza-energetica-nelle-imprese-2026-piemonte.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/tessera-io-viaggio-ovunque-in-lombardia-agevolata.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/io-viaggio-in-famiglia-abbonamenti-dei-figli-scontati-lombardia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bus-e-treni-gratis-per-persone-con-disabilita-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/abbonamento-bus-e-treni-per-universitari-a-70-euro-trento-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/sudtirol-pass-abo-per-studenti-alto-adige-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/abbonamento-bus-e-treni-per-universitari-a-70-euro-trento-trentino-alto-adige.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/altoadigemobilita-u19-pass-per-chi-ha-meno-di-19-anni-alto-adige-trentino-alto-a.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-affitto-per-dottorandi-e-specializzandi-dsu-toscana.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/sostegno-ai-caregiver-familiari-anzio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributi-alle-associazioni-per-il-2027-anzio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/ristori-ai-negozi-vicino-ai-cantieri-carrara.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/ristori-ai-negozi-vicino-ai-cantieri-carrara.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-per-togliere-lamianto-carrara.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/rimborso-abbonamento-bus-per-studenti-carrara.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/definizione-agevolata-di-tributi-e-multe-fano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -185,16 +198,15 @@
   <url><loc>https://spiccibonus.it/bonus/buono-tpl-veneto-per-labbonamento-a-bus-e-treni.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/niente-bollo-nel-2027-per-auto-fino-a-80-kw-e-moto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/euregiofamilypass-sconti-per-le-famiglie-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/bus-e-treni-gratis-dai-70-anni-trento-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/abbonamento-studenti-delle-superiori-a-20-euro-trento-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/bus-e-treni-gratis-dai-70-anni-trento-trentino-alto-adige.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/abbonamento-studenti-delle-superiori-a-20-euro-trento-trentino-alto-adige.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/assegno-di-maternita-della-provincia-di-trento-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/abbonamento-bus-e-treni-over-65-alto-adige-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/abbonamento-bus-e-treni-over-65-alto-adige-trentino-alto-adige.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/trasporto-per-persone-con-disabilita-valle-daosta.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/rimborso-degli-interessi-sui-prestiti-per-mobili-ed-elettrodomestici-sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/interessi-e-garanzia-pagati-sui-prestiti-fino-a-50-000-euro-toscana.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/fondo-artigianato-piemonte-prestito-a-tasso-zero-e-fondo-perduto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/prestiti-a-tasso-zero-per-digitalizzare-limpresa-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributi-per-le-certificazioni-industriali-lombardia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/interessi-e-garanzia-pagati-sui-prestiti-fino-a-50-000-euro-toscana.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/fondo-artigianato-piemonte-prestito-a-tasso-zero-e-fondo-perduto.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/prestiti-a-tasso-zero-per-digitalizzare-limpresa-piemonte.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributi-per-le-certificazioni-industriali-lombardia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/vita-indipendente-per-persone-con-disabilita-vigevano-e-lomellina.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/south-working-contributo-a-chi-assume-chi-lavora-dalla-sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/indennita-di-comunicazione-per-le-persone-sorde.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -225,20 +237,20 @@
   <url><loc>https://spiccibonus.it/bonus/registro-delle-opposizioni-stop-alle-telefonate-pubblicitarie.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-nuovi-nati-dal-secondo-figlio-campania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/reddito-di-reinserimento-lavorativo-toscana.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributi-per-chi-assume-disoccupati-toscana.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributi-per-chi-assume-disoccupati-toscana.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-formazione-just-in-time-toscana.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-master-specializzarsi-per-competere-liguria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-per-master-e-corsi-post-laurea-marche.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/borse-per-imparare-un-mestiere-dai-maestri-artigiani-marche.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/aiuto-per-uscire-dal-sovraindebitamento-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/avvocato-gratuito-per-le-donne-vittime-di-violenza-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributi-alle-imprese-artigiane-per-le-fiere-2027-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/transformer-calabria-contributo-per-stabilizzare-i-precari.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributi-alle-imprese-artigiane-per-le-fiere-2027-piemonte.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/transformer-calabria-contributo-per-stabilizzare-i-precari.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/nidi-just-transition-fund-aprire-unimpresa-in-provincia-di-taranto-puglia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-per-abbattere-le-barriere-architettoniche-sesto-san-giovanni.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/mensa-scolastica-con-tariffa-isee-sesto-san-giovanni.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributo-di-autonoma-sistemazione-pozzuoli.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributi-per-riparare-le-case-danneggiate-dal-bradisismo-pozzuoli.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributo-di-autonoma-sistemazione-pozzuoli.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributi-per-riparare-le-case-danneggiate-dal-bradisismo-pozzuoli.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/congedo-di-maternita-per-lavoratrici-dipendenti.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/assegno-di-maternita-dello-stato.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/naspi-se-ti-dimetti-in-gravidanza-o-nel-primo-anno-del-figlio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -265,12 +277,12 @@
   <url><loc>https://spiccibonus.it/bonus/incentivi-per-assumere-donne-uscite-dalla-violenza-abruzzo.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-per-i-servizi-di-cura-delle-donne-che-lavorano-lombardia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/buoni-di-servizio-per-conciliare-famiglia-e-lavoro-trento-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributi-per-il-welfare-aziendale-toscana.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributi-per-il-welfare-aziendale-toscana.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributi-per-assumere-in-montagna-e-nelle-aree-interne-emilia-romagna.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/leva-civica-lombarda-per-i-giovani-lombardia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-per-anziani-vittime-di-truffe-e-furti-lazio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-di-liberta-per-le-donne-che-escono-dalla-violenza-lazio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/fondo-regionale-emergenza-abitativa-napoli.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/fondo-regionale-emergenza-abitativa-napoli.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bonus-politiche-attive-veneto-per-chi-segue-un-percorso-di-lavoro.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/acchiappa-talenti-incentivi-per-assumere-laureati-lazio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-retta-rsa-e-rsd-lecco.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -293,8 +305,8 @@
   <url><loc>https://spiccibonus.it/bonus/assegno-di-cura-provincia-di-trento-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/prestito-a-tasso-zero-per-le-start-up-venete-veneto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-ai-negozi-per-i-prodotti-sfusi-emilia-romagna.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/nuova-impresa-2026-fino-a-10-000-euro-lombardia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/prestito-a-tasso-zero-per-aprire-unimpresa-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/nuova-impresa-2026-fino-a-10-000-euro-lombardia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/prestito-a-tasso-zero-per-aprire-unimpresa-piemonte.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-per-disabilita-gravissima-o-sla-valle-daosta.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-per-la-tata-familiare-valle-daosta.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/anticipo-del-mantenimento-dei-figli-non-pagato-valle-daosta.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -303,7 +315,7 @@
   <url><loc>https://spiccibonus.it/bonus/rimborso-dei-voli-per-i-residenti-in-sardegna.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/incentivi-per-chi-assume-a-tempo-indeterminato-sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-master-calabria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/fri-calabria-fondo-perduto-e-prestito-per-investire.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/fri-calabria-fondo-perduto-e-prestito-per-investire.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-formazione-per-professionisti-basilicata.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/tecnonidi-aiuti-alle-start-up-tecnologiche-puglia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-asili-nido-isernia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -312,17 +324,17 @@
   <url><loc>https://spiccibonus.it/bonus/bonus-colonnine-di-ricarica-domestiche.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/sismabonus.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bando-sicurezza-casa-trieste.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/prestito-donore-per-la-casa-verbania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/prestito-donore-per-la-casa-verbania.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bando-auto-veneto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/misura-sostegno-e-misura-servizi-lodi.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributo-per-affitto-a-canone-concordato-biella.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/aiuto-contro-lo-sfratto-per-morosita-biella.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributo-per-affitto-a-canone-concordato-biella.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/aiuto-contro-lo-sfratto-per-morosita-biella.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/rette-agevolate-dei-nidi-cesena.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/carta-famiglia-pesaro.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/carta-argento-dellautobus-pesaro.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/pass-universitario-adriabus-pesaro.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/fondo-morosita-incolpevole-alessandria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributi-per-affitto-concordato-e-mutuo-in-difficolta-alessandria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/fondo-morosita-incolpevole-alessandria.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributi-per-affitto-concordato-e-mutuo-in-difficolta-alessandria.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/sto-a-ragusa-contributi-per-aprire-in-centro-storico.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/so-la-re-contributi-per-assumere-nel-turismo-in-sardegna.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-prima-casa-nei-piccoli-comuni-della-sardegna.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -420,15 +432,14 @@
   <url><loc>https://spiccibonus.it/bonus/impegnativa-di-cura-domiciliare-icd-veneto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/sostegno-allabitare-soa-veneto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/nidi-nuove-iniziative-dimpresa-puglia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/agenzie-sociali-per-la-locazione-aslo-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/programma-mip-mettersi-in-proprio-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/agenzie-sociali-per-la-locazione-aslo-piemonte.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/programma-mip-mettersi-in-proprio-piemonte.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/buoni-scuola-infanzia-3-6-anni-toscana.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributi-per-assumere-tirocinanti-under-35-toscana.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/insediamento-giovani-agricoltori-calabria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/assegno-provinciale-per-i-figli-bolzano-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/salvasfratti-milano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/metrebus-roma-under-19-a-50-euro-roma-capitale.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/fondo-morosi-incolpevoli-napoli.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/fondo-morosi-incolpevoli-napoli.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-6sport-venezia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-prima-casa-trentino-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/assegno-plus-per-i-papa-in-congedo-bolzano-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -437,8 +448,8 @@
   <url><loc>https://spiccibonus.it/bonus/andiamo-al-nido-monza.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-nido-privato-ferrara.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/buoni-scuola-infanzia-paritaria-prato.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/fondo-morosi-incolpevoli-salerno.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributo-famiglie-con-piu-di-tre-figli-foggia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/fondo-morosi-incolpevoli-salerno.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributo-famiglie-con-piu-di-tre-figli-foggia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-emergenza-abitativa-sassari.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/nidi-dinfanzia-2026-2027-emilia-romagna.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/abbonamento-bus-agevolato-per-anziani-rubicone-e-mare.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -448,8 +459,8 @@
   <url><loc>https://spiccibonus.it/bonus/abbonamento-gratuito-studenti-campania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bonus-caro-voli-sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bonus-bebe-regionale-sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/bonus-famiglia-irfis-sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/voucher-conciliazione-vita-lavoro-toscana.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/bonus-famiglia-irfis-sicilia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/voucher-conciliazione-vita-lavoro-toscana.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/carta-famiglia-friuli-venezia-giulia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/dote-famiglia-friuli-venezia-giulia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/abbattimento-rette-dei-nidi-friuli-venezia-giulia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -466,8 +477,8 @@
   <url><loc>https://spiccibonus.it/bonus/sconto-rette-nido-forli.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/sconto-retta-scuola-dellinfanzia-bolzano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/mensa-scolastica-agevolata-bolzano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/fondo-morosita-incolpevole-novara.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/mensa-scolastica-con-tariffe-isee-andria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/fondo-morosita-incolpevole-novara.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/mensa-scolastica-con-tariffe-isee-andria.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bando-sicurezza-casa-udine.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/nidi-comunali-gratis-mantova.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-affitto-giovani-under-35-siena.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -480,6 +491,18 @@
   <url><loc>https://spiccibonus.it/bonus/sostegno-affitto-famiglie-in-difficolta-fermo.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bonus-sociale-rifiuti-aosta.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://spiccibonus.it/bonus/fondo-comunale-sfrattati-aosta.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/insediamento-giovani-agricoltori-calabria.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/riduzione-tari-moncalieri.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/voucher-centri-estivi-moncalieri.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/libri-di-testo-gratis-o-semigratuiti-cerignola.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributo-caregiver-familiare-cerignola.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/buoni-libro-marano-di-napoli.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/riduzione-tari-marano-di-napoli.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributo-affitto-foligno.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/rimborso-bollette-per-gli-over-65-foligno.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributo-famiglie-numerose-foligno.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/rimborso-libri-di-testo-montesilvano.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributo-trasporto-ai-centri-di-riabilitazione-montesilvano.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributi-per-i-centri-estivi-anzio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/rimborso-libri-di-testo-anzio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/trasporto-sociale-assistito-anzio.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -511,7 +534,7 @@
   <url><loc>https://spiccibonus.it/bonus/prestito-donore-per-universitari-sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/prestito-a-tasso-zero-per-il-fotovoltaico-di-casa-sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/buono-libri-digitale-altamura.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/buoni-educativi-per-nidi-e-servizi-0-3-anni-altamura.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/buoni-educativi-per-nidi-e-servizi-0-3-anni-altamura.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-caregiver-familiare-altamura.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributi-per-i-centri-estivi-imola.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bonus-nidi-gratis-quartu-santelena.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -556,14 +579,14 @@
   <url><loc>https://spiccibonus.it/bonus/agevolazioni-tari-fiumicino.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributi-caregiver-familiari-fiumicino.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/sostegno-famiglie-con-ragazzi-autistici-fiumicino.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/servizio-civile-universale.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/servizio-civile-universale.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/fondo-dote-famiglia-sport-per-i-figli.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-per-togliere-le-barriere-architettoniche-trento-trentino-alto-adige.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/dote-trasporti-lombardia-alta-velocita-milano-brescia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-conciliazione-piano-alfa-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/rimborso-interessi-mutui-prima-casa-a-tasso-variabile-sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-interessi-mutuo-giovani-prima-casa-sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributo-per-chi-torna-dallestero-in-sicilia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributo-per-chi-torna-dallestero-in-sicilia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/dote-scuola-studenti-con-disabilita-visiva-campania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/buoni-libro-universitari-taranto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-affitto-isernia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -575,7 +598,7 @@
   <url><loc>https://spiccibonus.it/bonus/libri-di-testo-gratuiti-urbino.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/dote-scuola-buono-scuola-lombardia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/centri-estivi-inps-per-figli-di-dipendenti-pubblici.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributo-spese-della-casa-verbania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributo-spese-della-casa-verbania.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributi-per-universitari-verbania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-affitto-oristano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/nidi-gratis-oristano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -584,7 +607,7 @@
   <url><loc>https://spiccibonus.it/bonus/nidi-gratis-carbonia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bonus-acqua-carbonia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/servizio-civile-corpi-civili-di-pace.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/buoni-servizio-minori-puglia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/buoni-servizio-minori-puglia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bonus-nidi-gratis-sardegna.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/reddito-di-merito-calabria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-trasporto-scolastico-studenti-con-disabilita-biella.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -619,7 +642,7 @@
   <url><loc>https://spiccibonus.it/bonus/assegno-di-cura-disabilita-gravissima-reggio-calabria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-centri-estivi-cesena.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-centri-estivi-pesaro.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/bonus-sociale-tari-ragusa.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/bonus-sociale-tari-ragusa.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/nidi-gratis-plus-lombardia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bando-caldaie-umbria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-centri-estivi-carpi-e-terre-dargine.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -645,7 +668,7 @@
   <url><loc>https://spiccibonus.it/bonus/buono-libri-campania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/borse-di-studio-universitarie-adisurc-campania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/insediamento-giovani-agricoltori-campania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/bando-fitti-regione-campania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/bando-fitti-regione-campania.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/borsa-iostudio-campania.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/voucher-nidi-fattore-famiglia-veneto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bando-stufe-veneto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -656,8 +679,8 @@
   <url><loc>https://spiccibonus.it/bonus/contributo-anziani-non-autosufficienti-veneto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/legge-regionale-sui-caregiver-familiari-veneto.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/buono-domiciliarita-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/contributi-mip-per-nuove-imprese-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/una-famiglia-una-casa-piemonte.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/contributi-mip-per-nuove-imprese-piemonte.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/una-famiglia-una-casa-piemonte.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/creazione-impresa-over-36-marche.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/start-innova-giovani-marche.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-prima-casa-umbria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -781,7 +804,7 @@
   <url><loc>https://spiccibonus.it/bonus/voucher-nido-privato-giugliano.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/rimborso-trasporto-scolastico-alunni-con-disabilita-sassari.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bando-case-popolari-erp-rubicone-e-mare.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/rinnova-veicoli-2026-2027-per-imprese-lombardia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/rinnova-veicoli-2026-2027-per-imprese-lombardia.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/sconto-50-abbonamenti-studenti-puglia.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/bonus-nuovi-nati-del-piano-famiglia-abruzzo.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/nidi-gratis-liguria.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -805,7 +828,7 @@
   <url><loc>https://spiccibonus.it/bonus/contributo-centri-estivi-benevento.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-libri-di-testo-benevento.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-centri-estivi-agrigento.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://spiccibonus.it/bonus/vita-indipendente-voucher-trasporto-per-persone-con-disabilita-agrigento.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://spiccibonus.it/bonus/vita-indipendente-voucher-trasporto-per-persone-con-disabilita-agrigento.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/assistenza-domiciliare-per-anziani-e-persone-fragili-agrigento.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/ecoincentivi-genova-rottama-e-compra.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/bonus/contributo-centri-estivi-chieti.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>

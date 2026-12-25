@@ -7,12 +7,6 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Molfetta (Puglia) — circa 57.000 abitanti
-- Moncalieri (Piemonte) — circa 57.000 abitanti
-- Cerignola (Puglia) — circa 57.000 abitanti
-- Marano di Napoli (Campania) — circa 57.000 abitanti
-- Foligno (Umbria) — circa 56.000 abitanti
-- Montesilvano (Abruzzo) — circa 54.000 abitanti
 - Bisceglie (Puglia) — circa 54.000 abitanti
 - Tivoli (Lazio) — circa 54.000 abitanti
 - Manfredonia (Puglia) — circa 54.000 abitanti
@@ -31,6 +25,11 @@ Vicini alla soglia dei 50.000 abitanti (controllare il dato ISTAT prima di aggiu
 Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo per l'ordine: se un Comune risulta sotto i 50.000 abitanti, saltalo.
 
 ## Fatti
+- Moncalieri (Piemonte) — 2026-12-25
+- Cerignola (Puglia) — 2026-12-25
+- Marano di Napoli (Campania) — 2026-12-25
+- Foligno (Umbria) — 2026-12-25
+- Montesilvano (Abruzzo) — 2026-12-25
 - Carrara (Toscana) — 2026-12-23
 - Fano (Marche) — 2026-12-23
 - Legnano (Lombardia) — 2026-12-23
@@ -102,6 +101,7 @@ Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo 
 - Ragusa (Sicilia) — 2026-11-23
 
 ## Rimandati
+- Molfetta (Puglia) — 2026-12-25: sito ufficiale non raggiungibile in automatico (www.comune.molfetta.ba.it e sportello telematico bloccati); letta solo una notizia sulla Carta Dedicata a te (misura nazionale): riprovare più avanti
 - Acerra (Campania) — 2026-12-23: il sito ufficiale blocca la lettura automatica, nessuna misura recente verificabile: riprovare più avanti
 - Faenza (Emilia-Romagna) — 2026-12-23: siti del Comune e dell'Unione Romagna Faentina non leggibili in automatico (contenuti caricati con JavaScript); visto solo il Fondo affitto 2026 dell'Unione, chiuso il 20 ottobre (https://www.acerravenna.it/novita/fondoaffitto2026): riprovare più avanti
 - Vittoria (Sicilia) — 2026-12-23: sito ufficiale non leggibile in automatico (0 misure verificate; segnale da un giornale: contributo scuole dell'infanzia paritarie, chiuso il 15 dicembre): riprovare più avanti
