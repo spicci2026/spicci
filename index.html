@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spicci · Bonus e aiuti per te, in un minuto</title>
 <meta name="description" content="Bonus, fondi e agevolazioni di Stato, Regioni e Comuni scelti per te in un minuto. Gratis, senza registrazione: le risposte restano sul dispositivo.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f6f9f6">
 <link rel="canonical" href="https://spiccibonus.it/">
 <meta name="msvalidate.01" content="B4DC6AE5D72F75C9DBB664FC9E405B2A">
 <meta property="og:url" content="https://spiccibonus.it/">
-<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dm-700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Spicci">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="Spicci · Bonus e aiuti per te, in un minuto">
 <meta property="og:description" content="Bonus di Stato, Regioni e Comuni per te in un minuto. Gratis e senza registrazione.">
 <meta property="og:image" content="https://spiccibonus.it/condividi.png">
@@ -25,208 +25,404 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://spiccibonus.it/#sito","name":"Spicci","alternateName":"Spicci Bonus","url":"https://spiccibonus.it/","inLanguage":"it-IT","description":"Bonus, contributi e agevolazioni di Stato, Regioni e Comuni scelti per te in un minuto."},{"@type":"Organization","@id":"https://spiccibonus.it/#org","name":"Spicci","url":"https://spiccibonus.it/","logo":"https://spiccibonus.it/icons/icon-512.png","email":"info@spiccibonus.it","sameAs":["https://www.instagram.com/spiccibonus/","https://www.facebook.com/spiccibonus/","https://www.youtube.com/@spiccibonus"]},{"@type":"WebApplication","name":"Spicci","url":"https://spiccibonus.it/","applicationCategory":"FinanceApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"it-IT"}]}</script>
-<link href="spicci.css?v=c9e4de866d" rel="stylesheet">
+<style>
+  :root{ color-scheme:light;
+    --bg:#fff8ec; --card:#ffffff; --card2:#fff0d9; --ink:#22252b; --muted:#666b73; --line:#f1e2c6;
+    --a1:#f4511e; --a2:#c2410c; --g1:#f4511e; --g2:#e91e63; --ok:#0a7d60; --ok-soft:#dcf7ea; --warn:#8a5a00; --warn-soft:#fff0c2; --soon:#1f5fae; --soon-soft:#e1efff;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:linear-gradient(180deg,#fff1d6 0,#fff8ec 320px) no-repeat var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:680px;margin:0 auto;padding:18px 14px 110px}
+  .brand{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--a2)}
+  h1{font-size:34px;line-height:1.05;margin:8px 0 8px;letter-spacing:-.02em}
+  h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(190,120,40,.08)}
+  .hero{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:0;position:relative;overflow:hidden}
+  .hero>*{position:relative}
+  .hero .n{font-size:48px;font-weight:900;line-height:1}
+  .hero .l{font-size:15px;opacity:.95}
+  .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+  .lock{background:var(--card2);color:var(--muted);font-size:13px;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+  h2{font-size:19px;margin:0 0 12px}
+  label{display:block;font-weight:600;font-size:13px;margin-bottom:6px;color:var(--muted)}
+  input[type=number],input[type=search],select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+  input:focus,select:focus,button:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .full{grid-column:1/-1}
+  button{font:inherit;cursor:pointer;border:0}
+  .cta{width:100%;margin-top:16px;padding:15px;border-radius:14px;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .link{background:none;color:var(--muted);text-decoration:underline;font-size:13px;margin-top:12px;padding:6px 0}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+  .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .item .top{display:flex;gap:10px;align-items:flex-start}
+  .ico{flex:none;width:42px;height:42px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:22px}
+  .item h3{font-size:16px;margin:0;line-height:1.25}
+  .cat{font-size:12px;color:var(--muted)}
+  .amount{font-weight:800;font-size:17px;margin:10px 0 6px;color:var(--a2)}
+  .b-ok{background:var(--ok-soft);color:var(--ok)} .b-check{background:var(--warn-soft);color:var(--warn)} .b-soon{background:var(--soon-soft);color:var(--soon)}
+  .row{font-size:14px;margin:4px 0}
+  .row b{font-weight:700}
+  .meta{color:var(--muted);font-size:12.5px;margin-top:8px}
+  .empty{color:var(--muted);text-align:center;padding:22px 8px}
+  .foot{color:var(--muted);font-size:12.5px;margin-top:14px}
+  .news .d{font-size:12px;color:var(--a2);font-weight:700}
+  .news h3{font-size:16px;margin:2px 0 4px}
+  .news p{margin:0;font-size:14px;color:var(--muted)}
+  .fcard{position:relative;overflow:hidden;border-radius:24px;min-height:340px;padding:20px;margin-bottom:14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+  .fcard .art{position:absolute;right:-18px;top:-10px;font-size:190px;line-height:1;opacity:.28;transform:rotate(-10deg);pointer-events:none;user-select:none}
+  .fcard .art2{position:absolute;left:16px;top:16px;font-size:44px;line-height:1}
+  .fcard .tags{position:absolute;right:14px;top:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
+  .fcard .tag{background:rgba(0,0,0,.32);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+  .fcard .tag.me{background:#fff;color:#111}
+  .fcard .big{font-size:30px;font-weight:900;line-height:1.08;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.25);position:relative}
+  .fcard h3{font-size:18px;margin:8px 0 4px;position:relative}
+  .fcard .who{font-size:14.5px;opacity:.95;position:relative}
+  .fcard .more{margin-top:14px;background:rgba(0,0,0,.34);border-radius:16px;padding:12px 14px;font-size:14px;position:relative}
+  .fcard .more .row{margin:5px 0}
+  .fcard .btns{display:flex;gap:8px;margin-top:14px;position:relative;flex-wrap:wrap}
+  .fcard .btn{flex:1;min-width:130px;text-align:center;background:#fff;color:#111;font-weight:800;border-radius:14px;padding:12px 10px;text-decoration:none;font-size:15px}
+  .fcard .btn.sec{background:rgba(255,255,255,.2);color:#fff}
+  .scene{position:absolute;inset:0;pointer-events:none}
+  .scene svg{width:100%;height:100%;display:block}
+  .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.3) 45%,rgba(0,0,0,0) 75%);pointer-events:none}
+  .fcard.terr{min-height:0;padding-top:200px;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 16px rgba(190,120,40,.12);justify-content:flex-start}
+  .fcard.terr>.scene{inset:0 0 auto 0;height:190px}
+  .fcard.terr::after{content:"";position:absolute;left:0;right:0;top:0;height:192px;background:linear-gradient(to bottom,rgba(0,0,0,.22) 0,rgba(0,0,0,0) 64px,rgba(255,255,255,0) 150px,#fff 191px);pointer-events:none}
+  .fcard.terr>*:not(.scene){z-index:1}
+  .fcard.terr .big{font-size:26px;color:var(--a2);text-shadow:none}
+  .fcard.terr .more{background:var(--card2)}
+  .fcard.terr .btn{background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff}
+  .fcard.terr .btn.sec{background:var(--card2);color:var(--ink)}
+  .fcard.terr .tag{background:rgba(0,0,0,.5)} .fcard.terr .tag.me{background:#fff}
+  .hero .scene{opacity:.9}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,0) 75%);pointer-events:none}
+  .hero .n,.hero .l{z-index:1;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+  .banner{position:relative;overflow:hidden;border-radius:24px;height:210px;margin-bottom:14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+  .banner h2{position:relative;z-index:1;margin:0;font-size:30px;font-weight:900;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+  .banner .k{position:relative;z-index:1;font-size:14px;opacity:.95}
+  .reg .th{flex:none;width:64px;height:44px;border-radius:10px;overflow:hidden;position:relative}
+  .item.terr{padding-top:0;overflow:hidden}
+  .item.terr .strip{position:relative;height:84px;margin:0 -16px 12px}
+  .banner.biz{height:150px;background:linear-gradient(135deg,#1f6fd1,#19b6a3)}
+  .banner.biz::after{display:none}
+  .banner.pens{background:linear-gradient(135deg,#ff9a3d,#e0457b)}
+  .pro{background:linear-gradient(135deg,#fff3d6,#ffe1e8);border:0}
+  .pro h3{margin:0 0 6px;font-size:17px} .pro p{margin:0;font-size:14px}
+  .tot{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(190,120,40,.08)}
+  .tot .v{font-size:24px;font-weight:900;color:var(--a2)} .tot .s{font-size:12.5px;color:var(--muted)}
+  .share{margin-top:10px;background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff;font-weight:800;border-radius:12px;padding:10px 14px;font-size:14px}
+  .scad{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+  .scad:first-of-type{border-top:0} .scad .g{flex:none;min-width:64px;text-align:center;font-weight:800;border-radius:10px;padding:5px 6px;background:var(--warn-soft);color:var(--warn);font-size:12.5px}
+  .scad .g.urg{background:#ffe1e1;color:#b3261e} .scad .t{flex:1;font-weight:600}
+  .cal{background:none;color:var(--a2);font-weight:800;font-size:13px;padding:6px 0;text-decoration:underline}
+  .golink{display:inline-block;margin-top:10px;font-weight:800;color:var(--a2);text-decoration:none}
+  nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--a1);box-shadow:0 -6px 20px rgba(120,60,10,.18);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+  nav .in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  nav button{background:none;color:var(--ink);font-size:12.5px;white-space:nowrap;font-weight:800;border-radius:14px;padding:7px 2px;display:grid;gap:2px;justify-items:center}
+  nav button i{font-style:normal;font-size:24px}
+  nav button[aria-selected=true]{color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 3px 10px rgba(233,30,99,.35)}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .guida{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);font-size:17px;padding:16px}.guida i{font-style:normal;font-size:26px}.guida b{flex:1}.guida span{color:var(--muted);font-size:22px}
+  .tile{border-radius:20px;padding:18px 14px;color:#fff;text-align:left;font-weight:800;font-size:17px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 4px 14px rgba(120,60,10,.15)}
+  .tile i{font-style:normal;font-size:34px;margin-bottom:auto} .tile span{font-weight:500;font-size:12.5px;opacity:.95;margin-top:3px}
+  .newh{display:flex;align-items:center;gap:8px;margin:18px 0 10px} .newh h2{margin:0} .newh .dot{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+  .pillnew{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;margin-right:6px}
+  .reg{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:8px}
+  .reg .n{flex:1;font-weight:700;font-size:16px}
+  .reg .k{font-size:12.5px;color:var(--muted);font-weight:500;display:block;margin-top:2px}
+  .reg .mia{font-size:11px;font-weight:800;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:3px 8px}
+  .reg .go{font-size:20px;color:var(--muted)}
+  .back{background:var(--card2);color:var(--ink);font-weight:700;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+  .subh{font-size:15px;font-weight:800;margin:18px 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+  .st{background:var(--card2);color:var(--muted);border-radius:12px;padding:8px 4px;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+  .st b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#fff;color:var(--muted);font-size:12.5px}
+  .st[aria-current=step]{background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff}
+  .st[aria-current=step] b{color:var(--a2)}
+  .st.fatto{color:var(--ok)} .st.fatto b{background:var(--ok);color:#fff}
+  fieldset.step{border:0;padding:0;margin:0;min-width:0}
+  fieldset.step legend{font-size:21px;font-weight:800;margin:0;padding:0;color:var(--ink)}
+  .steph{color:var(--muted);font-size:14px;margin:2px 0 14px}
+  .nav2{display:flex;gap:8px;margin-top:16px}
+  .nav2 .cta{margin-top:0;flex:1}
+  .back2{background:var(--card2);color:var(--ink);font-weight:800;border-radius:14px;padding:15px 16px;font-size:16px}
+  .err{background:#ffe1e1;color:#b3261e;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin:12px 0 0}
+  .hint{font-size:13px;margin-top:6px;color:var(--ok);font-weight:600}
+  .hint.no{color:var(--muted);font-weight:500}
+  .link2{display:inline-block;background:none;color:var(--soon);font-weight:700;font-size:13.5px;padding:8px 0 0;text-decoration:underline}
+  .conta{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:14px;padding:10px 14px;margin-bottom:14px;position:sticky;top:8px;z-index:5}
+  .conta b{font-size:30px;font-weight:900;color:var(--a2);line-height:1;min-width:1.2em}
+  .conta span{font-size:14px;font-weight:600;color:var(--muted)}
+  .lab2{font-weight:800;font-size:15px;margin:18px 0 8px;color:var(--ink)}
+  .lab2 small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+  #principali{margin-bottom:4px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pillb{background:var(--card2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px;min-height:44px}
+  .pillb[aria-pressed=true]{border-color:var(--a1);background:var(--a1);color:#fff}
+  .stepper{display:flex;align-items:center;gap:6px}
+  .stepper button{flex:none;width:44px;height:44px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:22px;font-weight:800}
+  .stepper input{text-align:center;flex:1;min-width:0;padding:12px 4px;font-size:17px;font-weight:800;-moz-appearance:textfield;appearance:textfield}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .stepper button{width:40px}
+  .appro{margin-top:14px}.appro-in{padding:2px 14px 14px}
+  label small{font-weight:500}
+  .grp{border:1px solid var(--line);border-radius:14px;margin-top:8px;background:var(--card)}
+  .grp summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
+  .grp summary::-webkit-details-marker{display:none}
+  .grp summary::after{content:"▾";color:var(--muted);font-size:18px;transition:transform .15s}
+  .grp[open] summary::after{transform:rotate(180deg)}
+  .grp .tx{flex:1;min-width:0}
+  .grp summary b{display:block;font-size:15.5px}
+  .grp summary small{display:block;color:var(--muted);font-size:12.5px}
+  .grp .cnt{background:var(--a1);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:2px 9px}
+  .grp .opts{padding:0 10px 12px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card2);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:10px 26px 10px 11px;font-size:14px;font-weight:600;line-height:1.25;min-height:76px;margin:0;cursor:pointer}
+  .opt i{font-style:normal;font-size:22px;line-height:1}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .opt.on,.opt:has(input:checked){background:#ffe7dc;border-color:var(--a1)}
+  .opt.on::after,.opt:has(input:checked)::after{content:"✓";position:absolute;top:8px;right:10px;font-weight:900;color:var(--a1)}
+  .opt:has(input:focus-visible){outline:2px solid var(--a1);outline-offset:2px}
+  .hero .sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;z-index:1}
+  .hero .sum span,.hero .sum button{background:rgba(255,255,255,.94);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+  .item{position:relative}
+  .item .top{cursor:pointer}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;padding-right:44px;min-height:26px}
+  .pills .pill{margin:0}
+  .star{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:20px;line-height:1;color:#c98a00;display:grid;place-items:center;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  .star[aria-pressed=true]{background:#fff4cc;border-color:#f5c542}
+  .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .acts .bt{flex:1;min-width:120px;text-align:center;border-radius:12px;padding:11px 10px;font-weight:800;font-size:14.5px;text-decoration:none;background:var(--card2);color:var(--ink)}
+  .acts .bt.pri{background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff}
+  .det{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  .prog{font-size:12.5px;font-weight:700;color:var(--ok);margin-top:6px}
+  .todo{display:grid;gap:6px;margin-top:6px}
+  .todo label.passo{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:14px;font-weight:500;color:var(--ink);background:var(--card2);border-radius:10px;padding:9px 10px;cursor:pointer}
+  .todo label.passo input{width:20px;height:20px;flex:none;accent-color:var(--ok);margin:1px 0 0}
+  .todo label.passo.ok span{text-decoration:line-through;color:var(--muted)}
+  .need{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .nd{display:inline-flex;align-items:center;gap:4px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+  .nd b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:999px;background:var(--soon);color:#fff;font-size:11px}
+  .nd[aria-expanded=true]{border-color:var(--soon)}
+  .aiuto{background:var(--soon-soft);color:var(--ink);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;line-height:1.45}
+  .aiuto p{margin:4px 0 4px}
+  .aiuto a{display:block;color:var(--soon);font-weight:700;margin-top:6px}
+  .fcard .btn.stl{flex:none;min-width:0;padding:12px 14px}
+  .toast{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+  .mieibox{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#fff4cc;color:var(--ink);border:1px solid #f5d36b;border-radius:16px;padding:12px 14px;margin-bottom:12px}
+  .mieibox .tx{flex:1} .mieibox b{display:block;font-size:16px} .mieibox small{display:block;font-size:13px;color:var(--muted)}
+  .mieibox i{font-style:normal;font-size:22px;color:var(--muted)}
+  .invito h3{margin:0 0 4px;font-size:17px}
+  .invito .sub{margin:0 0 12px;font-size:14px}
+  .invito .opt{flex-direction:row;align-items:center;gap:9px;min-height:58px;padding:8px 10px;font-family:inherit;font-size:13.5px}
+  .invito .opt i{font-size:20px}
+  .tile.wide{grid-column:1/-1;min-height:96px}
+  [hidden]{display:none!important}
+  .brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .installbtn{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;cursor:pointer}
+  .ioshint{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+  .ioshint button{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;margin-left:auto}
+  .foot a{color:var(--muted);text-decoration:underline}
+  .legal{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 14px}
+</style>
+<link href="spicci.css?v=55538577b4" rel="stylesheet">
 </head>
 <body class="app">
 <header class="mast"><div class="brand">
     <a class="logo" href="./" aria-label="Spicci, pagina iniziale"><span class="coin" aria-hidden="true">€</span>Spicci</a>
     <nav aria-label="Navigazione principale"><div class="in" role="tablist" aria-label="Sezioni dell’app">
-  <button role="tab" data-v="perte"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm0 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>Per te</button>
-  <button role="tab" data-v="tutti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h13a3 3 0 0 1 0 6H4a3 3 0 0 1 0-6zm3 7.500h13a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6zM4 17h13a3 3 0 0 1 0 6H4a3 3 0 0 1 0-6z"/></svg>Tutti</button>
-  <button role="tab" data-v="sezioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 1a5 5 0 1 1 0 10A5 5 0 0 1 6 1zm12 0a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM6 13a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm12 0a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>Sezioni</button>
-  <button role="tab" data-v="arrivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm0 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>In arrivo</button>
-  <button role="tab" data-v="profilo" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a5.500 5.500 0 1 1 0 11 5.500 5.500 0 0 1 0-11zM1 23a11 9.500 0 0 1 22 0z"/></svg>Profilo</button>
+  <button role="tab" data-v="perte"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9zM19 2v6m-3-3h6"/></svg>Per te</button>
+  <button role="tab" data-v="tutti"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0zM14 15l7 6"/></svg>Tutti</button>
+  <button role="tab" data-v="sezioni"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Sezioni</button>
+  <button role="tab" data-v="arrivo"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2"/></svg>In arrivo</button>
+  <button role="tab" data-v="profilo" aria-selected="true"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21q0-6 8-6t8 6"/></svg>Profilo</button>
 </div></nav>
-    <div class="tools"><button id="installBtn" class="installbtn" type="button" hidden>Installa</button><a href="scadenze.html">Scadenze</a></div>
+    <div class="tools"><button id="installBtn" class="installbtn" type="button" hidden>Installa</button><a class="deadlines" href="scadenze.html"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v5m10-5v5M3 10h18M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2zM7 14h2m4 0h2m-8 3h2"/></svg>Scadenze</a></div>
   </div></header>
-<main>
-  <div id="iosHint" class="ioshint" hidden><span>Per averla come app su iPhone: tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.</span><button type="button" id="iosClose" aria-label="Chiudi">×</button></div>
+<main class="wrap">
+  <div id="iosHint" class="ioshint" hidden><span>📲</span><span>Per averla come app su iPhone: tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.</span><button type="button" id="iosClose" aria-label="Chiudi">✕</button></div>
 
   <section id="v-profilo">
-    <div class="apre">
-      <h1 class="titolone" id="apertura"><span class="riga" style="white-space:nowrap">Trova i bonus</span> <span class="riga"><span>che fanno</span> <span>per te.</span></span></h1>
-      <p class="sotto">Aiuti, sconti e contributi di Stato, Regioni e Comuni. Gratis e senza registrazione.</p>
-      <p class="conti"><span id="conti" hidden></span> <a href="?v=tutti" data-go="tutti">Vedi tutti i bonus</a></p>
+    <div class="intro">
+      <div class="intro-copy">
+        <p class="kicker"><span></span> Gratis e senza registrazione</p>
+        <h1>Trova i bonus<br><span>che fanno per te.</span></h1>
+        <p class="lead">Scopri gli aiuti di Stato, Regioni e Comuni. Bastano il luogo in cui vivi e la tua età per iniziare.</p>
+      </div>
+      <img class="village" src="riviera.svg" alt="" width="520" height="270">
+      <a class="browse" href="?v=tutti"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0zM14 15l7 6"/></svg>Esplora tutti i bonus <svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>
-    <form id="form" novalidate>
-      <ol class="avanz" id="avanz" aria-label="Avanzamento della ricerca"><li data-p="1"><span class="buco" aria-hidden="true"></span><span>Comune ed età</span></li><li data-p="2"><span class="buco" aria-hidden="true"></span><span>Cosa ti riguarda</span></li><li data-p="3"><span class="buco" aria-hidden="true"></span><span>Affina la ricerca</span></li></ol>
+    <form id="form" class="card" novalidate>
       <fieldset class="step" id="rapida">
-        <legend class="solo-lettore">Ricerca rapida</legend>
-        <div class="frase">
-          <div class="place"><label for="comune">Abito a</label><input id="comune" type="search" list="comuniList" placeholder="Es. Rimini" autocomplete="off" aria-label="Il Comune in cui abiti" aria-describedby="comuneHint"><span id="miaMoneta" aria-hidden="true" hidden style="pointer-events:none;bottom:4px;right:8px;transform:scale(.88)"></span><datalist id="comuniList"></datalist></div>
-          <div class="age"><label for="eta">e ho</label><input id="eta" type="number" inputmode="numeric" min="16" max="110" placeholder="35" aria-label="La tua età, in anni" required><span>anni.</span></div>
+        <legend>Ricerca rapida</legend>
+        <div class="grid where">
+          <div class="place"><div class="city-row"><label for="comune">Comune</label><button id="soloReg" type="button" aria-controls="regBox" aria-expanded="false">Solo Regione</button></div><div class="pin"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><input id="comune" type="search" list="comuniList" placeholder="Es. Rimini" autocomplete="off" aria-describedby="comuneHint"><datalist id="comuniList"></datalist></div></div>
+          <div class="age"><label for="eta">Età</label><input id="eta" type="number" inputmode="numeric" min="16" max="110" placeholder="Es. 35" required></div>
+          <div class="hint full" id="comuneHint" hidden role="status"></div>
+          <div id="regBox" hidden><label for="regione">La tua Regione</label><select id="regione"><option value="">Scegli…</option></select></div>
+          <div id="provBox"><label for="provincia">Provincia</label><select id="provincia"><option value="">Non lo dico</option><option value="Trento">Trento</option><option value="Bolzano">Bolzano</option></select></div>
         </div>
-        <div class="sotto-frase">
-          <div class="hint" id="comuneHint" hidden role="status"></div>
-          <button id="soloReg" class="dito" type="button" aria-controls="regBox" aria-expanded="false">Preferisco dire solo la Regione</button>
-          <div id="regBox" class="campo-reg" hidden><label for="regione">La tua Regione</label><select id="regione"><option value="">Scegli…</option></select></div>
-          <div id="provBox" class="campo-reg"><label for="provincia">Provincia</label><select id="provincia"><option value="">Non lo dico</option><option value="Trento">Trento</option><option value="Bolzano">Bolzano</option></select></div>
-        </div>
-        <p class="lab2" id="interessi"><b>Cosa ti riguarda?</b> <small>Tocca tutte le voci che valgono per te.</small></p>
+        <p class="lab2" id="interessi">Cosa ti interessa? <small>Puoi scegliere più voci</small></p>
         <div class="opts" id="principali" role="group" aria-labelledby="interessi">
-          <label class="opt c-casa"><input type="checkbox" id="affitto"><span>Vivo in affitto</span></label>
-          <label class="opt c-casa"><input type="checkbox" id="compra" aria-label="Prima casa: vorrei comprare la mia prima casa"><span>Prima casa</span></label>
-          <label class="opt c-famiglia"><input type="checkbox" id="attesa" aria-label="Aspetto un figlio"><span>Aspetto un figlio</span></label>
-          <label class="opt c-famiglia"><input type="checkbox" id="under3" aria-label="Figli sotto i 3 anni: ho un figlio sotto i 3 anni"><span>Figli sotto i 3 anni</span></label>
-          <label class="opt c-studio"><input type="checkbox" id="scuola" aria-label="Figli a scuola: ho figli che vanno a scuola"><span>Figli a scuola</span></label>
-          <label class="opt c-studio"><input type="checkbox" id="uni" aria-label="Università: io o un mio figlio studiamo all'università"><span>Università</span></label>
-          <label class="opt c-impresa"><input type="checkbox" id="impresa" aria-label="Avviare un’attività: vorrei aprire un'attività"><span>Avviare un’attività</span></label>
-          <label class="opt c-casa"><input type="checkbox" id="lavori" aria-label="Ristrutturazione: ristrutturo o ristrutturerò casa"><span>Ristrutturazione</span></label>
-          <label class="opt c-salute"><input type="checkbox" id="cura" aria-label="Cura di un familiare: assisto un familiare anziano o non autosufficiente"><span>Cura di un familiare</span></label>
-          <label class="opt c-mobilita"><input type="checkbox" id="mezzi" aria-label="Trasporti pubblici: uso bus, treni o metro"><span>Trasporti pubblici</span></label>
+          <label class="opt"><input type="checkbox" id="affitto" aria-label="Vivo in affitto"><i aria-hidden="true" data-icon="🔑"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 10a5.5 5.5 0 1 1 2 2L6 21H3v-4l2-2h3v-3h3z M17 7h.1"/></svg></i><span>Vivo in affitto</span></label>
+          <label class="opt"><input type="checkbox" id="compra" aria-label="Prima casa · Vorrei comprare la mia prima casa"><i aria-hidden="true" data-icon="🏡"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2z"/></svg></i><span>Prima casa</span></label>
+          <label class="opt"><input type="checkbox" id="attesa" aria-label="Aspetto un figlio · Aspetto un bambino"><i aria-hidden="true" data-icon="🤰"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5c-2-2-6-2-8 1-2-3-6-3-8-1-4 4 0 10 8 16 8-6 12-12 8-16z M8 12h2l2-3 2 6 1-3h2"/></svg></i><span>Aspetto un figlio</span></label>
+          <label class="opt"><input type="checkbox" id="under3" aria-label="Figli sotto i 3 anni · Ho un figlio sotto i 3 anni"><i aria-hidden="true" data-icon="🍼"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3Q4 5 4 10Q0 13 4 15C7 24 17 24 20 15Q24 13 20 10C20 3 12 1 10 4Q9 8 14 7 M8 12h.2M16 12h.2M10 16q2 2 4 0"/></svg></i><span>Figli sotto i 3 anni</span></label>
+          <label class="opt"><input type="checkbox" id="scuola" aria-label="Figli a scuola · Ho figli che vanno a scuola"><i aria-hidden="true" data-icon="🎒"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5V4Q9 2 12 2T15 5 M4 19V11a8 6 0 0 1 16 0v8q0 2-2 2H6Q4 21 4 19z M8 21v-6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6M10 9h4"/></svg></i><span>Figli a scuola</span></label>
+          <label class="opt"><input type="checkbox" id="uni" aria-label="Università · Io o un mio figlio studiamo all'università"><i aria-hidden="true" data-icon="🎓"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z M6 11v6q6 4 12 0v-6M22 9v7"/></svg></i><span>Università</span></label>
+          <label class="opt"><input type="checkbox" id="impresa" aria-label="Avviare un’attività · Vorrei aprire un'attività"><i aria-hidden="true" data-icon="💡"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v10h18V11M2 9l2-6h16l2 6q-2 5-5 1-2 4-5 0-3 4-5 0-3 4-5-1zM10 21v-6h4v6"/></svg></i><span>Avviare un’attività</span></label>
+          <label class="opt"><input type="checkbox" id="lavori" aria-label="Ristrutturazione · Ristrutturo o ristrutturerò casa"><i aria-hidden="true" data-icon="🔨"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a2 2 0 0 0 3 0l8-8q7 1 6-7l-4 4-3-3 4-4q-7-1-7 7L4 17q-1 1.5 0 3z"/></svg></i><span>Ristrutturazione</span></label>
+          <label class="opt"><input type="checkbox" id="cura" aria-label="Cura di un familiare · Assisto un familiare anziano o non autosufficiente"><i aria-hidden="true" data-icon="🧓"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h4v7H2zM6 15h7q4 0 1 3h-4M14 18l6-3q3-1 2 2l-7 4H6M13 12Q3 5 9 3q2-1 4 1 2-2 4-1 6 2-4 9z"/></svg></i><span>Cura di un familiare</span></label>
+          <label class="opt"><input type="checkbox" id="mezzi" aria-label="Trasporti pubblici · Uso bus, treni o metro"><i aria-hidden="true" data-icon="🚌"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V6q0-3 8-3t8 3v10q0 3-3 3H7q-3 0-3-3z M5 7h14 M4 13h16M8 16h.1M16 16h.1M7 19v2M17 19v2"/></svg></i><span>Trasporti pubblici</span></label>
         </div>
-        <div class="seguito" id="seguito" hidden><p class="lab2"><b>Ti chiediamo anche</b> <small>In base a quello che hai scelto. Se non lo sai, lascia vuoto.</small></p><div class="opts" id="seguitoOpts"></div></div>
-        <details class="grp" id="altreSit"><summary><span class="tx"><b>Altre situazioni</b><small>Mutuo, sport, salute, debiti, auto e altro</small></span><span class="cnt" hidden></span></summary><div class="opts">
-          <label class="opt c-casa"><input type="checkbox" id="sfratto"><span>Faccio fatica a pagare l'affitto</span></label>
-          <label class="opt c-casa"><input type="checkbox" id="mutuo"><span>Ho già un mutuo sulla casa</span></label>
-          <label class="opt c-casa"><input type="checkbox" id="caldaia"><span>Vorrei cambiare caldaia o mettere i pannelli solari</span></label>
-          <label class="opt c-famiglia"><input type="checkbox" id="nato"><span>Ho avuto o adottato un figlio dal 2025</span></label>
-          <label class="opt c-famiglia"><input type="checkbox" id="sport"><span>I miei figli fanno sport o vanno ai centri estivi</span></label>
-          <label class="opt c-famiglia"><input type="checkbox" id="solo"><span>Sono un genitore solo</span></label>
-          <label class="opt c-famiglia"><input type="checkbox" id="casalinga"><span>Non lavoro: mi occupo della casa e della famiglia</span></label>
-          <label class="opt c-lavoro"><input type="checkbox" id="assumo"><span>Vorrei assumere qualcuno</span></label>
-          <label class="opt c-lavoro"><input type="checkbox" id="agri"><span>Vorrei lavorare in agricoltura</span></label>
-          <label class="opt c-lavoro"><input type="checkbox" id="corso"><span>Vorrei fare un corso per trovare lavoro</span></label>
-          <label class="opt c-giovani"><input type="checkbox" id="estero"><span>Vorrei fare un'esperienza all'estero</span></label>
-          <label class="opt c-studio"><input type="checkbox" id="docente"><span>Sono un insegnante</span></label>
-          <label class="opt c-salute"><input type="checkbox" id="disab"><span>In famiglia c'è una persona con disabilità</span></label>
-          <label class="opt c-salute"><input type="checkbox" id="psico"><span>Vorrei andare dallo psicologo</span></label>
-          <label class="opt c-salute"><input type="checkbox" id="malattia"><span>Ho una malattia cronica o rara</span></label>
-          <label class="opt c-reddito"><input type="checkbox" id="debiti"><span>Ho debiti che faccio fatica a pagare</span></label>
-          <label class="opt c-reddito"><input type="checkbox" id="legale"><span>Mi serve un avvocato ma ho un reddito basso</span></label>
-          <label class="opt"><input type="checkbox" id="violenza"><span>Sto uscendo da una situazione di violenza</span></label>
-          <label class="opt c-mobilita"><input type="checkbox" id="auto"><span>Devo cambiare la mia auto</span></label>
-          <label class="opt c-mobilita"><input type="checkbox" id="elettrico"><span>Penso a moto, scooter o auto elettrica</span></label>
-          <label class="opt"><input type="checkbox" id="animale"><span>Ho un animale domestico</span></label>
-          <label class="opt"><input type="checkbox" id="trasf"><span>Vorrei trasferirmi in un piccolo Comune o al Sud</span></label>
-          <label class="opt"><input type="checkbox" id="rientro"><span>Vivo all'estero e vorrei tornare in Italia</span></label>
+        <details class="grp" id="altreSit"><summary><span class="tx"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><b>Altre situazioni</b><small>Mutuo, sport, salute, debiti, auto e altro</small></span><span class="cnt" hidden></span></summary><div class="opts">
+          <label class="opt"><input type="checkbox" id="sfratto"><i>😟</i><span>Faccio fatica a pagare l'affitto</span></label>
+          <label class="opt"><input type="checkbox" id="mutuo"><i>🏦</i><span>Ho già un mutuo sulla casa</span></label>
+          <label class="opt"><input type="checkbox" id="caldaia"><i>🔥</i><span>Vorrei cambiare caldaia o mettere i pannelli solari</span></label>
+          <label class="opt"><input type="checkbox" id="nato"><i>👶</i><span>Ho avuto o adottato un figlio dal 2025</span></label>
+          <label class="opt"><input type="checkbox" id="sport"><i>⚽</i><span>I miei figli fanno sport o vanno ai centri estivi</span></label>
+          <label class="opt"><input type="checkbox" id="solo"><i>👩‍👧</i><span>Sono un genitore solo</span></label>
+          <label class="opt"><input type="checkbox" id="casalinga"><i>🧺</i><span>Non lavoro: mi occupo della casa e della famiglia</span></label>
+          <label class="opt"><input type="checkbox" id="assumo"><i>🤝</i><span>Vorrei assumere qualcuno</span></label>
+          <label class="opt"><input type="checkbox" id="agri"><i>🌾</i><span>Vorrei lavorare in agricoltura</span></label>
+          <label class="opt"><input type="checkbox" id="corso"><i>📚</i><span>Vorrei fare un corso per trovare lavoro</span></label>
+          <label class="opt"><input type="checkbox" id="estero"><i>✈️</i><span>Vorrei fare un'esperienza all'estero</span></label>
+          <label class="opt"><input type="checkbox" id="docente"><i>🍎</i><span>Sono un insegnante</span></label>
+          <label class="opt"><input type="checkbox" id="disab"><i>♿</i><span>In famiglia c'è una persona con disabilità</span></label>
+          <label class="opt"><input type="checkbox" id="psico"><i>🧠</i><span>Vorrei andare dallo psicologo</span></label>
+          <label class="opt"><input type="checkbox" id="malattia"><i>💊</i><span>Ho una malattia cronica o rara</span></label>
+          <label class="opt"><input type="checkbox" id="debiti"><i>💸</i><span>Ho debiti che faccio fatica a pagare</span></label>
+          <label class="opt"><input type="checkbox" id="legale"><i>⚖️</i><span>Mi serve un avvocato ma ho un reddito basso</span></label>
+          <label class="opt"><input type="checkbox" id="violenza"><i>💜</i><span>Sto uscendo da una situazione di violenza</span></label>
+          <label class="opt"><input type="checkbox" id="auto"><i>🚗</i><span>Devo cambiare la mia auto</span></label>
+          <label class="opt"><input type="checkbox" id="elettrico"><i>⚡</i><span>Penso a moto, scooter o auto elettrica</span></label>
+          <label class="opt"><input type="checkbox" id="animale"><i>🐶</i><span>Ho un animale domestico</span></label>
+          <label class="opt"><input type="checkbox" id="trasf"><i>🏘️</i><span>Vorrei trasferirmi in un piccolo Comune o al Sud</span></label>
+          <label class="opt"><input type="checkbox" id="rientro"><i>🧳</i><span>Vivo all'estero e vorrei tornare in Italia</span></label>
         </div></details>
       </fieldset>
       <p class="err" id="formErr" role="alert" hidden></p>
       <div class="result-bar">
-        <button type="submit" class="cta" id="go">Scopri i bonus per me</button>
         <div class="conta" id="conta" aria-live="polite" aria-atomic="true" hidden><b id="contaN"></b><span id="contaL"></span></div>
+        <button type="submit" class="cta" id="go">Scopri i bonus per me <svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
       </div>
-      <div class="trust">Le risposte restano sul tuo dispositivo.</div>
-      <details class="grp appro" id="approfondita"><summary><span class="tx"><b>Affina la ricerca</b><small>Lavoro, famiglia e ISEE, se vuoi risultati più precisi</small></span><span class="cnt" hidden></span></summary><div class="appro-in">
-        <p class="lab2"><b>Cosa fai?</b> <small>Puoi sceglierne più di uno.</small></p>
-        <div class="pills" id="lavoroPills"><button type="button" class="pillb" data-lav="" aria-pressed="false">Preferisco non dirlo</button><button type="button" class="pillb" data-lav="dipendente" aria-pressed="false">Dipendente</button><button type="button" class="pillb" data-lav="autonomo" aria-pressed="false">Autonomo o P. IVA</button><button type="button" class="pillb" data-lav="disoccupato" aria-pressed="false">Senza lavoro</button><button type="button" class="pillb" data-lav="studente" aria-pressed="false">Studente</button><button type="button" class="pillb" data-lav="pensionato" aria-pressed="false">Pensionato</button></div>
+      <div class="trust"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2q3 3 8 3v6q0 7-8 11-8-4-8-11V5q5 0 8-3zM8 12l3 3 5-6"/></svg>Le risposte restano sul tuo dispositivo</div>
+      <details class="grp appro" id="approfondita"><summary><span class="tx"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg><b>Affina la ricerca</b><small>Lavoro, famiglia e ISEE · facoltativo</small></span><span class="cnt" hidden></span></summary><div class="appro-in">
+        <p class="lab2">Cosa fai? <small>Puoi sceglierne più di uno</small></p>
+        <div class="pills" id="lavoroPills"><button type="button" class="pillb" data-lav="dipendente" aria-pressed="false">Dipendente</button><button type="button" class="pillb" data-lav="autonomo" aria-pressed="false">Autonomo / P. IVA</button><button type="button" class="pillb" data-lav="disoccupato" aria-pressed="false">Senza lavoro</button><button type="button" class="pillb" data-lav="studente" aria-pressed="false">Studente</button><button type="button" class="pillb" data-lav="pensionato" aria-pressed="false">Pensionato</button></div>
         <input type="hidden" id="lavoro">
-        <div class="due">
-          <div><label for="nucleo">Persone in famiglia, te compreso</label><div class="stepper"><button type="button" data-dec="nucleo" aria-label="Una persona in meno">–</button><input id="nucleo" type="number" inputmode="numeric" min="1" max="15" value="1"><button type="button" data-inc="nucleo" aria-label="Una persona in più">+</button></div></div>
-          <div><label for="figli">Figli a carico</label><div class="stepper"><button type="button" data-dec="figli" aria-label="Un figlio in meno">–</button><input id="figli" type="number" inputmode="numeric" min="0" max="12" value="0"><button type="button" data-inc="figli" aria-label="Un figlio in più">+</button></div></div>
+        <div class="grid">
+          <div><label for="nucleo">Persone in famiglia</label><div class="stepper"><button type="button" data-dec="nucleo" aria-label="Una persona in meno">−</button><input id="nucleo" type="number" inputmode="numeric" min="1" max="15" value="1"><button type="button" data-inc="nucleo" aria-label="Una persona in più">+</button></div></div>
+          <div><label for="figli">Figli a carico</label><div class="stepper"><button type="button" data-dec="figli" aria-label="Un figlio in meno">−</button><input id="figli" type="number" inputmode="numeric" min="0" max="12" value="0"><button type="button" data-inc="figli" aria-label="Un figlio in più">+</button></div></div>
         </div>
-        <p class="lab2"><b>ISEE familiare</b> <small>Scegli una fascia, oppure “Non lo conosco”.</small></p>
+        <p class="lab2">ISEE familiare <small>Puoi indicare una fascia o scegliere “Non lo conosco”.</small></p>
         <div class="pills" id="iseePills"><button type="button" class="pillb" data-f="0-8000" aria-pressed="false">Fino a 8.000 €</button><button type="button" class="pillb" data-f="8001-15000" aria-pressed="false">8.001 – 15.000 €</button><button type="button" class="pillb" data-f="15001-25000" aria-pressed="false">15.001 – 25.000 €</button><button type="button" class="pillb" data-f="25001-35000" aria-pressed="false">25.001 – 35.000 €</button><button type="button" class="pillb" data-f="35001-50000" aria-pressed="false">35.001 – 50.000 €</button><button type="button" class="pillb" data-f="50001-" aria-pressed="false">Oltre 50.000 €</button><button type="button" class="pillb" data-f="preciso" aria-pressed="false">Inserisco il valore preciso</button><button type="button" class="pillb" data-f="nonso" aria-pressed="false">Non lo conosco</button></div>
         <input type="hidden" id="iseeFascia">
-        <div id="iseeEsatto" hidden><label for="isee">ISEE esatto in euro</label><input id="isee" type="number" inputmode="decimal" min="0" step="0.01" placeholder="18000"></div>
-        <div class="riga-dito"><button type="button" class="dito" id="iseeQ" aria-expanded="false">Come si ottiene l’ISEE?</button></div><div id="iseeAiuto" hidden></div>
-        <div class="due"><div><label for="genere">Genere (serve solo per alcuni bonus)</label><select id="genere"><option value="">Non lo dico</option><option value="f">Donna</option><option value="m">Uomo</option></select></div></div>
+        <div id="iseeEsatto" hidden><label for="isee">ISEE esatto in euro</label><input id="isee" type="number" inputmode="decimal" min="0" step="0.01" placeholder="es. 18000"></div>
+        <button type="button" class="link2" id="iseeQ" aria-expanded="false">Come si ottiene l’ISEE?</button><div id="iseeAiuto" hidden></div>
+        <div class="grid" style="margin-top:12px"><div><label for="genere">Genere <small>(serve solo per alcuni bonus)</small></label><select id="genere"><option value="">Non lo dico</option><option value="f">Donna</option><option value="m">Uomo</option></select></div></div>
         <button type="submit" class="cta">Aggiorna i risultati</button>
       </div></details>
-      <div class="fondo-form">
-        <button type="button" class="dito" id="altro">Cerca per un'altra persona</button>
-        <button type="button" class="dito" id="clear" hidden>Cancella i dati salvati</button>
-        <p id="perAltro" hidden>Stai cercando per un'altra persona. Il tuo profilo è al sicuro su questo dispositivo. <button type="button" class="dito" id="torna">Torna al mio profilo</button></p>
-      </div>
+      <button type="button" class="link" id="clear" hidden>Cancella i dati salvati</button>
+      <button type="button" class="link" id="altro">Cerca per un'altra persona</button>
+      <p class="sub" id="perAltro" hidden>Stai cercando per un'altra persona. Il tuo profilo è al sicuro su questo dispositivo. <button type="button" class="link" id="torna">Torna al mio profilo</button></p>
     </form>
-    <div class="capo"><h2 class="sez">Oppure parti dalla tua Regione</h2></div>
-    <ul class="monete fila" id="filaRegioni"></ul>
   </section>
 
   <section id="v-perte" hidden>
-    <div class="testata">
-      <div class="con-moneta"><h2 role="heading" aria-level="1" class="titolone" id="heroT"><span id="heroN"></span> <span id="heroL"></span></h2><div id="heroM"></div></div>
-      <div class="riepilogo" id="heroS"></div>
-    </div>
+    <div class="card hero"><div class="n" id="heroN">0</div><div class="l" id="heroL"></div><div class="sum" id="heroS"></div></div>
     <div id="listPerte"></div>
   </section>
 
   <section id="v-tutti" hidden>
-    <div class="testata"><h2 role="heading" aria-level="1" class="titolone medio">Tutti i bonus aperti</h2></div>
-    <div class="cerca"><input id="q" type="search" placeholder="Bonus, luogo o ente" aria-label="Cerca un bonus, un luogo o un ente"></div>
-    <div class="result-meta"><div id="nTutti" role="status" aria-live="polite"></div><label id="areaLabel" hidden><input type="checkbox" id="tutteZone"> Anche gli altri territori</label>
-      <button class="dito" id="azzeraFiltri" type="button" hidden>Azzera filtri</button>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Categoria"></div>
-    <div class="chips" id="rigaTipi" role="group" aria-label="Tipo di agevolazione">
-      <div class="chips tipi" id="tipi" style="display:contents"></div>
-    </div>
+    <h2>Tutti i bonus attivi</h2>
+    <p class="sub">Apri “Come averlo” per leggere requisiti e istruzioni. Puoi cercare anche per Comune o Regione.</p>
+    <input id="q" type="search" placeholder="Cerca per bonus, luogo o ente…" aria-label="Cerca un bonus">
+    <div class="result-meta"><div id="nTutti" role="status" aria-live="polite"></div><label id="areaLabel" hidden><input type="checkbox" id="tutteZone"> Includi gli altri territori</label></div>
+    <div class="chips" id="chips" style="margin-top:10px"></div>
     <div id="listTutti"></div>
   </section>
 
   <section id="v-sezioni" hidden>
-    <div class="testata"><h2 role="heading" aria-level="1" class="titolone medio">Sezioni</h2></div>
-    <div class="scelte">
-      <button type="button" class="scelta" data-go="miei" style="--c:var(--oro)"><b>I miei bonus</b><span>Quelli che hai salvato, con i passi già fatti</span></button>
-      <a class="scelta c-famiglia" href="bonus-2027.html"><b>Bonus 2027</b><span>Cosa vale già, cosa arriva con il nuovo anno e cosa scade</span></a>
-      <button type="button" class="scelta c-salute" data-go="regioni"><b>Regioni e Comuni</b><span>I bonus del tuo territorio</span></button>
-      <button type="button" class="scelta c-casa" data-go="guide"><b>Cosa fare quando…</b><span>Guide per i momenti della vita</span></button>
-      <button type="button" class="scelta c-impresa" data-go="imprese"><b>Imprese e partite IVA</b><span>Aprire, crescere, assumere</span></button>
-      <button type="button" class="scelta c-giovani" data-go="pensione"><b>Pensionati e over 65</b><span>Pensione, salute, sconti</span></button>
-      <button type="button" class="scelta c-reddito" data-go="diritti"><b>Diritti, sconti e scadenze</b><span>Esenzioni, servizi gratuiti e cose da ricordare</span></button>
-      <button type="button" class="scelta" data-go="news"><b>Notizie utili</b><span>Aperture, chiusure, soldi in arrivo</span></button>
+    <h2>Sezioni</h2>
+    <p class="sub">Scegli cosa ti interessa.</p>
+    <div class="tiles">
+      <button type="button" class="tile wide" data-go="miei" style="background:linear-gradient(135deg,#f5b400,#f4511e)"><i>⭐</i>I miei bonus<span>Quelli salvati con la stellina e i passi già fatti</span></button>
+      <button type="button" class="tile" data-go="regioni" style="background:linear-gradient(135deg,#49aee8,#1f78a6)"><i>🗺️</i>Regioni e Comuni<span>I bonus del tuo territorio</span></button>
+      <button type="button" class="tile" data-go="imprese" style="background:linear-gradient(135deg,#1f6fd1,#19b6a3)"><i>💼</i>Imprese e partite IVA<span>Aprire, crescere, assumere</span></button>
+      <button type="button" class="tile" data-go="pensione" style="background:linear-gradient(135deg,#ff9a3d,#e0457b)"><i>🧓</i>Pensionati e over 65<span>Pensione, salute, sconti</span></button>
+      <button type="button" class="tile" data-go="news" style="background:linear-gradient(135deg,#8e5cf6,#e0457b)"><i>📰</i>Notizie utili<span>Scadenze e aperture</span></button>
+      <button type="button" class="tile" data-go="diritti" style="background:linear-gradient(135deg,#0a7d60,#19b6a3)"><i>🎟️</i>Diritti, sconti e scadenze<span>Esenzioni, servizi gratuiti e cose da ricordare</span></button>
+      <button type="button" class="tile" data-go="guide" style="background:linear-gradient(135deg,#1f6fd1,#8e5cf6)"><i>🧭</i>Cosa fare quando…<span>Guide per i momenti della vita</span></button>
     </div>
   </section>
 
   <section id="v-diritti" hidden>
-    <div class="testata"><button type="button" class="back" data-go="sezioni">Sezioni</button><h2 role="heading" aria-level="1" class="titolone medio">Diritti, sconti e scadenze</h2>
-    <p class="guida-testo">Non sono bonus da chiedere entro una data: sono esenzioni, sconti e servizi che valgono sempre, se hai i requisiti.</p></div>
+    <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
+    <div class="banner biz"><h2>Diritti, sconti e scadenze</h2><div class="k">Esenzioni, servizi gratuiti e scadenze che valgono per tutti</div></div>
+    <p class="sub">Non sono bonus da chiedere entro una data: sono esenzioni, sconti e servizi che valgono sempre, se hai i requisiti.</p>
     <div id="listDiritti"></div>
   </section>
 
   <section id="v-guide" hidden>
-    <div class="testata"><button type="button" class="back" data-go="sezioni">Sezioni</button><h2 role="heading" aria-level="1" class="titolone medio">Cosa fare quando…</h2>
-    <p class="guida-testo">Per ogni momento della vita, gli aiuti da chiedere e i passi da fare, con i link ufficiali.</p></div>
-    <div class="scelte" id="listGuide"><a class="scelta c-famiglia" href="guide/aspetti-un-bambino.html"><b>Aspetti un bambino</b></a><a class="scelta c-famiglia" href="guide/e-nato-un-figlio.html"><b>È nato un figlio</b></a><a class="scelta c-lavoro" href="guide/hai-perso-il-lavoro.html"><b>Hai perso il lavoro</b></a><a class="scelta c-casa" href="guide/vai-a-vivere-in-affitto.html"><b>Vai a vivere in affitto</b></a><a class="scelta c-casa" href="guide/compri-la-prima-casa.html"><b>Compri la prima casa</b></a><a class="scelta c-studio" href="guide/vai-all-universita.html"><b>Vai all'università</b></a><a class="scelta c-impresa" href="guide/apri-una-partita-iva.html"><b>Apri una partita IVA</b></a><a class="scelta c-salute" href="guide/assisti-un-familiare.html"><b>Assisti un familiare</b></a><a class="scelta c-giovani" href="guide/vai-in-pensione.html"><b>Vai in pensione</b></a><a class="scelta c-reddito" href="guide/hai-debiti-o-serve-un-avvocato.html"><b>Hai debiti o ti serve un avvocato</b></a><a class="scelta" href="strumenti-utili.html"><b>Rata del mutuo e lettere pronte</b><span>Due strumenti da usare subito</span></a></div>
+    <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
+    <h2>Cosa fare quando…</h2>
+    <p class="sub">Per ogni momento della vita, gli aiuti da chiedere e i passi da fare, con i link ufficiali.</p>
+    <div id="listGuide"><a class="card guida" href="guide/aspetti-un-bambino.html"><i>🤰</i><b>Aspetti un bambino</b><span>›</span></a><a class="card guida" href="guide/e-nato-un-figlio.html"><i>👶</i><b>È nato un figlio</b><span>›</span></a><a class="card guida" href="guide/hai-perso-il-lavoro.html"><i>🧾</i><b>Hai perso il lavoro</b><span>›</span></a><a class="card guida" href="guide/vai-a-vivere-in-affitto.html"><i>🔑</i><b>Vai a vivere in affitto</b><span>›</span></a><a class="card guida" href="guide/compri-la-prima-casa.html"><i>🏠</i><b>Compri la prima casa</b><span>›</span></a><a class="card guida" href="guide/vai-all-universita.html"><i>🎓</i><b>Vai all'università</b><span>›</span></a><a class="card guida" href="guide/apri-una-partita-iva.html"><i>💼</i><b>Apri una partita IVA</b><span>›</span></a><a class="card guida" href="guide/assisti-un-familiare.html"><i>🤝</i><b>Assisti un familiare</b><span>›</span></a><a class="card guida" href="guide/vai-in-pensione.html"><i>🧓</i><b>Vai in pensione</b><span>›</span></a><a class="card guida" href="guide/hai-debiti-o-serve-un-avvocato.html"><i>⚖️</i><b>Hai debiti o ti serve un avvocato</b><span>›</span></a><a class="card guida" href="strumenti-utili.html"><i>🧮</i><b>Strumenti: rata del mutuo e lettere pronte</b><span>›</span></a></div>
   </section>
 
   <section id="v-regioni" hidden>
     <div id="regList">
-      <div class="testata"><button type="button" class="back" data-go="sezioni">Sezioni</button><h2 role="heading" aria-level="1" class="titolone medio">Regioni e Comuni</h2>
-      <p class="guida-testo">Ogni Regione ha la sua moneta: tocca la tua per vedere i bonus regionali e comunali, aperti e in arrivo.</p><p class="guida-testo" id="copertura"></p></div>
-      <ul class="monete" id="regButtons"></ul>
+      <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
+      <h2>Bonus per Regione</h2>
+      <p class="sub">Tocca una Regione per vedere incentivi e bonus regionali, attivi e in arrivo.</p>
+      <div id="regButtons"></div>
     </div>
     <div id="regDetail" hidden></div>
   </section>
 
   <section id="v-arrivo" hidden>
-    <div class="testata"><h2 role="heading" aria-level="1" class="titolone medio">In arrivo</h2>
-    <p class="guida-testo">Misure annunciate, o chiuse e attese di nuovo. Il cerchio è vuoto perché la domanda non si può ancora fare. Quelle della manovra possono cambiare: le trovi tutte insieme in <a href="bonus-2027.html">Bonus 2027</a>.</p></div>
+    <h2>In arrivo</h2>
+    <p class="sub">Misure annunciate o con domanda non ancora aperta. Quelle della Manovra 2027 possono ancora cambiare.</p>
     <div id="listArrivo"></div>
   </section>
 
   <section id="v-imprese" hidden>
-    <div class="testata"><button type="button" class="back" data-go="sezioni">Sezioni</button><h2 role="heading" aria-level="1" class="titolone medio">Imprese e partite IVA</h2>
-    <p class="guida-testo">Per chi ha una partita IVA, vuole aprire un'attività o assumere. Con il profilo compilato vedi anche i bandi della tua Regione.</p></div>
+    <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
+    <div class="banner biz"><h2>Imprese e partite IVA</h2><div class="k">Incentivi per aprire, far crescere o finanziare un'attività</div></div>
+    <p class="sub">Per chi ha una partita IVA, vuole aprire un'attività o assumere. Con il profilo compilato vedi anche i bandi della tua Regione.</p>
     <div id="listImprese"></div>
-    <div class="invita"><b>Sei un commercialista, un CAF o un consulente?</b><p>Stiamo preparando Spicci Pro: ricerca dei bonus cliente per cliente e avvisi sulle scadenze. Per i cittadini Spicci resta gratis.</p><a class="bott" href="pro.html">Scopri Spicci Pro</a></div>
+    <div class="card pro"><h3>Sei un commercialista, un CAF o un consulente?</h3><p>Stiamo preparando <b>Spicci Pro</b>: ricerca dei bonus cliente per cliente e avvisi sulle scadenze. Per i cittadini Spicci resta gratis.</p><a class="golink" href="pro.html">Scopri Spicci Pro →</a></div>
   </section>
 
   <section id="v-pensione" hidden>
-    <div class="testata"><button type="button" class="back" data-go="sezioni">Sezioni</button><h2 role="heading" aria-level="1" class="titolone medio">Pensionati e over 65</h2>
-    <p class="guida-testo">Per chi è in pensione o ha più di 65 anni, e per chi aiuta un genitore o un nonno. Molte cose arrivano da sole: qui vedi se ti manca qualcosa.</p></div>
+    <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
+    <div class="banner biz pens"><h2>Pensionati e over 65</h2><div class="k">Aumenti sulla pensione, aiuti per la casa, la salute e gli spostamenti</div></div>
+    <p class="sub">Per chi è in pensione o ha più di 65 anni, e per chi aiuta un genitore o un nonno. Molte cose arrivano da sole: qui vedi se ti manca qualcosa.</p>
     <div id="listPensione"></div>
   </section>
 
   <section id="v-miei" hidden>
-    <div class="testata"><button type="button" class="back" data-go="sezioni">Sezioni</button><h2 role="heading" aria-level="1" class="titolone medio">I miei bonus</h2>
-    <p class="guida-testo">Quelli che hai salvato, con i passi che hai già fatto. Restano solo su questo dispositivo.</p></div>
+    <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
+    <h2>⭐ I miei bonus</h2>
+    <p class="sub">I bonus che hai salvato con la stellina, con i passi che hai già fatto. Restano solo su questo telefono.</p>
     <div id="listMiei"></div>
   </section>
 
   <section id="v-news" hidden>
-    <div class="testata"><button type="button" class="back" data-go="sezioni">Sezioni</button><h2 role="heading" aria-level="1" class="titolone medio">Notizie utili</h2>
-    <p class="guida-testo">Solo cose pratiche: scadenze, aperture, soldi. Niente politica.</p></div>
+    <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
+    <h2>Novità utili</h2>
+    <p class="sub">Solo cose pratiche: scadenze, aperture, soldi. Niente politica.</p>
     <div id="listNews"></div>
   </section>
+
+  <p class="foot" id="foot">Spicci è un servizio indipendente e gratuito: <b>non è un sito della Pubblica Amministrazione</b> e non rappresenta nessun ente pubblico. Le informazioni vengono dai siti ufficiali di Unione europea, Stato, Regioni e Comuni, indicati in ogni scheda e nella pagina <a href="fonti.html">Fonti</a>. Catalogo aggiornato al <span id="dataCat">25 dicembre 2026</span>. "Potresti averne diritto" non è una conferma: prima di fare domanda controlla sempre il bando ufficiale, l'ente indicato o un CAF.<span class="legal"><a href="bonus/">Elenco di tutti i bonus</a><a href="bonus-2027.html">Bonus 2027</a><a href="temi/">Bonus per tema</a><a href="guide/">Guide: cosa fare quando</a><a href="temi/nuovi-bonus.html">Nuovi bonus</a><a href="regioni/">Regioni e Comuni</a><a href="scadenze.html">Scadenze</a><a href="fonti.html">Fonti ufficiali</a><a href="chi-siamo.html">Chi siamo</a><a href="aiuto.html">Aiuto</a><a href="contatti.html">Contatti</a><a href="https://www.instagram.com/spiccibonus/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/spiccibonus/" rel="me noopener">Facebook</a><a href="https://www.youtube.com/@spiccibonus" rel="me noopener">YouTube</a><a href="pubblicita.html">Diventa sponsor</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a><a href="termini.html">Termini</a><a href="#" data-preferenze-cookie>Preferenze cookie</a></span></p>
 </main>
 
-<footer class="piede" id="foot">
-  <p class="motto">Bonus e aiuti per te, in un minuto.</p>
-  <p>Spicci è un servizio indipendente e gratuito: <b>non è un sito della Pubblica Amministrazione</b> e non rappresenta nessun ente pubblico. Le informazioni vengono dai siti ufficiali di Unione europea, Stato, Regioni e Comuni, indicati in ogni scheda e nella pagina <a href="fonti.html">Fonti</a>. Catalogo aggiornato al <span id="dataCat">21 dicembre 2026</span>. “Potresti averne diritto” non è una conferma: prima di fare domanda controlla sempre il bando ufficiale, l'ente indicato o un CAF.</p>
-  <div class="voci"><a href="bonus/">Elenco di tutti i bonus</a><a href="bonus-2027.html">Bonus 2027</a><a href="temi/">Bonus per tema</a><a href="guide/">Guide: cosa fare quando</a><a href="temi/nuovi-bonus.html">Nuovi bonus</a><a href="regioni/">Regioni e Comuni</a><a href="scadenze.html">Scadenze</a><a href="strumenti-utili.html">Strumenti utili</a><a href="fonti.html">Fonti ufficiali</a><a href="chi-siamo.html">Chi siamo</a><a href="aiuto.html">Aiuto</a><a href="contatti.html">Contatti</a><a href="https://www.instagram.com/spiccibonus/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/spiccibonus/" rel="me noopener">Facebook</a><a href="https://www.youtube.com/@spiccibonus" rel="me noopener">YouTube</a><a href="pubblicita.html">Diventa sponsor</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a><a href="termini.html">Termini</a><a href="#" data-preferenze-cookie>Preferenze cookie</a></div>
-</footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -240,6 +436,7 @@
   var KEY='contochiaro-profilo-v3';
   var FIELDS=['eta','genere','regione','provincia','lavoro','nucleo','figli','isee','iseeFascia','comune'];
   var CHECKS=['affitto','sfratto','compra','mutuo','lavori','caldaia','attesa','nato','under3','scuola','sport','solo','casalinga','impresa','assumo','agri','corso','uni','estero','docente','cura','disab','psico','malattia','debiti','legale','violenza','mezzi','auto','elettrico','animale','trasf','rientro'];
+  var ICO={Impresa:'💡',Famiglia:'👶',Casa:'🏠',Giovani:'🚀',Reddito:'🛒',Lavoro:'💼',Mobilità:'🛵',Salute:'🩺',Animali:'🐶',Europa:'🇪🇺',Studio:'🎓'};
   var profilo=null;
   var RUB=['savignano','savignano sul rubicone','savignano mare','san mauro pascoli','san mauro mare','gatteo','gatteo a mare','roncofreddo','longiano','borghi','gambettola','sogliano','sogliano al rubicone','cesenatico'];
   var LOC={"Comune di Moncalieri":{reg:"Piemonte",nomi:["moncalieri","testona","revigliasco"]},"Comune di Cerignola":{reg:"Puglia",nomi:["cerignola","borgo tressanti"]},"Comune di Marano di Napoli":{reg:"Campania",nomi:["marano di napoli"]},"Comune di Foligno":{reg:"Umbria",nomi:["foligno","sant'eraclio","sant’eraclio","colfiorito"]},"Comune di Montesilvano":{reg:"Abruzzo",nomi:["montesilvano"]},"Comune di Anzio":{reg:"Lazio",nomi:["anzio","lavinio","lavinio lido"]},"Comune di Carrara":{reg:"Toscana",nomi:["carrara","marina di carrara","avenza"]},"Comune di Fano":{reg:"Marche",nomi:["fano"]},"Comune di Legnano":{reg:"Lombardia",nomi:["legnano"]},"Comune di Pomezia":{reg:"Lazio",nomi:["pomezia","torvaianica","santa palomba"]},"Comune di Vigevano":{reg:"Lombardia",nomi:["vigevano"]},"Comune di Viareggio":{reg:"Toscana",nomi:["viareggio","torre del lago","torre del lago puccini"]},"Comune di Castellammare di Stabia":{reg:"Campania",nomi:["castellammare di stabia","castellammare","stabia"]},"Comune di Altamura":{reg:"Puglia",nomi:["altamura"]},"Comune di Imola":{reg:"Emilia-Romagna",nomi:["imola","sesto imolese","sasso morelli","ponticelli","linaro","zello"]},"Comune di Quartu Sant'Elena":{reg:"Sardegna",nomi:["quartu sant'elena","quartu sant’elena","quartu santelena","quartu s. elena","quartu","flumini","flumini di quartu"]},"Comune di Lamezia Terme":{reg:"Calabria",nomi:["lamezia terme","lamezia","nicastro","sambiase","sant'eufemia lamezia","santa eufemia lamezia"]},"Comune di Sesto San Giovanni":{reg:"Lombardia",nomi:["sesto san giovanni","sesto s. giovanni","sesto s.giovanni","sesto sg"]},"Comune di Pozzuoli":{reg:"Campania",nomi:["pozzuoli","monterusciello","arco felice","lucrino","toiano"]},"Comune di Aprilia":{reg:"Lazio",nomi:["aprilia","campoverde","campo di carne","vallelata","casalazzara"]},"Comune di Casoria":{reg:"Campania",nomi:["casoria","arpino di casoria"]},"Comune di Lecco":{reg:"Lombardia",nomi:["lecco","acquate","germanedo","belledo","maggianico","pescarenico","laorca","bonacina"]},"Comune di Guidonia Montecelio":{reg:"Lazio",nomi:["guidonia montecelio","guidonia","montecelio","setteville","colle fiorito","marco simone","albuccione","colleverde"]},"Comune di Busto Arsizio":{reg:"Lombardia",nomi:["busto arsizio","busto","sacconago","borsano"]},"Comune di Fiumicino":{reg:"Lazio",nomi:["fiumicino","fregene","maccarese","isola sacra","focene","passoscuro","aranova","torrimpietra","palidoro","parco leonardo"]},"Comune di Marsala":{reg:"Sicilia",nomi:["marsala","strasatti"]},"Comune di Isernia":{reg:"Molise",nomi:["isernia"]},"Comune di Sondrio":{reg:"Lombardia",nomi:["sondrio","triangia","ponchiera","arquino","mossini"]},"Comune di Urbino":{reg:"Marche",nomi:["urbino","canavaccio","schieti","trasanni","gadana"]},'Rubicone e Mare':{reg:'Emilia-Romagna',nomi:RUB},'Comune di Bologna':{reg:'Emilia-Romagna',nomi:['bologna']},'Comune di Milano':{reg:'Lombardia',nomi:['milano']},'Roma Capitale':{reg:'Lazio',nomi:['roma']},'Comune di Napoli':{reg:'Campania',nomi:['napoli']},'Comune di Torino':{reg:'Piemonte',nomi:['torino']},"Comune di Genova":{reg:"Liguria",nomi:["genova"]},"Comune di Venezia":{reg:"Veneto",nomi:["venezia", "mestre", "venezia mestre", "venezia-mestre", "marghera", "lido di venezia"]},"Comune di Trieste":{reg:"Friuli-Venezia Giulia",nomi:["trieste"]},"Comune di Trento":{reg:"Trentino-Alto Adige",nomi:["trento"]},"Comune di Firenze":{reg:"Toscana",nomi:["firenze"]},"Comune di Ancona":{reg:"Marche",nomi:["ancona"]},"Comune di Perugia":{reg:"Umbria",nomi:["perugia"]},"Comune dell'Aquila":{reg:"Abruzzo",nomi:["l'aquila", "l’aquila", "laquila", "aquila", "comune dell'aquila", "comune dell’aquila"]},"Comune di Campobasso":{reg:"Molise",nomi:["campobasso"]},"Comune di Bari":{reg:"Puglia",nomi:["bari"]},"Comune di Catanzaro":{reg:"Calabria",nomi:["catanzaro"]},"Comune di Palermo":{reg:"Sicilia",nomi:["palermo"]},"Comune di Cagliari":{reg:"Sardegna",nomi:["cagliari"]},"Comune di Verona":{reg:"Veneto",nomi:["verona"]},"Comune di Padova":{reg:"Veneto",nomi:["padova"]},"Comune di Brescia":{reg:"Lombardia",nomi:["brescia"]},"Comune di Bergamo":{reg:"Lombardia",nomi:["bergamo"]},"Comune di Monza":{reg:"Lombardia",nomi:["monza"]},"Comune di Rimini":{reg:"Emilia-Romagna",nomi:["rimini"]},"Comune di Modena":{reg:"Emilia-Romagna",nomi:["modena"]},"Comune di Ferrara":{reg:"Emilia-Romagna",nomi:["ferrara"]},"Comune di Ravenna":{reg:"Emilia-Romagna",nomi:["ravenna"]},"Comune di Prato":{reg:"Toscana",nomi:["prato"]},"Comune di Livorno":{reg:"Toscana",nomi:["livorno"]},"Comune di Pescara":{reg:"Abruzzo",nomi:["pescara"]},"Comune di Salerno":{reg:"Campania",nomi:["salerno"]},"Comune di Giugliano":{reg:"Campania",nomi:["giugliano", "giugliano in campania"]},"Comune di Foggia":{reg:"Puglia",nomi:["foggia"]},"Comune di Taranto":{reg:"Puglia",nomi:["taranto"]},"Comune di Reggio Calabria":{reg:"Calabria",nomi:["reggio calabria", "reggio di calabria"]},"Comune di Sassari":{reg:"Sardegna",nomi:["sassari"]},"Comune di Messina":{reg:"Sicilia",nomi:["messina"]},"Comune di Reggio Emilia":{reg:"Emilia-Romagna",nomi:["reggio emilia","reggio nell'emilia","reggio nell’emilia","reggio nell emilia","reggio e."]},"Comune di Forlì":{reg:"Emilia-Romagna",nomi:["forlì","forli","forli'","forlí"]},"Comune di Latina":{reg:"Lazio",nomi:["latina","borgo faiti"]},"Comune di Siracusa":{reg:"Sicilia",nomi:["siracusa","ortigia","cassibile"]},"Comune di Vicenza":{reg:"Veneto",nomi:["vicenza"]},"Comune di Bolzano":{reg:"Trentino-Alto Adige",nomi:["bolzano","bozen"]},"Comune di Terni":{reg:"Umbria",nomi:["terni"]},"Comune di Novara":{reg:"Piemonte",nomi:["novara"]},"Comune di Piacenza":{reg:"Emilia-Romagna",nomi:["piacenza"]},"Comune di Andria":{reg:"Puglia",nomi:["andria"]},"Comune di Trani":{reg:"Puglia",nomi:["trani"]},"Comune di Udine":{reg:"Friuli-Venezia Giulia",nomi:["udine","udin"]},"Comune di Pisa":{reg:"Toscana",nomi:["pisa","marina di pisa","tirrenia","calambrone"]},"Comune di Mantova":{reg:"Lombardia",nomi:["mantova"]},"Comune di Siena":{reg:"Toscana",nomi:["siena"]},"Comune di Pistoia":{reg:"Toscana",nomi:["pistoia"]},"Comune di Arezzo":{reg:"Toscana",nomi:["arezzo"]},"Comune di Parma":{reg:"Emilia-Romagna",nomi:["parma"]},"Comune di Cesena":{reg:"Emilia-Romagna",nomi:["cesena","borello","san vittore","calisese","martorano","pievesestina"]},"Comune di Pesaro":{reg:"Marche",nomi:["pesaro","monteciccardo","candelara","novilara","villa fastiggi"]},"Comune di Alessandria":{reg:"Piemonte",nomi:["alessandria","spinetta marengo","valle san bartolomeo","castelceriolo","valmadonna"]},"Comune di Ragusa":{reg:"Sicilia",nomi:["ragusa","ragusa ibla","marina di ragusa"]},"Comune di Carpi":{reg:"Emilia-Romagna",nomi:["carpi","fossoli","gargallo","cortile","budrione","migliarina","santa croce di carpi"]},"Comune di Como":{reg:"Lombardia",nomi:["como","albate","camerlata","rebbio","tavernola","breccia","civiglio","ponte chiasso","sagnino","prestino"]},"Comune di Pordenone":{reg:"Friuli-Venezia Giulia",nomi:["pordenone","torre di pordenone","rorai grande","villanova di pordenone","borgomeduna","vallenoncello"]},"Comune di Massa":{reg:"Toscana",nomi:["massa","marina di massa"]},"Comune di Olbia":{reg:"Sardegna",nomi:["olbia"]},"Comune di Matera":{reg:"Basilicata",nomi:["matera"]},"Comune di Caltanissetta":{reg:"Sicilia",nomi:["caltanissetta"]},"Comune di Savona":{reg:"Liguria",nomi:["savona"]},"Comune di Benevento":{reg:"Campania",nomi:["benevento"]},"Comune di Agrigento":{reg:"Sicilia",nomi:["agrigento","san leone","villaseta"]},"Comune di Teramo":{reg:"Abruzzo",nomi:["teramo"]},"Comune di Chieti":{reg:"Abruzzo",nomi:["chieti","chieti scalo"]},"Comune di Biella":{reg:"Piemonte",nomi:["biella","chiavazza","pavignano","oropa"]},"Comune di Lodi":{reg:"Lombardia",nomi:["lodi"]},"Comune di Frosinone":{reg:"Lazio",nomi:["frosinone"]},"Comune di Imperia":{reg:"Liguria",nomi:["imperia","oneglia","porto maurizio","castelvecchio","borgo prino","piani","caramagna"]},"Comune di Fermo":{reg:"Marche",nomi:["fermo","lido di fermo","marina palmense","capodarco","torre di palme","casabianca"]},"Comune di Aosta":{reg:"Valle d'Aosta",nomi:["aosta","aoste"]},"Comune di Oristano":{reg:"Sardegna",nomi:["oristano","aristanis","donigala fenughedu","donigala","massama","nuraxinieddu","sili","torregrande"]},"Comune di Verbania":{reg:"Piemonte",nomi:["verbania","intra","pallanza","suna","trobaso","fondotoce","possaccio","cavandone","unchio"]},"Comune di Carbonia":{reg:"Sardegna",nomi:["carbonia","bacu abis","cortoghiana","barbusi","is gannaus","serbariu"]},"Comune di Lucca":{reg:"Toscana",nomi:["lucca","sant'anna","sant anna","san concordio","san vito","arancio","ponte a moriano","sant'alessio","monte san quirico","antraccoli","mugnano","saltocchio"]}};
@@ -1599,7 +1796,7 @@
 
   var NEWS=[
    {d:"Dal 1° gennaio",t:"Bollo auto: nel 2027 non si paga per un veicolo fino a 80 kW",p:"È già legge. Vale per un'auto a benzina o diesel fino a 80 kW, anche ibrida, o per una moto a benzina: un solo veicolo a persona, in regola con l'assicurazione.",src:"ACI"},
-   {d:"Dal 2027",t:"Manovra: 100 € al mese alle mamme che lavorano e 300 € agli over 75, manca un voto",p:"La Camera ha approvato il testo il 22 dicembre. Il Senato deve votarlo entro il 31 dicembre: fino ad allora importi e requisiti possono cambiare. L'elenco completo è nella pagina Bonus 2027, in Sezioni.",src:"Camera dei deputati"},
+   {d:"Dal 2027",t:"Manovra: 100 € al mese alle mamme che lavorano e 300 € agli over 75, manca un voto",p:"La Camera ha approvato il testo il 22 dicembre. Il Senato deve votarlo entro il 31 dicembre: fino ad allora importi e requisiti possono cambiare. L'elenco completo è nella pagina Bonus 2027: il link è in fondo a questa schermata.",src:"Camera dei deputati"},
    {d:"Fino al 31 agosto",reg:"Veneto",t:"Buono TPL: fino a 200 € sull'abbonamento a bus e treni",p:"Dal 22 dicembre si fa domanda con SPID o CIE: è per chi ha la patente e un'auto o una moto e passa all'abbonamento annuale.",src:"Regione Veneto"},
    {d:"Da novembre",t:"NASpI e cassa integrazione: una somma in più, in automatico",p:"Chi riceve NASpI o cassa integrazione e ha un reddito fino a 20.000 € riceve dall'INPS una somma non tassata, con gli arretrati da gennaio. Non serve fare domanda. Non vale per DIS-COLL e NASpI anticipata.",src:"INPS"},
    {d:"Entro il 31 dicembre",t:"Ultime settimane per mobili e lavori in casa con le regole 2026",p:"Per le detrazioni di quest'anno conta la data del pagamento. La proroga al 2027 è stata proposta ma non è ancora legge.",src:"Il Sole 24 Ore, Ediltecnico"},
@@ -1608,14 +1805,12 @@
    {d:"Fino al 31 gennaio",t:"Colonnina di ricarica a casa: riapre lo sportello",p:"Dalle 10 dell'11 dicembre alle 12 del 31 gennaio 2027 si può chiedere il rimborso dell'80% della spesa, fino a 1.500 €, per le colonnine installate a casa tra il 26 giugno e il 31 dicembre 2026.",src:"MIMIT"}
   ];
 
-  // SCENE — il rilievo della moneta di ogni Regione (i Comuni usano quella della loro Regione). Disegni originali in SVG; N() porta ogni colore nei toni dell'oro, come il lato nazionale degli euro.
+  // SCENE — illustrazione di sfondo per ogni Regione (i Comuni usano quella della loro Regione). Disegni originali in SVG, nessuna immagine esterna.
   var SC=(function(){
-    function N(f){ var h=f.length===4?f.replace(/#(.)(.)(.)/,'#$1$1$2$2$3$3'):f, l=(.299*parseInt(h.slice(1,3),16)+.587*parseInt(h.slice(3,5),16)+.114*parseInt(h.slice(5,7),16))/255;
-      return !(l>=0)?f:l>.84?'#fff1c2':l>.68?'#ffe08c':l>.5?'#f0ab38':l>.34?'#cf8420':l>.2?'#a3650f':'#774408'; }
-    function P(d,f,o){ return '<path d="'+d+'" fill="'+N(f)+'"'+(o?' opacity="'+o+'"':'')+'/>'; }
-    function R(x,y,w,h,f,o){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+N(f)+'"'+(o?' opacity="'+o+'"':'')+'/>'; }
-    function C(x,y,r,f,o){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+N(f)+'"'+(o?' opacity="'+o+'"':'')+'/>'; }
-    function E(x,y,rx,ry,f){ return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+N(f)+'"/>'; }
+    function P(d,f,o){ return '<path d="'+d+'" fill="'+f+'"'+(o?' opacity="'+o+'"':'')+'/>'; }
+    function R(x,y,w,h,f,o){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(o?' opacity="'+o+'"':'')+'/>'; }
+    function C(x,y,r,f,o){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(o?' opacity="'+o+'"':'')+'/>'; }
+    function E(x,y,rx,ry,f){ return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"/>'; }
     function alpi(f,y){ y=y||0; return P('M0 '+(190+y)+' L45 '+(118+y)+' L78 '+(150+y)+' L125 '+(78+y)+' L165 '+(140+y)+' L205 '+(92+y)+' L250 '+(150+y)+' L292 '+(98+y)+' L340 '+(150+y)+' L400 '+(108+y)+' V300 H0Z',f)
       + P('M125 '+(78+y)+' l-15 23 l10 -5 l6 8 l7 -9 l9 5Z M205 '+(92+y)+' l-12 18 l8 -4 l5 7 l6 -8 l7 4Z M292 '+(98+y)+' l-12 18 l8 -4 l5 7 l6 -8 l8 5Z','#fff',.85); }
     function colli(y,f,a){ a=a||34; return P('M0 '+y+' Q100 '+(y-a)+' 200 '+y+' T400 '+y+' V300 H0Z',f); }
@@ -1623,7 +1818,7 @@
     function mare(y,f,l){ return R(0,y,400,300-y,f)+P('M0 '+(y+14)+' q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 v3 q-25 -8 -50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0Z',l||'#fff',.35)
       + P('M30 '+(y+38)+' q20 -6 40 0 t40 0 t40 0 v3 q-20 -6 -40 0 t-40 0 t-40 0Z M220 '+(y+52)+' q20 -6 40 0 t40 0 t40 0 v3 q-20 -6 -40 0 t-40 0 t-40 0Z',l||'#fff',.25); }
     function cip(x,y,h,f){ return E(x,y-h/2,h/7,h/2,f); }
-    function sole(x,y,r){ return x>130&&x<270?C(x,y,r*1.2,'#ffe9a8'):''; }
+    function sole(x,y,r,f){ return C(x,y,r*1.9,f,.18)+C(x,y,r*1.4,f,.28)+C(x,y,r,f); }
     function torre(x,y,w,h,f){ return R(x,y-h,w,h,f)+P('M'+(x-2)+' '+(y-h)+' h'+(w+4)+' v-5 h-'+((w+4)/5)+' v3 h-'+((w+4)/5)+' v-3 h-'+((w+4)/5)+' v3 h-'+((w+4)/5)+' v-3 h-'+((w+4)/5)+'Z',f); }
     function casa(x,y,w,h,f,t){ return R(x,y-h,w,h,f)+P('M'+(x-2)+' '+(y-h)+' l'+(w/2+2)+' -'+(w/3)+' l'+(w/2+2)+' '+(w/3)+'Z',t||f); }
     var S={
@@ -1648,46 +1843,15 @@
       "Sicilia":['#ff9440','#ffe6a8', function(){ return sole(320,70,18,'#fff0bc')+P('M60 190 L190 70 Q200 78 210 70 L340 190Z','#6b5a7a')+P('M190 70 Q200 78 210 70 l14 14 q-12 6 -24 -2 q-10 8 -20 2Z','#fff',.85)+P('M200 66 q-10 -24 6 -40 q-2 16 10 22 q-12 4 -16 18Z','#fff',.35)+colli(186,'#8a9a45',10)+R(60,160,90,8,'#e9d9bd')+R(64,168,6,28,'#e9d9bd')+R(80,168,6,28,'#e9d9bd')+R(96,168,6,28,'#e9d9bd')+R(112,168,6,28,'#e9d9bd')+R(128,168,6,28,'#e9d9bd')+R(142,168,6,28,'#e9d9bd')+P('M56 160 l49 -18 l49 18Z','#e9d9bd')+C(300,180,8,'#f2901f')+C(316,186,7,'#f2901f')+E(308,170,22,12,'#3f6b35')+mare(200,'#1f86b5'); }],
       "Sardegna":['#35bfe0','#fff2cc', function(){ return sole(84,64,17,'#fff6cc')+colli(160,'#a8a06a',16)+P('M170 180 L186 100 H226 L242 180Z','#8a7a66')+P('M186 100 h40 v-8 h-40Z','#75675a')+R(200,150,12,30,'#3a3028')+P('M176 150 h60 M180 130 h52 M184 112 h44','none')+P('M250 180 L258 140 H282 L290 180Z','#96866f')+P('M300 190 q-4 -30 12 -40 q-14 2 -20 -8 q14 -4 22 2 q0 -12 10 -16 q4 10 -2 18 q12 -4 20 4 q-10 6 -20 4 q8 12 2 36Z','#4f7a45')+colli(190,'#d9c48a',8)+P('M0 214 q100 -10 200 0 t200 0 V300 H0Z','#f6e7bd')+mare(232,'#19a3b5','#fff'); }]
     };
-    function svg(r,punti){ var s=S[r]; return s?'<svg viewBox="30 -38 340 340" aria-hidden="true" focusable="false"><path fill="#ffcb4b" d="M0-60h400v400H0z"/>'+s[2]()+(punti?'<circle cx="200" cy="132" r="146" fill="none" stroke="#fff1c2" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 11.47"/>':'')+'</svg>':''; }
+    var nsc=0; function svg(r){ var s=S[r]; if(!s) return ''; var id='sc'+(++nsc);
+      return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+s[0]+'"/><stop offset=".75" stop-color="'+s[1]+'"/></linearGradient></defs><rect width="400" height="300" fill="url(#'+id+')"/>'+s[2]()+'</svg>'; }
     return {svg:svg, col:function(r){ return S[r]?S[r][0]:null; }};
   })();
   function regDi(z){ return z ? (LOC[z] ? LOC[z].reg : z) : null; }
+  function scena(r,cls){ var d=el('div',cls||'scene'); d.innerHTML=SC.svg(r); return d; }
   function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
-  function bott(cls,text,f){ var b=el('button',cls,text); b.type='button'; b.addEventListener('click',f); return b; }
-  function linkEnte(u,text){ var a=el('a','bott',text); a.href=u; a.target='_blank'; a.rel='noopener'; return a; }
-  function row(label,text){ var r=el('div','row'); r.appendChild(el('b',null,label)); r.appendChild(document.createTextNode(text)); return r; }
-  // I segni di Spicci sono cerchi: pieno = c'è, mezzo = da verificare, vuoto = non ancora. Le Regioni sono monete con il loro disegno (SC).
-  function buco(stato){ var b=el('span','buco'+(stato?' '+stato:'')); b.setAttribute('aria-hidden','true'); return b; }
-  function moneta(r,grande){ var d=el('span','moneta'+(grande?' grande':'')); d.setAttribute('aria-hidden','true'); d.innerHTML=SC.svg(r,grande); return d; }
-  function classeC(c){ return 'c-'+String(c||'').toLowerCase().replace(/à/g,'a').replace(/[^a-z]+/g,'-'); }
-  function capo(tit,n){ var h=el('div','capo'), t=el('h2','sez',tit+(n!==undefined?'\u00a0':'')); if(n!==undefined) t.appendChild(el('span','conto',String(n))); h.appendChild(t); return h; }
-  // IMPORTO — mette in grande la cifra scritta in `a`, senza cambiare il testo: {pre,n,post}; se la cifra non c'è, {parole,post}.
-  // Una soglia ISEE, una spesa minima o un importo tra parentesi non sono l'aiuto: in quei casi restano le parole.
-  function cifra(a){ a=String(a||'').replace(/\s+/g,' ').trim(); var m;
-    function ris(i,n,f){ return {pre:a.slice(0,i).trim(),n:n.replace(/ ?(€|%)$/,function(z,u){ return u==='€'?'\u00a0€':'%'; }),post:a.slice(f).replace(/^[,:;]? /,'')}; }
-    if((m=/^((?:fino a|circa|almeno) )?(\d{1,3}) (?=(?:rate|mes[ei]|ann[oi]|giorn[oi]|or[ae]|certificat[oi]|settiman[ea]|giornat[ea]) )/i.exec(a))) return ris((m[1]||'').length,m[2],m[0].length);
-    var N='\\d[\\d.]*(?:,\\d+)?', re=new RegExp('('+N+')(?: ?(€|%))?((?: |, )(?:a|al|all[’\']) ?|(?: o |[-–]))('+N+') ?(€|%)|('+N+') ?(€|%)','g');
-    while((m=re.exec(a))){ var i=m.index, f=i+m[0].length, pre=a.slice(0,i), post=a.slice(f);
-      if(/ISEE|reddito|deducibil|versament|rata minima|interessi di un|(?:invest|spes)[a-z]*(?: [a-z]+)? (?:da|fino a|di|oltre|minim[oa]) ?$|invest[a-z]* da ?$/i.test(pre)) continue;
-      if(pre.split('(').length>pre.split(')').length) continue;
-      if(/^ ?di (?:interessi|spesa|spese|reddito)/i.test(post)||pre.length>46) continue;
-      if(m[6]) return ris(i,m[6]+m[7],f);
-      var x=+m[1].replace(/\./g,'').replace(',','.'), y=+m[4].replace(/\./g,'').replace(',','.'), u=m[5];
-      if(/^( o |[-–])$/.test(m[3])) return ris(i,m[0],f);
-      if(x>y&&u==='%') return ris(i,m[1]+u,i+m[1].length+(m[2]?m[0].slice(m[1].length).indexOf(m[2])+m[2].length:0));
-      return ris(f-(m[4]+m[0].slice(m[0].lastIndexOf(m[4])+m[4].length)).length,m[4]+u,f); }
-    if(a.length>50) for(var s=[' (','; ',': ',', '],j=0,k,best=-1;j<s.length;j++){ k=a.indexOf(s[j],14); while(k>0&&/ (?:e|ed|o|di|a|da|in|con|per|su|al|il|lo|la|le|i|gli|un|una)$/i.test(a.slice(0,k))) k=a.indexOf(s[j],k+1); if(k>0&&k<=60&&(best<0||k<best)){ best=k; } if(j===3&&best>0) return {parole:a.slice(0,best)+(/ISEE/.test(a.slice(0,best))&&a.charAt(best)===','?',':''),post:a.slice(best+1).trim()}; }
-    return {parole:a,post:''}; }
-  // Larghezza in em delle cifre di Inter a peso 700, spaziatura compresa: serve a tenere ogni importo su una riga sola (vedi .cifra in spicci.css).
-  var LARGO={'0':.62,'1':.36,'2':.57,'3':.59,'4':.63,'5':.57,'6':.59,'7':.52,'8':.585,'9':.59,'.':.215,',':.215,'%':.91,'€':.63,'-':.415,'–':.47,'o':.55};
-  function largo(t){ for(var w=0,i=0;i<t.length;i++) w+=LARGO[t.charAt(i)]||.19; return w; }
-  function elNumero(n){ var s=el('span','n'), m=/^([\d.]+)(,\d+)(.*)$/.exec(n), w=m?largo(m[1]+m[3])+largo(m[2])*.52:largo(n);
-    if(m&&!/\d/.test(m[3])){ s.appendChild(document.createTextNode(m[1])); s.appendChild(el('small',null,m[2])); s.appendChild(document.createTextNode(m[3])); } else { s.textContent=n; w=largo(n); }
-    if(s.style.setProperty) s.style.setProperty('--w',Math.max(2.4,w).toFixed(2)); return s; }
-  function elCifra(a){ var c=cifra(a), p=el('p','cifra'); function sp(){ p.appendChild(document.createTextNode(' ')); }
-    if(c.pre){ p.appendChild(el('span','pre',c.pre)); sp(); }
-    p.appendChild(c.n!==undefined?elNumero(c.n):el('span','n parole',c.parole));
-    if(c.post){ sp(); p.appendChild(el('span','post',c.post)); } return p; }
+  function row(label,text){ var r=el('div','row'); r.appendChild(el('b',null,label+' ')); r.appendChild(document.createTextNode(text)); return r; }
+  function head(x){ var top=el('div','top'); top.appendChild(el('div','ico',ICO[x.c]||'💶')); var b=el('div'); b.appendChild(el('h3',null,x.t)); b.appendChild(el('div','cat',x.c)); top.appendChild(b); return top; }
   // Misure di una Regione o di un Comune: solo per chi ci abita (vale anche se la funzione m si dimentica di controllarlo).
   function abitaIn(p,z){ return LOC[z] ? p.loc===z : p.regione===z; }
   [ATTIVI,ARRIVO].forEach(function(L){ L.forEach(function(x){ if(!x.z||!x.m) return; var f=x.m, z=x.z;
@@ -1698,9 +1862,6 @@
   function valuta(x,p){ if(!x.m) return null; if(!p.lavs||p.lavs.length<2) return x.m(p); var best=null;
     for(var i=0;i<p.lavs.length;i++){ var q={}; for(var k in p) q[k]=p[k]; q.lavoro=p.lavs[i]; var r=x.m(q); if(r&&(!best||(r.s==='ok'&&best.s!=='ok'))) best=r; } return best; }
   function match(x){ return profilo ? valuta(x,profilo) : null; }
-  // Dice se una misura compare per qualcosa che la persona ha raccontato (caselle, lavoro, figli) e non solo per età e luogo.
-  function legata(){ var q={}; for(var k in profilo) q[k]=profilo[k]; CHECKS.forEach(function(c){ q[c]=false; });
-    q.lavoro=''; q.lavs=[]; q.nucleo=1; q.figli=0; q.isee=null; q.iseeMax=undefined; return function(x){ return !valuta(x,q); }; }
   function altrove(x){ if(!profilo||!x.z) return false; if(LOC[x.z]) return profilo.loc!==x.z; return x.z!==profilo.regione; }
 
 
@@ -1710,18 +1871,11 @@
     var oggi=new Date(), d=new Date(m[3]?+m[3]:oggi.getFullYear(), MESI[m[2].toLowerCase()], +m[1], 23, 59); return isNaN(d)?null:d; }
   function giorniA(d){ var o=new Date(); o.setHours(0,0,0,0); return (Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(o.getFullYear(),o.getMonth(),o.getDate()))/86400000; }
   function p2(n){ return (n<10?'0':'')+n; }
-  function evento(x,d){ var g=''+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate()), q=function(t){ return String(t||'').replace(/[,;\\]/g,' ').replace(/\n/g,' '); }, L=['BEGIN:VEVENT','UID:'+g+'-'+x.t.replace(/[^a-z0-9]/gi,'').slice(0,40)+'@spiccibonus.it','DTSTAMP:'+g+'T080000Z','DTSTART;VALUE=DATE:'+g,'SUMMARY:Scade: '+q(x.t),'DESCRIPTION:'+q(tipoScad(x)+': '+x.s+'. '+(x.todo||''))+' '+(linkDi(x)||'')];
-    [30,15,7,1].forEach(function(n){ L.push('BEGIN:VALARM','TRIGGER:-P'+n+'D','ACTION:DISPLAY','DESCRIPTION:'+(n===1?'Domani':'Tra '+n+' giorni')+' scade: '+q(x.t),'END:VALARM'); });
-    L.push('END:VEVENT'); return L; }
-  function scaricaIcs(eventi,nome){ try{ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Spicci//IT'].concat(eventi,['END:VCALENDAR']).join('\r\n');
-      var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); }catch(e){} }
-  function calendario(x,d){ scaricaIcs(evento(x,d),'spicci-scadenza.ics'); }
-  // Conto alla rovescia negli ultimi 45 giorni; prima, il testo di `s`.
-  function quando(box,x){ var f=fineDi(x), g=f?giorniA(f):-1, r=el('div','f-scade');
-    var tp=tipoScad(x);
-    if(g>=0&&g<=45){ r.appendChild(el('b',g<=7?'urg':null,tp+': '+(g===0?'scade oggi':g===1?'scade domani':'scade tra '+g+' giorni'))); var cb=bott('dito','Promemoria a 30, 15, 7 e 1 giorno',function(){ calendario(x,f); }); cb.title='Mette la scadenza nel calendario del telefono con quattro avvisi'; r.appendChild(cb); }
-    else { if(f&&g<0) r.appendChild(el('b','urg','Termine passato')); r.appendChild(el('span',null,(f?tp+': ':'')+x.s)); if(f&&g>45) r.appendChild(bott('dito','Promemoria',function(){ calendario(x,f); })); }
-    box.appendChild(r); }
+  function calendario(x,d){ try{ var g=''+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate()), prima=new Date(d.getTime()-7*86400000), g0=''+prima.getFullYear()+p2(prima.getMonth()+1)+p2(prima.getDate());
+      var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Spicci//IT','BEGIN:VEVENT','UID:'+g+'-'+x.t.replace(/[^a-z0-9]/gi,'')+'@spicci','DTSTAMP:'+g0+'T080000Z','DTSTART;VALUE=DATE:'+g,'SUMMARY:Scade: '+x.t.replace(/[,;]/g,' '),'DESCRIPTION:'+(x.todo||'').replace(/[,;]/g,' ')+' '+(linkDi(x)||''),'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:Tra 7 giorni scade: '+x.t.replace(/[,;]/g,' '),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='spicci-scadenza.ics'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){} }
+  function pillScad(c,x){ var d=fineDi(x); if(!d) return; var g=giorniA(d); if(g<0||g>45) return;
+    var b=el('button','cal','📅 '+(g===0?'Scade oggi':g===1?'Scade domani':'Scade tra '+g+' giorni')+' · aggiungi al calendario'); b.type='button'; b.addEventListener('click',function(){ calendario(x,d); }); c.appendChild(b); }
   // COSA TI SERVE — elenco ricavato dalle parole della scheda
   function serveL(x){ var t=(x.todo||'')+' '+(x.r||'')+' '+(x.a||''), L=[];
     if(/ISEE/.test(t)) L.push('ISEE valido'); if(/\b(SPID|CIE)\b/.test(t)||/online|sito INPS|domanda INPS|all\'INPS|su Invitalia/i.test(t)) L.push('SPID o CIE');
@@ -1735,30 +1889,32 @@
   function importo(o){ var x=o.x, a=String((o.r&&o.r.amount)||x.a||''); if(x.c==='Impresa'||/detrazion|credito d.imposta/i.test(x.t)||/prestit|mutuo|garanzia|finanziament|al mese|a settimana|a pasto|%|per figlio|per ogni|l'anno|all'anno/i.test(a)) return 0;
     var m=/([\d.]+(?:,\d+)?) ?€/.exec(a); if(!m) return 0; var prima=a.slice(0,m.index); if(/(^| )a $/i.test(prima)&&!/(fino|[\d.,]+( €)?) a $/i.test(prima)) return 0; // "Abbonamento a 50 €" è un prezzo, non un aiuto
     var n=parseFloat(m[1].replace(/\./g,'').replace(',','.')); return (n>0&&n<=20000)?n:0; }
-  function passaParola(titolo,testo){ var url='https://spiccibonus.it/';
-    try{ if(navigator.share){ navigator.share({title:titolo,text:testo,url:url}).catch(function(){}); return; } if(navigator.clipboard) navigator.clipboard.writeText(testo+' '+url).then(function(){ avviso('Testo copiato: incollalo dove vuoi.'); }); }catch(e){} }
-  function condividi(n){ passaParola('Spicci','Con Spicci ho scoperto '+n+' bonus che potrebbero riguardarmi. È gratis e senza registrazione:'); }
-  function condividiBonus(x){ passaParola(x.t,x.t+': '+x.a+'. L\'ho trovato su Spicci, gratis e senza registrazione:'); }
-  // Un gruppo di fasce con il suo titolo; `arr` vuoto = niente.
-  function gruppo(L,tit,arr,o){ if(!arr.length) return; L.appendChild(capo(tit,arr.length)); arr.forEach(function(x){ L.appendChild(o&&o.arrivo?fasciaArrivo(x):fascia(x,match(x),o||{dove:true})); }); }
+  function condividi(n){ var testo='Con Spicci ho scoperto '+n+' bonus che potrebbero riguardarmi. È gratis e senza registrazione:', url='https://spiccibonus.it/';
+    try{ if(navigator.share){ navigator.share({title:'Spicci',text:testo,url:url}); return; } if(navigator.clipboard){ navigator.clipboard.writeText(testo+' '+url); alert('Testo copiato: incollalo dove vuoi.'); } }catch(e){} }
+  function condividiBonus(x){ var testo=x.t+': '+x.a+'. L\'ho trovato su Spicci, gratis e senza registrazione:', url='https://spiccibonus.it/';
+    try{ if(navigator.share){ navigator.share({title:x.t,text:testo,url:url}); return; } if(navigator.clipboard){ navigator.clipboard.writeText(testo+' '+url); alert('Testo copiato: incollalo dove vuoi.'); } }catch(e){} }
   function renderPensione(){ var L=$('listPensione'); L.textContent='';
     var naz=ATTIVI.filter(function(x){ return x.pens&&!x.z; }), locali=ATTIVI.filter(function(x){ return x.pens&&x.z&&!altrove(x); }), fut=ARRIVO.filter(function(x){ return x.pens&&!altrove(x); });
-    gruppo(L,'Pensione e reddito',naz.filter(function(x){ return x.c==='Reddito'; }));
-    gruppo(L,'Salute e assistenza',naz.filter(function(x){ return x.c==='Salute'; }));
-    gruppo(L,'Altre agevolazioni',naz.filter(function(x){ return x.c!=='Reddito'&&x.c!=='Salute'; }));
-    gruppo(L,profilo?'Nella tua Regione e nel tuo Comune':'Nelle Regioni e nei Comuni',locali);
-    gruppo(L,'In arrivo',fut,{arrivo:true});
+    function grp(tit,arr,f){ if(!arr.length) return; L.appendChild(el('div','subh',tit+' ('+arr.length+')')); arr.forEach(f); }
+    var card=function(x){ L.appendChild(cardFeed(x,match(x))); };
+    grp('Pensione e reddito',naz.filter(function(x){ return x.c==='Reddito'; }),card);
+    grp('Salute e assistenza',naz.filter(function(x){ return x.c==='Salute'; }),card);
+    grp('Altre agevolazioni',naz.filter(function(x){ return x.c!=='Reddito'&&x.c!=='Salute'; }),card);
+    grp(profilo?'Nella tua Regione e nel tuo Comune':'Nelle Regioni e nei Comuni',locali,card);
+    grp('In arrivo',fut,function(x){ L.appendChild(cardArrivo(x,!!(profilo&&x.m&&x.m(profilo)))); });
   }
-  function renderDiritti(){ var L=$('listDiritti'); L.textContent='';
-    var tutti=ATTIVI.filter(function(x){ return x.dir&&!altrove(x); }), gia=[];
-    function prendi(f){ var a=tutti.filter(function(x){ return gia.indexOf(x)<0&&f(x); }); gia=gia.concat(a); return a; }
-    gruppo(L,'Scadenze da ricordare',prendi(function(x){ return x.c==='Scadenze'; }));
-    gruppo(L,'Salute',prendi(function(x){ return x.c==='Salute'; }));
-    gruppo(L,'Lavoro e volontariato',prendi(function(x){ return x.c==='Lavoro'; }));
-    gruppo(L,'Documenti e tutela',prendi(function(x){ return x.c==='Servizi'||/legale/.test(x.k||''); }));
-    gruppo(L,'Bollette, telefono e banca',prendi(function(x){ return x.c==='Reddito'; }));
-    gruppo(L,'Altre agevolazioni',prendi(function(){ return true; }));
+  function renderDiritti(){ var L=$('listDiritti'); if(!L) return; L.textContent='';
+    var tutti=ATTIVI.filter(function(x){ return x.dir&&!altrove(x); });
+    function grp(tit,arr){ if(!arr.length) return; L.appendChild(el('div','subh',tit+' ('+arr.length+')')); arr.forEach(function(x){ L.appendChild(cardFeed(x,match(x))); }); }
+    var gia=[]; function prendi(f){ var a=tutti.filter(function(x){ return gia.indexOf(x)<0&&f(x); }); gia=gia.concat(a); return a; }
+    grp('Scadenze da ricordare',prendi(function(x){ return x.c==='Scadenze'; }));
+    grp('Salute',prendi(function(x){ return x.c==='Salute'; }));
+    grp('Lavoro e volontariato',prendi(function(x){ return x.c==='Lavoro'; }));
+    grp('Documenti e tutela',prendi(function(x){ return x.c==='Servizi'||/legale/.test(x.k||''); }));
+    grp('Bollette, telefono e banca',prendi(function(x){ return x.c==='Reddito'; }));
+    grp('Altre agevolazioni',prendi(function(){ return true; }));
   }
+  function ins(p,n,ref){ if(p.insertBefore&&ref&&ref.parentNode===p) p.insertBefore(n,ref); else p.appendChild(n); }
   var NOVITA_GIORNI=4; // una misura resta tra le novità per questi giorni dalla data `n` (il catalogo si aggiorna lunedì, mercoledì e venerdì)
   // Novità dall'ultima visita: se manchi da più giorni, restano "nuove" le misure arrivate nel frattempo (al massimo 30 giorni). La data resta sul dispositivo.
   var GIORNI_NUOVE=NOVITA_GIORNI;
@@ -1769,278 +1925,229 @@
   function isImp(x){ return x.c==='Impresa'||!!x.imp||/impresa|assumo|agri/.test(x.k||''); }
   function renderImprese(){ var L=$('listImprese'); L.textContent='';
     var naz=ATTIVI.filter(function(x){ return isImp(x)&&!x.z; }), locali=ATTIVI.filter(function(x){ return isImp(x)&&x.z&&!altrove(x); }), fut=ARRIVO.filter(function(x){ return isImp(x)&&!altrove(x); });
-    gruppo(L,'Aprire un\'attività',naz.filter(function(x){ return /impresa/.test(x.k||'')||x.imp||/ON –/.test(x.t); }));
-    gruppo(L,'Finanziare e far crescere',naz.filter(function(x){ return !(/impresa|assumo|agri/.test(x.k||'')||x.imp||/ON –/.test(x.t)); }));
-    gruppo(L,'Assumere',naz.filter(function(x){ return /assumo/.test(x.k||''); }));
-    gruppo(L,'Agricoltura',naz.filter(function(x){ return /agri/.test(x.k||'')&&!/impresa|assumo/.test(x.k||''); }));
-    gruppo(L,profilo?'Nella tua Regione':'Nelle Regioni',locali);
-    gruppo(L,'In arrivo',fut,{arrivo:true});
+    function grp(tit,arr,f){ if(!arr.length) return; L.appendChild(el('div','subh',tit+' ('+arr.length+')')); arr.forEach(f); }
+    grp('Aprire un\'attività',naz.filter(function(x){ return /impresa/.test(x.k||'')||x.imp||/ON –/.test(x.t); }),function(x){ L.appendChild(cardFeed(x,match(x))); });
+    grp('Finanziare e far crescere',naz.filter(function(x){ return !(/impresa|assumo|agri/.test(x.k||'')||x.imp||/ON –/.test(x.t)); }),function(x){ L.appendChild(cardFeed(x,match(x))); });
+    grp('Assumere',naz.filter(function(x){ return /assumo/.test(x.k||''); }),function(x){ L.appendChild(cardFeed(x,match(x))); });
+    grp('Agricoltura',naz.filter(function(x){ return /agri/.test(x.k||'')&&!/impresa|assumo/.test(x.k||''); }),function(x){ L.appendChild(cardFeed(x,match(x))); });
+    grp(profilo?'Nella tua Regione':'Nelle Regioni',locali,function(x){ L.appendChild(cardFeed(x,match(x))); });
+    grp('In arrivo',fut,function(x){ L.appendChild(cardArrivo(x,!!(profilo&&x.m&&x.m(profilo)))); });
   }
-
-  // FASCIA — una misura: prima l'importo, poi di cosa si tratta. Il colore è la categoria (classi c-… in spicci.css), la moneta è la Regione.
-  var STATI={ok:['pieno','Potresti averne diritto'],check:['mezzo','Da verificare']};
-  // SCHEDA IN CHIARO — tutto ricavato dai campi già verificati della scheda: nessun testo nuovo da controllare.
-  var MESI_N=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-  function dataIt(iso){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||'')); return m?(+m[3])+' '+MESI_N[+m[2]-1]+' '+m[1]:''; }
-  function verificata(x){ return x.v||x.n||''; }
-  function host(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return ''; } }
-  // Stato effettivo: aperto, in scadenza, fondi da verificare, approvato in attesa, proposta di legge, chiuso.
-  var SIT={aperto:'Domande aperte',sempre:'Sempre disponibile',scade:'In scadenza',fondi:'Disponibilità dei fondi da verificare',attesa:'Approvato, in attesa di apertura',proposta:'Proposta di legge',chiuso:'Chiuso o fondi esauriti'};
-  function situazione(x,arrivo){
-    if(arrivo){ var w=String(x.w||''); if(/se approvat|proposta di legge|disegno di legge|in discussione|all'esame del Parlamento/i.test(w)) return 'proposta';
-      if(/chius|esaurit|scadut|conclus|sospes|termin/i.test(w)) return 'chiuso'; return 'attesa'; }
-    var f=fineDi(x); if(f){ var g=giorniA(f); if(g<0) return 'chiuso'; if(g<=30) return 'scade'; }
-    var st=String(x.s||''); if(/esauriment|a sportello/i.test(st)) return 'fondi';
-    if(/sempre|automatic|regola fissa|ogni anno|in vigore|operativo/i.test(st)) return 'sempre';
-    return 'aperto'; }
-  function pallino(k){ var b=el('span','pallino st-'+k); b.setAttribute('aria-hidden','true'); return b; }
-  // Tipo di agevolazione, dalle parole di titolo e importo.
-  var TIPI=['Contributo economico','Detrazione fiscale','Esenzione','Finanziamento agevolato','Sconto','Servizio gratuito','Diritto o promemoria'];
-  function tipoDi(x){ var t=(x.t+' '+x.a).toLowerCase(), st=String(x.s||'');
-    if(x.c==='Scadenze'||/regola fissa/i.test(st)) return 'Diritto o promemoria';
-    if(/detrazion|deduzion|deducibil|credito d.imposta|nel 730|meno tasse|tasse ridotte/.test(t)) return 'Detrazione fiscale';
-    if(/prestit|finanziament|tasso zero|garanzi|microcredit|interessi|mutuo/.test(t)) return 'Finanziamento agevolato';
-    if(/esenzion|esent|niente bollo|bollo gratis|senza ticket|esonero/.test(t)) return 'Esenzione';
-    if(/congedo|permess|riposo|diritto|maternità per|paternità|tutela|assicurazione/.test(t)&&!/€ al mese|indennità/.test(t)) return 'Diritto o promemoria';
-    if(/sconto|scontat|ridott|metà prezzo|tariffa|abbonamento|riduzione|gratis su|gratis dai|tessera|card|pass\b/.test(t)) return 'Sconto';
-    if(x.dir||/gratuit|gratis|servizio|sportello|conciliazione|numero|portale/.test(t)) return 'Servizio gratuito';
-    return 'Contributo economico'; }
-  // Livello del territorio.
-  function livello(x){ if(!x.z) return 'Nazionale'; if(LOC[x.z]) return /^Unione/.test(x.z)||x.z==='Rubicone e Mare'?'Unione di Comuni':'Comunale';
-    if(x.z==='Trentino-Alto Adige'&&/Trento|Trentino|Bolzano|Alto Adige|Südtirol/i.test(x.t+' '+(x.e||''))) return 'Provinciale'; return 'Regionale'; }
-  // Le quattro parti dei requisiti, dalle frasi di `r`.
-  function frasi(t){ return (String(t||'').match(/(?:[^.;]|[.;](?=\d))+(?:[.;]|$)/g)||[]).map(function(f){ return f.trim(); }).filter(function(f){ return f.length>2; }); }
-  var ESCL=/esclus|non spetta|non vale|non valgono|non si somma|non si sommano|non cumulabil|non si cumula|non possono|non può|non è compatibil|niente usato|non conta|non sono ammess|tranne|senza diritto/i;
-  var PIU=/\d € con ISEE|aument|maggiorazion|in più\b|più alt|importo pieno|più alto|si alza|ogni figlio in più|dal (secondo|terzo|quarto)|fino a [^.]{0,40}\b(con ISEE|per chi|se )/i;
-  function requisiti(x){ var R={obbl:[],piu:[],escl:[]}; frasi(x.r).forEach(function(f){ if(ESCL.test(f)) R.escl.push(f); else if(PIU.test(f)) R.piu.push(f); else R.obbl.push(f); }); return R; }
-  function lista(arr){ var u=el('ul','elenco'); arr.forEach(function(f){ u.appendChild(el('li',null,f)); }); return u; }
-  function sezione(tit,arr,vuoto){ var r=el('div','row'); r.appendChild(el('b',null,tit)); if(arr.length) r.appendChild(lista(arr)); else r.appendChild(el('p','nota-pic',vuoto)); return r; }
-  // Scadenze: di che termine si tratta.
-  function tipoScad(x){ var t=String(x.s||''); if(/spes|acquist|lavori/i.test(t)) return 'Spese'; if(/requisit|matura/i.test(t)) return 'Requisiti'; if(/valid|voli/i.test(t)) return 'Validità'; return 'Domanda'; }
-  function cambio(x){ var t=String(x.s||'')+' '+String(x.w||''); return /prorogat|proroga/i.test(t)?'Prorogato':/riapert|riaprono|riapre il|riapertura/i.test(t)?'Riaperto':''; }
-  // Perché vedo questo bonus.
-  function perche(x,res){ var b=el('div','perche-box'), si=[], ver=[];
-    if(res&&res.s==='tutti'){ si.push('Vale per chiunque abiti in Italia, senza requisiti personali particolari.'); }
-    else { if(x.z) si.push('Abiti nel territorio della misura: '+x.z+'.'); else si.push('È una misura nazionale, vale in tutta Italia.');
-      if(x.k&&profilo) x.k.split('|').forEach(function(k){ if(profilo[k]) si.push('Hai indicato: '+nomeCasella(k)+'.'); });
-      if(res&&res.why) si.push(res.why); }
-    if(res&&res.s==='ok') ver.push('Prima di fare domanda leggi i requisiti obbligatori e i casi di esclusione nei dettagli.');
-    else ver.push('Il profilo non basta per capire tutti i requisiti: leggi i requisiti obbligatori nei dettagli.');
-    if(/ISEE/.test(x.r+' '+x.a)&&profilo&&profilo.isee===null) ver.push('Il tuo ISEE: non l’hai indicato nel profilo.');
-    if(situazione(x)==='fondi') ver.push('Che ci siano ancora fondi: è a sportello.');
-    b.appendChild(el('b',null,'Coincide con il tuo profilo')); b.appendChild(lista(si));
-    b.appendChild(el('b',null,'Da verificare')); b.appendChild(lista(ver)); return b; }
-  // Segnala un'informazione sbagliata: apre l'email già compilata, nessun dato passa dal sito.
-  var SEGNALA=['Importo errato','Requisiti errati','Bonus scaduto','Collegamento non funzionante','Informazioni mancanti'];
-  function segnala(x){ var r=el('div','row segnala'), box=el('div','scelte-seg'); box.hidden=true;
-    var t=bott('dito','Segnala un’informazione sbagliata',function(){ box.hidden=!box.hidden; t.setAttribute('aria-expanded',String(!box.hidden)); }); t.setAttribute('aria-expanded','false');
-    SEGNALA.forEach(function(k){ var a=el('a','dito',k); a.href='mailto:info@spiccibonus.it?subject='+encodeURIComponent('Spicci, '+k.toLowerCase()+': '+x.t)+'&body='+encodeURIComponent('Bonus: '+x.t+(x.z?' ('+x.z+')':'')+'\nProblema: '+k+'\n\nCosa hai notato (se puoi, aggiungi il link della pagina ufficiale):\n\n'); box.appendChild(a); });
-    r.appendChild(t); r.appendChild(box); return r; }
-  function fascia(x,res,o){ o=o||{};
-    var c=el('article','fascia '+classeC(x.c)+(o.arrivo?' arrivo':'')), rz=regDi(x.z), reg=!!(rz&&SC.col(rz));
-    var T=el('div','f-testa'+(reg?' con-reg':'')), d=el('div','f-dati'), st=el('p','f-stato'), conStato=false, sit=situazione(x,o.arrivo);
-    T.appendChild(elCifra((res&&res.amount)||x.a)); T.appendChild(d); c.appendChild(T);
-    if(reg){ var R=el('div','f-reg'); R.appendChild(moneta(rz)); T.appendChild(R); }
-    if(!o.arrivo&&res&&STATI[res.s]){ st.appendChild(buco(STATI[res.s][0])); st.appendChild(el('span',null,STATI[res.s][1])); conStato=true; }
-    if(!o.arrivo&&nuova(x)){ st.appendChild(el('span','nuovo','Nuovo')); conStato=true; }
-    var ca=cambio(x); if(ca){ st.appendChild(el('span','nuovo',ca)); conStato=true; }
-    if(conStato) d.appendChild(st);
-    var si=el('p','f-sit'), sl=el('span','sit'); sl.appendChild(pallino(sit)); sl.appendChild(el('span',null,SIT[sit])); si.appendChild(sl); si.appendChild(el('span','tipo',tipoDi(x))); d.appendChild(si);
-    d.appendChild(el('h3','f-tit',x.t));
-    if(o.arrivo) d.appendChild(el('p','f-perche',x.w+'. '+x.r));
-    else if(res&&res.why&&res.s!=='tutti') d.appendChild(el('p','f-perche',res.why));
-    var dv=el('p','f-dove'); if(reg) dv.appendChild(moneta(rz)); dv.appendChild(el('b',null,livello(x))); dv.appendChild(el('span',null,x.z||'Tutta Italia')); d.appendChild(dv);
-    var vd=verificata(x), h=host(x.u); if(vd||h){ d.appendChild(el('p','f-verifica',(vd?'Verificato il '+dataIt(vd):'Fonte')+(h?' su '+h:'')+(x.e?', '+x.e:''))); }
-    var az=el('div','f-azioni'), sv=bottoneSalva(x);
-    if(o.arrivo){ if(x.u) az.appendChild(linkEnte(x.u,'Pagina ufficiale')); az.appendChild(sv); c.appendChild(az); return c; }
-    quando(d,x);
-    var det=null, pb=null, tb=bott('dito','Dettagli',apri), pg=el('span','fatti'), u=linkDi(x); tb.setAttribute('aria-expanded','false');
-    function prog(){ var P=passi(x.todo).length, F=Math.min(P,fatti(x).length); pg.hidden=!F; pg.textContent=F?F+' di '+P+(P===1?' passo fatto':' passi fatti'):''; }
-    function apri(){ if(!det){ det=dettagli(x,function(){ sv.upd(); prog(); }); c.insertBefore(det,az); } else det.hidden=!det.hidden;
-      tb.setAttribute('aria-expanded',String(!det.hidden)); tb.textContent=det.hidden?'Dettagli':'Chiudi'; }
-    T.className+=' apribile';
-    T.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a,button')) return; if(window.getSelection&&String(window.getSelection())) return; apri(); });
-    if(u) az.appendChild(linkEnte(u,'Sito ufficiale'));
-    az.appendChild(tb);
-    if(res&&profilo){ var pq=bott('dito','Perché vedo questo bonus?',function(){ if(!pb){ pb=perche(x,res); c.insertBefore(pb,az); } else pb.hidden=!pb.hidden; pq.setAttribute('aria-expanded',String(!pb.hidden)); }); pq.setAttribute('aria-expanded','false'); az.appendChild(pq); }
-    az.appendChild(sv); az.appendChild(pg); c.appendChild(az); prog();
+  function cardAttivo(x,res,full){
+    var c=el('div','card item'); striscia(c,x);
+    var st=bottoneStella(x,false); c.appendChild(st);
+    var pl=el('div','pills');
+    if(res) pl.appendChild(el('span','pill '+(res.s==='ok'||res.s==='tutti'?'b-ok':'b-check'), res.s==='ok'?'Potresti averne diritto':res.s==='tutti'?'Altre misure':'Da verificare'));
+    else pl.appendChild(el('span','pill b-soon','Salvato'));
+    c.appendChild(pl);
+    var h=head(x); h.style.marginTop='10px'; c.appendChild(h);
+    c.appendChild(el('div','amount',(res&&res.amount)||x.a));
+    c.appendChild(el('div','meta',x.e+' · '+x.s)); pillScad(c,x);
+    var pg=el('div','prog'); c.appendChild(pg);
+    function prog(){ var P=passi(x.todo).length, F=fatti(x).length; if(F&&P){ pg.textContent='✔ '+Math.min(F,P)+' di '+P+(P===1?' passaggio fatto':' passaggi fatti'); pg.hidden=false; } else { pg.textContent=''; pg.hidden=true; } }
+    var det=el('div','det'); det.hidden=true;
+    if(res&&res.why&&res.s!=='tutti') c.appendChild(el('div','motivo',res.why));
+    det.appendChild(row('Per chi:',x.r));
+    cosaFare(x,det,function(){ st.upd(); prog(); });
+    var sv=rigaServe(x); if(sv) det.appendChild(sv);
+    c.appendChild(det);
+    var acts=el('div','acts'), tb=el('button','bt','Dettagli ▾'); tb.type='button'; tb.setAttribute('aria-expanded','false');
+    function apri(){ det.hidden=!det.hidden; tb.setAttribute('aria-expanded',String(!det.hidden)); tb.textContent=det.hidden?'Dettagli ▾':'Chiudi ▴'; }
+    tb.addEventListener('click',apri); h.addEventListener('click',apri); acts.appendChild(tb);
+    var u=linkDi(x); if(u){ var a=el('a','bt pri','Sito ufficiale ↗'); a.href=u; a.target='_blank'; a.rel='noopener'; acts.appendChild(a); }
+    c.appendChild(acts); prog();
     return c;
   }
-  function fasciaArrivo(x){ var c=fascia(x,null,{arrivo:true}); return c; }
-  // I dettagli si disegnano solo quando si aprono.
-  function dettagli(x,cambiato){ var d=el('div','f-det'), sv=rigaServe(x), r=el('div','row'), R=requisiti(x);
-    d.appendChild(sezione('Requisiti obbligatori',R.obbl,'Leggi i requisiti sulla pagina ufficiale.'));
-    if(sv){ sv.firstChild.textContent='Documenti necessari'; d.appendChild(sv); } else d.appendChild(sezione('Documenti necessari',[],'La scheda non indica documenti particolari: controlla sulla pagina ufficiale.'));
-    d.appendChild(sezione('Per ottenere un importo maggiore',R.piu,'La scheda non indica maggiorazioni.'));
-    d.appendChild(sezione('Casi di esclusione',R.escl,'La scheda non indica esclusioni particolari: controlla sulla pagina ufficiale.'));
-    cosaFare(x,d,cambiato);
-    d.appendChild(row('Scadenza',(fineDi(x)?tipoScad(x)+': ':'')+x.s));
-    var vd=verificata(x); d.appendChild(row('Ultima verifica',vd?dataIt(vd):'Non indicata'));
-    d.appendChild(row('Ente responsabile',x.e||'Indicato sulla pagina ufficiale'));
-    if(x.u){ var fr=el('div','row'); fr.appendChild(el('b',null,'Fonte ufficiale')); var fa=el('a',null,host(x.u)||x.u); fa.href=x.u; fa.target='_blank'; fa.rel='noopener'; fr.appendChild(fa); d.appendChild(fr); }
-    var agg=[]; if(x.dub) agg.push('Le fonti ufficiali non concordano su alcuni dettagli: controlla sulla pagina dell’ente.');
-    if(cambio(x)) agg.push(cambio(x)+': '+x.s+'.'); if(situazione(x)==='fondi') agg.push('Le domande sono a sportello: i fondi possono finire prima della scadenza.');
-    if(x.an) agg.push('Fa parte delle novità del '+x.an+': alcune regole possono cambiare con la legge di bilancio.');
-    if(agg.length) d.appendChild(sezione('Aggiornamenti in corso',agg,''));
-    d.appendChild(segnala(x));
-    r.appendChild(bott('dito','Condividi questo bonus',function(){ condividiBonus(x); })); d.appendChild(r); return d; }
+
+  var GRAD={Famiglia:'#ff5f9e,#ff9a3d',Casa:'#3d7bff,#19d3a2',Giovani:'#ff7a3d,#ff3d8b',Reddito:'#0fa37f,#b6d94c',Lavoro:'#2b59c3,#6fb1ff',Mobilità:'#00a6c7,#3dd6a0',Salute:'#e0457b,#ff8a5c',Animali:'#f28a1c,#f2c81c',Europa:'#1f3fae,#f2b61c',Studio:'#2f7df6,#19c6d3',Impresa:'#c7361f,#f29a1c'};
   var SITI=[['Comune di Moncalieri','https://www.comune.moncalieri.to.it'],['Comune di Cerignola','https://comune.cerignola.fg.it'],['Comune di Marano di Napoli','https://www.comune.marano.na.it'],['Comune di Foligno','https://www.comune.foligno.pg.it'],['Comune di Montesilvano','https://www.comune.montesilvano.pe.it'],['DSU Toscana','https://www.dsu.toscana.it'],['Comune di Anzio','https://comune.anzio.roma.it'],['Comune di Carrara','https://www.comune.carrara.ms.it'],['Comune di Fano','https://www.comune.fano.pu.it'],['Comune di Legnano','https://www.comune.legnano.mi.it'],['STA Alto Adige','https://www.suedtirolmobil.info'],['Comune di Pomezia','https://www.comune.pomezia.rm.it'],['Comune di Vigevano','https://comune.vigevano.pv.it'],['Comune di Viareggio','https://www.comune.viareggio.lu.it'],['Comune di Castellammare di Stabia','https://comune.castellammare-di-stabia.napoli.it'],['IRFIS FinSicilia','https://www.irfis.it'],['Trenitalia','https://www.trenitalia.com'],['Comune di Altamura','https://www.comune.altamura.ba.it'],['Comune di Imola','https://www.comune.imola.bo.it'],["Comune di Quartu Sant'Elena",'https://www.comune.quartu.ca.it'],['Comune di Lamezia Terme','https://www.comune.lamezia-terme.cz.it'],['Dipartimento della funzione pubblica','https://www.inpa.gov.it'],['Dipartimento della Protezione Civile','https://www.protezionecivile.gov.it'],['Dipartimento per le Pari Opportunità','https://www.pariopportunita.gov.it'],['Ministero dell\'Economia','https://www.mef.gov.it'],['AGCOM','https://www.agcom.it'],['Dipartimento per la trasformazione digitale','https://innovazione.gov.it'],['Istituto Superiore di Sanità','https://www.iss.it'],['Garante per la protezione dei dati personali','https://www.garanteprivacy.it'],['Comune di Sesto San Giovanni','https://www.comune.sestosangiovanni.mi.it'],['Comune di Pozzuoli','https://www.comune.pozzuoli.na.it'],['Comune di Aprilia','https://www.comune.aprilia.lt.it'],['Comune di Casoria','https://comune.casoria.na.it'],['Finpiemonte','https://www.finpiemonte.it'],['Ispettorato Nazionale del Lavoro','https://www.ispettorato.gov.it'],['SFIRS','https://www.sfirs.it'],['Gepafin','https://gepafin.it'],['CATA Artigianato FVG','https://www.cata.fvg.it'],['Camera di Commercio di Genova','https://www.ge.camcom.gov.it'],['Sviluppo Italia Molise','https://www.sviluppoitaliamolise.com'],['Comune di Lecco','https://www.comune.lecco.it'],['Comune di Guidonia Montecelio','https://www.comune.guidoniamontecelio.rm.it'],['Comune di Busto Arsizio','https://www.comune.bustoarsizio.va.it'],['Comune di Fiumicino','https://www.comune.fiumicino.rm.it'],['Comune di Marsala','https://www.comune.marsala.tp.it'],["Regione Valle d'Aosta",'https://www.regione.vda.it'],['Comune di Isernia','https://comune.isernia.it'],['Comune di Sondrio','https://comune.sondrio.it'],['Comune di Urbino','https://www.comune.urbino.pu.it'],['Comune di Oristano','https://comune.oristano.it'],['Comune di Verbania','https://www.comune.verbania.it'],['Comune di Carbonia','https://www.comune.carbonia.su.it'],['Comune di Ancona','https://www.comune.ancona.it'],['Comune di Imperia','https://www.comune.imperia.it'],['Comune di Fermo','https://www.comune.fermo.it'],['Comune di Aosta','https://www.comune.aosta.it'],['Comune di Biella','https://comune.biella.it'],['Comune di Lodi','https://www.comune.lodi.it'],['Comune di Frosinone','https://comune.frosinone.it'],['Agenzia delle entrate-Riscossione','https://www.agenziaentrateriscossione.gov.it'],['Banca d\'Italia','https://www.bancaditalia.it'],['Ministero del Lavoro','https://www.lavoro.gov.it'],['GSE','https://www.gse.it'],['Ministero della Giustizia','https://www.giustizia.it'],['Ministero della Cultura','https://cultura.gov.it'],['Ministero dell\'Istruzione e del Merito','https://www.mim.gov.it'],['Regioni e ACI','https://www.aci.it'],['INAIL','https://www.inail.it'],['Comune di Teramo','https://www.comune.teramo.it'],['Comune di Chieti','https://comune.chieti.it'],['Comune di Cesena','https://www.comune.cesena.fc.it'],['Comune di Pesaro','https://www.comune.pesaro.pu.it'],['Comune di Alessandria','https://www.comune.alessandria.it'],['Comune di Ragusa','https://www.comune.ragusa.it'],['Comune di Carpi','https://www.comune.carpi.mo.it'],['Comune di Como','https://www.comune.como.it'],['Comune di Pordenone','https://www.comune.pordenone.it'],['Comune di Massa','https://www.comune.massa.ms.it'],['Comune di Olbia','https://www.comune.olbia.ot.it'],['Comune di Caltanissetta','https://www.comune.caltanissetta.it'],['Comune di Savona','https://www.comune.savona.it'],['Comune di Benevento','https://comune.benevento.it'],['Comune di Agrigento','https://comune.agrigento.it'],['Comune di Matera','https://comune.matera.it'],['Comune di Padova','https://www.comune.padova.it'],['Comune di Lucca','https://www.comune.lucca.it'],['Comune di Pisa','https://www.comune.pisa.it'],['Comune di Mantova','https://www.comune.mantova.it'],['Comune di Siena','https://www.comune.siena.it'],['Comune di Pistoia','https://comune.pistoia.it'],['Comune di Arezzo','https://www.comune.arezzo.it'],['Fondo di garanzia','https://www.fondidigaranzia.it'],['Ente nazionale per il microcredito','https://www.microcredito.gov.it'],['Camere di commercio','https://www.puntoimpresadigitale.camcom.it'],['MUR','https://www.mur.gov.it'],['Regioni e università','https://www.mur.gov.it'],['Comune di Piacenza','https://www.comune.piacenza.it'],['Comune di Andria','https://www.comune.andria.bt.it'],['Comune di Trani','https://www.comune.trani.bt.it'],['Comune di Udine','https://www.comune.udine.it'],['Dipartimento per le politiche giovanili','https://www.politichegiovanili.gov.it'],['Comune di Vicenza','https://www.comune.vicenza.it'],['Comune di Bolzano','https://www.comune.bolzano.bz.it'],['Comune di Terni','https://www.comune.terni.it'],['Comune di Novara','https://www.comune.novara.it'],['Comune di Reggio Emilia','https://www.comune.reggioemilia.it'],['Comune di Forlì','https://www.comune.forli.fc.it'],['Comune di Latina','https://www.comune.latina.it'],['Comune di Siracusa','https://www.comune.siracusa.it'],['Comune di Messina','https://www.comune.messina.it'],['Comune di Parma','https://www.comune.parma.it'],['Comune di Sassari','https://www.comune.sassari.it'],['Comune di Reggio Calabria','https://servizi-online.reggiocal.it'],['Comune di Taranto','https://www.comune.taranto.it'],['Comune di Foggia','https://www.comune.foggia.it'],['Comune di Giugliano','https://giugliano5.publisys.it/siaweb/'],['Comune di Salerno','https://www.comune.salerno.it'],['Comune di Pescara','https://www.comune.pescara.it'],['Comune di Livorno','https://www.comune.livorno.it'],['Comune di Prato','https://www.comune.prato.it'],['Comune di Ferrara','https://www.comune.ferrara.it'],['Comune di Modena','https://www.comune.modena.it'],['Comune di Rimini','https://www.comune.rimini.it'],['Comune di Monza','https://www.comune.monza.it'],['Comune di Bergamo','https://www.comune.bergamo.it'],['Comune di Campobasso','https://www.comune.campobasso.it'],['Comune di Bari','https://www.comune.bari.it'],['Comune di Firenze','https://www.comune.firenze.it'],['Provincia autonoma di Bolzano','https://mycivis.civis.bz.it'],['Trieste Educazione','https://www.triesteducazione.it'],['Comune di Trieste','https://bandieconcorsi.comune.trieste.it'],['Città metropolitana di Venezia','https://www.famiglieavenezia.it'],['Comune di Genova','https://www.comune.genova.it'],['Comune di Torino','https://www.comune.torino.it'],['Roma Capitale','https://www.comune.roma.it'],['Comune di Bologna','https://www.comune.bologna.it'],['Comune di Napoli','https://bandisociali.comune.napoli.it'],['Milano Abitare','https://www.milanoabitare.org'],['FILSE','https://bandifilse.regione.liguria.it'],['Puglia Sviluppo','https://www.sistema.puglia.it/nidi'],['DiSCo','https://laziodisco.it'],['Regione Veneto e ULSS','https://www.regione.veneto.it/web/sanita/impegnativa-di-cura-domiciliare'],['UnicoCampania','https://www.unicocampania.it'],['Regione Campania e Ambiti','https://www.regione.campania.it'],['Lazio Innova','https://www.lazioinnova.it'],['INPS','https://www.inps.it'],['Agenzia delle Entrate','https://www.agenziaentrate.gov.it'],['Invitalia','https://www.invitalia.it'],['MIMIT','https://www.mimit.gov.it'],['Consap','https://www.consap.it'],['ARERA','https://www.arera.it'],['Unione Europea','https://youth.europa.eu'],['Ministero dei Trasporti','https://www.mit.gov.it'],['Ministero della Salute','https://www.salute.gov.it'],['Unione Rubicone e Mare','https://www.unionerubiconemare.it'],['Regione Emilia-Romagna','https://www.regione.emilia-romagna.it'],['Regione Lombardia','https://www.regione.lombardia.it'],['Regione Lazio','https://www.regione.lazio.it'],['Regione Veneto','https://www.regione.veneto.it'],['Regione Siciliana','https://www.regione.sicilia.it'],['Regione Piemonte','https://www.regione.piemonte.it'],['Regione Puglia','https://www.regione.puglia.it'],['Regione Toscana','https://www.regione.toscana.it'],['Regione Abruzzo','https://www.regione.abruzzo.it'],['Regione Calabria','https://www.regione.calabria.it'],['Regione Friuli Venezia Giulia','https://www.regione.fvg.it'],['Provincia autonoma di Trento','https://www.provincia.tn.it'],["Regione Valle d'Aosta",'https://www.regione.vda.it'],['Regione Campania','https://www.regione.campania.it'],['Regione Liguria','https://www.regione.liguria.it'],['Regione Marche','https://www.regione.marche.it'],['Regione Sardegna','https://www.regione.sardegna.it'],['Regione Umbria','https://www.regione.umbria.it'],['Regione Basilicata','https://www.regione.basilicata.it'],['Regione Molise','https://www.regione.molise.it']];
   function urlFor(e){ for(var i=0;i<SITI.length;i++){ if(e.indexOf(SITI[i][0])>=0) return SITI[i][1]; } return null; }
   function linkDi(x){ return x.u || null; }
 
-  function filtri(box,L,scelta,scegli){ var N={}, cats=[]; L.forEach(function(x){ if(!N[x.c]){ N[x.c]=0; cats.push(x.c); } N[x.c]++; });
-    cats.sort(function(a,b){ return N[b]-N[a]; });
-    ['Tutte'].concat(cats).forEach(function(k){ var b=bott('chip '+(k==='Tutte'?'':classeC(k)),k,function(){ scegli(k,b); }); var totale=k==='Tutte'?L.length:N[k];
-      b.appendChild(el('span',null,String(totale))); b.setAttribute('aria-label',k+', '+totale+(totale===1?' misura':' misure'));  b.setAttribute('aria-pressed',String(k===scelta)); box.appendChild(b); }); }
+  function cardFeed(x,res){
+    var c=el('article','fcard'), rz=regDi(x.z);
+    if(rz&&SC.col(rz)){ c.className='fcard terr'; c.appendChild(scena(rz)); }
+    else { c.style.background='linear-gradient(145deg,'+(GRAD[x.c]||'#444,#888')+')'; c.appendChild(el('div','art',ICO[x.c]||'💶')); }
+    c.appendChild(el('div','art2',x.i||ICO[x.c]||'💶'));
+    var tags=el('div','tags');
+    if(res) tags.appendChild(el('span','tag me',res.s==='ok'?'Da approfondire':'Da verificare'));
+    if(x.dub) tags.appendChild(el('span','tag','Fonti discordi'));
+    if(x.z) tags.appendChild(el('span','tag','📍 '+x.z));
+    tags.appendChild(el('span','tag',x.c)); c.appendChild(tags);
+    c.appendChild(el('div','big',(res&&res.amount)||x.a));
+    c.appendChild(el('h3',null,x.t));
+    c.appendChild(el('div','who',x.r));
+    var more=el('div','more'); more.hidden=true;
+    if(res) more.appendChild(row('Perché tu:',res.why));
+    more.appendChild(row('Come si fa:',x.todo)); var sv=rigaServe(x); if(sv) more.appendChild(sv);
+    more.appendChild(row('Chi lo gestisce:',x.e));
+    more.appendChild(row('Quando:',x.s)); pillScad(more,x);
+    c.appendChild(more);
+    var btns=el('div','btns');
+    var b=el('button','btn sec','Come averlo'); b.type='button'; b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',function(){ more.hidden=!more.hidden; b.setAttribute('aria-expanded', String(!more.hidden)); b.textContent=more.hidden?'Come averlo':'Chiudi'; });
+    btns.appendChild(b);
+    var u=linkDi(x); if(u){ var a=el('a','btn','Sito ufficiale ↗'); a.href=u; a.target='_blank'; a.rel='noopener'; btns.appendChild(a); }
+    btns.appendChild(bottoneStella(x,true));
+    var sh=el('button','btn sec','Condividi'); sh.type='button'; sh.addEventListener('click',function(){ condividiBonus(x); }); btns.appendChild(sh);
+    c.appendChild(btns);
+    return c;
+  }
+
   var filtroPerte='Tutte';
   function renderPerte(){
-    var L=$('listPerte'), HS=$('heroS'), HM=$('heroM'); L.textContent=''; HS.textContent=''; HM.textContent=''; mieiBoxEl=null;
-    function dici(n,t){ $('heroN').textContent=n; $('heroL').textContent=t; }
-    function voce(stato,t){ var s=el('span'); s.appendChild(buco(stato)); s.appendChild(el('span',null,t)); HS.appendChild(s); }
-    if(!profilo){ dici('','Qui trovi i tuoi bonus.'); HS.appendChild(el('span',null,'Scrivi dove abiti e quanti anni hai: bastano per iniziare.'));
-      HS.appendChild(bott('bott grande','Inizia la ricerca',function(){ show('profilo'); })); return; }
-    var tuttiHits=[]; ATTIVI.forEach(function(x){ var r=match(x); if(r) tuttiHits.push({x:x,r:r}); });
-    // I servizi generici e i promemoria (dir) non occupano i primi posti: vanno tra gli altri suggerimenti.
-    var hits=tuttiHits.filter(function(o){ return !o.x.dir; }), servizi=tuttiHits.filter(function(o){ return o.x.dir; });
-    // Prima ciò che dipende dalle risposte date, poi il resto. A parità: le probabili, poi i bonus, infine servizi e promemoria (dir), con le novità davanti.
-    var sua=legata(); hits.forEach(function(o){ o.p=(sua(o.x)?0:8)+(o.r.s==='ok'?0:4)+(o.x.dir?2:0)+(nuova(o.x)?0:1); });
-    hits.sort(function(a,b){ return a.p-b.p; });
+    var L=$('listPerte'); L.textContent=''; mieiBoxEl=null;
+    var H=$('heroN').parentNode; if(H&&H.querySelector&&H.insertBefore){ var old=H.querySelector('.scene'); if(old&&old.parentNode===H) H.removeChild(old);
+      if(profilo&&SC.col(profilo.regione)) H.insertBefore(scena(profilo.regione),H.firstChild); }
+    var HS=$('heroS'); HS.textContent='';
+    if(!profilo){ $('heroN').textContent='Per te'; $('heroL').textContent='Cerca i bonus più vicini alla tua situazione.';
+      var start=el('button',null,'Inizia la ricerca →'); start.type='button'; start.addEventListener('click',function(){ show('profilo'); }); HS.appendChild(start); return; }
+    var hits=[]; ATTIVI.forEach(function(x){ var r=match(x); if(r) hits.push({x:x,r:r}); });
+    hits.sort(function(a,b){ return (a.r.s==='ok'?0:1)-(b.r.s==='ok'?0:1); });
     ultimiHits=hits.length;
-    var gia=tuttiHits.map(function(o){ return o.x; }), nome=String($('comune').value||'').trim();
-    var tuttiAll=servizi.map(function(o){ return o.x; }).concat(ATTIVI.filter(function(x){ return x.tutti && gia.indexOf(x)<0 && !altrove(x); }));
-    var resDi=function(x){ for(var i=0;i<servizi.length;i++) if(servizi[i].x===x) return servizi[i].r; return {s:'tutti'}; };
+    var gia=hits.map(function(o){ return o.x; });
+    var tuttiAll=ATTIVI.filter(function(x){ return x.tutti && gia.indexOf(x)<0 && !altrove(x); });
     var nOk=hits.filter(function(o){ return o.r.s==='ok'; }).length, nChk=hits.length-nOk;
-    if(hits.length) dici(String(hits.length),hits.length===1?'agevolazione compatibile con il tuo profilo':'agevolazioni compatibili con il tuo profilo'); else dici('','Per ora nessuna agevolazione legata al tuo profilo');
-    if(SC.col(profilo.regione)) HM.appendChild(moneta(profilo.regione,true));
-    HS.appendChild(el('b',null,(nome||profilo.regione)+', '+profilo.eta+' anni'));
-    HS.appendChild(bott('dito','Modifica il profilo',function(){ show('profilo'); }));
-    if(nOk) voce('pieno',nOk+(nOk===1?' probabile':' probabili'));
-    if(nChk) voce('mezzo',nChk+' da verificare');
-    if(tuttiAll.length) voce('',tuttiAll.length+(tuttiAll.length===1?' ulteriore opportunità da esplorare':' ulteriori opportunità da esplorare'));
-    var tutteC=hits.map(function(o){ return o.x; });
-    if(!tutteC.some(function(x){ return x.c===filtroPerte; })) filtroPerte='Tutte';
-    if(tutteC.length>5){ var C=el('div','chips'); filtri(C,tutteC,filtroPerte,function(k){ filtroPerte=k; renderPerte(); }); L.appendChild(C); }
+    $('heroN').textContent=hits.length;
+    $('heroL').textContent = hits.length ? (hits.length===1?'bonus potrebbe riguardarti':'bonus potrebbero riguardarti')+' · '+profilo.regione : 'Per ora nessun bonus legato al tuo profilo';
+    if(nOk) HS.appendChild(el('span',null,nOk+(nOk===1?' probabile':' probabili')));
+    if(nChk) HS.appendChild(el('span',null,nChk+' da verificare'));
+    var modifica=el('button',null,'Modifica profilo →'); modifica.type='button';
+    modifica.addEventListener('click',function(){ show('profilo'); }); HS.appendChild(modifica);
+    if(tuttiAll.length){ var hb=el('button',null,'Altre misure ('+tuttiAll.length+') ↓'); hb.type='button';
+      hb.addEventListener('click',function(){ var t=document.getElementById('secTutti'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'start'}); }); HS.appendChild(hb); }
+    // filtri per categoria
+    var cats=['Tutte']; gia.concat(tuttiAll).forEach(function(x){ if(cats.indexOf(x.c)<0) cats.push(x.c); });
+    if(cats.indexOf(filtroPerte)<0) filtroPerte='Tutte';
+    if(cats.length>2){ var C=el('div','chips'); cats.forEach(function(k){ var b=el('button','chip',k); b.type='button'; b.setAttribute('aria-pressed',String(k===filtroPerte));
+      b.addEventListener('click',function(){ filtroPerte=k; renderPerte(); }); C.appendChild(b); }); L.appendChild(C); }
     var filtrato=filtroPerte!=='Tutte', vedi=function(x){ return !filtrato||x.c===filtroPerte; };
     // I risultati vengono prima dei suggerimenti e delle funzioni secondarie.
     var MB=el('div'); L.appendChild(MB); mieiBoxEl=MB; fillMieiBox();
     var hv=hits.filter(function(o){ return vedi(o.x); });
-    function parte(titolo,lista){ if(!lista.length) return; L.appendChild(capo(titolo,lista.length)); lista.forEach(function(o){ L.appendChild(fascia(o.x,o.r)); }); }
-    parte('Probabilmente idoneo',hv.filter(function(o){ return o.r.s==='ok'; }));
-    parte('Requisiti da verificare',hv.filter(function(o){ return o.r.s!=='ok'; }));
-    if(!hits.length) L.appendChild(el('p','vuoto','Prova ad aggiungere una situazione al profilo, oppure esplora il catalogo in “Tutti”.'));
-    if(!filtrato){
-      if(nome&&!profilo.loc) L.appendChild(el('p','nota',nome+' non è ancora tra i Comuni monitorati da Spicci: qui trovi le misure nazionali e regionali. Per i bandi locali guarda il sito del Comune; l’elenco dei territori coperti è in Sezioni, Regioni e Comuni.'));
-      var futuri=ARRIVO.filter(function(x){ return x.z&&!altrove(x)&&x.m&&x.m(profilo); }).length;
-      if(futuri){ var F=bott('striscia-dito','',function(){ show('arrivo'); }), Ft=el('span'); Ft.appendChild(el('b',null,futuri+(futuri===1?' misura locale in arrivo':' misure locali in arrivo'))); F.appendChild(Ft); L.appendChild(F); }
-      if(spuntate()<3){ var inv=invito(); if(inv) L.appendChild(inv); }
+    var loc=hv.filter(function(o){ return !!o.x.z&&!altrove(o.x); });
+    var naz=hv.filter(function(o){ return !o.x.z||altrove(o.x); });
+    function gruppo(titolo, lista){
+      if(!lista.length) return;
+      var h=el('h2','gruppo-ris',titolo);
+      h.appendChild(el('span',null,' '+String(lista.length))); L.appendChild(h);
+      lista.forEach(function(o){
+        var c=cardAttivo(o.x,o.r,false);
+        if(nuova(o.x)){
+          var pl=c.querySelector?c.querySelector('.pills'):null;
+          if(pl) ins(pl,el('span','pill pillnew','Nuovo'),pl.firstChild);
+        }
+        L.appendChild(c);
+      });
     }
+    gruppo('Nel tuo territorio',loc);
+    gruppo('In tutta Italia',naz);
+    if(!filtrato){
+      var nome=String($('comune').value||'').trim();
+      if(nome&&!profilo.loc) L.appendChild(el('div','lock','Per '+nome+' il catalogo include le misure nazionali e regionali. Per i bandi locali consulta il sito del Comune.'));
+      var futuri=ARRIVO.filter(function(x){ return x.z&&!altrove(x)&&x.m&&x.m(profilo); }).length;
+      if(futuri){
+        var prossimi=el('button','locali-link',futuri+(futuri===1?' misura locale in arrivo':' misure locali in arrivo')+' →');
+        prossimi.type='button'; prossimi.addEventListener('click',function(){ show('arrivo'); }); L.appendChild(prossimi);
+      }
+    }
+    if(!hits.length) L.appendChild(el('div','card empty','Prova ad aggiungere una situazione al profilo. Puoi anche esplorare il catalogo in “Tutti”.'));
+    if(!filtrato&&spuntate()<3){ var inv=invito(); if(inv) L.appendChild(inv); }
     if(hits.length&&!filtrato){
       var sc=[]; hits.forEach(function(o){ var d=fineDi(o.x); if(d){ var g=giorniA(d); if(g>=0&&g<=45) sc.push({x:o.x,d:d,g:g}); } }); sc.sort(function(a,b){ return a.g-b.g; });
-      if(sc.length){ L.appendChild(capo('Scadenze vicine',sc.length)); L.appendChild(bott('dito','Metti tutte queste scadenze nel calendario',function(){ var E=[]; sc.forEach(function(o){ E=E.concat(evento(o.x,o.d)); }); scaricaIcs(E,'spicci-scadenze.ics'); })); var S2=el('div','scad-lista'); sc.forEach(function(o){ var r=el('div','scad'), g=el('span','g'+(o.g<=7?' urg':''),o.g===0?'oggi':o.g===1?'domani':String(o.g)); if(o.g>1) g.appendChild(el('small',null,' giorni'));
-          r.appendChild(g); r.appendChild(el('span','t',o.x.t)); var cb=bott('dito cal','Mettilo in calendario',function(){ calendario(o.x,o.d); }); cb.setAttribute('aria-label','Mettilo in calendario: '+o.x.t); r.appendChild(cb); S2.appendChild(r); }); L.appendChild(S2); }
+      if(sc.length){ var S2=el('div','tot'); S2.appendChild(el('h2',null,'Scadenze vicine')); sc.forEach(function(o){ var r=el('div','scad'); r.appendChild(el('span','g'+(o.g<=7?' urg':''),o.g===0?'Oggi':o.g===1?'Domani':o.g+' giorni')); r.appendChild(el('span','t',o.x.t));
+          var cb=el('button','cal','📅'); cb.type='button'; cb.setAttribute('aria-label','Aggiungi al calendario '+o.x.t); cb.addEventListener('click',function(){ calendario(o.x,o.d); }); r.appendChild(cb); S2.appendChild(r); }); L.appendChild(S2); } 
       var tot=0,nt=0; hits.forEach(function(o){ var v=importo(o); if(v){ tot+=v; nt++; } });
-      var B=el('div','tot');
-      if(tot>=300){ B.appendChild(elCifra('Fino a '+tot.toLocaleString('it-IT',{maximumFractionDigits:0,useGrouping:'always'})+' €')); B.appendChild(el('p',null,(nt===1?'È il bonus con un importo fisso che potrebbe riguardarti.':'È la somma dei '+nt+' bonus con un importo fisso che potrebbero riguardarti.')+' Un massimo indicativo, non una promessa: assegni mensili, detrazioni e prestiti non sono contati.')); }
-      else B.appendChild(el('p',null,'Conosci qualcuno a cui può servire? Spicci è gratis e senza registrazione.'));
-      var ba=el('div','f-azioni'); ba.appendChild(bott('bott','Condividi Spicci',function(){ condividi(hits.length); })); B.appendChild(ba); L.appendChild(B);
+      var T=el('div','tot'); if(tot){ T.appendChild(el('div','v','Fino a '+eur(tot))); T.appendChild(el('div','s',(nt===1?'Il bonus con un importo fisso che potrebbe riguardarti.':'Somma dei '+nt+' bonus con un importo fisso che potrebbero riguardarti.')+' È un massimo indicativo, non una promessa: assegni mensili, detrazioni e prestiti non sono contati.')); }
+      var sb=el('button','share','Condividi Spicci ↗'); sb.type='button'; sb.addEventListener('click',function(){ condividi(hits.length); }); if(tot) L.appendChild(T); L.appendChild(sb);
     }
     var tutti=tuttiAll.filter(vedi);
-    if(tutti.length){ L.appendChild(capo('Altri suggerimenti utili',tutti.length));
-      L.appendChild(el('p','nota','Servizi gratuiti, diritti, promemoria e misure aperte a chiunque. Non contano tra le agevolazioni compatibili qui sopra.'));
-      var TB=el('div'); L.appendChild(TB); var mostra=function(da,a){ tutti.slice(da,a).forEach(function(x){ TB.appendChild(fascia(x,resDi(x))); }); }; mostra(0,4);
-      if(tutti.length>4){ var tb=bott('striscia-dito','',function(){ tb.hidden=true; mostra(4); }), tt=el('span'); tt.appendChild(el('b',null,'Vedi tutte le '+tutti.length)); tb.appendChild(tt); L.appendChild(tb); } }
-    if(filtrato&&!hv.length&&!tutti.length) L.appendChild(el('p','vuoto','Nessun bonus in questa categoria.'));
+    if(tutti.length){ var ht=el('h2',null,'Altre misure da esplorare ('+tutti.length+')'); ht.id='secTutti'; ht.style.margin='22px 0 4px'; L.appendChild(ht);
+      L.appendChild(el('p','sub','Queste misure possono interessare più persone. Verifica gli altri requisiti presso l’ente.'));
+      var TB=el('div'); L.appendChild(TB);
+      tutti.forEach(function(x,i){ var c=cardAttivo(x,{s:'tutti',why:'Verifica le condizioni specifiche sul sito dell’ente.'},false); if(i>=4) c.hidden=true; TB.appendChild(c); });
+      if(tutti.length>4){ var tb=el('button','back','Vedi tutti i '+tutti.length); tb.type='button'; tb.addEventListener('click',function(){ for(var q=0;q<TB.children.length;q++) TB.children[q].hidden=false; tb.hidden=true; }); TB.appendChild(tb); } }
+    if(filtrato&&!hv.length&&!tutti.length) L.appendChild(el('div','card empty','Nessun bonus in questa categoria.'));
   }
-  var filtro='Tutte', filtroTipo='';
-  function inZona(x){ return $('tutteZone').checked||!altrove(x); }
-  // Le due righe scorrono indipendentemente. Mantieni il focus e la posizione quando si seleziona un filtro.
-  function selezionaFiltro(gruppo, b){
-    var prima=gruppo.querySelector('[aria-pressed="true"]');
-    if(prima) prima.setAttribute('aria-pressed','false');
-    b.setAttribute('aria-pressed','true');
-    renderTutti();
-  }
+  var filtro='Tutte';
   function renderChips(){
-    var C=$('chips'), T=$('tipi'), zona=ATTIVI.filter(inZona), N={};
-    C.textContent=''; T.textContent='';
-    zona.forEach(function(x){ var t=tipoDi(x); N[t]=(N[t]||0)+1; });
-    if(!N[filtroTipo]) filtroTipo='';
-    if(!zona.some(function(x){return x.c===filtro;})) filtro='Tutte';
-    filtri(C,zona,filtro,function(k,b){ filtro=k; selezionaFiltro(C,b); });
-    [''].concat(TIPI.filter(function(t){ return N[t]; })).forEach(function(t){
-      var b=bott('chip',t||'Ogni tipo',function(){ filtroTipo=t; selezionaFiltro(T,b); });
-      b.setAttribute('aria-pressed',String(t===filtroTipo)); T.appendChild(b);
-    });
+    var cats=['Tutte']; ATTIVI.forEach(function(x){ if(cats.indexOf(x.c)<0) cats.push(x.c); });
+    var C=$('chips'); C.textContent='';
+    cats.forEach(function(k){ var b=el('button','chip',k); b.type='button'; b.setAttribute('aria-pressed', k===filtro);
+      b.addEventListener('click',function(){ filtro=k; renderChips(); renderTutti(); }); C.appendChild(b); });
   }
-  $('azzeraFiltri').addEventListener('click',function(){
-    clearTimeout(tCerca); $('q').value=''; filtro='Tutte'; filtroTipo='';
-    renderChips(); renderTutti();
-    $('chips').scrollLeft=0; $('rigaTipi').scrollLeft=0; $('q').focus();
-  });
   function renderTutti(){
-    var L=$('listTutti'); L.textContent=''; var q=$('q').value.trim().toLowerCase(), n=0, G={}, ord=[];
+    var L=$('listTutti'); L.textContent=''; var q=$('q').value.trim().toLowerCase(); var n=0;
     ATTIVI.forEach(function(x){
-      if(!inZona(x)) return;
-      if(filtro!=='Tutte'&&x.c!==filtro) return; if(filtroTipo&&tipoDi(x)!==filtroTipo) return;
+      if(!$('tutteZone').checked&&altrove(x)) return;
+      if(filtro!=='Tutte'&&x.c!==filtro) return;
       if(q && (x.t+' '+x.r+' '+x.c+' '+x.a+' '+(x.z||'')+' '+(regDi(x.z)||'')+' '+(x.e||'')).toLowerCase().indexOf(q)<0) return;
-      if(!G[x.c]){ G[x.c]=[]; ord.push(x.c); } G[x.c].push(x); n++;
+      L.appendChild(cardFeed(x,match(x))); n++;
     });
-    ord.sort(function(a,b){ return G[b].length-G[a].length; });
-    ord.forEach(function(k){ G[k].sort(function(a,b){ return (nuova(b)?1:0)-(nuova(a)?1:0); }); gruppo(L,k,G[k]); });
     $('areaLabel').hidden=!profilo;
-    $('nTutti').textContent=n+(n===1?' misura':' misure')+(profilo&&!$('tutteZone').checked?', in Italia e nella tua zona':', in tutti i territori');
-    $('azzeraFiltri').hidden=!q && filtro==='Tutte' && !filtroTipo;
-    if(!n) L.appendChild(el('p','vuoto','Nessun bonus trovato. Prova a cambiare la ricerca o ad azzerare i filtri.'));
+    $('nTutti').textContent=n+(n===1?' misura':' misure')+(profilo&&!$('tutteZone').checked?' · Italia e zona del profilo':' · Tutti i territori');
+    if(!n) L.appendChild(el('div','card empty','Nessun bonus trovato. Prova un\'altra parola.'));
   }
   function renderArrivo(){
-    var L=$('listArrivo'); L.textContent=''; var G={}, ord=[], mie=[];
-    ARRIVO.forEach(function(x){ if(altrove(x)) return; if(profilo&&x.m&&x.m(profilo)){ mie.push(x); return; } if(!G[x.c]){ G[x.c]=[]; ord.push(x.c); } G[x.c].push(x); });
-    ord.sort(function(a,b){ return G[b].length-G[a].length; });
-    gruppo(L,'Potrebbero riguardarti',mie,{arrivo:true});
-    ord.forEach(function(k){ gruppo(L,k,G[k],{arrivo:true}); });
+    var L=$('listArrivo'); L.textContent='';
+    var list=ARRIVO.filter(function(x){ return !altrove(x); }).map(function(x){ return {x:x,me:!!(profilo&&x.m&&x.m(profilo))}; });
+    list.sort(function(a,b){ return (a.me?0:1)-(b.me?0:1); });
+    list.forEach(function(o){ L.appendChild(cardArrivo(o.x,o.me)); });
+  }
+  function striscia(c,x){ var rz=regDi(x.z); if(rz&&SC.col(rz)){ c.className+=' terr'; c.appendChild(scena(rz,'scene strip')); } }
+  function cardArrivo(x,me){ var c=el('div','card item'); striscia(c,x); c.appendChild(bottoneStella(x,false));
+      var pl=el('div','pills'); pl.appendChild(el('span','pill b-soon',x.w)); if(me) pl.appendChild(el('span','pill b-ok','Potrebbe riguardarti')); c.appendChild(pl);
+      var h=head(x); h.style.marginTop='10px'; c.appendChild(h);
+      if(x.z){ var zt=el('span','pill b-check','📍 '+x.z); zt.style.marginLeft='6px'; c.appendChild(zt); }
+      c.appendChild(el('div','amount',x.a)); c.appendChild(row('Per chi:',x.r));
+      if(x.u){ var a=el('a','golink','Pagina ufficiale →'); a.href=x.u; a.target='_blank'; a.rel='noopener'; c.appendChild(a); } return c;
   }
   var COMUNI_DI={}; for(var lk in LOC){ COMUNI_DI[lk]=LOC[lk].reg; }
   function diRegione(x,r){ return x.z===r; }
   function diComuni(x,r){ return !!x.z && COMUNI_DI[x.z]===r; }
   function renderRegioni(){
     var B=$('regButtons'); B.textContent=''; $('regList').hidden=false; $('regDetail').hidden=true;
-    var CO=$('copertura'); if(CO){ var nl=Object.keys(LOC).length, naz=ATTIVI.filter(function(x){ return !x.z; }).length, rg=ATTIVI.filter(function(x){ return x.z&&!LOC[x.z]; }).length, cm=ATTIVI.filter(function(x){ return x.z&&LOC[x.z]; }).length;
-      CO.textContent='Spicci segue tutte le 20 Regioni e '+nl+' Comuni o Unioni di Comuni. Misure aperte: '+naz+' nazionali, '+rg+' regionali o provinciali, '+cm+' comunali. Negli altri Comuni trovi le misure nazionali e regionali.'; }
     REGIONI.forEach(function(r){
-      var sua=function(x){ return diRegione(x,r)||diComuni(x,r); }, na=ATTIVI.filter(sua).length, nf=ARRIVO.filter(sua).length;
-      var li=el('li'), b=bott('reg','',function(){ vai({v:'regioni',r:r}); }), t=el('span'); b.appendChild(moneta(r));
-      var nc=Object.keys(LOC).filter(function(z){ return LOC[z].reg===r; }).length;
-      t.appendChild(el('b',null,r)); t.appendChild(el('small',null,na+(na===1?' aperto, ':' aperti, ')+nf+' in arrivo'+(nc?', '+nc+(nc===1?' Comune monitorato':' Comuni monitorati'):'')));
-      if(profilo&&profilo.regione===r) t.appendChild(el('span','mia','La tua'));
-      b.appendChild(t); li.appendChild(b); B.appendChild(li);
+      var na=ATTIVI.filter(function(x){ return diRegione(x,r)||diComuni(x,r); }).length;
+      var nf=ARRIVO.filter(function(x){ return diRegione(x,r)||diComuni(x,r); }).length;
+      var b=el('button','reg'); b.type='button'; b.appendChild(scena(r,'scene th'));
+      var n=el('span','n',r); n.appendChild(el('span','k', na+(na===1?' attivo':' attivi')+' · '+nf+' in arrivo')); b.appendChild(n);
+      if(profilo&&profilo.regione===r) b.appendChild(el('span','mia','La tua'));
+      b.appendChild(el('span','go','›'));
+      b.addEventListener('click',function(){ apriRegione(r); });
+      B.appendChild(b);
     });
   }
   function apriRegione(r){
     var D=$('regDetail'); D.textContent=''; $('regList').hidden=true; D.hidden=false;
-    var H=el('div','testata'), M=el('div','con-moneta'), S=el('div'), mia=!!(profilo&&profilo.regione===r);
-    S.appendChild(bott('back','Tutte le Regioni',function(){ vai({v:'regioni'}); })); var h=el('h2','titolone medio',r); h.setAttribute('role','heading'); h.setAttribute('aria-level','1'); S.appendChild(h); M.appendChild(S); M.appendChild(moneta(r,true)); H.appendChild(M); D.appendChild(H);
-    function sez(tit,L1,L2){ if(!L1.length&&!L2.length) return;
-      L1.length&&D.appendChild(capo(tit+', aperti ora',L1.length)); L1.forEach(function(x){ D.appendChild(fascia(x,mia?match(x):null,{dove:true})); });
-      if(L2.length) gruppo(D,tit+', in arrivo',L2,{arrivo:true}); }
-    var A=ATTIVI.filter(function(x){ return diRegione(x,r); }), F=ARRIVO.filter(function(x){ return diRegione(x,r); });
-    var CA=ATTIVI.filter(function(x){ return diComuni(x,r); }), CF=ARRIVO.filter(function(x){ return diComuni(x,r); });
-    if(!A.length) D.appendChild(el('p','nota','In questo momento non ci sono bonus regionali aperti in catalogo.'));
-    sez('Dalla Regione',A,F); sez('Dai Comuni',CA,CF);
-    if(!CA.length&&!CF.length) D.appendChild(el('p','nota','I bonus dei singoli Comuni di questa Regione non sono ancora in catalogo.'));
-    var CM=Object.keys(LOC).filter(function(z){ return LOC[z].reg===r; }).sort(); if(CM.length){ D.appendChild(capo('Territori monitorati',CM.length)); D.appendChild(el('p','nota',CM.join(', ')+'. Negli altri Comuni della Regione trovi le misure nazionali e regionali.')); }
+    var back=el('button','back','‹ Tutte le Regioni'); back.type='button'; back.addEventListener('click',renderRegioni); D.appendChild(back);
+    var bn=el('div','banner'); bn.style.background=SC.col(r)||'#444'; bn.appendChild(scena(r)); bn.appendChild(el('h2',null,r)); D.appendChild(bn);
+    var att=ATTIVI.filter(function(x){ return diRegione(x,r); }), fut=ARRIVO.filter(function(x){ return diRegione(x,r); });
+    var catt=ATTIVI.filter(function(x){ return diComuni(x,r); }), cfut=ARRIVO.filter(function(x){ return diComuni(x,r); });
+    var mia=!!(profilo&&profilo.regione===r);
+    D.appendChild(el('div','subh','Attivi ora ('+att.length+')'));
+    if(att.length) att.forEach(function(x){ D.appendChild(cardFeed(x, mia?match(x):null)); });
+    else D.appendChild(el('div','card empty','Nessun bonus regionale attivo in catalogo in questo momento.'));
+    if(fut.length){ D.appendChild(el('div','subh','In arrivo ('+fut.length+')')); fut.forEach(function(x){ D.appendChild(cardArrivo(x, mia&&!!x.m(profilo))); }); }
+    D.appendChild(el('div','subh','Comuni'));
+    if(catt.length||cfut.length){
+      catt.forEach(function(x){ D.appendChild(cardFeed(x, mia?match(x):null)); });
+      cfut.forEach(function(x){ D.appendChild(cardArrivo(x, mia&&!!x.m(profilo))); });
+    } else D.appendChild(el('div','card empty','I bonus dei singoli Comuni di questa Regione non sono ancora in catalogo.'));
+    try{ window.scrollTo(0,0); }catch(e){}
   }
   function renderNews(){
     var L=$('listNews'); L.textContent='';
-    NEWS.forEach(function(n){ if(n.loc&&!(profilo&&profilo.rub)) return; if(n.reg&&!(profilo&&profilo.regione===n.reg)) return; var c=el('article','news'); c.appendChild(el('div','d',n.d)); c.appendChild(el('h2',null,n.t)); c.appendChild(el('p',null,n.p)); c.appendChild(el('div','fonte','Fonte: '+n.src)); L.appendChild(c); });
+    NEWS.forEach(function(n){ if(n.loc&&!(profilo&&profilo.rub)) return; if(n.reg&&!(profilo&&profilo.regione===n.reg)) return; var c=el('div','card news'); c.appendChild(el('div','d',n.d)); c.appendChild(el('h3',null,n.t)); c.appendChild(el('p',null,n.p)); c.appendChild(el('div','meta','Fonte: '+n.src)); L.appendChild(c); });
   }
-  // I MIEI BONUS — bonus salvati e passaggi fatti. Tutto resta in questo telefono (localStorage), niente esce.
+  // I MIEI BONUS — stellina e passaggi fatti. Tutto resta in questo telefono (localStorage), niente esce.
   var KMIEI='spicci-miei-v1';
   function mieiGet(){ try{ var o=JSON.parse(localStorage.getItem(KMIEI)||'{}'); return (o&&typeof o==='object')?o:{}; }catch(e){ return {}; } }
   function mieiSet(o){ try{ localStorage.setItem(KMIEI,JSON.stringify(o)); $('clear').hidden=!profilo&&!Object.keys(o).length; }catch(e){} }
   function chiave(x){ return x.t+'|'+(x.z||''); }
   function voce(o,k){ var r=o[k]; return (r&&typeof r==='object'&&r.d)?r:null; }
   function salvato(x){ return !!voce(mieiGet(),chiave(x)); }
-  function toggleSalva(x){ var o=mieiGet(), k=chiave(x), qui=pronte[vista]; if(voce(o,k)) delete o[k]; else o[k]={d:Date.now(),f:[]}; mieiSet(o); pronte={}; pronte[vista]=qui; return !!o[k]; }
+  function toggleSalva(x){ var o=mieiGet(), k=chiave(x); if(voce(o,k)) delete o[k]; else o[k]={d:Date.now(),f:[]}; mieiSet(o); return !!o[k]; }
   function fatti(x){ var r=voce(mieiGet(),chiave(x)); return (r&&r.f&&r.f.slice)?r.f:[]; }
   function segnaFatto(x,i,on){ var o=mieiGet(), k=chiave(x), r=voce(o,k); if(!r){ r={d:Date.now(),f:[]}; o[k]=r; } if(!r.f||!r.f.slice) r.f=[];
     var j=r.f.indexOf(i); if(on&&j<0) r.f.push(i); if(!on&&j>=0) r.f.splice(j,1); mieiSet(o); }
@@ -2050,19 +2157,19 @@
     out.sort(function(a,b){ return b.r.d-a.r.d; }); return out; }
   var tAvv=null;
   function avviso(t){ var T=$('toast'); T.textContent=t; T.hidden=false; try{ if(tAvv) clearTimeout(tAvv); tAvv=setTimeout(function(){ T.hidden=true; },2800); }catch(e){} }
-  function bottoneSalva(x){ var b=el('button','salva'), c=buco(''), t=el('span'); b.type='button'; b.appendChild(c); b.appendChild(t); b.setAttribute('aria-label','Salva nei miei bonus: '+x.t);
-    function upd(){ var s=salvato(x); c.className='buco'+(s?' pieno':''); t.textContent=s?'Salvato':'Salva'; b.setAttribute('aria-pressed',String(s)); }
-    b.addEventListener('click',function(){ var s=toggleSalva(x); upd(); avviso(s?'Salvato: lo ritrovi in “I miei bonus”':'Tolto dai miei bonus'); fillMieiBox(); });
+  function bottoneStella(x,inline){ var b=el('button',inline?'btn sec stl':'star'); b.type='button';
+    function upd(){ var s=salvato(x); b.textContent=inline?(s?'★ Salvato':'☆ Salva'):(s?'★':'☆'); b.setAttribute('aria-pressed',String(s)); b.setAttribute('aria-label',s?'Togli dai miei bonus':'Salva nei miei bonus'); }
+    b.addEventListener('click',function(ev){ if(ev&&ev.stopPropagation) ev.stopPropagation(); var s=toggleSalva(x); upd(); avviso(s?'⭐ Salvato: lo ritrovi in "I miei bonus"':'Tolto dai miei bonus'); fillMieiBox(); });
     upd(); b.upd=upd; return b; }
   // Divide "Cosa fare" in passaggi da spuntare.
   function passi(t){ return String(t||'').replace(/[,;]\s+(poi|quindi|infine)\s+/gi,function(m,w){ return '.\n'+w.charAt(0).toUpperCase()+w.slice(1)+' '; })
       .replace(/([.!?])\s+(?=[A-ZÀ-ÖØ-Ý"«(])/g,'$1\n').split('\n').map(function(s){ return s.trim(); }).filter(function(s){ return s.length>1; }); }
   function cosaFare(x,box,onch){ var P=passi(x.todo); if(!P.length) return; var r=el('div','row');
-    r.appendChild(el('b',null,P.length>1?'Cosa fare, un passo alla volta':'Cosa fare'));
+    r.appendChild(el('b',null,P.length>1?'Cosa fare, passo per passo:':'Cosa fare:'));
     var T=el('div','todo'), F=fatti(x);
     P.forEach(function(s,i){ var lab=el('label','passo'+(F.indexOf(i)>=0?' ok':'')), cb=el('input'); cb.type='checkbox'; cb.checked=F.indexOf(i)>=0;
       cb.addEventListener('change',function(){ var era=salvato(x); segnaFatto(x,i,cb.checked); lab.className='passo'+(cb.checked?' ok':'');
-        if(cb.checked&&!era) avviso('Salvato in “I miei bonus”, con i passi fatti'); fillMieiBox(); if(onch) onch(); });
+        if(cb.checked&&!era) avviso('⭐ Salvato in "I miei bonus" con i passi fatti'); fillMieiBox(); if(onch) onch(); });
       lab.appendChild(cb); lab.appendChild(el('span',null,s)); T.appendChild(lab); });
     r.appendChild(T); box.appendChild(r); }
   // AIUTO SULLE PAROLE DIFFICILI — spiegazioni brevi con il link alla pagina ufficiale
@@ -2075,38 +2182,38 @@
     'contratto di affitto registrato':{t:'Contratto registrato',p:'Il contratto d\'affitto va registrato all\'Agenzia delle Entrate entro 30 giorni dalla firma; di solito se ne occupa il proprietario. Chiedigli la ricevuta di registrazione: per i bonus sull\'affitto serve quasi sempre.',l:[['Come si registra (Agenzia delle Entrate)','https://www.agenziaentrate.gov.it/portale/documents/20143/5629825/Brochure+RLI.pdf/0b668fa6-669f-6ea2-0e68-f98ab7753d4c']]}
   };
   function spiegazione(s){ var g=GLOSS[s], d=el('div','aiuto'); d.appendChild(el('b',null,g.t)); d.appendChild(el('p',null,g.p));
-    g.l.forEach(function(l){ var a=el('a',null,l[0]); a.href=l[1]; a.target='_blank'; a.rel='noopener'; d.appendChild(a); }); return d; }
-  function rigaServe(x){ var S=serveL(x); if(!S.length) return null; var r=el('div','row'); r.appendChild(el('b',null,'Ti serve')); var box=el('div','need'), aperto=null;
+    g.l.forEach(function(l){ var a=el('a',null,l[0]+' →'); a.href=l[1]; a.target='_blank'; a.rel='noopener'; d.appendChild(a); }); return d; }
+  function rigaServe(x){ var S=serveL(x); if(!S.length) return null; var r=el('div','row'); r.appendChild(el('b',null,'Ti serve:')); var box=el('div','need'), aperto=null;
     S.forEach(function(s){ if(!GLOSS[s]){ box.appendChild(el('span','nd',s)); return; }
-      var c=bott('nd',s,function(){ var era=aperto&&aperto.s===s;
-        if(aperto){ aperto.d.remove(); aperto.c.setAttribute('aria-expanded','false'); aperto=null; }
+      var c=el('button','nd',s+' '); c.type='button'; c.appendChild(el('b',null,'?')); c.setAttribute('aria-expanded','false'); c.setAttribute('aria-label',s+': cos\'è?');
+      c.addEventListener('click',function(ev){ if(ev&&ev.stopPropagation) ev.stopPropagation(); var era=aperto&&aperto.s===s;
+        if(aperto){ if(aperto.d.parentNode) aperto.d.parentNode.removeChild(aperto.d); aperto.c.setAttribute('aria-expanded','false'); aperto=null; }
         if(era) return; var d=spiegazione(s); r.appendChild(d); c.setAttribute('aria-expanded','true'); aperto={s:s,d:d,c:c}; });
-      c.setAttribute('aria-expanded','false'); c.setAttribute('aria-label',s+': cos\'è?'); box.appendChild(c); });
+      box.appendChild(c); });
     r.appendChild(box); return r; }
-  // Striscia "I miei bonus" in cima a Per te
+  // Riquadro "I miei bonus" in cima a Per te
   var mieiBoxEl=null;
   function fillMieiBox(){ var MB=mieiBoxEl; if(!MB) return; MB.textContent=''; var M=mieiLista(); if(!M.length) return; var urg=0;
     M.forEach(function(o){ if(o.tipo==='attivo'){ var d=fineDi(o.x); if(d){ var g=giorniA(d); if(g>=0&&g<=14) urg++; } } });
-    var b=bott('striscia-dito','',function(){ show('miei'); }), t=el('span'); t.appendChild(el('b',null,M.length===1?'Hai salvato 1 bonus':'Hai salvato '+M.length+' bonus'));
-    t.appendChild(document.createTextNode(urg?(urg===1?'Uno scade entro due settimane':urg+' scadono entro due settimane'):'Ritrovali con i passi già fatti')); b.appendChild(t); MB.appendChild(b); }
+    var b=el('button','mieibox'); b.type='button'; var tx=el('span','tx'); tx.appendChild(el('b',null,'⭐ I miei bonus ('+M.length+')'));
+    tx.appendChild(el('small',null,urg?(urg===1?'1 scade entro 2 settimane':urg+' scadono entro 2 settimane'):'Quelli che hai salvato, con i passi già fatti')); b.appendChild(tx); b.appendChild(el('i',null,'›'));
+    b.addEventListener('click',function(){ show('miei'); }); MB.appendChild(b); }
   function renderMiei(){ var L=$('listMiei'); L.textContent=''; var M=mieiLista();
-    if(!M.length){ L.appendChild(el('p','vuoto','Non hai ancora salvato nessun bonus. Tocca “Salva” su un bonus per ritrovarlo qui, con i passi che hai già fatto.')); return; }
+    if(!M.length){ L.appendChild(el('div','card empty','Non hai ancora salvato nessun bonus. Tocca la stellina ☆ su un bonus per ritrovarlo qui, con i passi che hai già fatto.')); return; }
     var att=M.filter(function(o){ return o.tipo==='attivo'; }), arr=M.filter(function(o){ return o.tipo==='arrivo'; }), via=M.filter(function(o){ return o.tipo==='via'; });
     att.sort(function(a,b){ var da=fineDi(a.x), db=fineDi(b.x); return (da?da.getTime():9e15)-(db?db.getTime():9e15); });
-    var docs=[]; att.forEach(function(o){ serveL(o.x).forEach(function(d){ if(docs.indexOf(d)<0) docs.push(d); }); });
-    if(docs.length){ var dc=el('div','tot'); dc.appendChild(el('h2','sez','Documenti da preparare')); dc.appendChild(el('p',null,'Per i bonus che hai salvato ti servono: '+docs.join(', ')+'.')); L.appendChild(dc); }
-    var conData=att.filter(function(o){ var f=fineDi(o.x); return f&&giorniA(f)>=0; });
-    if(conData.length){ var cr=el('div','f-azioni'); cr.appendChild(bott('bott','Il mio calendario: '+conData.length+(conData.length===1?' scadenza':' scadenze'),function(){ var E=[]; conData.forEach(function(o){ E=E.concat(evento(o.x,fineDi(o.x))); }); scaricaIcs(E,'spicci-miei-bonus.ics'); })); L.appendChild(cr);
-      L.appendChild(el('p','nota','Il file si apre nel calendario del telefono o del computer, con un avviso 30, 15, 7 e 1 giorno prima di ogni scadenza. Resta sul tuo dispositivo.')); }
-    if(att.length){ L.appendChild(capo('Aperti ora',att.length)); att.forEach(function(o){ L.appendChild(fascia(o.x,match(o.x)||null,{dove:true})); }); }
-    gruppo(L,'In arrivo',arr.map(function(o){ return o.x; }),{arrivo:true});
-    if(via.length){ L.appendChild(capo('Non più in catalogo',via.length));
-      via.forEach(function(o){ var c=el('div','fascia'); c.appendChild(el('h3','f-tit',o.k.split('|')[0]));
-        c.appendChild(el('p','f-perche','Non è più tra i bonus aperti. Guarda in “In arrivo” se è attesa una nuova edizione.'));
-        var a=el('div','f-azioni'); a.appendChild(bott('dito','Togli dalla lista',function(){ var m=mieiGet(); delete m[o.k]; mieiSet(m); renderMiei(); fillMieiBox(); })); c.appendChild(a); L.appendChild(c); }); }
+    if(att.length){ var docs=[]; att.forEach(function(o){ serveL(o.x).forEach(function(d){ if(docs.indexOf(d)<0) docs.push(d); }); });
+      if(docs.length){ var dc=el('div','card'); dc.appendChild(el('h3',null,'Documenti da preparare')); dc.appendChild(el('p','sub','Per i bonus che hai salvato ti servono: '+docs.join(', ')+'.')); L.appendChild(dc); } }
+    if(att.length){ L.appendChild(el('div','subh','Aperti ora ('+att.length+')')); att.forEach(function(o){ L.appendChild(cardAttivo(o.x,match(o.x)||null,false)); }); }
+    if(arr.length){ L.appendChild(el('div','subh','In arrivo ('+arr.length+')')); arr.forEach(function(o){ L.appendChild(cardArrivo(o.x,!!(profilo&&o.x.m&&o.x.m(profilo)))); }); }
+    if(via.length){ L.appendChild(el('div','subh','Non più in catalogo ('+via.length+')'));
+      via.forEach(function(o){ var c=el('div','card item'); var pl=el('div','pills'); pl.appendChild(el('span','pill b-check','Chiuso o tolto')); c.appendChild(pl);
+        var h=el('h3',null,o.k.split('|')[0]); h.style.margin='10px 0 4px'; c.appendChild(h);
+        c.appendChild(el('p','sub','Questo bonus non è più tra quelli aperti. Guarda in "In arrivo" se è attesa una nuova edizione.'));
+        var rb=el('button','back','Togli dalla lista'); rb.type='button'; rb.addEventListener('click',function(){ var m=mieiGet(); delete m[o.k]; mieiSet(m); renderMiei(); fillMieiBox(); }); c.appendChild(rb); L.appendChild(c); }); }
   }
   // INVITO A COMPLETARE — se hai spuntato poche caselle
-  function nomeCasella(c){ try{ return $(c).parentNode.querySelector('span').textContent; }catch(e){ return c; } }
+  function infoCasella(c){ var ic='', tx=c; try{ var l=$(c).parentNode; ic=l.querySelector('i').getAttribute('data-icon')||l.querySelector('i').textContent; tx=l.querySelector('span').textContent; }catch(e){} return [ic,tx]; }
   function spuntate(){ var n=0; CHECKS.forEach(function(c){ if($(c).checked) n++; }); return n; }
   var ultimiHits=0;
   function invito(){ var p=profilo, cand;
@@ -2115,14 +2222,14 @@
     else if(p.figli>0) cand=['scuola','sport','under3','affitto','mezzi','lavori','cura'];
     else cand=['affitto','compra','mezzi','lavori','attesa','corso','cura'];
     cand=cand.filter(function(c){ return !$(c).checked; }).slice(0,4); if(!cand.length) return null;
-    var box=el('div','invito'), T=el('div','testo'); T.appendChild(el('h2','sez','Cosa altro ti riguarda?'));
-    T.appendChild(el('p','sotto','Tocca una voce: i risultati si aggiornano subito.')); box.appendChild(T);
-    var W=el('div','opts'); cand.forEach(function(c){
-      var b=bott('opt','',function(){ var prima=ultimiHits; $(c).checked=true; aggiornaGruppi(); profilo=read(); save(); renderAll();
-        var d=ultimiHits-prima; avviso(d>0?(d===1?'Un bonus in più per te':d+' bonus in più per te'):'Profilo aggiornato'); vai({v:'perte'}); });
-      b.appendChild(el('span',null,nomeCasella(c))); W.appendChild(b); });
+    var box=el('div','card invito'); box.appendChild(el('h3',null,'Vuoi affinare la ricerca?'));
+    box.appendChild(el('p','sub','Aggiungi una situazione per aggiornare i risultati. Puoi modificarla dal profilo.'));
+    var W=el('div','opts'); cand.forEach(function(c){ var inf=infoCasella(c), b=el('button','opt'); b.type='button'; b.appendChild(el('i',null,inf[0]||'➕')); b.appendChild(el('span',null,inf[1]));
+      b.addEventListener('click',function(){ var prima=ultimiHits; $(c).checked=true; aggiornaGruppi(); profilo=read(); save(); renderAll();
+        var d=ultimiHits-prima; avviso(d>0?(d===1?'Un bonus in più per te':d+' bonus in più per te'):'Profilo aggiornato'); show('perte'); });
+      W.appendChild(b); });
     box.appendChild(W);
-    var R=el('div','riga-dito'); R.appendChild(bott('dito','Vedi tutte le situazioni',function(){ show('profilo'); vaiPasso(3); })); box.appendChild(R);
+    var all=el('button','link','Vedi tutte le situazioni →'); all.type='button'; all.addEventListener('click',function(){ show('profilo'); vaiPasso(3); }); box.appendChild(all);
     return box; }
   // PROFILO: RICERCA RAPIDA (Comune, età, situazioni) + RICERCA APPROFONDITA (lavoro, famiglia, ISEE, genere)
   function errore(t){ var e=$('formErr'); e.textContent=t||''; e.hidden=!t; }
@@ -2140,20 +2247,10 @@
     $('iseeEsatto').hidden=fa!=='preciso'; }
   var contaT=null;
   function contaLive(){ errore(''); clearTimeout(contaT); contaT=setTimeout(function(){ var p=read(), n=0;
-      ATTIVI.forEach(function(x){ try{ if(!x.dir&&valuta(x,p)) n++; }catch(e){} });
+      ATTIVI.forEach(function(x){ try{ if(valuta(x,p)) n++; }catch(e){} });
       $('conta').hidden=!!controllo1();
       $('contaN').textContent=String(n);
-      $('contaL').textContent=n===1?'agevolazione compatibile':'agevolazioni compatibili'; avanzamento(); },120); }
-  // AVANZAMENTO E DOMANDE CHE DIPENDONO DALLE RISPOSTE — tutto sul dispositivo.
-  function avanzamento(){ var A=$('avanz'); if(!A||!A.querySelectorAll) return; var p1=!controllo1(), p2=spuntate()>0, p3=!!($('lavoro').value||$('iseeFascia').value||$('isee').value||+$('figli').value>0||$('genere').value);
-    var st=[p1,p2,p3], Li=A.querySelectorAll('li'); for(var i=0;i<Li.length;i++){ Li[i].querySelector('.buco').className='buco'+(st[i]?' pieno':''); Li[i].setAttribute('aria-current',String(!st[i]&&(i===0||st[i-1]))); } }
-  var SEGUITO={affitto:['sfratto'],compra:['mutuo'],attesa:['nato','solo'],under3:['nato','solo','casalinga'],scuola:['sport','solo'],uni:['estero'],impresa:['assumo','agri'],lavori:['caldaia'],cura:['disab'],mezzi:['auto','elettrico']};
-  function seguito(){ var S=$('seguito'), O=$('seguitoOpts'); if(!S||!O) return; O.textContent=''; var ids=[];
-    for(var k in SEGUITO){ if($(k).checked) SEGUITO[k].forEach(function(c){ if(ids.indexOf(c)<0) ids.push(c); }); }
-    ids.forEach(function(c){ var orig=$(c); if(!orig.parentNode) return; var lab=el('label',orig.parentNode.className.replace(/\bon\b/,'')), cb=el('input'); cb.type='checkbox'; cb.checked=orig.checked;
-      cb.addEventListener('change',function(){ orig.checked=cb.checked; orig.dispatchEvent(new Event('change',{bubbles:true})); });
-      lab.appendChild(cb); lab.appendChild(el('span',null,nomeCasella(c))); O.appendChild(lab); });
-    S.hidden=!ids.length; }
+      $('contaL').textContent=n===1?'aiuto possibile':'aiuti possibili'; },120); }
   function aggiornaGruppi(){ var Pr=document.querySelectorAll('#principali input[type=checkbox]'); for(var pi=0;pi<Pr.length;pi++){ if(Pr[pi].checked) Pr[pi].parentNode.classList.add('on'); else Pr[pi].parentNode.classList.remove('on'); }
     var G=document.querySelectorAll('.grp'); for(var i=0;i<G.length;i++){ var I=G[i].querySelectorAll('input[type=checkbox]'), n=0;
       for(var j=0;j<I.length;j++){ var lab=I[j].parentNode; if(I[j].checked){ n++; lab.classList.add('on'); } else lab.classList.remove('on'); }
@@ -2167,9 +2264,8 @@
       .catch(function(){ istatInCarico=false; }); }
   function trovaIstat(v){ return ISTATidx ? (ISTATidx[normC(v)]||null) : null; }
   function suggerisci(){ var D=$('comuniList'), v=normC($('comune').value); if(!D||!ISTAT) return; D.textContent=''; if(v.length<2) return;
-    var n=0, L=ISTAT.comuni; for(var i=0;i<L.length&&n<25;i++){ if(normC(L[i][0]).indexOf(v)===0){ var o=document.createElement('option'); o.value=L[i][0]; o.label=L[i][0]+', '+ISTAT.regioni[L[i][1]]; D.appendChild(o); n++; } } }
-  function hintComune(pieno){ hintComune2(pieno); miaMoneta(); }
-  function hintComune2(pieno){
+    var n=0, L=ISTAT.comuni; for(var i=0;i<L.length&&n<25;i++){ if(normC(L[i][0]).indexOf(v)===0){ var o=document.createElement('option'); o.value=L[i][0]; o.label=L[i][0]+' · '+ISTAT.regioni[L[i][1]]; D.appendChild(o); n++; } } }
+  function hintComune(pieno){
     $('soloReg').hidden=!!$('comune').value;
     $('soloReg').setAttribute('aria-expanded',String(!!pieno||!!$('regione').value));
      var v=String($('comune').value||'').toLowerCase().trim(), H=$('comuneHint');
@@ -2178,86 +2274,72 @@
       H.hidden=true; H.textContent=''; $('regBox').hidden=!$('regione').value&&!pieno; $('soloReg').setAttribute('aria-expanded',String(!$('regBox').hidden)); return;
     } var k=trovaLoc(v);
     if(k){ var r=LOC[k].reg; if($('regione').value!==r){ $('regione').value=r; provToggle(); } regAuto=true; $('regBox').hidden=true;
-      if($('regione').value===r){ H.className='hint'; H.textContent=k==='Rubicone e Mare'?'Unione Rubicone e Mare, Emilia-Romagna.':k+(k.indexOf(r)<0?', '+r:'')+'. Ci sono anche i suoi bonus.'; }
+      if($('regione').value===r){ H.className='hint'; H.textContent=k==='Rubicone e Mare'?'Unione Rubicone e Mare · Emilia-Romagna':k+' · '+r; }
       else { H.className='hint no'; H.textContent='Attenzione: '+k+' è in '+r+'. Controlla la Regione.'; }
       H.hidden=false; return; }
     var M=trovaIstat(v);
     if(M&&M.length===1){ var e=M[0], rr=ISTAT.regioni[e[1]]; if($('regione').value!==rr){ $('regione').value=rr; provToggle(); } regAuto=true;
       if(rr==='Trentino-Alto Adige'){ $('provincia').value=e[2]==='TN'?'Trento':(e[2]==='BZ'?'Bolzano':''); $('provBox').hidden=!!$('provincia').value?true:false; }
-      $('regBox').hidden=true; H.className='hint'; H.textContent=(e[3]||e[0])+', '+rr+'. Questo Comune non è ancora monitorato da Spicci: vedrai i bonus nazionali e regionali.'; H.hidden=false; return; }
+      $('regBox').hidden=true; H.className='hint'; H.textContent='✓ '+(e[3]||e[0])+' ('+rr+'). Vedrai i bonus nazionali e regionali; quelli del Comune non sono ancora in catalogo.'; H.hidden=false; return; }
     if(regAuto){ $('regione').value=''; regAuto=false; provToggle(); }
     $('regBox').hidden=!pieno&&!M&&!$('regione').value;
     if(M&&M.length>1){ H.className='hint no'; H.textContent='Ci sono più Comuni con questo nome: scegli la Regione.'; H.hidden=false; return; }
     if(!ISTAT) caricaComuni();
     if(pieno&&$('regione').value){ H.className='hint'; H.textContent='Mostriamo le misure nazionali e quelle della Regione scelta. Controlla il Comune per includere gli aiuti locali.'; H.hidden=false; return; }
     if(pieno){ H.className='hint no'; H.textContent='Non troviamo questo Comune: controlla come è scritto, oppure scegli la Regione.'; H.hidden=false; } else H.hidden=true; }
-  // VISTE — ogni schermata si disegna solo quando si apre (o quando cambia il profilo).
-  var DISEGNA={perte:renderPerte,tutti:function(){ renderChips(); renderTutti(); },regioni:renderRegioni,imprese:renderImprese,pensione:renderPensione,diritti:renderDiritti,arrivo:renderArrivo,news:renderNews,miei:renderMiei}, pronte={}, vista='profilo';
-  function disegna(v){ if(!DISEGNA[v]||pronte[v]) return; pronte[v]=true; DISEGNA[v](); }
-  function renderAll(){ pronte={}; disegna(vista); }
+  function renderAll(){ renderPerte(); renderChips(); renderTutti(); renderRegioni(); renderImprese(); renderPensione(); renderDiritti(); renderArrivo(); renderNews(); }
 
   var VIEWS=['perte','tutti','sezioni','regioni','imprese','pensione','diritti','guide','arrivo','news','miei','profilo'];
   var SOTTO={regioni:'sezioni',imprese:'sezioni',pensione:'sezioni',diritti:'sezioni',guide:'sezioni',news:'sezioni',miei:'sezioni'};
-  function mostra(s){ var v=s.v; if(VIEWS.indexOf(v)<0) return false;
-    if(v==='regioni'||v==='miei') pronte[v]=false; vista=v;
+  function show(v){
+    if(VIEWS.indexOf(v)<0) return;
     VIEWS.forEach(function(k){ $('v-'+k).hidden = k!==v; });
-    disegna(v); if(v==='regioni'&&s.r) apriRegione(s.r); if(v==='perte') fillMieiBox();
-    var nv=SOTTO[v]||v, bs=document.querySelectorAll('.mast nav button'); for(var i=0;i<bs.length;i++){ bs[i].setAttribute('aria-selected', String(bs[i].getAttribute('data-v')===nv)); }
-    try{ window.scrollTo(0,s.y||0); }catch(e){} return true; }
-  // Il tasto "indietro" del telefono torna alla schermata di prima, allo stesso punto.
-  function vai(s){ try{ var o=history.state||{v:vista}; o.y=window.scrollY; history.replaceState(o,''); if(o.v!==s.v||o.r!==s.r) history.pushState(s,'',s.v==='profilo'?'./':'./?v='+s.v); }catch(e){} mostra(s); }
-  function show(v){ vai({v:v}); }
-  try{ window.addEventListener('popstate',function(e){ mostra(e.state||{v:profilo?'perte':'profilo'}); }); }catch(e){}
-
-  var bs=document.querySelectorAll('.mast nav button');
+    if(v==='regioni') renderRegioni(); if(v==='miei') renderMiei(); if(v==='perte') fillMieiBox();
+    var nv=SOTTO[v]||v, bs=document.querySelectorAll('nav button'); for(var i=0;i<bs.length;i++){ bs[i].setAttribute('aria-selected', bs[i].getAttribute('data-v')===nv); }
+    try{ window.scrollTo(0,0); }catch(e){}
+  }
+  var bs=document.querySelectorAll('nav button');
   for(var i=0;i<bs.length;i++){ (function(b){ b.addEventListener('click',function(){ show(b.getAttribute('data-v')); }); })(bs[i]); }
-  var gs=document.querySelectorAll('[data-go]'); for(var gi=0;gi<gs.length;gi++){ (function(g){ g.addEventListener('click',function(e){ e.preventDefault(); show(g.getAttribute('data-go')); }); })(gs[gi]); }
-  $('q').addEventListener('input',function(){ clearTimeout(tCerca); tCerca=setTimeout(renderTutti,140); }); var tCerca=null;
-  $('tutteZone').addEventListener('change',function(){ renderChips(); renderTutti(); });
-  $('conti').textContent=ATTIVI.length+' aperti oggi, '+ARRIVO.length+' in arrivo.'; $('conti').hidden=false;
-  // Prima schermata: la moneta compare solo quando conosciamo la Regione; in fondo, tutte le Regioni.
-  var miaReg='';
-  function miaMoneta(){ var r=$('regione').value, B=$('miaMoneta'); if(r===miaReg) return; miaReg=r; B.hidden=!r; B.textContent=''; if(r){ var m=moneta(r); m.className+=' entra'; B.appendChild(m); } }
-  REGIONI.forEach(function(r){ var li=el('li'), a=el('a','reg'), t=el('span'); a.href='regioni/'+r.toLowerCase().replace(/'/g,'').replace(/[^a-z]+/g,'-')+'.html'; a.appendChild(moneta(r)); t.appendChild(el('b',null,r)); a.appendChild(t);
-    a.addEventListener('click',function(e){ e.preventDefault(); vai({v:'regioni',r:r}); }); li.appendChild(a); $('filaRegioni').appendChild(li); });
+  var gs=document.querySelectorAll('[data-go]'); for(var gi=0;gi<gs.length;gi++){ (function(g){ g.addEventListener('click',function(){ show(g.getAttribute('data-go')); }); })(gs[gi]); }
+  $('q').addEventListener('input',renderTutti);
+  $('tutteZone').addEventListener('change',renderTutti);
   $('form').addEventListener('submit',function(e){ e.preventDefault(); hintComune(true); var er=controllo1(); if(er){
       if(er.indexOf('ISEE')>=0||er.indexOf('famiglia')>=0) $('approfondita').open=true;
       errore(er); $('formErr').scrollIntoView({block:'center'}); return; }
-    profilo=read(); $('tutteZone').checked=false; filtroPerte='Tutte'; save(); renderAll(); show('perte'); var mr=$('heroM').querySelector('.moneta'); if(mr) mr.className+=' entra'; });
+    profilo=read(); $('tutteZone').checked=false; filtroPerte='Tutte'; save(); renderAll(); show('perte'); });
   $('form').addEventListener('input',contaLive); $('form').addEventListener('change',contaLive);
   var lp=document.querySelectorAll('#lavoroPills .pillb'); for(var li=0;li<lp.length;li++){ (function(b){ b.addEventListener('click',function(){
     var v=b.getAttribute('data-lav'), L=String($('lavoro').value||'').split(',').filter(function(x){return !!x;}), k=L.indexOf(v);
-    if(!v) L=[]; else if(k>=0) L.splice(k,1); else L.push(v); $('lavoro').value=L.join(','); syncPills(); contaLive(); }); })(lp[li]); }
+    if(k>=0) L.splice(k,1); else L.push(v); $('lavoro').value=L.join(','); syncPills(); contaLive(); }); })(lp[li]); }
   var ip=document.querySelectorAll('#iseePills .pillb'); for(var ii=0;ii<ip.length;ii++){ (function(b){ b.addEventListener('click',function(){
     var v=b.getAttribute('data-f'); $('iseeFascia').value=($('iseeFascia').value===v?'':v); syncPills(); contaLive(); if(v==='preciso'&&!$('iseeEsatto').hidden) try{ $('isee').focus(); }catch(e){} }); })(ip[ii]); }
   var sp=document.querySelectorAll('[data-inc],[data-dec]'); for(var sj=0;sj<sp.length;sj++){ (function(b){ b.addEventListener('click',function(){
     var id=b.getAttribute('data-inc')||b.getAttribute('data-dec'), I=$(id), d=b.getAttribute('data-inc')?1:-1, v=(parseInt(I.value,10)||0)+d;
     v=Math.max(+I.min||0,Math.min(+I.max||99,v)); I.value=v; if(id==='figli'&&+$('nucleo').value<=v) $('nucleo').value=Math.min(15,v+1); contaLive(); }); })(sp[sj]); }
   // Carica i suggerimenti anche per i profili già salvati.
-  CHECKS.forEach(function(c){ $(c).addEventListener('change',function(){ aggiornaGruppi(); if(SEGUITO[c]) seguito(); }); });
+  CHECKS.forEach(function(c){ $(c).addEventListener('change',aggiornaGruppi); });
   // Secondo profilo: mette da parte il tuo (sempre e solo sul dispositivo) per cercare per un familiare o un amico.
   var KMIO=KEY+'-mio';
   try{ var haMio=!!localStorage.getItem(KMIO); $('perAltro').hidden=!haMio; $('altro').hidden=haMio; }catch(e){}
   $('altro').addEventListener('click',function(){ try{ var mio=localStorage.getItem(KEY); localStorage.setItem(KMIO,mio||'{}'); localStorage.removeItem(KEY); location.reload(); }catch(e){} });
   $('torna').addEventListener('click',function(){ try{ var mio=localStorage.getItem(KMIO); if(mio&&mio!=='{}') localStorage.setItem(KEY,mio); else localStorage.removeItem(KEY); localStorage.removeItem(KMIO); location.reload(); }catch(e){} });
-  $('clear').addEventListener('click',function(){ try{ localStorage.removeItem(KEY); localStorage.removeItem(KMIEI); localStorage.removeItem(KMIO); $('perAltro').hidden=true; $('altro').hidden=false; }catch(e){} $('form').reset(); $('regione').value=''; $('lavoro').value=''; $('iseeFascia').value=''; syncPills(); provToggle(); profilo=null; regAuto=false; $('clear').hidden=true; $('tutteZone').checked=false; $('q').value=''; filtro=filtroPerte='Tutte'; filtroTipo=''; $('approfondita').open=$('altreSit').open=false; errore(''); aggiornaGruppi(); hintComune(false); contaLive(); renderAll(); avviso('Profilo e preferiti cancellati da questo dispositivo'); show('profilo'); });
+  $('clear').addEventListener('click',function(){ try{ localStorage.removeItem(KEY); localStorage.removeItem(KMIEI); localStorage.removeItem(KMIO); $('perAltro').hidden=true; $('altro').hidden=false; }catch(e){} $('form').reset(); $('regione').value=''; $('lavoro').value=''; $('iseeFascia').value=''; syncPills(); provToggle(); profilo=null; regAuto=false; $('clear').hidden=true; $('tutteZone').checked=false; $('q').value=''; filtro=filtroPerte='Tutte'; $('approfondita').open=$('altreSit').open=false; errore(''); aggiornaGruppi(); hintComune(false); contaLive(); renderAll(); avviso('Profilo e preferiti cancellati da questo dispositivo'); show('profilo'); });
   $('soloReg').addEventListener('click',function(){
     $('regBox').hidden=!$('regBox').hidden;
     $('soloReg').setAttribute('aria-expanded', String(!$('regBox').hidden));
     if(!$('regBox').hidden){ $('regione').focus(); }
-    else { $('regione').value=''; regAuto=false; provToggle(); contaLive(); miaMoneta(); }
+    else { $('regione').value=''; regAuto=false; provToggle(); contaLive(); }
   });
-  $('regione').addEventListener('change',function(){ regAuto=false; provToggle(); hintComune(true); miaMoneta(); });
+  $('regione').addEventListener('change',function(){ regAuto=false; provToggle(); hintComune(true); });
   $('comune').addEventListener('input',function(){ hintComune(false); suggerisci(); });
   $('comune').addEventListener('focus',caricaComuni);
   $('comune').addEventListener('change',function(){ hintComune(true); });
   $('iseeAiuto').appendChild(spiegazione('ISEE valido'));
   $('iseeQ').addEventListener('click',function(){ var A=$('iseeAiuto'); A.hidden=!A.hidden; $('iseeQ').setAttribute('aria-expanded',String(!A.hidden)); });
 
-  var caricato=load(); $('clear').hidden=!caricato&&!mieiLista().length; if(caricato&&$('comune').value) caricaComuni(); provToggle(); syncPills(); aggiornaGruppi(); seguito(); hintComune(!!caricato); contaLive();
-  if(caricato) profilo=read();
-  var inizio=caricato?'perte':'profilo'; try{ var v=new URLSearchParams(location.search).get('v'); if(VIEWS.indexOf(v)>=0) inizio=v; if(v==='tutti'&&profilo) $('tutteZone').checked=true; history.replaceState({v:inizio},''); }catch(e){}
-  mostra({v:inizio});
+  var caricato=load(); $('clear').hidden=!caricato&&!mieiLista().length; if(caricato&&$('comune').value) caricaComuni(); provToggle(); syncPills(); aggiornaGruppi(); hintComune(!!caricato); contaLive();
+  if(caricato){ profilo=read(); renderAll(); show('perte'); } else { renderAll(); }
+  try{ var v=new URLSearchParams(location.search).get('v'); if(v==='tutti'&&profilo){ $('tutteZone').checked=true; renderTutti(); } if(v) show(v); }catch(e){}
 })();
 </script>
 <script>

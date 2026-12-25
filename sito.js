@@ -29,32 +29,25 @@
   // Il calendario resta leggibile anche senza JavaScript. Le ricerche sono locali.
   var filtro = document.getElementById('cercaScadenza');
   if (filtro) {
+    // Tra un aggiornamento e l'altro, i giorni già passati spariscono da soli.
+    var ora0 = new Date(), oggi = ora0.getFullYear() + '-' + ('0' + (ora0.getMonth() + 1)).slice(-2) + '-' + ('0' + ora0.getDate()).slice(-2);
+    Array.prototype.slice.call(document.querySelectorAll('#calendario tbody tr')).forEach(function (r) { if (r.querySelector('time').getAttribute('datetime') < oggi) r.remove(); });
+    var righe = document.querySelectorAll('#calendario tbody tr');
     var conteggio = document.getElementById('numeroScadenze');
     var normalizza = function (v) {
       return v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     };
-    var lista = function (n) { return Array.prototype.slice.call(n); };
-    // ogni giorno ha la sua data in grande e, sotto, i bonus che chiudono quel giorno
-    // Tra un aggiornamento e l'altro, i giorni già passati spariscono da soli.
-    var ora0 = new Date(), oggi = ora0.getFullYear() + '-' + ('0' + (ora0.getMonth() + 1)).slice(-2) + '-' + ('0' + ora0.getDate()).slice(-2);
-    lista(document.querySelectorAll('#calendario .giorno')).forEach(function (g) { if (g.querySelector('time').getAttribute('datetime') < oggi) g.remove(); });
-    var giorni = lista(document.querySelectorAll('#calendario .giorno')).map(function (g) {
-      var data = g.querySelector('time').textContent;
-      return { g: g, voci: lista(g.querySelectorAll('li')).map(function (r) { return { r: r, t: normalizza(data + ' ' + r.textContent) }; }) };
-    });
+    var testi = Array.prototype.map.call(righe, function (r) { return normalizza(r.innerText); });
     filtro.parentNode.hidden = false;
     filtro.addEventListener('input', function () {
       var parti = normalizza(filtro.value).split(' '), n = 0;
-      giorni.forEach(function (o) {
-        var qui = 0;
-        o.voci.forEach(function (v) {
-          var visibile = parti.every(function (parte) { return v.t.indexOf(parte) !== -1; });
-          v.r.hidden = !visibile;
-          if (visibile) { n++; qui++; }
-        });
-        o.g.hidden = !qui;
+      testi.forEach(function (testo, i) {
+        var visibile = parti.every(function (parte) { return testo.indexOf(parte) !== -1; });
+        righe[i].hidden = !visibile;
+        if (visibile) n++;
       });
       conteggio.textContent = !filtro.value ? '' : n === 0 ? 'Nessuna scadenza trovata. Prova con un altro nome.' : n === 1 ? '1 scadenza' : n + ' scadenze';
+      document.getElementById('calendario').hidden = !n;
     });
   }
 
@@ -209,10 +202,10 @@
     function testo(tag,t) {
       var n = document.createElement(tag); n.textContent = t; inserzione.appendChild(n); return n;
     }
-    testo('small','Pubblicità, '+offerta.nome);
+    testo('small','Pubblicità · '+offerta.nome);
     testo('strong',offerta.titolo);
     testo('p',offerta.testo);
-    var link = testo('a','Visita il sito di '+offerta.nome);
+    var link = testo('a','Visita il sito di '+offerta.nome+' ↗');
     link.href=offerta.sito; link.target='_blank'; link.rel='sponsored nofollow noopener noreferrer';
     link.referrerPolicy='no-referrer';
     var b=testo('button','Gestisci preferenze'); b.type='button'; b.onclick=function(){ preferenze(true); };
@@ -268,7 +261,9 @@
     dialogo.className='sp-cons'; dialogo.tabIndex=-1;
     dialogo.setAttribute('aria-labelledby','sp-cons-t');
     dialogo.setAttribute('aria-describedby','sp-cons-p');
-    dialogo.innerHTML='<button type="button" class="sp-close" aria-label="Chiudi">×</button>'+
+    dialogo.innerHTML='<div class="sp-top"><span class="sp-eyebrow">'+
+      '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l8.5 3v6c0 5-4 9-8.5 11C7.5 20 3.5 16 3.5 11V5z"/><path d="m8 12 3 3 5-6"/></svg> SPICCI · PRIVACY</span>'+
+      '<button type="button" class="sp-close" aria-label="Chiudi">×</button></div>'+
       '<h2 id="sp-cons-t">Cookie e preferenze</h2><p id="sp-cons-p"></p>'+
       '<div class="sp-elenco"></div><p class="sp-altro"><a class="sp-policy">Cookie policy</a><a class="sp-privacy">Privacy</a><a class="sp-come">Come funzionano gli sponsor</a></p>'+
       '<div class="sp-azioni"></div><small role="status"></small>';
@@ -338,11 +333,56 @@
     if (!a) return;
     if (location.pathname==='/pro.html' && a.matches('.cta[href^="mailto:"]')) registra('sp_contatto_pro');
     else if (a.protocol==='https:' && a.origin!==location.origin &&
-      (a.matches('.fascia a.bott[target="_blank"]') ||
+      (a.matches('.item .bt.pri,.fcard .btn,.item .golink') ||
       (/^\/bonus\/[^/]+\.html$/.test(location.pathname) && a.matches('main a.btn[target="_blank"]')))) registra('sp_apri_ente');
   });
   pronto(function(){
     togliSpazi();
+    var css=document.createElement('style');
+    css.textContent=`dialog.sp-cons{box-sizing:border-box;position:fixed;inset:0;max-height:calc(100vh - 26px);max-height:calc(100dvh - 26px);width:min(535px,calc(100vw - 26px));max-width:none;padding:22px 24px;margin:auto;border-radius:22px;background:#fff;color:#103831;border:1px solid #d5e5dc;box-shadow:0 12px 64px #0e373340;font:15px/1.44 DM,system-ui,sans-serif;overflow:auto;overscroll-behavior:contain;z-index:10000}
+.sp-cons::backdrop{background:#072b294f;backdrop-filter:blur(2px)}
+.sp-cons *{box-sizing:border-box}
+.sp-cons .sp-top,.sp-cons .sp-eyebrow,.sp-cons .sp-riga,.sp-cons .sp-altro,.sp-cons .sp-azioni{display:flex;align-items:center;gap:10px}
+.sp-cons .sp-top{justify-content:space-between;margin:-8px -8px 0 0}
+.sp-cons .sp-eyebrow{font-size:11px;font-weight:700;letter-spacing:1.55px;color:#00725e;gap:7px}
+.sp-cons h2#sp-cons-t{margin:0 0 6px;padding:0;letter-spacing:-.6px;font-size:25px;line-height:1.16;color:#112f36}
+.sp-cons p#sp-cons-p{color:#405e5b;font-size:14px;line-height:1.45;margin:0 0 16px}
+.sp-cons .sp-elenco{border:1px solid #dbe8e2;border-radius:16px;background:#fafcfb}
+.sp-cons .sp-riga{padding:13px 15px;justify-content:space-between;margin:0;min-height:60px;text-align:left;color:#163b36;line-height:1.35}
+.sp-cons .sp-riga+.sp-riga{border-top:1px solid #dfece5}
+.sp-cons label.sp-riga{cursor:pointer}
+.sp-cons .sp-riga strong{display:block;font-size:14px}
+.sp-cons .sp-riga small{display:block;color:#46605c;font-weight:400;font-size:13px;margin-top:3px}
+.sp-cons .sp-stato{font-size:11.5px;flex-shrink:0;font-weight:700;color:#526566;background:#eaf0ee;padding:4px 8px;border-radius:10px}
+.sp-cons .sp-riga:first-child .sp-stato{background:#d9f4e8;color:#006451}
+.sp-cons input[role=switch]{appearance:none;display:block;position:relative;flex:0 0 46px;cursor:pointer;width:46px;min-height:0;height:26px;margin:0;border:1px solid #758f88;border-radius:24px;padding:0;background:#687f7c}
+.sp-cons input[role=switch]:before{display:block;content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:white}
+.sp-cons input[role=switch]:checked{background:#006b57;border-color:#006b57}
+.sp-cons input[role=switch]:checked:before{left:23px}
+.sp-cons .sp-altro{flex-wrap:wrap;gap:7px 17px;margin:15px 0 17px}
+.sp-cons a,.sp-spot a{color:#006751;text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:700}
+.sp-cons button,.sp-spot button{border:1px solid #006b58;border-radius:12px;background:white;color:#006651;min-height:44px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:9px 10px}
+.sp-cons button.sp-close{min-width:44px;width:44px;height:44px;min-height:44px;font:24px/1 system-ui;padding:0;border:none;background:#f1f6f3}
+.sp-cons .sp-azioni{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sp-cons .sp-azioni button:only-child,.sp-cons .sp-azioni button:nth-child(3){grid-column:1 / -1;color:#fff;background:#006752}
+.sp-cons button:hover{box-shadow:inset 0 0 0 2px #009477}
+.sp-cons :focus-visible,.sp-spot :focus-visible{outline:3px solid #c16a00;outline-offset:3px}
+.sp-cons [role=status]:not(:empty){display:block;font-size:13px;margin-top:9px;color:#864125}
+.sp-spot{border:1px solid #d7e3de;padding:18px;margin:32px 0 16px;border-radius:16px;text-align:left;background:#f4f8f6;color:#153835}
+.sp-spot small,.sp-spot strong{display:block}
+.sp-spot small{font-size:12px;color:#415c57;letter-spacing:.6px}
+.sp-spot strong{font-size:19px;margin:7px 0}
+.sp-spot button{margin-left:14px;border:0;background:transparent;font-size:12px;text-decoration:underline}
+@media(max-width:540px){dialog.sp-cons{width:calc(100vw - 16px);padding:16px 15px;border-radius:19px;margin:auto auto max(8px,env(safe-area-inset-bottom));max-height:calc(100dvh - 18px - env(safe-area-inset-bottom))}.sp-cons .sp-riga{padding:11px;gap:6px}.sp-cons h2#sp-cons-t{font-size:22px}.sp-cons .sp-altro{gap:7px 12px}.sp-cons .sp-stato{font-size:11px}.sp-cons .sp-azioni button{font-size:13px;min-height:48px}}
+.sp-cons [hidden]{display:none!important}
+.sp-cons .sp-azioni button{line-height:1.26;min-height:48px;display:flex;align-items:center;justify-content:center;letter-spacing:0;border-width:1.5px}
+.sp-cons .sp-azioni button:first-child:not(:only-child),.sp-cons .sp-azioni button:nth-child(2){color:#005d50;background:#eef9f4;border-color:#0a7060}
+.sp-cons .sp-azioni button:first-child:not(:only-child):hover,.sp-cons .sp-azioni button:nth-child(2):hover{background:#d7f0e5}
+.sp-cons .sp-altro{flex-wrap:wrap}.sp-cons .sp-stato{white-space:normal;text-align:right;max-width:100px}
+@media(max-width:390px){.sp-cons .sp-riga{align-items:flex-start}.sp-cons .sp-stato{max-width:94px}.sp-cons .sp-azioni{gap:7px}.sp-cons .sp-azioni button{font-size:13px;padding:8px 4px}}
+@media(forced-colors:active){.sp-cons input[role=switch]{appearance:auto}.sp-cons input[role=switch]:before{display:none}}
+`;
+    document.head.appendChild(css);
     var b=document.querySelectorAll('[data-preferenze-cookie]');
     for (var i=0;i<b.length;i++) b[i].addEventListener('click',function(e){e.preventDefault(); preferenze(true);});
     if (!attivo && C.criterio === VERSIONE && C.statistiche === '') { pulisci(); }
