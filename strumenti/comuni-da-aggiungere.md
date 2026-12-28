@@ -7,12 +7,6 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Bisceglie (Puglia) — circa 54.000 abitanti
-- Tivoli (Lazio) — circa 54.000 abitanti
-- Manfredonia (Puglia) — circa 54.000 abitanti
-- Sanremo (Liguria) — circa 53.000 abitanti
-- Bagheria (Sicilia) — circa 53.000 abitanti
-- Modica (Sicilia) — circa 53.000 abitanti
 - Gallarate (Lombardia) — circa 53.000 abitanti
 - Bitonto (Puglia) — circa 53.000 abitanti
 - Velletri (Lazio) — circa 52.000 abitanti
@@ -25,6 +19,9 @@ Vicini alla soglia dei 50.000 abitanti (controllare il dato ISTAT prima di aggiu
 Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo per l'ordine: se un Comune risulta sotto i 50.000 abitanti, saltalo.
 
 ## Fatti
+- Bisceglie (Puglia) — 2026-12-28
+- Manfredonia (Puglia) — 2026-12-28
+- Bagheria (Sicilia) — 2026-12-28
 - Moncalieri (Piemonte) — 2026-12-25
 - Cerignola (Puglia) — 2026-12-25
 - Marano di Napoli (Campania) — 2026-12-25
@@ -101,6 +98,9 @@ Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo 
 - Ragusa (Sicilia) — 2026-11-23
 
 ## Rimandati
+- Tivoli (Lazio) — 2026-12-28: sito ufficiale www.comune.tivoli.rm.it non leggibile in automatico (errore su tutte le pagine); visti solo avvisi del Distretto RM 5.3 sul sito di Castel Madama: riprovare più avanti
+- Sanremo (Liguria) — 2026-12-28: sito leggibile solo in parte (molte schede in errore); letta una sola misura aperta (bonus affitti) senza importi né scadenza: riprovare più avanti
+- Modica (Sicilia) — 2026-12-28: sito ufficiale www.comune.modica.rg.it non raggiungibile in automatico (rimando https→http): riprovare più avanti
 - Molfetta (Puglia) — 2026-12-25: sito ufficiale non raggiungibile in automatico (www.comune.molfetta.ba.it e sportello telematico bloccati); letta solo una notizia sulla Carta Dedicata a te (misura nazionale): riprovare più avanti
 - Acerra (Campania) — 2026-12-23: il sito ufficiale blocca la lettura automatica, nessuna misura recente verificabile: riprovare più avanti
 - Faenza (Emilia-Romagna) — 2026-12-23: siti del Comune e dell'Unione Romagna Faentina non leggibili in automatico (contenuti caricati con JavaScript); visto solo il Fondo affitto 2026 dell'Unione, chiuso il 20 ottobre (https://www.acerravenna.it/novita/fondoaffitto2026): riprovare più avanti
