@@ -100,6 +100,8 @@ button,a,summary,.opt{transition:background-color .15s,color .15s,border-color .
 .app .hero .n,.app .hero .l{text-shadow:none}
 #listTutti .fcard:not(.terr),#listArrivo .fcard:not(.terr){background:linear-gradient(130deg,#113e43,#076959)!important;box-shadow:none}
 .fcard:not(.terr) .art{opacity:.13}
+/* spazio per emoji ed etichette: il testo lungo non ci finisce sopra */
+.fcard:not(.terr){padding-top:78px}
 .fcard .big,.item .amount{letter-spacing:-.03em}
 .app .item,.app .fcard,.app .reg{overflow-wrap:anywhere}
 .app .item h3{font-size:18px;letter-spacing:-.02em}
