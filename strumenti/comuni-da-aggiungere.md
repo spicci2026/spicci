@@ -7,18 +7,17 @@ Regole: vedi la sezione "Espansione Comuni" in `CLAUDE.md`. Se per un Comune non
 Si aggiungono solo i Comuni attivi: almeno 3 misure diverse per i residenti negli ultimi 12 mesi sul sito ufficiale. Analisi del 18/11/2026 su 24 candidati (misure viste): Pisa 8, Mantova 5, Siena 4, Carpi 4, Lecce 4 (sito non leggibile in automatico), Pordenone 4 (quasi tutte regionali), Arezzo 3-4, Pavia 3-4, Pistoia 3, Como 3, Lucca 2-3, Cesena 2-3; sotto la soglia Imola, Pesaro, Alessandria, Cuneo, Cremona, Faenza, Busto Arsizio, Varese, Treviso, Sesto San Giovanni, Brindisi, La Spezia.
 
 ## Da fare (in ordine di priorità)
-- Gallarate (Lombardia) — circa 53.000 abitanti
-- Bitonto (Puglia) — circa 53.000 abitanti
 - Velletri (Lazio) — circa 52.000 abitanti
 - Portici (Campania) — circa 52.000 abitanti
-- Civitavecchia (Lazio) — circa 51.000 abitanti
 - Ercolano (Campania) — circa 51.000 abitanti
-- Rho (Lombardia) — circa 51.000 abitanti
 
 Vicini alla soglia dei 50.000 abitanti (controllare il dato ISTAT prima di aggiungerli, dopo quelli sopra): Acireale, Cava de' Tirreni, Battipaglia, Scafati, Ardea, Scandicci, Mazara del Vallo, Empoli, Sesto Fiorentino, Misterbianco, San Severo.
 Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo per l'ordine: se un Comune risulta sotto i 50.000 abitanti, saltalo.
 
 ## Fatti
+- Bitonto (Puglia) — 2026-12-30
+- Civitavecchia (Lazio) — 2026-12-30
+- Rho (Lombardia) — 2026-12-30
 - Bisceglie (Puglia) — 2026-12-28
 - Manfredonia (Puglia) — 2026-12-28
 - Bagheria (Sicilia) — 2026-12-28
@@ -98,6 +97,7 @@ Popolazione indicativa (ordine di grandezza dei dati ISTAT recenti), usata solo 
 - Ragusa (Sicilia) — 2026-11-23
 
 ## Rimandati
+- Gallarate (Lombardia) — 2026-12-30: nessuna pagina del sito ufficiale trovata con la ricerca (solo notizie di giornali e avvisi di altri Comuni): riprovare più avanti
 - Tivoli (Lazio) — 2026-12-28: sito ufficiale www.comune.tivoli.rm.it non leggibile in automatico (errore su tutte le pagine); visti solo avvisi del Distretto RM 5.3 sul sito di Castel Madama: riprovare più avanti
 - Sanremo (Liguria) — 2026-12-28: sito leggibile solo in parte (molte schede in errore); letta una sola misura aperta (bonus affitti) senza importi né scadenza: riprovare più avanti
 - Modica (Sicilia) — 2026-12-28: sito ufficiale www.comune.modica.rg.it non raggiungibile in automatico (rimando https→http): riprovare più avanti

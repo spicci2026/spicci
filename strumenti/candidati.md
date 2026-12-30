@@ -6,7 +6,6 @@ Prima di inserirne una: riapri il link ufficiale, controlla importo, requisiti, 
 ## Da controllare a mano (siti che non si leggono in automatico)
 - Contributo prima casa Umbria: in ARRIVO con il link all'avviso ATER 2026; mancano importi e scadenza letti sulla pagina.
 - Conto Termico 3.0 (gse.it), credito d'imposta ZES unica e regime forfettario (agenziaentrate.gov.it), ITS Academy e CPIA (mim.gov.it), esenzioni ticket per gravidanza, vaccini e legge 210/92 (salute.gov.it), Friuli-Venezia Giulia (regione.fvg.it), Molise (regione.molise.it), Liguria (regione.liguria.it).
-- START UP Molise: lo sportello chiude il 30 dicembre 2026 alle 12; poi deve restare una sola scheda, in ARRIVO — https://www.sviluppoitaliamolise.com/avviso-start-up-molise-riapertura-termini/
 - Assegni mensili per nefropatici, talassemici e trapiantati (Sardegna): importi non trovati — https://comune.alghero.ss.it/.galleries/doc-documenti/NUOVO-AVVISO-LEGGI-DI-SETTORE-2026_signed.pdf
 - Esenzioni ticket E90, E91 ed E92 (Toscana): cercare a gennaio la proroga al 2027 — https://www.regione.toscana.it/-/esenzioni
 
