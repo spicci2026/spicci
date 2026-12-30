@@ -1,6 +1,6 @@
 # Controllo automatico dei link
 
-Ultimo controllo: 29 dicembre 2026. Link controllati: 659. Funzionanti: 599. Rotti: 0. Da ricontrollare: 60.
+Ultimo controllo: 30 dicembre 2026. Link controllati: 775. Funzionanti: 713. Rotti: 1. Da ricontrollare: 61.
 
 Questo file lo scrive ogni giorno il controllo su GitHub (`strumenti/controlla-link.mjs`): non modificarlo a mano.
 Le **pagine cambiate** hanno importi, date o parole di stato diversi dal controllo precedente: verificale a mano e correggi la scheda solo dopo aver letto la pagina. Lo storico è in `strumenti/storico-fonti.md`.
@@ -8,26 +8,28 @@ L'aggiornamento automatico corregge per primi i link **rotti** (trova la nuova p
 I link **da ricontrollare** spesso funzionano: alcuni siti pubblici bloccano i controlli automatici. Aprili prima di cambiare qualcosa.
 
 ## Rotti
-Nessuno.
+- [ARRIVO] Borse sport per i figli Rho (Comune di Rho) — HTTP 404 — https://www.comune.rho.mi.it/it-it/download/allegato-a-avviso-pubblico-per-borse-sport-contributi-a-nuclei-famigliari-rhodensi-in-difficolta-p-167810-2-1365-d6a38a154735953dc981ba729e08db86
 
 ## Pagine cambiate (da verificare a mano)
-- [ATTIVI] Registro delle opposizioni: stop alle telefonate pubblicitarie — tolti: data 16 settembre 2021; data 21 ottobre 2009; data 26 luglio 2006; data 27 aprile 2023; data 28 settembre 2006 — nuovi: data 22 maggio 2018; data 22/07/2019; data 25 marzo 2021; data 27 gennaio 2021; data 29 novembre 2018; data 9 luglio 2020 — https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1794339
-- [ATTIVI] Contributo per disabilità gravissima o SLA Valle d'Aosta (Valle d'Aosta) — tolti: data 28/12/2026 — nuovi: data 29/12/2026 — https://www.regione.vda.it/servsociali/contributi_finanziari_e_assistenza_economica/elenco_completo/lr_23_2010/disabili_art_21bis_contributi_disabilita_sostegno_intensivo_elevato_o_molto_elevato_o_sla_i.aspx
-- [ATTIVI] Esenzione dal ticket per reddito — tolti: data 12/28/2026 — nuovi: data 12/29/2026 — https://www.salute.gov.it/new/it/tema/esenzioni-dal-ticket/ticket-ed-esenzioni/
-- [ATTIVI] Esenzione dal ticket per malattia cronica o rara — tolti: data 12/28/2026 — nuovi: data 12/29/2026 — https://www.salute.gov.it/new/it/tema/esenzioni-dal-ticket/ticket-ed-esenzioni/
-- [ATTIVI] Bollo gratis per auto e moto elettriche — tolti: nessuno — nuovi: data 1° febbraio 2027; data 1° gennaio 2016; data 1° gennaio 2020; data 1° gennaio 2026; data 1° giugno 2026; data 1° settembre 2024 — https://www.lautomobile.aci.it/attualita/bollo-auto-2026-scadenze-tariffe-ed-esenzioni-la-guida-completa/
-- [ATTIVI] REIS, reddito di inclusione sociale (Sardegna) — tolti: data 16/12/2026 — nuovi: data 28/12/2026 — https://www.regione.sardegna.it/atti-bandi-archivi/atti-amministrativi/tutti-gli-atti/171593391437261
-- [ATTIVI] Mensa scolastica con tariffe ISEE Andria (Comune di Andria) — tolti: data 14 dicembre 2026 — nuovi: data 30/03/2027 — https://comune.andria.bt.it/it/news/avviso-refezione-scolastica-a-s-2026-2027-al-via-le-iscrizioni
-- [ATTIVI] Rette nido ridotte con ISEE Arezzo (Comune di Arezzo) — tolti: data 31 luglio 2026 — nuovi: nessuno — https://comune.arezzo.it/rette-servizi-comunali-linfanzia
-- [ARRIVO] Agevolazioni TARI Fiumicino (Comune di Fiumicino) — tolti: data 31 gennaio 2027; parola graduatoria — nuovi: nessuno — https://comune.fiumicino.rm.it/it/news/bando-agevolazioni-tari-2026?type=2
-- [ARRIVO] Contributi caregiver familiari Fiumicino (Comune di Fiumicino) — tolti: data 31 gennaio 2027 — nuovi: nessuno — https://www.comune.fiumicino.rm.it/it/news/contributi-economici-del-2026-erogati-a-sostegno-dei-caregiver-familiari-riconosciuti-e-per-la-costituzione-di-una-graduatoria-per-l-accesso-al-servizio-sollievo
-- [ARRIVO] Contributo affitto Frosinone (Comune di Frosinone) — tolti: nessuno — nuovi: data 31/12/2026; importo 27.500 EURO — https://comune.frosinone.it/novita/frosinone-contributi-affitto-2025-aperte-le-domande-fino-al-28-maggio/
-- [ARRIVO] Contributo libri di testo Frosinone (Comune di Frosinone) — tolti: nessuno — nuovi: data 31/12/2026; importo 27.500 EURO; parola graduatoria — https://comune.frosinone.it/novita/libri-di-testo-2026-2027-aperti-i-termini-per-richiedere-il-contributo-regionale/
-- [ARRIVO] Trasporto scolastico studenti con disabilità Frosinone (Comune di Frosinone) — tolti: nessuno — nuovi: data 31/12/2026; importo 27.500 EURO; parola graduatoria — https://comune.frosinone.it/novita/frosinone-trasporto-scolastico-per-studenti-con-disabilita-domande-entro-l11-settembre/
-- [ARRIVO] Bonus caro energia Lucca (Comune di Lucca) — tolti: data 12/11/2026 — nuovi: data 17/12/2026; data 28/12/2026 — https://www.comune.lucca.it/notizia/bando-straordinario-per-lassegnazione-di-contributi-sulla-spesa-per-le-utenze-domestiche-di-residenza-a-supporto-del-caro-energia/
-- [ARRIVO] Contributo affitto Trento (Comune di Trento) — tolti: data 23/12/2026 — nuovi: data 28/12/2026 — https://www.comune.trento.it/Servizi/Contributo-integrativo-al-canone-di-locazione
-- [ARRIVO] Buono libri Andria (Comune di Andria) — tolti: data 14 dicembre 2026 — nuovi: data 30/03/2027 — https://comune.andria.bt.it/it/news/fornitura-libri-di-testo-e-o-sussidi-didattici-delle-scuole-secondarie-di-1-e-2-grado-a-s-2026-2
-- [ARRIVO] Contributo affitto Imperia (Comune di Imperia) — tolti: data 21 dicembre 2026 — nuovi: data 28 dicembre 2026; data 29 dicembre 2026; data 3 gennaio 2027; data 31 dicembre 2026 — https://www.comune.imperia.it/en/news/1917604
+- [ATTIVI] Microfinanza: prestito a tasso zero per mettersi in proprio (Basilicata) (Basilicata) — tolti: data 01/02/2024; importo € 36.000; importo € 5.000 — nuovi: data 10 dicembre 2026; data 20 maggio 2024; data 30 giugno 2029 — https://www.sviluppobasilicata.it/kweb-sviluppobasilicata/sito/sb/incentivi/10005/205925
+- [ATTIVI] Basilavoro 2.0: incentivo per assumere disoccupati (Basilicata) (Basilicata) — tolti: importo € 370,00 — nuovi: importo € 124,05 — https://portalebandi.regione.basilicata.it/avvisi-e-bandi/avviso-pubblico-basilavoro-2-0-incentivi-alle-imprese-per-lassunzione-stabile-di-lavoratori-disoccupati-e-provenienti-da-crisi-industriali/
+- [ATTIVI] Fotovoltaico per imprese e professionisti (Umbria) (Umbria) — tolti: nessuno — nuovi: data 01/02/2027; data 29/12/2026; data 31 dicembre 2026; parola prorogato — https://gepafin.it/servizi/prestiti-diretti/bando-fonti-rinnovabili-2026/
+- [ATTIVI] Efficienza energetica per le imprese (Umbria) (Umbria) — tolti: nessuno — nuovi: data 01/02/2027; data 29/12/2026; data 31 dicembre 2026; parola prorogato — https://gepafin.it/servizi/prestiti-diretti/bando-efficienza-energetica-2026/
+- [ATTIVI] Contributo per disabilità gravissima o SLA Valle d'Aosta (Valle d'Aosta) — tolti: data 29/12/2026 — nuovi: data 30/12/2026 — https://www.regione.vda.it/servsociali/contributi_finanziari_e_assistenza_economica/elenco_completo/lr_23_2010/disabili_art_21bis_contributi_disabilita_sostegno_intensivo_elevato_o_molto_elevato_o_sla_i.aspx
+- [ATTIVI] Voucher formazione per professionisti Basilicata (Basilicata) — tolti: importo € 370,00 — nuovi: importo € 124,05 — https://portalebandi.regione.basilicata.it/avvisi-e-bandi/avviso-pubblico-fc-voucher-professionisti/
+- [ATTIVI] Esenzione dal ticket per reddito — tolti: data 12/29/2026 — nuovi: data 12/30/2026 — https://www.salute.gov.it/new/it/tema/esenzioni-dal-ticket/ticket-ed-esenzioni/
+- [ATTIVI] Esenzione dal ticket per malattia cronica o rara — tolti: data 12/29/2026 — nuovi: data 12/30/2026 — https://www.salute.gov.it/new/it/tema/esenzioni-dal-ticket/ticket-ed-esenzioni/
+- [ATTIVI] Carta Acquisti — tolti: data 30 dicembre 2025 — nuovi: data 29 dicembre 2026 — https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.la-carta-acquisti.html
+- [ATTIVI] Bollo gratis per auto e moto elettriche — tolti: data 1° febbraio 2027; data 1° gennaio 2016; data 1° gennaio 2020; data 1° gennaio 2026; data 1° giugno 2026; data 1° settembre 2024 — nuovi: nessuno — https://www.lautomobile.aci.it/attualita/bollo-auto-2026-scadenze-tariffe-ed-esenzioni-la-guida-completa/
+- [ARRIVO] Contributo affitto Bagheria (Comune di Bagheria) — tolti: nessuno — nuovi: data 3 gennaio 2027; data 30 dicembre 2026; data 7 gennaio 2027 — https://www.comune.bagheria.pa.it/it/news/contributo-per-l-affitto-al-via-le-domande-a-bagheria-per-il-bonus-da-3-000-euro
+- [ARRIVO] Voucher asilo nido Bagheria (Comune di Bagheria) — tolti: nessuno — nuovi: data 3 gennaio 2027; data 30 dicembre 2026; data 7 gennaio 2027 — https://comune.bagheria.pa.it/index.php/it/news/135348/on-line-il-bando-per-i-servizi-educativi-e-assegnazione-voucher-anno-2026-2027
+- [ARRIVO] Libri di testo gratis o semigratuiti Bagheria (Comune di Bagheria) — tolti: nessuno — nuovi: data 3 gennaio 2027; data 30 dicembre 2026; data 7 gennaio 2027 — https://www.comune.bagheria.pa.it/index.php/it/news/libri-di-testo-a-s-2026-2027-aperto-il-bando-per-la-fornitura-gratuita-e-semigratuita-scadenza-il-16-ottobre
+- [ARRIVO] Borse di studio universitarie DiSCo (Lazio) — tolti: data 03/12/2026 — nuovi: data 29/12/2026 — https://laziodisco.it/bandi/bando-diritto-allo-studio-2026-2027/
+- [ARRIVO] Bonus Rinnovabili Basilicata (Basilicata) — tolti: importo € 370,00 — nuovi: importo € 124,05 — https://portalebandi.regione.basilicata.it/avvisi-e-bandi/avviso-pubblico-riapertura-sportello-per-la-presentazione-delle-istanze-a-valere-sullavviso-pubblico-contributi-a-fondo-perduto-per/
+- [ARRIVO] Interventi per le famiglie Ancona (Comune di Ancona) — tolti: data 5 dicembre 2026 — nuovi: data 30 dicembre 2026 — https://comune.ancona.it/it/documenti_pubblici/interventi-per-le-famiglie-2026
+- [ARRIVO] Bonus caregiver Palermo (Comune di Palermo) — tolti: nessuno — nuovi: data 03/12/2026 — https://www.comune.palermo.it/novita/avviso-pubblico-bonus-caregiver-contributo-economico-una-tantum-per-il-sostegno-del-ruolo-di-cura-e-di-assistenza-dei-caregiver-familiari-di-persone-con-disabilit-grave-e-persone-con-disabilit-gravi/
+- [ARRIVO] Voucher caro scuola Calabria (Calabria) — tolti: nessuno — nuovi: data 15/12/2026; data 16/12/2026; data 22/12/2026; data 23/12/2026 — https://calabriaeuropa.regione.calabria.it/bando/avviso-pubblico-per-lerogazione-di-borse-di-studio-regionali-denominate-voucher-caro-scuola-a-favore-degli-studenti-delle-scuole-secondarie-di-secondo-grado-per-la/
+- [ARRIVO] Contributo affitto Imperia (Comune di Imperia) — tolti: nessuno — nuovi: data 30 dicembre 2026 — https://www.comune.imperia.it/en/news/1917604
 
 ## Da ricontrollare
 - [ATTIVI] Contributo per l'emergenza abitativa Marano di Napoli (Comune di Marano di Napoli) — HTTP 403 — https://www.comune.marano.na.it/novita/emergenza-abitativa-contrasto-emergenza-abitativa/
@@ -56,8 +58,10 @@ Nessuno.
 - [ATTIVI] Dote famiglia (Friuli-Venezia Giulia) — UND_ERR_CONNECT_TIMEOUT — https://www.regione.fvg.it/rafvg/cms/RAFVG/famiglia-casa/politiche-famiglia/FOGLIA49/
 - [ATTIVI] Abbattimento rette dei nidi (Friuli-Venezia Giulia) — UND_ERR_CONNECT_TIMEOUT — https://www.regione.fvg.it/rafvg/cms/RAFVG/famiglia-casa/politiche-famiglia/FOGLIA68/
 - [ATTIVI] Bonus libri Molise (Molise) — ECONNRESET — https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/5076
+- [ATTIVI] Rimborso viaggi e soggiorno per trapianti fuori regione (Veneto) (Veneto) — HTTP 403 — https://www.aulss8.veneto.it/rimborso-spese-trapiantanditrapiantati-dorgano-e-midollo-osseo-e-dei-donatori-dorgani-da-vivente
 - [ARRIVO] Buoni libro Marano di Napoli (Comune di Marano di Napoli) — HTTP 403 — https://www.comune.marano.na.it/novita/avviso-pubblico-6/
 - [ARRIVO] Riduzione TARI Marano di Napoli (Comune di Marano di Napoli) — HTTP 403 — https://www.comune.marano.na.it/novita/avviso-per-le-domande-di-agevolazione-tariffaria-per-la-tassa-sullo-smaltimento-rifiuti-solidi-urbani-tari-anno-2027/
+- [ARRIVO] Sostegno Familiare e Patto di Cura (Puglia) — HTTP 421 — https://lapugliativaccina.regione.puglia.it/web/welfare-diritti-e-cittadinanza/-/patto-di-cura-2027-2029-al-via-le-domande-dal-17-novembre
 - [ARRIVO] 5 per mille per le associazioni — HTTP 403 — https://www.lavoro.gov.it/temi-e-priorita/terzo-settore-e-responsabilita-sociale-delle-imprese/focus/cinque-mille/pagine/anno-2026
 - [ARRIVO] Assegno mensile per le neomamme (Friuli-Venezia Giulia) (Friuli-Venezia Giulia) — UND_ERR_CONNECT_TIMEOUT — https://lexview-int.regione.fvg.it/FontiNormative/ScaricaDocumento.aspx?Id=7856
 - [ARRIVO] Contributo prima casa per giovani mamme (Friuli-Venezia Giulia) (Friuli-Venezia Giulia) — UND_ERR_CONNECT_TIMEOUT — https://lexview-int.regione.fvg.it/FontiNormative/ScaricaDocumento.aspx?Id=7857
@@ -76,7 +80,6 @@ Nessuno.
 - [ARRIVO] Voucher sportivo minori (Campania) — HTTP 403 — https://www.regione.campania.it/regione-informa/notizie/voucher-l-accesso-minori-all-attivita-sportiva-biennio-20262027
 - [ARRIVO] Borsa IoStudio Campania (Campania) — HTTP 403 — https://www.regione.campania.it/regione-informa/notizie/ministero-istruzione-merito-borse-studio-io-studio-2025
 - [ARRIVO] Bonus psicologo studenti Friuli Venezia Giulia (Friuli-Venezia Giulia) — UND_ERR_CONNECT_TIMEOUT — https://www.regione.fvg.it/rafvg/cms/RAFVG/famiglia-casa/politiche-famiglia/FOGLIA79/
-- [ARRIVO] Agevolazione TARI Perugia (Comune di Perugia) — 20 — https://www.comune.perugia.it/wp-content/uploads/2026/06/TARI2026-InformativaAgevolazioni.pdf
 - [ARRIVO] Contributo famiglie a basso reddito Bergamo (Comune di Bergamo) — HTTP 403 — https://www.comune.bergamo.it/notizie/contributo-economico-2026-per-famiglie-a-basso-reddito-domande-dal-5-ottobre
 - [ARRIVO] SoSport Modena (Comune di Modena) — UND_ERR_CONNECT_TIMEOUT — https://www.comune.modena.it/servizi/cultura-e-tempo-libero/bando-sosport
 - [ARRIVO] Contributo affitto Sassari (Comune di Sassari) — UNABLE_TO_VERIFY_LEAF_SIGNATURE — https://www.comune.sassari.it/it/novita/notizia/Bando-contributo-regionale-canone-di-locazione-annualita-2026/
