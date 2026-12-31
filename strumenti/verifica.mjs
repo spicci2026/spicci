@@ -173,7 +173,7 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
     if (config.SPICCI_CONFIG.criterio !== 'ga1' || config.SPICCI_CONFIG.statistiche !== (cfg.ga4 || '')) errori.push('Rigenerare sito-config.js e informative');
   }
   const terzi = /googletagmanager\.com|googlesyndication\.com|google-analytics\.com|doubleclick\.net|facebook\.net|connect\.facebook|hotjar|clarity\.ms/;
-  const pagineSito = [`bonus-${ANNO_NOVITA}.html`, 'chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html', 'pubblicita.html', 'strumenti-utili.html'];
+  const pagineSito = [`bonus-${ANNO_NOVITA}.html`, `manovra-governo-${ANNO_NOVITA}.html`, 'chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html', 'pubblicita.html', 'strumenti-utili.html'];
   for (const d of ['bonus', 'regioni', 'comuni', 'temi', 'guide']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) pagineSito.push(d + '/' + f);
   let senzaScript = 0, senzaAvvertenza = 0;
   for (const f of pagineSito) {

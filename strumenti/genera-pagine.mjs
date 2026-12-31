@@ -143,7 +143,7 @@ ${bc}
 ${corpo}
 </main>
 <footer><p><b>${esc(CFG.nome)} non è un sito della Pubblica Amministrazione</b> e non rappresenta nessun ente pubblico: fa sempre fede il bando ufficiale dell'ente. Le informazioni possono cambiare; controlla sempre sulla pagina ufficiale prima di fare domanda. I link agli enti non sono mai a pagamento. Catalogo aggiornato al ${esc(DATA_IT)}.</p>
-<p><a href="${su}">App Spicci</a> · <a href="${su}bonus/">Tutti i bonus</a> · <a href="${su}${PAG_ANNO}">Bonus ${AP}</a> · <a href="${su}temi/">Bonus per tema</a> · <a href="${su}temi/nuovi-bonus.html">Nuovi bonus</a> · <a href="${su}guide/">Guide: cosa fare quando</a> · <a href="${su}strumenti-utili.html">Strumenti utili</a> · <a href="${su}regioni/">Regioni e Comuni</a> · <a href="${su}scadenze.html">Scadenze</a> · <a href="${su}fonti.html">Fonti</a> · <a href="${su}chi-siamo.html">Chi siamo</a> · <a href="${su}contatti.html">Contatti</a> · <a href="${su}aiuto.html">Aiuto</a> · <a href="${su}pro.html">Per professionisti</a>${SOCIAL.map(([k, u]) => ` · <a href="${esc(u)}" rel="me noopener">${esc(NOMI_SOCIAL[k] || k)}</a>`).join('')}</p>
+<p><a href="${su}">App Spicci</a> · <a href="${su}bonus/">Tutti i bonus</a> · <a href="${su}${PAG_ANNO}">Bonus ${AP}</a> · <a href="${su}${PAG_MANOVRA}">Manovra governo ${AP}</a> · <a href="${su}temi/">Bonus per tema</a> · <a href="${su}temi/nuovi-bonus.html">Nuovi bonus</a> · <a href="${su}guide/">Guide: cosa fare quando</a> · <a href="${su}strumenti-utili.html">Strumenti utili</a> · <a href="${su}regioni/">Regioni e Comuni</a> · <a href="${su}scadenze.html">Scadenze</a> · <a href="${su}fonti.html">Fonti</a> · <a href="${su}chi-siamo.html">Chi siamo</a> · <a href="${su}contatti.html">Contatti</a> · <a href="${su}aiuto.html">Aiuto</a> · <a href="${su}pro.html">Per professionisti</a>${SOCIAL.map(([k, u]) => ` · <a href="${esc(u)}" rel="me noopener">${esc(NOMI_SOCIAL[k] || k)}</a>`).join('')}</p>
 <p><a href="${su}privacy.html">Privacy</a> · <a href="${su}cookie.html">Cookie</a> · <a href="${su}termini.html">Termini</a> · <button type="button" class="linkbtn" data-preferenze-cookie>Preferenze cookie</button></p>
 <p>© ${ANNO} ${esc(CFG.nome)} · ${esc(CFG.titolare)}${CFG.piva ? ' · P. IVA ' + esc(CFG.piva) : ''}</p></footer>
 </div><script src="${su}sito-config.js?v=${VER_CONFIG}"></script><script src="${su}sito.js?v=${VER_SITO}" data-pagina="sito"></script></body></html>
@@ -356,6 +356,61 @@ ${cta('../')}`;
   return pagina({ titolo: `Bonus ${ANNI}: tutti gli aiuti per tema | ${CFG.nome}`, descr: taglia(`Tutti i bonus ${ANNI} di Stato, Regioni e Comuni divisi per tema: famiglia, casa, affitto, giovani, studenti, lavoro, imprese, pensionati. ${attive.length} aperti ora.`, 158), canon: `${BASE}temi/`, corpo, livello: 1, dati: [faq], briciole: [[CFG.nome, ''], ['Bonus per tema', null]] });
 }
 
+// ---------- pagina "Manovra governo <anno>" (manovra-governo-2027.html, dal 31/12/2026, richiesta del titolare) ----------
+// Spiega la legge di bilancio con parole semplici: chi l'ha proposta, cosa ha aggiunto il Parlamento, cosa è rimasto fuori.
+// Importi e requisiti vengono dalle schede con an:<anno> (regex sul titolo): per cambiarli cambia le schede. Le righe senza scheda sono
+// in MANOVRA_ALTRO e vanno rilette sulla fonte quando cambia la legge. La divisione Governo/Parlamento viene dalla tavola di raffronto
+// del dossier della Camera (ID0016e): con la manovra dell'anno dopo vanno riscritte le tre liste e le tappe.
+const PAG_MANOVRA = `manovra-governo-${AP}.html`;
+const MANOVRA_GOVERNO = [/^Niente bollo/, /^Bonus bollo auto famiglie/, /^Bonus mamme/, /^Fondo nuovi nati/, /^Congedo parentale all/, /^Voucher babysitter/, /^Bonus casa e mobili/, /^Bonus elettrodomestici/, /^Fringe benefit/, /^Meno IRPEF sul primo contratto/, /^Sgravi per chi assume/, /^APE sociale anche/, /^Contributo Salute 75/, /^Contributo per chi frequenta le scuole paritarie/];
+const MANOVRA_PARLAMENTO = [/^Pensione anticipata a 64/, /^Spese del veterinario/, /^Bonus strumenti musicali/];
+const MANOVRA_ALTRE = [/^Prestazione universale anziani con/];
+const MANOVRA_ALTRO = {
+  governo: ['Aumenti di stipendio dopo il rinnovo del contratto: tassati al 5% invece dell’IRPEF normale, per i dipendenti privati con un reddito 2026 fino a 33.000 €.', 'Ritocchi alle aliquote IRPEF e alle regole per le partite IVA a forfait.', 'Nuove regole per la cedolare secca, la tassa fissa sugli affitti.', 'Garanzia dello Stato sui mutui per la prima casa.', 'Più soldi alla sanità pubblica (fondo sanitario).'],
+  parlamento: ['Il fondo per i nuovi nati vale anche per i bambini adottati o presi in affido.', 'I soldi che l’azienda dà per baby-sitter e cura dei figli non sono tassati.', 'Un modo agevolato per chiudere le cause aperte con il fisco.', 'Un fondo per chi ha debiti e non ha i mezzi per pagarli.', 'Esenzione dal ticket per chi ha l’endometriosi.', 'Sostegno psicologico per gli studenti e un fondo contro l’abbandono della scuola.', 'Altri soldi alla sanità e al fondo per le persone non autosufficienti.'],
+};
+function paginaManovra() {
+  const su = './', trova = (re) => misure.find((m) => m.x.an === AP && !m.x.z && re.test(m.x.t));
+  const riga = (m) => `<li><a href="${su}bonus/${m.slug}.html">${esc(m.x.t)}</a>: ${esc(m.x.a)}. <span class="muted">${esc(m.stato === 'attivo' ? 'Già in vigore.' : m.x.w + '.')}</span></li>`;
+  const lista = (L, altro) => `<ul>${L.map(trova).filter(Boolean).map(riga).join('')}${(altro || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  const parole = [['Manovra o legge di bilancio', 'La legge con cui ogni anno lo Stato decide quanto spende e quanto incassa l’anno dopo. Dentro ci sono anche bonus, tasse e pensioni.'], ['Governo', 'Il Presidente del Consiglio e i ministri. Scrive la prima versione della manovra.'], ['Parlamento', 'Camera e Senato. Discute la manovra, può cambiarla e la deve approvare.'], ['Emendamento', 'Una proposta di modifica al testo. La può presentare un parlamentare, un gruppo, i relatori o il Governo stesso.'], ['Relatori', 'I parlamentari incaricati di seguire la legge e di spiegarla agli altri.'], ['Gazzetta Ufficiale', 'Il giornale dello Stato dove si pubblicano le leggi. Una legge vale solo dopo essere uscita lì.'], ['Decreto attuativo e istruzioni', 'Le regole pratiche che arrivano dopo la legge: dicono come e quando fare domanda. Finché mancano, molti bonus non si possono ancora chiedere.'], ['Detrazione', 'Uno sconto sulle tasse: una parte della spesa torna indietro con la dichiarazione dei redditi.']];
+  const corpo = `<h1>Manovra governo ${AP}: cosa cambia, spiegato semplice</h1>
+<p>La manovra è la legge con cui lo Stato decide spese, tasse e aiuti per il ${AP}. Qui trovi, con parole semplici, cosa ha proposto il Governo, cosa ha aggiunto il Parlamento e cosa cambia per te.</p>
+<p class="note"><b>${esc(MAN.titolo)}</b> ${esc(MAN.testo)} La fonte è il <a href="${esc(MAN.link)}" target="_blank" rel="noopener">${esc(MAN.fonte)}</a>.</p>
+<h2>Chi ha deciso cosa: le tappe</h2>
+<ol><li><b>Il Governo propone.</b> A inizio novembre 2026 il Governo ha scritto la manovra e l’ha portata alla Camera.</li>
+<li><b>La Camera discute e cambia.</b> I deputati hanno votato delle modifiche (gli emendamenti) e il 22 dicembre 2026 hanno approvato il testo.</li>
+<li><b>Il Senato conferma.</b> Il 29 dicembre 2026 il Senato ha approvato lo stesso testo, senza cambiarlo.</li>
+<li><b>La legge esce in Gazzetta Ufficiale.</b> Il 30 dicembre 2026 è diventata la legge n. 242 del 2026. Vale dal ${AP}.</li></ol>
+<h2>Proposte dal Governo e diventate legge</h2>
+<p>Queste misure erano già nel testo scritto dal Governo. Alcune sono state ritoccate in Parlamento. Tocca un titolo per importi, requisiti e cosa fare.</p>
+${lista(MANOVRA_GOVERNO, MANOVRA_ALTRO.governo)}
+<h2>Aggiunte dal Parlamento</h2>
+<p>Queste misure non c’erano nel testo del Governo: sono entrate con gli emendamenti votati alla Camera.</p>
+${lista(MANOVRA_PARLAMENTO, MANOVRA_ALTRO.parlamento)}
+<p class="muted">I documenti ufficiali che abbiamo letto dicono quali misure sono entrate con un emendamento, ma non il nome di chi lo ha firmato: per questo non indichiamo partiti o persone.</p>
+${MANOVRA_ALTRE.map(trova).filter(Boolean).length ? `<h2>Altre misure della legge</h2>${lista(MANOVRA_ALTRE)}` : ''}
+${cta(su)}
+<h2>Proposte che non sono entrate nella legge</h2>
+<p>Durante l’esame sono state presentate molte altre proposte di modifica, dalla maggioranza e dall’opposizione. Quelle non approvate non valgono. Al Senato il testo non è stato cambiato: nessuna delle modifiche proposte lì è entrata nella legge.</p>
+<p>Su Spicci trovi solo ciò che è scritto nella legge pubblicata, non le proposte rimaste fuori.</p>
+<h2>Cosa puoi fare adesso</h2>
+<ul><li>Alcune novità valgono da subito e senza domanda, come lo stop al bollo per un’auto fino a 80 kW.</li>
+<li>Per molti bonus servono ancora le istruzioni di INPS, Agenzia delle Entrate o ministeri: nelle schede c’è scritto cosa si aspetta.</li>
+<li>Se un bonus chiede l’ISEE, da gennaio serve quello nuovo.</li>
+<li>Nella pagina <a href="${su}${PAG_ANNO}">Bonus ${AP}</a> c’è l’elenco completo, con quello che continua e quello che chiude.</li></ul>
+${adv('sotto-scheda')}
+<h2>Le parole difficili</h2>
+${parole.map(([d, r]) => `<h3>${esc(d)}</h3><p>${esc(r)}</p>`).join('')}
+<h2>Fonti</h2>
+<ul><li><a href="${esc(MAN.link)}" target="_blank" rel="noopener">Legge 30 dicembre 2026, n. 242, in Gazzetta Ufficiale</a></li>
+<li><a href="https://documenti.camera.it/leg19/dossier/pdf/ID0016e.pdf" target="_blank" rel="noopener">Dossier della Camera con il confronto tra testo del Governo ed emendamenti approvati</a></li>
+<li><a href="https://www.lavoro.gov.it/notizie/pagine/manovra-2027-le-principali-misure-lavoratori-imprese-e-famiglie" target="_blank" rel="noopener">Ministero del lavoro: le principali misure per lavoratori, imprese e famiglie</a></li></ul>
+${adv('fondo-pagina')}`;
+  const faq = ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: parole.map(([d, r]) => ({ '@type': 'Question', name: `Che cosa vuol dire: ${d}?`, acceptedAnswer: { '@type': 'Answer', text: r } })) });
+  return pagina({ titolo: `Manovra governo ${AP}: cosa cambia, spiegato semplice | ${CFG.nome}`, descr: taglia(`La manovra ${AP} con parole semplici: cosa ha proposto il Governo, cosa ha aggiunto il Parlamento, cosa cambia per famiglie, lavoro, casa e pensioni. Con le fonti ufficiali.`, 158), canon: `${BASE}${PAG_MANOVRA}`, corpo, livello: 0, dati: [faq], briciole: [[CFG.nome, ''], [`Manovra governo ${AP}`, null]] });
+}
+
 // ---------- pagina dell'anno (bonus-2027.html) ----------
 // Cosa vale già, cosa aspetta la legge di bilancio, cosa chiude e cosa continua con il nuovo anno.
 // Le novità sono le misure con an:<anno>; lo stato della legge sta in strumenti/manovra.json. Il resto si ricava dalle date del catalogo.
@@ -379,7 +434,7 @@ function paginaAnno() {
   ];
   const corpo = `<h1>Bonus ${AP}: quali sono, importi e da quando</h1>
 <p>${prima ? 'Cosa vale già, cosa prevede la manovra e cosa conviene fare prima del 31 dicembre.' : 'Cosa è cambiato con il nuovo anno, cosa si può chiedere adesso e cosa sta per arrivare.'} Ogni scheda ha importi, requisiti e la fonte ufficiale.</p>
-<p class="note"><b>${esc(MAN.titolo)}</b> ${esc(MAN.testo)} La fonte è il <a href="${esc(MAN.link)}" target="_blank" rel="noopener">${esc(MAN.fonte)}</a>.</p>
+<p class="note"><b>${esc(MAN.titolo)}</b> ${esc(MAN.testo)} La fonte è il <a href="${esc(MAN.link)}" target="_blank" rel="noopener">${esc(MAN.fonte)}</a>. Chi l’ha proposta e cosa è cambiato in Parlamento: <a href="${PAG_MANOVRA}">Manovra governo ${AP}, spiegata semplice</a>.</p>
 ${gia.length ? `<h2>Novità già in vigore</h2>${elenco(gia, su)}` : ''}
 ${attesa.length ? `<h2>${MAN.legge ? 'Novità in attesa delle istruzioni' : 'Previsti dalla manovra, manca un voto'}</h2>${elenco(attesa, su)}` : ''}
 ${cta(su)}
@@ -719,7 +774,7 @@ const adsTxt = () => `google.com, ${CFG.adsense.replace(/^ca-/, '')}, DIRECT, f0
 
 function sitemap() {
   const u = (p, f, pr) => { if (!IMPRONTE[p]) throw new Error('Pagina della sitemap senza impronta: ' + p); return `  <url><loc>${BASE}${p}</loc><lastmod>${IMPRONTE[p][1]}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`; };
-  const righe = [u('', 'daily', '1.0'), u('bonus/', 'daily', '0.9'), u(PAG_ANNO, 'daily', '1.0'), u('regioni/', 'daily', '0.9'), u('scadenze.html', 'daily', '0.8'), u('temi/', 'daily', '0.9'), u('temi/nuovi-bonus.html', 'daily', '0.8'), u('guide/', 'weekly', '0.9'), u('strumenti-utili.html', 'monthly', '0.7'),
+  const righe = [u('', 'daily', '1.0'), u('bonus/', 'daily', '0.9'), u(PAG_ANNO, 'daily', '1.0'), u(PAG_MANOVRA, 'weekly', '0.9'), u('regioni/', 'daily', '0.9'), u('scadenze.html', 'daily', '0.8'), u('temi/', 'daily', '0.9'), u('temi/nuovi-bonus.html', 'daily', '0.8'), u('guide/', 'weekly', '0.9'), u('strumenti-utili.html', 'monthly', '0.7'),
     u('fonti.html', 'weekly', '0.5'), u('chi-siamo.html', 'monthly', '0.5'), u('contatti.html', 'yearly', '0.4'), u('aiuto.html', 'monthly', '0.4'), u('pro.html', 'monthly', '0.5'),
     u('pubblicita.html', 'monthly', '0.4'), u('privacy.html', 'yearly', '0.2'), u('cookie.html', 'yearly', '0.2'), u('termini.html', 'yearly', '0.2')];
   for (const G of GUIDE) righe.push(u(`guide/${G.slug}.html`, 'weekly', '0.9'));
@@ -741,6 +796,7 @@ for (const r of REG) atteso.set(P('regioni', slugReg(r) + '.html'), paginaRegion
 const visti = new Set();
 for (const z of COMUNI) { const f = P('comuni', slugCom(z) + '.html'); if (visti.has(f)) throw new Error('Due Comuni con lo stesso nome di pagina: ' + z); visti.add(f); atteso.set(f, paginaComune(z)); }
 atteso.set(P(PAG_ANNO), paginaAnno());
+atteso.set(P(PAG_MANOVRA), paginaManovra());
 for (let y = 2027; y < AP; y++) atteso.set(P(`bonus-${y}.html`), rimandoAnno(y));
 atteso.set(P('scadenze.html'), paginaScadenze());
 atteso.set(P('strumenti-utili.html'), paginaStrumenti());
