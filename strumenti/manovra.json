@@ -1,10 +1,10 @@
 {
   "_nota": "Stato della legge di bilancio, mostrato nella pagina bonus-<anno>.html e nelle schede con il campo an:<anno>. Quando la legge esce in Gazzetta Ufficiale: legge true, titolo e testo nuovi, fonte e link alla Gazzetta (vedi CLAUDE.md, Procedura, punto 2b).",
   "anno": 2027,
-  "legge": false,
-  "titolo": "La manovra 2027 è approvata: si aspetta la Gazzetta Ufficiale.",
-  "testo": "Il Senato l'ha approvata in via definitiva il 29 dicembre 2026, con lo stesso testo votato dalla Camera il 22 dicembre. Diventa legge con la pubblicazione in Gazzetta Ufficiale: fino ad allora, e finché INPS e Agenzia delle Entrate non danno le istruzioni, le misure restano in arrivo.",
-  "breve": "Approvata, si aspetta la Gazzetta Ufficiale.",
-  "fonte": "dossier di Camera e Senato sulla legge di bilancio 2027",
-  "link": "https://documenti.camera.it/leg19/dossier/pdf/ID0016d.pdf"
+  "legge": true,
+  "titolo": "La manovra 2027 è legge.",
+  "testo": "La legge di bilancio 2027 (legge 30 dicembre 2026, n. 242) è stata pubblicata in Gazzetta Ufficiale il 30 dicembre 2026. Per molte misure servono ancora le istruzioni di INPS, Agenzia delle Entrate o dei ministeri: finché non ci sono restano tra quelle in arrivo.",
+  "breve": "",
+  "fonte": "testo della legge in Gazzetta Ufficiale (n. 302 del 30 dicembre 2026, supplemento ordinario n. 48)",
+  "link": "https://www.gazzettaufficiale.it/eli/gu/2026/12/30/302/so/48/sg/pdf"
 }
