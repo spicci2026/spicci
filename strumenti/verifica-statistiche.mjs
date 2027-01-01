@@ -9,7 +9,7 @@ const host = 'https://spiccibonus.it';
 const GA = 'G-PF66EELP9N';
 const chiave = 'spicci-consenso';
 function prova({ url = host + '/bonus/prova.html?privato=segreto#segreto', id = GA, v = 'ga1', gpc = false, app = false, embedded = false, errore = false,
-  mem = new Map(), blocco = false, sponsor = null, pagina = 'sito', cookie = '' } = {}) {
+  mem = new Map(), blocco = false, sessioneBloccata = false, sponsor = null, pagina = 'sito', cookie = '' } = {}) {
   const segnali = {}; let tempo = Date.UTC(2026, 1, 1, 13); let biscotti = cookie;
   function listen(k, f) { segnali[k] = f; }
   function el(tipo) {
@@ -25,7 +25,7 @@ function prova({ url = host + '/bonus/prova.html?privato=segreto#segreto', id = 
   Object.defineProperty(documento, 'cookie', { get: () => biscotti, set: (s) => { const n = s.split('=')[0]; if (/expires=Thu, 01 Jan 1970/.test(s)) biscotti = biscotti.split(';').map((x) => x.trim()).filter((x) => x && x.split('=')[0] !== n).join('; '); } });
   const W = { Date: class extends Date { static now() { return tempo; } }, Intl, URL, navigator: { globalPrivacyControl: gpc, standalone: app },
     addEventListener: listen, location: new URL(url), setTimeout() { return 2; }, clearTimeout() {},
-    SPICCI_CONFIG: { statistiche: id, criterio: v, sponsor }, sessionStorage: { getItem() {}, setItem() {} },
+    SPICCI_CONFIG: { statistiche: id, criterio: v, sponsor }, sessionStorage: { getItem() {}, setItem() { if (sessioneBloccata) throw Error(); } },
     localStorage: { getItem(k) { if (blocco) throw Error(); return mem.get(k) || null; }, removeItem(k) { mem.delete(k); },
       setItem(k, t) { if (blocco) throw Error(); mem.set(k, t); } },
     fetch() { throw Error('nessun invio diretto'); }, document: documento };
@@ -38,8 +38,14 @@ function prova({ url = host + '/bonus/prova.html?privato=segreto#segreto', id = 
     get dataLayer() { return dl(); },
     get script() { return testa.children.filter((c) => c.tipo === 'script'); },
     get cookie() { return biscotti; },
-    click() { segnali.click({ isTrusted: true, target: { closest: () => ({ protocol: 'https:', origin: 'https://ente.example', href: 'https://ente.example/segreto', matches: () => true }) } }); },
-    form(valido = true) { ris.hidden = !valido; segnali.submit({ target: { id: 'form', value: 'segreto' }, isTrusted: true, defaultPrevented: true }); },
+    click({ type = 'click', button = 0, isTrusted = true, defaultPrevented = false,
+      href = 'https://ente.example/segreto', ente = true, pro = false } = {}) {
+      const a = new URL(href);
+      a.matches = (selector) => (ente && selector === 'main a[data-sp-ente][target="_blank"]') ||
+        (pro && selector === '.cta[href^="mailto:"]' && a.protocol === 'mailto:');
+      segnali[type]({ type, button, isTrusted, defaultPrevented, target: { closest: (s) => s === 'a' ? a : null } });
+    },
+    form(valido = true) { ris.hidden = !valido; segnali.submit?.({ target: { id: 'form', value: 'segreto' }, isTrusted: true, defaultPrevented: true }); },
     dialogo() { return corpo.children.find((t) => t.tipo === 'dialog' && !t.rimosso); },
     bottoni() { return this.dialogo().querySelector('.sp-azioni').children; },
     spot: () => main.children.find((c) => !c.rimosso),
@@ -58,9 +64,11 @@ for (const opt of [{ id: '' }, { id: 'https://altro.invalid/' }, { id: 'UA-123' 
   assert.equal(a.richieste.length, 0); assert.equal(a.script.length, 0); }
 const spento = prova({ id: '' }); spento.apri(); assert.equal(spento.bottoni().length, 1); spento.bottoni()[0].onclick(); assert(!spento.dialogo());
 // 2. Rifiuto o chiusura con la X: nessun invio, scelta ricordata.
-for (const chiudi of [true, false]) {
+for (const chiudi of ['X', 'Esc', 'Rifiuta']) {
   const t = prova(); t.click(); assert.equal(t.richieste.length, 0);
-  if (chiudi) t.dialogo().querySelector('.sp-close').onclick(); else t.bottoni()[0].onclick();
+  if (chiudi === 'X') t.dialogo().querySelector('.sp-close').onclick();
+  else if (chiudi === 'Esc') t.segnali.keydown({ key:'Escape', preventDefault() {} });
+  else t.bottoni()[0].onclick();
   t.click(); assert.equal(t.richieste.length, 0); assert.equal(t.script.length, 0); assert.equal(JSON.parse(t.mem.get(chiave)).stat, false);
   assert(!prova({ mem: t.mem }).dialogo());
 }
@@ -71,30 +79,68 @@ assert.equal(t.bottoni()[0].textContent, 'Rifiuta'); assert.equal(t.bottoni()[1]
 t.bottoni()[1].onclick();
 assert.equal(JSON.parse(t.mem.get(chiave)).info, '2026-12-15.2');
 assert.equal(t.script.length, 1); assert.equal(t.script[0].src, 'https://www.googletagmanager.com/gtag/js?id=' + GA);
+assert.equal(t.script[0].referrerPolicy, 'no-referrer');
 const consenso = t.dataLayer.find((a) => a[0] === 'consent' && a[1] === 'default');
 assert.deepEqual(consenso[2], { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
 const conf = t.dataLayer.find((a) => a[0] === 'config');
 assert.equal(conf[1], GA); assert.equal(conf[2].allow_google_signals, false); assert.equal(conf[2].allow_ad_personalization_signals, false); assert.equal(conf[2].send_page_view, false);
+assert.equal(conf[2].page_referrer, 'https://www.google.it/');
 assert.equal(t.richieste.length, 1); assert.equal(t.richieste[0][1], 'page_view');
 assert.equal(t.richieste[0][2].page_location, host + '/bonus/prova.html');
 t.segnali.visibilitychange(); t.segnali.pageshow({ persisted: true }); assert.equal(t.richieste.length, 1);
-t.click(); assert.equal(t.richieste.at(-1)[1], 'sp_apri_ente'); assert.deepEqual(t.richieste.at(-1)[2], {});
+t.form();
+for (const opt of [{ isTrusted:false }, { defaultPrevented:true }, { type:'auxclick', button:2 }, { ente:false },
+  { href:host + '/bonus/altro.html' }, { href:'http://ente.example/' }, { href:'mailto:segreto@ente.example', pro:true }]) {
+  t.click(opt);
+  assert.equal(t.richieste.length, 1, 'Clic non valido registrato: ' + JSON.stringify(opt));
+}
+t.click(); t.click({ type:'auxclick', button:1 });
+assert.deepEqual(t.richieste.slice(1), [['event', 'sp_apri_ente', {}], ['event', 'sp_apri_ente', {}]]);
+assert.equal(t.dataLayer.filter((a) => a[0] === 'consent').length, 1);
 for (const a of t.dataLayer) assert(!JSON.stringify(a).includes('segreto'), 'dato privato inviato a Google');
 assert.equal(t.script.length, 1);
-const altra = prova({ mem: t.mem, url: host + '/pro.html' }); altra.click(); assert.equal(altra.richieste.at(-1)[1], 'sp_contatto_pro');
+for (const percorso of ['/bonus/', '/bonus/index.html', '/scadenze.html', '/regioni/emilia-romagna.html', '/temi/bonus-famiglia.html']) {
+  const p = prova({ mem: new Map(t.mem), url: host + percorso });
+  p.click(); p.form();
+  assert.deepEqual(p.richieste.map((a) => a[1]), ['page_view']);
+}
+for (const opt of [{ url:host + '/index.html' }, { url:host + '/' }, { app:true }, { gpc:true }, { embedded:true },
+  { url:host + '/bonus/prova.html?source=app', sessioneBloccata:true }]) {
+  const p = prova({ mem:new Map(t.mem), ...opt });
+  p.click(); p.form();
+  assert(!p.dialogo() && !p.richieste.length && !p.script.length);
+}
+const altra = prova({ mem: t.mem, url: host + '/pro.html' }); altra.click(); assert.equal(altra.richieste.length, 1);
+altra.click({ pro:true, href:'mailto:segreto@ente.example' }); assert.deepEqual(altra.richieste.at(-1), ['event', 'sp_contatto_pro', {}]);
 assert(!altra.dialogo());
 // 4. Revoca: niente più invii, Google Analytics disattivato, cookie _ga cancellati.
-const r = prova({ cookie: '_ga=GA1.1.1; _ga_PF66EELP9N=GS1; altro=1' });
-r.bottoni()[1].onclick(); const n = r.richieste.length; assert(n >= 1);
+const biscotti = '_ga=GA1.1.1; _ga_PF66EELP9N=GS1; altro=1';
+const r = prova({ mem:new Map(t.mem), cookie:biscotti });
+assert.equal(r.cookie, biscotti); const n = r.richieste.length; assert.equal(n, 1);
 r.apri(); r.bottoni()[0].onclick(); r.click(); assert.equal(r.richieste.length, n);
 assert.equal(r.W['ga-disable-' + GA], true); assert.equal(r.cookie, 'altro=1');
-assert(r.dataLayer.some((a) => a[0] === 'consent' && a[1] === 'update' && a[2].analytics_storage === 'denied'));
+assert.equal(r.dataLayer.filter((a) => a[0] === 'consent' && a[1] === 'update' && a[2].analytics_storage === 'denied').length, 1);
+// Riaccettazione dopo la revoca, sulla stessa pagina, senza una vista aggiuntiva.
+r.apri(); r.bottoni()[1].onclick();
+assert.equal(r.W['ga-disable-' + GA], false); assert.deepEqual(r.dataLayer.at(-1), ['consent', 'update', consenso[2]]);
+r.click(); assert.equal(r.script.length, 1); assert.deepEqual(r.richieste.map((a) => a[1]), ['page_view', 'sp_apri_ente']);
+// Memoria diventata di sola lettura dopo una scelta positiva. La revoca rimane efficace nella pagina.
+const solaLettura = prova({ mem:new Map(t.mem), cookie:biscotti });
+solaLettura.W.localStorage.setItem = solaLettura.W.localStorage.removeItem = () => { throw Error('blocco'); };
+solaLettura.apri(); solaLettura.bottoni()[0].onclick(); solaLettura.segnali.visibilitychange(); solaLettura.click();
+assert.equal(solaLettura.richieste.length, 1); assert.equal(solaLettura.cookie,'altro=1'); assert.equal(solaLettura.W['ga-disable-' + GA], true);
 // Revoca dalla pagina cookie.
 const gestione = prova({ mem: t.mem, url: host + '/cookie.html' });
 assert.equal(gestione.revoca.hidden, false); assert.equal(gestione.richieste.length, 0);
 gestione.revoca.onclick(); assert(gestione.revoca.hidden); assert(!JSON.parse(gestione.mem.get(chiave)).stat);
+t.segnali.storage({ key:chiave }); t.click(); assert.equal(t.W['ga-disable-' + GA], true); assert.equal(t.richieste.length, 3);
+gestione.apri(); gestione.bottoni()[1].onclick(); t.segnali.storage({ key:chiave }); t.click();
+assert.equal(t.W['ga-disable-' + GA], false); assert.equal(t.richieste.length, 4); assert.equal(gestione.richieste.length, 0);
 // 5. Scadenza dopo sei mesi e informativa cambiata: si chiede di nuovo, nessun invio.
-const sc = prova(); sc.bottoni()[1].onclick(); sc.avanza(190 * 86400000); sc.segnali.visibilitychange(); const k = sc.richieste.length; sc.click(); assert.equal(sc.richieste.length, k);
+const sc = prova({ mem:new Map(t.mem), cookie:biscotti });
+sc.avanza(Date.UTC(2026, 7, 1) - Date.UTC(2026, 1, 1) - 1); sc.click(); assert.equal(sc.richieste.length, 2);
+sc.avanza(1); sc.click(); assert.equal(sc.richieste.length, 2); assert.equal(sc.cookie, 'altro=1');
+sc.segnali.visibilitychange(); assert(!sc.mem.has(chiave)); assert.equal(sc.W['ga-disable-' + GA], true);
 const old = new Map(t.mem); old.set(chiave, JSON.stringify({ ...JSON.parse(old.get(chiave)), stat: true, info: 'prima' }));
 const obsoleta = prova({ mem: old }); assert(obsoleta.dialogo()); assert.equal(obsoleta.richieste.length, 0);
 const vecchia = new Map(); vecchia.set(chiave, JSON.stringify({ v: 'sp1', t: Date.UTC(2026, 0, 20), stat: true, dest: 'https://stat.spiccibonus.it/v1/evento', info: '2026-12-15.1' }));

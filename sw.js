@@ -1,5 +1,5 @@
-const V='spicci-2027-01-01b';
-const PRE=["./", "index.html", "spicci.css?v=cc898baf34", "riviera.svg", "dm-400Regular.woff", "dm-700Bold.woff", "comuni.json", "scadenze.html", "strumenti-utili.html", "privacy.html", "cookie.html", "pubblicita.html", "termini.html", "fonti.html", "aiuto.html", "pro.html", "sito.js", "sito-config.js", "manifest.webmanifest", "favicon.ico", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
+const V='spicci-2027-01-01c';
+const PRE=["./", "index.html", "spicci.css?v=538a8af021", "riviera.svg", "dm-400Regular.woff", "dm-700Bold.woff", "comuni.json", "scadenze.html", "strumenti-utili.html", "privacy.html", "cookie.html", "pubblicita.html", "termini.html", "fonti.html", "aiuto.html", "pro.html", "sito.js", "sito-config.js", "promemoria.js?v=733c121093", "manifest.webmanifest", "favicon.ico", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 // A ogni pubblicazione riempie la nuova cache senza riprendere file vecchi da quella HTTP.
 self.addEventListener('install',e=>{
   const richieste=PRE.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'}));

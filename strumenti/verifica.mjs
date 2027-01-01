@@ -195,6 +195,8 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
       !sj.includes("ad_storage:'denied'") || !sj.includes('allow_google_signals:false') ||
       /googlesyndication|doubleclick|facebook|hotjar|clarity/.test(sj)) errori.push('Controllare consenso, origine e riservatezza');
   execFileSync(process.execPath,['strumenti/verifica-statistiche.mjs'],{stdio:'inherit'});
+  execFileSync(process.execPath,['strumenti/verifica-promemoria.mjs'],{stdio:'inherit'});
+  execFileSync(process.execPath,['strumenti/verifica-percorsi.mjs'],{stdio:'inherit'});
 }
 for (const g of html.match(/href="guide\/[a-z0-9-]+\.html"/g) || []) { const f = g.slice(6, -1); if (!fs.existsSync(f)) errori.push(`index.html: la guida ${f} non esiste (rigenera le pagine o correggi il link in v-guide)`); }
 if (errori.length) { errori.forEach((e) => console.error('ERRORE: ' + e)); console.error(`\n${errori.length} errori: NON pubblicare.`); process.exit(1); }
