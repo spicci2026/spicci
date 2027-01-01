@@ -28,7 +28,7 @@ Se il sito si vende, l'account passa all'acquirente cambiando email e password, 
 - Per non contare le proprie visite: aprire `cookie.html` da ogni dispositivo e toccare "Non contare le mie visite" (chiave `spicci-nonconta`, resta su quel browser).
 
 ## Perché senza consenso
-Il conteggio non scrive né legge identificativi sul dispositivo, riguarda un solo sito, produce solo totali e non viene incrociato con altri dati. La base giuridica indicata nell'informativa è il legittimo interesse (art. 6.1.f GDPR), con opposizione in un tocco. È una lettura prudente ma non un parere legale: se cambiano le regole del Garante, o se il titolare vuole un contratto sul trattamento dei dati (GoatCounter non ne pubblica uno), si può passare a un servizio europeo a pagamento cambiando solo l'indirizzo in `sito.js` e il nome nelle informative.
+Il conteggio non scrive né legge identificativi sul dispositivo, riguarda un solo sito, produce solo totali e non viene incrociato con altri dati. La base giuridica indicata nell'informativa è il legittimo interesse (art. 6.1.f GDPR), con opposizione in un tocco. Il punto meno certo è l'indirizzo IP: le linee guida del Garante del 10 giugno 2021 ammettono le statistiche senza consenso se sono aggregate, riguardano un solo sito e, quando il servizio è di terzi, se almeno l'ultima parte dell'IP è mascherata; GoatCounter non lo salva, ma lo riceve intero. Non è un parere legale: se cambiano le regole del Garante, o se il titolare vuole un contratto sul trattamento dei dati (GoatCounter non ne pubblica uno), si può passare a un servizio europeo a pagamento cambiando solo l'indirizzo in `sito.js` e il nome nelle informative.
 
 # Statistiche facoltative (Google Analytics 4)
 
