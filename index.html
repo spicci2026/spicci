@@ -91,7 +91,7 @@
   .toast{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-size:14px;font-weight:600;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25);width:max-content;max-width:min(90vw,420px);text-align:center}
   [hidden]{display:none!important}
 </style>
-<link href="spicci.css?v=752bc5c0fd" rel="stylesheet">
+<link href="spicci.css?v=a9a2487d42" rel="stylesheet">
 </head>
 <body class="app">
 <header class="mast"><div class="brand">
@@ -408,7 +408,7 @@
       FIELDS.forEach(function(f){ if(raw[f]!==undefined) $(f).value=raw[f]; }); CHECKS.forEach(function(c){ $(c).checked=!!raw[c]; });
       if(!raw.iseeFascia&&raw.isee) $('iseeFascia').value='preciso'; return true; }catch(e){ return false; } }
 
-  function eur(n){ return new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n); }
+  function eur(n){ return new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'}).format(n); }
   var OK=function(why,amount){ return {s:'ok',why:why,amount:amount}; };
   var CHK=function(why,amount){ return {s:'check',why:why,amount:amount}; };
   function isee(p,max,why){ if(p.isee===null) return CHK(why+" Serve un ISEE fino a "+eur(max)+": se non lo hai, fallo."); if(p.iseeMax!==undefined&&p.isee<=max&&p.iseeMax>max) return CHK(why+" ISEE da verificare: il limite è "+eur(max)+" e cade nella tua fascia."); return p.isee<=max ? OK(why+" Il tuo ISEE rientra nel limite di "+eur(max)+".") : null; }
@@ -2266,7 +2266,7 @@
   // Un elenco lungo si apre un po' alla volta.
   var QUANTE=12;
   function elenco(L,arr,fn,quante){ var n=0, passo=Math.max(quante||QUANTE,QUANTE>1000?QUANTE:0), B=el('div','lista'), altri=null; L.appendChild(B);
-    function avanti(){ arr.slice(n,n+passo).forEach(function(o){ B.appendChild(fn(o)); }); n+=passo; passo=Math.max(passo,QUANTE); if(altri){ if(n<arr.length) altri.textContent='Mostra altri '+Math.min(passo,arr.length-n)+' di '+(arr.length-n); else altri.hidden=true; } }
+    function avanti(){ arr.slice(n,n+passo).forEach(function(o){ B.appendChild(fn(o)); }); n+=passo; passo=Math.max(passo,QUANTE); if(altri){ if(n<arr.length) { var q=arr.length-n; altri.textContent=q===1?'Mostra l’ultimo':q<=passo?'Mostra gli altri '+q:'Mostra altri '+passo+' di '+q; } else altri.hidden=true; } }
     if(arr.length>passo) altri=bott('altri','',avanti); avanti(); if(altri) L.appendChild(altri); return B; }
   function titolo(L,t,n,sotto){ var h=el('h2','gruppo-ris',t); if(n!==undefined) h.appendChild(el('span',null,String(n))); L.appendChild(h); if(sotto) L.appendChild(el('p','gruppo-sub',sotto)); return h; }
   function grp(L,t,arr,fn,sotto,quante){ if(!arr.length) return; titolo(L,t,arr.length,sotto); elenco(L,arr,fn,quante); }
