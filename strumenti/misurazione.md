@@ -1,4 +1,36 @@
-# Statistiche facoltative di Spicci (Google Analytics 4)
+# Quante persone entrano in Spicci, e cosa fanno
+
+Due strumenti separati: il **conteggio anonimo degli ingressi**, per tutti e senza cookie, e **Google Analytics 4**, solo per chi accetta. Non si sommano: il primo dice quanti entrano, il secondo cosa fa chi ha accettato.
+
+# Conteggio anonimo degli ingressi (GoatCounter)
+
+Chiesto dal titolare il 2 gennaio 2027 ("contare tutti quelli che entrano nel sito"). Google Analytics vede solo chi accetta i cookie; questo conta anche gli altri.
+
+## Accendere e spegnere
+1. Il titolare crea l'account su https://www.goatcounter.com/signup con l'indirizzo del sito (info@spiccibonus.it). Le condizioni del servizio chiedono che lo faccia una persona, non un programma. La password non va scritta qui né in chat.
+2. In `strumenti/sito.json`, campo `conteggio`, va il nome dell'account (per `https://spicci.goatcounter.com` si scrive `spicci`). Poi si alza la lettera in `sw.js`, `node strumenti/genera-pagine.mjs`, `node strumenti/verifica.mjs`, pubblicazione.
+3. Per spegnere si svuota il campo e si rifà il punto 2. Spento, non parte nessuna richiesta e privacy e cookie non ne parlano: la verifica controlla che testi e interruttore vadano d'accordo.
+
+Se il sito si vende, l'account passa all'acquirente cambiando email e password, oppure l'acquirente ne crea uno suo e si cambia il nome nel campo.
+
+## Cosa parte, e cosa no
+- Per ogni pagina pubblica aperta, home compresa: indirizzo pubblico (il `canonical`, mai quello scritto nella barra), titolo, dominio di provenienza (`https://l.instagram.com`, mai il percorso). Un indirizzo inesistente diventa `/pagina-non-trovata`.
+- Se la visita comincia da fuori, in più un evento `ingressi`. Passare da una pagina all'altra di Spicci non lo ripete.
+- Mai: risposte del profilo, Comune, età, parametri dell'indirizzo (`utm_…`, `fbclid`), ricerche, filtri, promemoria, condivisioni. Nessun cookie, niente scritto nel browser, nessuno script del servizio: solo una richiesta fatta da `sito.js`.
+- Il servizio riceve, come ogni sito, indirizzo IP e tipo di browser. Li tiene in memoria per circa 8 ore per non contare due volte la stessa visita, ne ricava Paese, browser e sistema, e salva solo totali per ora e per giorno. Dati in Finlandia e in Germania, gestore in Irlanda (https://www.goatcounter.com/help/privacy). Nelle impostazioni del servizio la voce "Individual pageviews" è spenta di partenza e **deve restare spenta**: è quello che dice l'informativa.
+
+## Leggere i numeri
+- Riga `ingressi`: quante visite cominciano, per ora, giorno, settimana o mese. È il numero da guardare.
+- Ogni altra riga è una pagina. Quella di un annuncio (`/aiuti/…`) dice quanti ci sono arrivati. Toccandola si vede da dove.
+- Il totale generale somma tutte le righe, pagina per pagina: non è il numero di chi entra.
+- In italiano: impostazioni dell'utente, voce "Language".
+- È un conto di visite, non di persone: chi torna il giorno dopo conta di nuovo. Il numero vero è un po' più alto, perché restano fuori chi blocca questi servizi, chi ha Global Privacy Control, chi si è escluso e chi usa l'app installata, e perché due telefoni uguali sulla stessa rete possono sembrare uno solo.
+- Per non contare le proprie visite: aprire `cookie.html` da ogni dispositivo e toccare "Non contare le mie visite" (chiave `spicci-nonconta`, resta su quel browser).
+
+## Perché senza consenso
+Il conteggio non scrive né legge identificativi sul dispositivo, riguarda un solo sito, produce solo totali e non viene incrociato con altri dati. La base giuridica indicata nell'informativa è il legittimo interesse (art. 6.1.f GDPR), con opposizione in un tocco. È una lettura prudente ma non un parere legale: se cambiano le regole del Garante, o se il titolare vuole un contratto sul trattamento dei dati (GoatCounter non ne pubblica uno), si può passare a un servizio europeo a pagamento cambiando solo l'indirizzo in `sito.js` e il nome nelle informative.
+
+# Statistiche facoltative (Google Analytics 4)
 
 Dal 15 dicembre 2026, su decisione del titolare, le statistiche del sito usano **Google Analytics 4** (proprietà "spiccibonus.it", stream "Sito Spicci", ID di misurazione `G-PF66EELP9N`, account Google del sito info@spiccibonus.it). Sostituiscono il contatore "sp1" su stat.spiccibonus.it, mai messo in servizio.
 
@@ -25,7 +57,9 @@ Prima di aumentare la spesa, controllare su un dispositivo di prova il traffico 
 1. In una nuova sessione, rifiutare le statistiche e aprire una scheda. Nessuna richiesta a Google Analytics o Tag Manager deve partire.
 2. Accettare, aprire una scheda e seguire il link ufficiale una volta. Controllare una sola visualizzazione della scheda e un solo `sp_apri_ente`. Verificare che misurazione avanzata, ricerca sul sito e interazioni con moduli non inviino contenuti o parametri dei filtri.
 3. Revocare e riprovare dalla scheda già aperta. Controllare che cessino gli invii e che i cookie `_ga` e `_ga_*` siano rimossi.
-4. Confrontare i clic ufficiali con le visite alle pagine di destinazione per cui è stato dato il consenso. Il costo per clic della campagna va letto nella piattaforma pubblicitaria. Le visite rilevate da GA4 non coprono chi rifiuta o usa l’app.
+4. Confrontare i clic ufficiali con le visite alle pagine di destinazione per cui è stato dato il consenso. Il costo per clic della campagna va letto nella piattaforma pubblicitaria. Le visite rilevate da GA4 non coprono chi rifiuta o usa l’app: per il totale vale il conteggio anonimo.
+
+Il conteggio anonimo ha prove sue (punto 4b): conta una volta sola chi rifiuta e chi accetta, non porta con sé dati privati, non scrive niente, resta fermo per app, frame, Global Privacy Control, robot ed esclusi, e da spento non manda nulla.
 
 ## Per cambiare
 Nuove finalità, nuovi eventi o parametri richiedono: nuova versione del criterio e dell'informativa in `sito.js` e in `genera-pagine.mjs`, testi di privacy e cookie aggiornati, test aggiornati, approvazione del titolare. AdSense resta spento finché il titolare non lo approva (servirà una gestione del consenso pubblicitario certificata).

@@ -1,6 +1,7 @@
 // Prova del consenso e delle statistiche (Google Analytics 4) di sito.js, senza rete. Dalla radice del progetto.
 // Controlla che: niente parta prima del consenso; mai nell'app, nella schermata del profilo, nelle pagine informative,
 // con GPC o in un frame; nessun parametro dell'indirizzo arrivi a Google; la revoca fermi gli invii e cancelli i cookie.
+// Il conteggio anonimo degli ingressi (punto 4b) ha le sue regole: conta tutti, ma non scrive niente e non manda dati privati.
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
@@ -9,8 +10,9 @@ const host = 'https://spiccibonus.it';
 const GA = 'G-PF66EELP9N';
 const chiave = 'spicci-consenso';
 function prova({ url = host + '/bonus/prova.html?privato=segreto#segreto', id = GA, v = 'ga1', gpc = false, app = false, embedded = false, errore = false,
-  mem = new Map(), blocco = false, sessioneBloccata = false, sponsor = null, pagina = 'sito', cookie = '', striscia = false } = {}) {
-  const segnali = {}; let tempo = Date.UTC(2026, 1, 1, 13); let biscotti = cookie;
+  mem = new Map(), blocco = false, sessioneBloccata = false, sponsor = null, pagina = 'sito', cookie = '', striscia = false,
+  conteggio = '', da = 'https://www.google.it/search?q=segreto', canonica = '', automa = false, nascosta = false } = {}) {
+  const inviati = []; const segnali = {}; let tempo = Date.UTC(2026, 1, 1, 13); let biscotti = cookie;
   function listen(k, f) { segnali[k] = f; }
   let el = (tipo) => {
     const q = {};
@@ -21,23 +23,24 @@ function prova({ url = host + '/bonus/prova.html?privato=segreto#segreto', id = 
   // Nei browser veri la prima richiesta è una striscia che non blocca la pagina (dialog.show): qui si prova a parte.
   if (striscia) { const crea = el; el = (tipo) => { const n = crea(tipo); if (tipo === 'dialog') { n.show = () => { n.aperta = 'striscia'; }; n.showModal = () => { n.aperta = 'finestra'; }; n.contains = () => false; } return n; };
     corpo.prepend = (n) => { corpo.children = [n, ...corpo.children.filter((c) => c !== n)]; }; corpo.classList = { add: (c) => classi.add(c), remove: (c) => classi.delete(c) }; }
-  const testa = el('head'), ris = { hidden: false }, avviso = el('p'), revoca = el('button');
-  const documento = { currentScript: { src: host + '/sito.js', getAttribute() { return pagina; } }, referrer: 'https://www.google.it/search?q=segreto',
-    title: 'Titolo', readyState: 'complete', body: corpo, head: testa, createElement: (tipo) => el(tipo),
-    querySelector(q) { return q === 'main' ? main : (errore && q === 'meta[name="robots"][content="noindex"]' ? {} : null); }, querySelectorAll() { return []; },
-    getElementById(k) { return k === 'v-perte' ? ris : k === 'sp-stato-locale' ? avviso : k === 'sp-revoca' ? revoca : null; }, addEventListener: listen };
+  const testa = el('head'), ris = { hidden: false }, avviso = el('p'), revoca = el('button'), esci = el('button'); esci.hidden = true;
+  const documento = { currentScript: { src: host + '/sito.js', getAttribute() { return pagina; } }, referrer: da, hidden: nascosta,
+    title: 'Titolo | Spicci', readyState: 'complete', body: corpo, head: testa, createElement: (tipo) => el(tipo),
+    querySelector(q) { return q === 'link[rel="canonical"]' ? (canonica ? { href: canonica } : null) : q === 'main' ? main : (errore && q === 'meta[name="robots"][content="noindex"]' ? {} : null); }, querySelectorAll() { return []; },
+    getElementById(k) { return k === 'v-perte' ? ris : k === 'sp-stato-locale' ? avviso : k === 'sp-revoca' ? revoca : k === 'sp-nonconta' ? esci : null; }, addEventListener: listen };
   Object.defineProperty(documento, 'cookie', { get: () => biscotti, set: (s) => { const n = s.split('=')[0]; if (/expires=Thu, 01 Jan 1970/.test(s)) biscotti = biscotti.split(';').map((x) => x.trim()).filter((x) => x && x.split('=')[0] !== n).join('; '); } });
-  const W = { Date: class extends Date { static now() { return tempo; } }, Intl, URL, navigator: { globalPrivacyControl: gpc, standalone: app },
+  const W = { Date: class extends Date { static now() { return tempo; } }, Intl, URL, navigator: { globalPrivacyControl: gpc, standalone: app, webdriver: automa },
     addEventListener: listen, location: new URL(url), setTimeout() { return 2; }, clearTimeout() {},
-    SPICCI_CONFIG: { statistiche: id, criterio: v, sponsor }, sessionStorage: { getItem() {}, setItem() { if (sessioneBloccata) throw Error(); } },
+    SPICCI_CONFIG: { statistiche: id, criterio: v, conteggio, sponsor }, sessionStorage: { getItem() {}, setItem() { if (sessioneBloccata) throw Error(); } },
     localStorage: { getItem(k) { if (blocco) throw Error(); return mem.get(k) || null; }, removeItem(k) { mem.delete(k); },
       setItem(k, t) { if (blocco) throw Error(); mem.set(k, t); } },
-    fetch() { throw Error('nessun invio diretto'); }, document: documento };
+    // Senza conteggio nessuna richiesta diretta è ammessa; con il conteggio si registrano indirizzo e opzioni.
+    fetch(u, o) { if (!conteggio) throw Error('nessun invio diretto'); inviati.push([u, o]); return Promise.resolve(); }, document: documento };
   W.window = W; W.top = embedded ? {} : W;
   vm.runInNewContext(sorgente, W);
   const dl = () => JSON.parse(JSON.stringify((W.dataLayer || []).map((a) => Array.from(a))));
   return {
-    W, avviso, revoca, mem, segnali, classi,
+    W, avviso, revoca, esci, mem, segnali, classi, inviati, documento,
     get richieste() { return dl().filter((a) => a[0] === 'event'); },
     get dataLayer() { return dl(); },
     get script() { return testa.children.filter((c) => c.tipo === 'script'); },
@@ -90,7 +93,7 @@ const conf = t.dataLayer.find((a) => a[0] === 'config');
 assert.equal(conf[1], GA); assert.equal(conf[2].allow_google_signals, false); assert.equal(conf[2].allow_ad_personalization_signals, false); assert.equal(conf[2].send_page_view, false);
 assert.equal(conf[2].page_referrer, 'https://www.google.it/');
 assert.equal(t.richieste.length, 1); assert.equal(t.richieste[0][1], 'page_view');
-assert.equal(t.richieste[0][2].page_location, host + '/bonus/prova.html');
+assert.equal(t.richieste[0][2].page_location, host + '/bonus/prova.html'); assert.equal(t.inviati.length, 0);
 t.segnali.visibilitychange(); t.segnali.pageshow({ persisted: true }); assert.equal(t.richieste.length, 1);
 t.form();
 for (const opt of [{ isTrusted:false }, { defaultPrevented:true }, { type:'auxclick', button:2 }, { ente:false },
@@ -149,6 +152,45 @@ gestione.revoca.onclick(); assert(gestione.revoca.hidden); assert(!JSON.parse(ge
 t.segnali.storage({ key:chiave }); t.click(); assert.equal(t.W['ga-disable-' + GA], true); assert.equal(t.richieste.length, 3);
 gestione.apri(); gestione.bottoni()[1].onclick(); t.segnali.storage({ key:chiave }); t.click();
 assert.equal(t.W['ga-disable-' + GA], false); assert.equal(t.richieste.length, 4); assert.equal(gestione.richieste.length, 0);
+// 4b. Conteggio anonimo (dal 2/1/2027): conta tutti, prima e senza consenso, ma senza cookie, senza memoria e senza dati privati.
+{
+  const campagna = { conteggio: 'spicci', url: host + '/aiuti/affitto-e-bollette-lazio.html?comune=segreto&utm_source=meta#segreto', canonica: host + '/aiuti/affitto-e-bollette-lazio.html', da: 'https://l.instagram.com/?u=segreto' };
+  const leggi = ([u, o]) => { const x = new URL(u); assert.equal(x.origin + x.pathname, 'https://spicci.goatcounter.com/count'); assert.deepEqual({ ...o }, { mode: 'no-cors', credentials: 'omit', cache: 'no-store', keepalive: true, referrerPolicy: 'no-referrer' }); return Object.fromEntries(x.searchParams); };
+  const pulita = (t) => { for (const [u] of t.inviati) assert(!u.includes('segreto'), 'dato privato nel conteggio: ' + u); assert(![...t.mem.keys()].some((k) => /conta/.test(k)), 'il conteggio non scrive nel browser'); assert.equal(t.cookie, ''); };
+  const t = prova(campagna); pulita(t);
+  assert.deepEqual(t.inviati.map(leggi), [{ p: '/aiuti/affitto-e-bollette-lazio.html', t: 'Titolo', r: 'https://l.instagram.com' }, { p: 'ingressi', t: 'Ingressi nel sito', r: 'https://l.instagram.com', e: 'true' }]);
+  assert.equal(t.richieste.length, 0); assert.equal(t.script.length, 0); // Google resta fermo finché non c'è il consenso
+  // Tornare alla pagina, rispondere alla richiesta sui cookie o toccare i link non conta di nuovo.
+  t.bottoni()[0].onclick(); t.segnali.visibilitychange(); t.segnali.pageshow({ persisted: true }); t.click(); assert.equal(t.inviati.length, 2); pulita(t);
+  // Chi ha rifiutato e chi ha accettato contano allo stesso modo; da una pagina all'altra di Spicci l'ingresso non si ripete.
+  for (const i of [0, 1]) { const a = prova(campagna); a.bottoni()[i].onclick(); const b = prova({ ...campagna, mem: a.mem, da: host + '/temi/' }); assert.deepEqual(b.inviati.map(leggi), [{ p: '/aiuti/affitto-e-bollette-lazio.html', t: 'Titolo', r: '' }]); assert.equal(b.richieste.length, i); }
+  // La home conta, anche se lì Google Analytics non si attiva mai; niente parametri e niente dati del profilo.
+  const home = prova({ conteggio: 'spicci', url: host + '/?v=perte&segreto=1', canonica: host + '/', pagina: 'app', da: '', mem: new Map([['contochiaro-profilo-v3', '{"comune":"segreto"}']]) });
+  assert.deepEqual(home.inviati.map(leggi).map((x) => x.p), ['/', 'ingressi']); assert.equal(home.richieste.length, 0); pulita(home);
+  // Chi apre un link da un'altra app Android (Gmail, Telegram) usa il browser: conta, e vede la richiesta sui cookie come tutti. L'app di Spicci invece no.
+  const gmail = prova({ ...campagna, da: 'android-app://com.google.android.gm/segreto' }); pulita(gmail); assert(gmail.dialogo());
+  assert.equal(leggi(gmail.inviati[0]).r, 'android-app://com.google.android.gm'); assert.equal(gmail.inviati.length, 2);
+  for (const sua of ['android-app://it.spicci.app/', 'android-app://it.spicci.app']) { const x = prova({ ...campagna, da: sua }); assert(!x.dialogo()); assert.equal(x.inviati.length, 0); }
+  // Un indirizzo inesistente non parte mai com'è stato scritto.
+  assert.equal(leggi(prova({ conteggio: 'spicci', url: host + '/mario.rossi.segreto', da: '' }).inviati[0]).p, '/pagina-non-trovata');
+  // Chi non va contato, e quando è spento o scritto male.
+  for (const no of [{ app: true }, { url: host + '/aiuti/affitto-e-bollette-lazio.html?source=app' }, { embedded: true }, { gpc: true }, { automa: true }, { mem: new Map([['spicci-nonconta', '1']]) }, { conteggio: '' }, { conteggio: 'https://altro.invalid/' }, { conteggio: 'Spicci!' }, { url: 'http://spiccibonus.it/' }, { url: 'https://copia.example/' }]) assert.equal(prova({ ...campagna, ...no }).inviati.length, 0, JSON.stringify(no));
+  // Una scheda aperta in secondo piano conta quando viene guardata, una volta sola.
+  const dopo = prova({ ...campagna, nascosta: true }); assert.equal(dopo.inviati.length, 0); dopo.documento.hidden = false; dopo.segnali.visibilitychange(); dopo.segnali.visibilitychange(); assert.equal(dopo.inviati.length, 2);
+  // Con il conteggio acceso la richiesta sui cookie dice che riguarda solo Google Analytics.
+  const s = prova({ ...campagna, striscia: true }); assert(/Google Analytics/.test(s.dialogo().querySelector('#sp-cons-t').textContent) && /anonimo, senza cookie/.test(s.dialogo().querySelector('#sp-cons-p').textContent));
+  s.bottoni()[0].onclick(); assert(/^Hai rifiutato Google Analytics\./.test(s.avviso.textContent)); s.apri(); s.bottoni()[1].onclick(); assert(/^Hai accettato Google Analytics\./.test(s.avviso.textContent));
+  assert(/^Hai rifiutato le statistiche\./.test((() => { const a = prova(); a.bottoni()[0].onclick(); return a.avviso.textContent; })()));
+  // "Non contare le mie visite" nella pagina sui cookie: vale subito, si può annullare, e senza conteggio il pulsante resta nascosto.
+  const io = prova({ conteggio: 'spicci', url: host + '/cookie.html', canonica: host + '/cookie.html', da: host + '/' });
+  assert.equal(io.inviati.length, 1); assert.equal(io.esci.hidden, false); assert.equal(io.esci.textContent, 'Non contare le mie visite');
+  io.esci.onclick(); assert.equal(io.mem.get('spicci-nonconta'), '1'); assert.equal(io.esci.textContent, 'Torna a contare le mie visite'); assert.equal(prova({ ...campagna, mem: io.mem }).inviati.length, 0);
+  io.esci.onclick(); assert(!io.mem.has('spicci-nonconta')); assert.equal(prova({ ...campagna, mem: io.mem }).inviati.length, 2);
+  assert.equal(prova({ url: host + '/cookie.html' }).esci.hidden, true);
+  const muro = prova({ conteggio: 'spicci', url: host + '/cookie.html', canonica: host + '/cookie.html', blocco: true }); muro.esci.onclick();
+  assert(/^Impossibile salvare/.test(muro.avviso.textContent)); assert.equal(muro.esci.textContent, 'Non contare le mie visite');
+}
+console.log('Conteggio anonimo degli ingressi controllato: conta tutti una volta sola, senza cookie, senza memoria e senza dati privati.');
 // 5. Scadenza dopo sei mesi e informativa cambiata: si chiede di nuovo, nessun invio.
 const sc = prova({ mem:new Map(t.mem), cookie:biscotti });
 sc.avanza(Date.UTC(2026, 7, 1) - Date.UTC(2026, 1, 1) - 1); sc.click(); assert.equal(sc.richieste.length, 2);
@@ -184,6 +226,6 @@ console.log('Sponsor contestuali controllati.');
 // 8. Configurazione generata coerente con sito.json.
 const cfgSito = JSON.parse(fs.readFileSync('strumenti/sito.json', 'utf8'));
 const c = { window: {} }; vm.runInNewContext(fs.readFileSync('sito-config.js', 'utf8'), c);
-assert.equal(c.window.SPICCI_CONFIG.criterio, 'ga1'); assert.equal(c.window.SPICCI_CONFIG.statistiche, cfgSito.ga4 || '');
+assert.equal(c.window.SPICCI_CONFIG.criterio, 'ga1'); assert.equal(c.window.SPICCI_CONFIG.statistiche, cfgSito.ga4 || ''); assert.equal(c.window.SPICCI_CONFIG.conteggio, cfgSito.conteggio || '');
 const base = prova({ id: c.window.SPICCI_CONFIG.statistiche }); assert.equal(!!base.dialogo(), !!cfgSito.ga4); assert.equal(base.richieste.length, 0);
 console.log('Configurazione delle statistiche coerente con strumenti/sito.json.');

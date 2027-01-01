@@ -199,13 +199,15 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
   if (cfg) {
     if (!/^https:\/\/[^\s]+\/$/.test(cfg.base || '')) errori.push('sito.json: "base" deve essere un indirizzo https che finisce con /');
     if (cfg.ga4 && !/^G-[A-Z0-9]{4,15}$/.test(cfg.ga4)) errori.push('sito.json: ga4 deve essere un ID di misurazione G-…');
+    if (cfg.conteggio && !/^[a-z0-9][a-z0-9-]{1,48}$/.test(cfg.conteggio)) errori.push('sito.json: conteggio deve essere il nome dell\'account GoatCounter, solo lettere minuscole, numeri e trattini');
+    { const pr = fs.readFileSync('privacy.html', 'utf8'), ck = fs.readFileSync('cookie.html', 'utf8'); if (!!cfg.conteggio !== (/GoatCounter/.test(pr) && /GoatCounter/.test(ck) && /id="sp-nonconta"/.test(ck))) errori.push('Il conteggio anonimo e le informative non vanno d\'accordo: privacy e cookie devono spiegarlo quando è acceso, e tacere quando è spento'); }
     if (cfg.indexnow && !/^[a-f0-9]{32}$/.test(cfg.indexnow)) errori.push('sito.json: indexnow deve essere una chiave di 32 caratteri esadecimali');
     if (cfg.adsense || cfg.cmp !== 'spicci') errori.push('sito.json: AdSense non ancora previsto');
     const config = {};
     vm.runInNewContext(fs.readFileSync('sito-config.js','utf8'), {window:config});
     if (config.SPICCI_CONFIG.criterio !== 'ga1' || config.SPICCI_CONFIG.statistiche !== (cfg.ga4 || '')) errori.push('Rigenerare sito-config.js e informative');
   }
-  const terzi = /googletagmanager\.com|googlesyndication\.com|google-analytics\.com|doubleclick\.net|facebook\.net|connect\.facebook|hotjar|clarity\.ms/;
+  const terzi = /googletagmanager\.com|googlesyndication\.com|google-analytics\.com|doubleclick\.net|facebook\.net|connect\.facebook|hotjar|clarity\.ms|goatcounter\.com\/count|gc\.zgo\.at/;
   const pagineSito = [`bonus-${ANNO_NOVITA}.html`, `manovra-governo-${ANNO_NOVITA}.html`, 'chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html', 'pubblicita.html', 'strumenti-utili.html', 'come-verifichiamo.html'];
   for (const d of ['bonus', 'regioni', 'comuni', 'temi', 'guide', 'aiuti']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) pagineSito.push(d + '/' + f);
   let senzaScript = 0, senzaAvvertenza = 0;

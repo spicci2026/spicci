@@ -17,6 +17,7 @@ Temi: affitto-e-bollette, famiglia-e-figli, scuola-e-universita, lavoro-e-disocc
 4. L'immagine che compare con il link è in `immagini/anteprime/`. Per le storie c'è "Condividi" sulla scheda: disegna un'immagine 1080×1920 con importo e scadenza.
 
 ## Cosa si misura, e cosa no
+- **Quanti arrivano dall'annuncio**: con il conteggio anonimo acceso, la riga con l'indirizzo della pagina (`/aiuti/…`) conta tutti, anche chi rifiuta i cookie. È il numero da confrontare con i clic pagati. Vedi `strumenti/misurazione.md`.
 - Visite alla pagina di arrivo e clic verso i siti ufficiali (`sp_apri_ente`), solo di chi accetta le statistiche. In Google Analytics: Rapporti → Coinvolgimento → Pagina di destinazione. Per vederlo come conversione: Amministrazione → Eventi → segna `sp_apri_ente` come evento chiave.
 - Ogni annuncio con la sua pagina: così si confrontano senza aggiungere sigle al link. Le sigle `utm_…` si possono scrivere, ma Spicci non le invia a Google.
 - Non si misura chi inizia la ricerca, chi salva un promemoria o chi condivide. Non ci sono pixel di Meta, TikTok o altri: il costo per clic si legge nella piattaforma degli annunci. Per cambiare questa scelta servono una decisione del titolare e una nuova informativa (`strumenti/misurazione.md`).

@@ -1,4 +1,4 @@
-/* Spicci | Statistiche facoltative con Google Analytics 4, solo dopo il consenso. Vedi strumenti/misurazione.md. */
+/* Spicci | Conteggio anonimo degli ingressi, per tutti, e statistiche facoltative con Google Analytics 4, solo dopo il consenso. Vedi strumenti/misurazione.md. */
 (function () {
   'use strict';
   var C = window.SPICCI_CONFIG || {};
@@ -63,7 +63,8 @@
       if (sessionStorage.getItem('spicci-app') === '1') return true;
     } catch (e) {}
     return (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches)) ||
-      window.navigator.standalone === true || document.referrer.indexOf('android-app://') === 0;
+      // Solo l'app di Spicci: chi apre un link da Gmail, Telegram o un'altra app Android arriva con lo stesso prefisso ma sta usando il browser.
+      window.navigator.standalone === true || /^android-app:\/\/it\.spicci\.app(?:\/|$)/.test(document.referrer);
   }
   var APP = inApp();
 
@@ -76,6 +77,51 @@
     for (var i = 0; i < L.length; i++) L[i].parentNode.removeChild(L[i]);
   }
   function pronto(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
+
+  // ---------- conteggio anonimo di chi entra (richiesta del titolare del 2/1/2027) ----------
+  // Conta tutti, anche chi rifiuta le statistiche: non usa cookie, non scrive niente nel browser e non riconosce nessuno.
+  // Partono solo l'indirizzo pubblico della pagina, il suo titolo e il dominio da cui si arriva. Mai le risposte del profilo né quello che sta nell'indirizzo.
+  // Spento se in strumenti/sito.json il campo "conteggio" (nome dell'account GoatCounter) è vuoto.
+  // Restano fuori l'app installata, le pagine dentro altri siti, chi ha Global Privacy Control e chi ha scelto "Non contare le mie visite".
+  var CONTA = location.origin === 'https://spiccibonus.it' && root.origin === location.origin && typeof C.conteggio === 'string' &&
+    /^[a-z0-9][a-z0-9-]{1,48}$/.test(C.conteggio) ? 'https://' + C.conteggio + '.goatcounter.com/count' : '';
+  var FUORI = 'spicci-nonconta', contato = false;
+  function nonContare() { try { return localStorage.getItem(FUORI) === '1'; } catch (e) { return false; } }
+  function manda(pagina, titolo, da, evento) {
+    try {
+      var r = fetch(CONTA + '?p=' + encodeURIComponent(pagina) + '&t=' + encodeURIComponent(titolo) + '&r=' + encodeURIComponent(da) + (evento ? '&e=true' : ''),
+        {mode:'no-cors',credentials:'omit',cache:'no-store',keepalive:true,referrerPolicy:'no-referrer'});
+      if (r && r.catch) r.catch(function () {});
+    } catch (e) {}
+  }
+  function conta() {
+    if (!CONTA || contato || document.hidden || APP || window.top !== window || navigator.webdriver || navigator.globalPrivacyControl === true || nonContare()) return;
+    contato = true;
+    // L'indirizzo è quello pubblico della pagina (canonical), non quello scritto nella barra: un indirizzo sbagliato o con dati in più non parte mai.
+    var k = document.querySelector('link[rel="canonical"]'), da = '', interna = false, u;
+    try {
+      u = new URL(document.referrer);
+      if (u.origin === location.origin) interna = true;
+      else if (u.protocol === 'https:' || u.protocol === 'http:') da = u.origin;
+      else if (u.protocol === 'android-app:') da = 'android-app://' + (u.host || u.pathname.split('/')[2] || '');
+    } catch (e) {}
+    var qui = k ? new URL(k.href).pathname : '/pagina-non-trovata';
+    manda(qui, document.title.replace(/ \| Spicci$/, ''), da, false);
+    // Un ingresso è una visita che comincia: passare da una pagina all'altra di Spicci non conta di nuovo. Il servizio conta una sola volta chi rientra entro 8 ore.
+    if (!interna) manda('ingressi', 'Ingressi nel sito', da, true);
+  }
+  function sceltaConteggio() {
+    var b = document.getElementById('sp-nonconta');
+    if (!b || !CONTA) return;
+    function scrivi() { b.textContent = nonContare() ? 'Torna a contare le mie visite' : 'Non contare le mie visite'; }
+    b.onclick = function () {
+      var fuori = !nonContare(), m = document.getElementById('sp-stato-locale');
+      try { if (fuori) localStorage.setItem(FUORI, '1'); else localStorage.removeItem(FUORI); } catch (e) {}
+      scrivi();
+      if (m && nonContare() !== fuori) m.textContent = 'Impossibile salvare la scelta. Verifica le impostazioni del browser.';
+    };
+    scrivi(); b.hidden = false;
+  }
 
   var timer = 0, dialogo = null, precedente = null, vista = false, sospeso = false;
   // La pagina 404 di GitHub Pages conserva nel browser il percorso richiesto.
@@ -148,11 +194,12 @@
     var msg=document.getElementById('sp-stato-locale'), rev=document.getElementById('sp-revoca');
     if(!msg) return;
     var s=scelta();
-    var testo = !attivo ? 'Le statistiche sono disattivate.' :
+    // Con il conteggio anonimo acceso la scelta riguarda solo Google Analytics: lo si chiama per nome.
+    var testo = !attivo ? (CONTA?'Google Analytics è disattivato.':'Le statistiche sono disattivate.') :
       !libero() ? 'La misurazione è sospesa in questa modalità del browser.' :
-      !s ? 'Statistiche disattivate. Non hai ancora espresso una scelta valida in questo browser.' :
-      s.stat ? 'Hai accettato le statistiche. Puoi revocarle qui in qualsiasi momento.' :
-      'Hai rifiutato le statistiche. Puoi continuare a usare tutte le funzioni del sito.';
+      !s ? (CONTA?'Google Analytics è disattivato.':'Statistiche disattivate.')+' Non hai ancora espresso una scelta valida in questo browser.' :
+      s.stat ? 'Hai accettato '+(CONTA?'Google Analytics. Puoi revocarlo':'le statistiche. Puoi revocarle')+' qui in qualsiasi momento.' :
+      'Hai rifiutato '+(CONTA?'Google Analytics':'le statistiche')+'. Puoi continuare a usare tutte le funzioni del sito.';
     if(attivo && s) testo+=' Scelta valida fino al '+new Date(scadenza(s.t)).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})+'.';
     msg.textContent=testo;
     if(rev) {
@@ -303,8 +350,8 @@
       (iniziale?' Con la X rifiuti le nuove opzioni.':'') :
       'Le tue risposte restano nel browser. Puoi cercare i bonus gratis, senza pubblicità personalizzata.';
     if (striscia) {
-      dialogo.querySelector('#sp-cons-t').textContent='Possiamo contare le visite?';
-      p.textContent='Solo con il tuo consenso usiamo Google Analytics (cookie _ga) per contare visite, pagine e clic verso gli enti. Se rifiuti o chiudi con la X funziona tutto lo stesso. Cambi idea da “Preferenze cookie”, in fondo.';
+      dialogo.querySelector('#sp-cons-t').textContent=CONTA?'Possiamo usare Google Analytics?':'Possiamo contare le visite?';
+      p.textContent=(CONTA?'Contiamo già gli ingressi in modo anonimo, senza cookie. Se accetti usiamo anche Google Analytics (cookie _ga) per misurare':'Solo con il tuo consenso usiamo Google Analytics (cookie _ga) per contare')+' visite, pagine e clic verso gli enti. Se rifiuti o chiudi con la X funziona tutto lo stesso. Cambi idea da “Preferenze cookie”, in fondo.';
     }
     function riga(t,descr,stato,sceltaAttiva) {
       var d=document.createElement(stato ? 'div' : 'label');
@@ -317,7 +364,7 @@
       else {v.type='checkbox';v.setAttribute('role','switch');v.setAttribute('aria-label',t);v.checked=!!sceltaAttiva;}
       d.appendChild(v); lista.appendChild(d); return v;
     }
-    riga('Funzioni essenziali','Profilo e preferiti restano in questo browser.','Sempre attive');
+    riga('Funzioni essenziali','Profilo e preferiti restano in questo browser.'+(CONTA?' Gli ingressi si contano in modo anonimo, senza cookie.':''),'Sempre attive');
     var unica=stat && !spot;
     var a=riga('Statistiche',stat ? 'Con il tuo consenso usiamo Google Analytics (cookie _ga) per contare visite, pagine viste e clic verso gli enti. Google non riceve le risposte del profilo.' : 'Nessuna statistica da questa pagina.',stat?(unica?(s?(s.stat?'Accettate':'Rifiutate'):'Facoltative'):null):'Non attive',s && s.stat);
     var b=(spot || revSpot || !stat) ? riga('Sponsor',spot ? 'Mostra i messaggi di '+offerta.nome+' in base alla pagina pubblica che apri. Nessun uso del profilo o tracciamento del partner.' : 'Le aziende non ricevono le tue ricerche, il tuo ISEE o i tuoi recapiti.',spot?null:'Non attivi',z && z.si) : null;
@@ -360,7 +407,7 @@
   function aggiorna() { chiudi(); if (attivo) applica(); mostraSponsor(); }
   window.addEventListener('storage',function(e){ if (e.key===CHIAVE || e.key===CHIAVE_SP || e.key===null) aggiorna(); });
   window.addEventListener('pageshow',function(e){ if (e.persisted) aggiorna(); });
-  document.addEventListener('visibilitychange',function(){ if (!document.hidden) { if (attivo) applica(); mostraSponsor(); } });
+  document.addEventListener('visibilitychange',function(){ if (!document.hidden) { conta(); if (attivo) applica(); mostraSponsor(); } });
   // Il marcatore è riservato al link dell'ente nella singola scheda generata.
   // Le ricerche, i filtri e i promemoria restano sul dispositivo.
   function clic(e){
@@ -433,6 +480,7 @@ body.sp-con-striscia{padding-bottom:230px}
     var b=document.querySelectorAll('[data-preferenze-cookie]');
     for (var i=0;i<b.length;i++) b[i].addEventListener('click',function(e){e.preventDefault(); preferenze(true);});
     if (!attivo && C.criterio === VERSIONE && C.statistiche === '') { pulisci(); }
+    conta(); sceltaConteggio();
     if (attivo) applica(); else statoLocale();
     mostraSponsor();
     if ((attivo && !esclusa && !scelta()) || (paginaSponsor() && !sceltaSponsor())) preferenze(false);
