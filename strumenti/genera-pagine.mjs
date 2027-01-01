@@ -820,8 +820,8 @@ atteso.set(P('robots.txt'), robots());
 if (CFG.indexnow) atteso.set(P(CFG.indexnow + '.txt'), CFG.indexnow);
 if (CFG.adsense) atteso.set(P('ads.txt'), adsTxt());
 // L'impronta di spicci.css sta anche in index.html e in sw.js: se il foglio di stile cambia, si aggiorna qui da sola.
-// Lo stesso per l'anno nei link "Bonus 2027" dell'app.
-for (const f of ['index.html', 'sw.js']) atteso.set(P(f), fs.readFileSync(P(f), 'utf8').replace(/spicci\.css\?v=[a-f0-9]+/g, `spicci.css?v=${VER_CSS}`).replace(/(href="bonus-)20\d\d(\.html"[^>]*>(?:<b>)?Bonus )20\d\d/g, `$1${AP}$2${AP}`));
+// Lo stesso per l'anno nei link "Bonus 2027" e "Manovra 2027" dell'app (piè di pagina e riquadro in "Sezioni").
+for (const f of ['index.html', 'sw.js']) atteso.set(P(f), fs.readFileSync(P(f), 'utf8').replace(/spicci\.css\?v=[a-f0-9]+/g, `spicci.css?v=${VER_CSS}`).replace(/(href="bonus-)20\d\d(\.html"[^>]*>(?:<b>)?Bonus )20\d\d/g, `$1${AP}$2${AP}`).replace(/(href="manovra-governo-)20\d\d(\.html"[^>]*>(?:<i>[^<]*<\/i>)?Manovra (?:governo )?)20\d\d/g, `$1${AP}$2${AP}`));
 
 // Giorno in cui ogni pagina è cambiata davvero: conta il contenuto (titolo, descrizione, testi e link di <main>), non il piè di pagina, le versioni dei file
 // o la grafica (classi, stili, disegni): cambiare un carattere o un colore non è un aggiornamento.
