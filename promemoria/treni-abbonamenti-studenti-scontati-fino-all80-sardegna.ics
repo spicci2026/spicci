@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270831-Treni%3A%20abbonamenti%20studenti%20scontati%20fino%20all'80%2
+ 5%20(Sardegna)%20https%3A%2F%2Fwww.trenitalia.com%2Fit%2Fregionale%2Fsarde
+ gna%2Finformazioni-utili-sardegna.html@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:Scadenza · Treni: abbonamenti studenti scontati fino all'80% (Sard
+ egna)
+DESCRIPTION:Abbonamenti mensili fino al 31 agosto 2027\nSconto dell'80% con
+  ISEE fino a 25.500 €\, del 60% negli altri casi\nCosa fare: Scarica e c
+ ompila il Modulo 1\, o il Modulo 2 per le famiglie numerose. Porta l'ISEE 
+ valido se rientri nella soglia. Compra l'abbonamento in biglietteria Treni
+ talia.\nScheda: https://spiccibonus.it/bonus/treni-abbonamenti-studenti-sc
+ ontati-fino-all80-sardegna.html\nFonte ufficiale • https://www.trenitali
+ a.com/it/regionale/sardegna/informazioni-utili-sardegna.html
+URL:https://www.trenitalia.com/it/regionale/sardegna/informazioni-utili-sar
+ degna.html
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270824T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Treni: abbonamenti studenti scontati fino all'80% (Sardegna) ·
+  Abbonamenti mensili fino al 31 agosto 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270830T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Treni: abbonamenti studenti scontati fino all'80% (Sardegna) ·
+  Abbonamenti mensili fino al 31 agosto 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270816T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Treni: abbonamenti studenti scontati fino all'80% (Sardegna) ·
+  Abbonamenti mensili fino al 31 agosto 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270801T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Treni: abbonamenti studenti scontati fino all'80% (Sardegna) ·
+  Abbonamenti mensili fino al 31 agosto 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

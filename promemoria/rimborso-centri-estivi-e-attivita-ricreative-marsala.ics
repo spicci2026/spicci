@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270228-Rimborso%20centri%20estivi%20e%20attivit%C3%A0%20ricreative%20
+ Marsala%20https%3A%2F%2Fwww.comune.marsala.tp.it%2Fit%2Fnews%2Favviso-pubb
+ lico-6486542@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Scadenza · Rimborso centri estivi e attività ricreative Marsala
+DESCRIPTION:Domande entro il 28 febbraio 2027\nFino a 200 € al mese per o
+ gni figlio\nCosa fare: Compila i moduli A\, B e C dell'avviso. Allega ISEE
+ \, fatture o ricevute\, prova di frequenza e IBAN. Invia via PEC a protoco
+ llo@pec.comune.marsala.tp.it o consegna all'Ufficio Solidarietà sociale.\
+ nScheda: https://spiccibonus.it/bonus/rimborso-centri-estivi-e-attivita-ri
+ creative-marsala.html\nFonte ufficiale • https://www.comune.marsala.tp.i
+ t/it/news/avviso-pubblico-6486542
+URL:https://www.comune.marsala.tp.it/it/news/avviso-pubblico-6486542
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270221T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso centri estivi e attività ricreative Marsala · Domand
+ e entro il 28 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270227T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso centri estivi e attività ricreative Marsala · Domand
+ e entro il 28 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270213T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso centri estivi e attività ricreative Marsala · Domand
+ e entro il 28 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270129T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso centri estivi e attività ricreative Marsala · Domand
+ e entro il 28 febbraio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

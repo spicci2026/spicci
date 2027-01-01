@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270115-Bando%20sicurezza%20casa%20Trieste%20https%3A%2F%2Fbandieconco
+ rsi.comune.trieste.it%2Fdettaglio%2Fp%2Findex%2Fcontenuto%2Fgara%2Fid%2F16
+ 313%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Scadenza · Bando sicurezza casa Trieste
+DESCRIPTION:Domande entro il 15 gennaio 2027\nFino a 2.250 € (almeno il 7
+ 5% della spesa)\nCosa fare: Compila il modulo A per i privati\, con marca 
+ da bollo da 16 €. Allega fattura e bonifico intestati a te. Allega docum
+ ento d'identità\, dati catastali e IBAN. Se non sei il proprietario\, all
+ ega contratto e assenso del proprietario. Invia la domanda via PEC con fir
+ ma digitale\, per raccomandata o a mano.\nScheda: https://spiccibonus.it/b
+ onus/bando-sicurezza-casa-trieste.html\nFonte ufficiale • https://bandie
+ concorsi.comune.trieste.it/dettaglio/p/index/contenuto/gara/id/16313/
+URL:https://bandieconcorsi.comune.trieste.it/dettaglio/p/index/contenuto/ga
+ ra/id/16313/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270108T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bando sicurezza casa Trieste · Domande entro il 15 gennaio 202
+ 7
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270114T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bando sicurezza casa Trieste · Domande entro il 15 gennaio 202
+ 7
+END:VALARM
+END:VEVENT
+END:VCALENDAR

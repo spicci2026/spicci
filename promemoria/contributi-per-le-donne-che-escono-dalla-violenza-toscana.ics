@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Contributi%20per%20le%20donne%20che%20escono%20dalla%20violenz
+ a%20Toscana%20https%3A%2F%2Fwww.regione.toscana.it%2F-%2Fcontributi-indivi
+ duali-per-le-donne-inserite-nei-percorsi-di-cui-alla-delibera-del-12-febbr
+ aio@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Contributi per le donne che escono dalla violenza Tosca
+ na
+DESCRIPTION:fino al 31 dicembre 2027\, salvo esaurimento fondi\nFino a 6.00
+ 0 € di formazione e fino a 500 € al mese per 12 mesi\nCosa fare: Chiam
+ a il 1522 o il tuo Centro antiviolenza. Prendi appuntamento al Centro per 
+ l'impiego. Presenta la domanda online sul Formulario FSE della Regione con
+  SPID\, CIE o CNS.\nScheda: https://spiccibonus.it/bonus/contributi-per-le
+ -donne-che-escono-dalla-violenza-toscana.html\nFonte ufficiale • https:/
+ /www.regione.toscana.it/-/contributi-individuali-per-le-donne-inserite-nei
+ -percorsi-di-cui-alla-delibera-del-12-febbraio
+URL:https://www.regione.toscana.it/-/contributi-individuali-per-le-donne-in
+ serite-nei-percorsi-di-cui-alla-delibera-del-12-febbraio
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per le donne che escono dalla violenza Toscana · fi
+ no al 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per le donne che escono dalla violenza Toscana · fi
+ no al 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per le donne che escono dalla violenza Toscana · fi
+ no al 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per le donne che escono dalla violenza Toscana · fi
+ no al 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

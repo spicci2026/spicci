@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270115-Contributo%20per%20microimprese%20di%20servizi%2C%20GAL%20Ferm
+ ano%20(Marche)%20https%3A%2F%2Fwww.regione.marche.it%2FEntra-in-Regione%2F
+ Bandi-e-opportunita%2FBandi-attivi%2Fp%2F2%3Fidb%3D28757@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270115T120000Z
+SUMMARY:Scadenza · Contributo per microimprese di servizi\, GAL Fermano (M
+ arche)
+DESCRIPTION:entro il 15 gennaio 2027\, ore 13\nDal 70% all'80% della spesa 
+ a fondo perduto\, massimo 50.000 €\nCosa fare: Controlla che il tuo Comu
+ ne sia nell'elenco del bando. Apri il fascicolo aziendale AGEA. Fai domand
+ a online su SIAR.\nScheda: https://spiccibonus.it/bonus/contributo-per-mic
+ roimprese-di-servizi-gal-fermano-marche.html\nFonte ufficiale • https://
+ www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Bandi-attivi/p/
+ 2?idb=28757
+URL:https://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Band
+ i-attivi/p/2?idb=28757
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270108T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per microimprese di servizi\, GAL Fermano (Marche) 
+ · entro il 15 gennaio 2027\, ore 13
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270114T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per microimprese di servizi\, GAL Fermano (Marche) 
+ · entro il 15 gennaio 2027\, ore 13
+END:VALARM
+END:VEVENT
+END:VCALENDAR

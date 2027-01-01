@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270730-Protocollo%20Sviluppo%20Trentino%3A%20contributo%20sul%20mutuo
+ %20dell'impresa%20https%3A%2F%2Fwww.provincia.tn.it%2FServizi%2FProtocollo
+ -Sviluppo-Trentino@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:Scadenza · Protocollo Sviluppo Trentino: contributo sul mutuo dell
+ 'impresa
+DESCRIPTION:Domande fino al 30 luglio 2027\nContributo dell'1\,50% su un mu
+ tuo da 50.000 a 500.000 €\nCosa fare: Chiedi il mutuo a una banca aderen
+ te al Protocollo. Entra nella piattaforma "Protocollo Sviluppo Trentino" c
+ on SPID. Presenta una sola domanda.\nScheda: https://spiccibonus.it/bonus/
+ protocollo-sviluppo-trentino-contributo-sul-mutuo-dellimpresa-trentino-alt
+ o-adig.html\nFonte ufficiale • https://www.provincia.tn.it/Servizi/Proto
+ collo-Sviluppo-Trentino
+URL:https://www.provincia.tn.it/Servizi/Protocollo-Sviluppo-Trentino
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270723T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Protocollo Sviluppo Trentino: contributo sul mutuo dell'impresa
+  · Domande fino al 30 luglio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270729T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Protocollo Sviluppo Trentino: contributo sul mutuo dell'impresa
+  · Domande fino al 30 luglio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270715T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Protocollo Sviluppo Trentino: contributo sul mutuo dell'impresa
+  · Domande fino al 30 luglio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270630T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Protocollo Sviluppo Trentino: contributo sul mutuo dell'impresa
+  · Domande fino al 30 luglio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

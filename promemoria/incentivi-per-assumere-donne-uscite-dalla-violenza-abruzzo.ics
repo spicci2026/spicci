@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20281231-Incentivi%20per%20assumere%20donne%20uscite%20dalla%20violenza
+ %20(Abruzzo)%20https%3A%2F%2Fcoesione.regione.abruzzo.it%2Favvisi-pubblici
+ %2Ffse%2Fincentivi-assunzioni-di-donne-vittime-di-violenza-di-genere@spicc
+ ibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:Scadenza · Incentivi per assumere donne uscite dalla violenza (Abr
+ uzzo)
+DESCRIPTION:Domande fino al 31 dicembre 2028\nContributo economico per tiro
+ cini e assunzioni\nCosa fare: Chiedi l'attestazione di presa in carico del
+ la lavoratrice. Entra nello Sportello Digitale della Regione Abruzzo. Comp
+ ila la domanda e carica gli allegati.\nScheda: https://spiccibonus.it/bonu
+ s/incentivi-per-assumere-donne-uscite-dalla-violenza-abruzzo.html\nFonte u
+ fficiale • https://coesione.regione.abruzzo.it/avvisi-pubblici/fse/incen
+ tivi-assunzioni-di-donne-vittime-di-violenza-di-genere
+URL:https://coesione.regione.abruzzo.it/avvisi-pubblici/fse/incentivi-assun
+ zioni-di-donne-vittime-di-violenza-di-genere
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per assumere donne uscite dalla violenza (Abruzzo) ·
+  Domande fino al 31 dicembre 2028
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per assumere donne uscite dalla violenza (Abruzzo) ·
+  Domande fino al 31 dicembre 2028
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per assumere donne uscite dalla violenza (Abruzzo) ·
+  Domande fino al 31 dicembre 2028
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per assumere donne uscite dalla violenza (Abruzzo) ·
+  Domande fino al 31 dicembre 2028
+END:VALARM
+END:VEVENT
+END:VCALENDAR

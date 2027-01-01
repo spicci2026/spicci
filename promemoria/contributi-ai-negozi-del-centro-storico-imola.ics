@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270201-Contributi%20ai%20negozi%20del%20centro%20storico%20Imola%20ht
+ tps%3A%2F%2Fwww.comune.imola.bo.it%2Fnovita%2Fcomunicati%2F2026%2F11%2Fimo
+ la-hub-centro-storico-100mila-euro-di-contributi-per-le-imprese-pubblicato
+ -il-nuovo-bando@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Scadenza · Contributi ai negozi del centro storico Imola
+DESCRIPTION:Domande entro il 1 febbraio 2027\n50% delle spese\, fino a 10.0
+ 00 € (investimento minimo 2.000 €)\nCosa fare: Leggi il bando sul sito
+  del Comune. Prepara i preventivi delle spese. Invia la domanda per PEC al
+  SUAP del Nuovo Circondario Imolese. Se ti serve aiuto\, chiedi a un'assoc
+ iazione di categoria.\nScheda: https://spiccibonus.it/bonus/contributi-ai-
+ negozi-del-centro-storico-imola.html\nFonte ufficiale • https://www.comu
+ ne.imola.bo.it/novita/comunicati/2026/11/imola-hub-centro-storico-100mila-
+ euro-di-contributi-per-le-imprese-pubblicato-il-nuovo-bando
+URL:https://www.comune.imola.bo.it/novita/comunicati/2026/11/imola-hub-cent
+ ro-storico-100mila-euro-di-contributi-per-le-imprese-pubblicato-il-nuovo-b
+ ando
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270125T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi ai negozi del centro storico Imola · Domande entro 
+ il 1 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270131T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi ai negozi del centro storico Imola · Domande entro 
+ il 1 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270117T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi ai negozi del centro storico Imola · Domande entro 
+ il 1 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270102T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi ai negozi del centro storico Imola · Domande entro 
+ il 1 febbraio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

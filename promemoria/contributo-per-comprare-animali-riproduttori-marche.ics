@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Contributo%20per%20comprare%20animali%20riproduttori%20(Marche
+ )%20https%3A%2F%2Fwww.regione.marche.it%2FEntra-in-Regione%2FBandi-e-oppor
+ tunita%2FBandi-attivi%2Fp%2F2%3Fidb%3D18328@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Contributo per comprare animali riproduttori (Marche)
+DESCRIPTION:entro il 31 dicembre 2027\, salvo esaurimento fondi\nDal 40% al
+  60% della spesa\, con un tetto per ogni animale (es. 4.700 € per un tor
+ o Marchigiana)\nCosa fare: Controlla la razza e la spesa massima nel bando
+ . Fai domanda online su SIAR\, anche con l'aiuto del tuo CAA. Compra l'ani
+ male entro 12 mesi dalla domanda.\nScheda: https://spiccibonus.it/bonus/co
+ ntributo-per-comprare-animali-riproduttori-marche.html\nFonte ufficiale 
+ • https://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Ban
+ di-attivi/p/2?idb=18328
+URL:https://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Band
+ i-attivi/p/2?idb=18328
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per comprare animali riproduttori (Marche) · entro 
+ il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per comprare animali riproduttori (Marche) · entro 
+ il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per comprare animali riproduttori (Marche) · entro 
+ il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per comprare animali riproduttori (Marche) · entro 
+ il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

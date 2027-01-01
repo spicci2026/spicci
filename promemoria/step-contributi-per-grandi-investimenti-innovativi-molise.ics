@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270430-STEP%3A%20contributi%20per%20grandi%20investimenti%20innovativ
+ i%20(Molise)%20https%3A%2F%2Fwww.sviluppoitaliamolise.com%2Fservizi%2Fpr-m
+ olise-fesr-fse-2021-2027%2Favviso-step-molise%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270430T100000Z
+SUMMARY:Scadenza · STEP: contributi per grandi investimenti innovativi (Mo
+ lise)
+DESCRIPTION:Domande entro il 30 aprile 2027\, ore 12\nFondo perduto fino al
+  60% dell'investimento\, fino all'80% per la ricerca\nCosa fare: Leggi l'a
+ vviso e le FAQ. Compila i moduli della pagina ufficiale. Invia la domanda 
+ via PEC a Sviluppo Italia Molise.\nScheda: https://spiccibonus.it/bonus/st
+ ep-contributi-per-grandi-investimenti-innovativi-molise.html\nFonte uffici
+ ale • https://www.sviluppoitaliamolise.com/servizi/pr-molise-fesr-fse-20
+ 21-2027/avviso-step-molise/
+URL:https://www.sviluppoitaliamolise.com/servizi/pr-molise-fesr-fse-2021-20
+ 27/avviso-step-molise/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270423T070000Z
+ACTION:DISPLAY
+DESCRIPTION:STEP: contributi per grandi investimenti innovativi (Molise) ·
+  Domande entro il 30 aprile 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270429T070000Z
+ACTION:DISPLAY
+DESCRIPTION:STEP: contributi per grandi investimenti innovativi (Molise) ·
+  Domande entro il 30 aprile 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270415T070000Z
+ACTION:DISPLAY
+DESCRIPTION:STEP: contributi per grandi investimenti innovativi (Molise) ·
+  Domande entro il 30 aprile 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270331T070000Z
+ACTION:DISPLAY
+DESCRIPTION:STEP: contributi per grandi investimenti innovativi (Molise) ·
+  Domande entro il 30 aprile 2027\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

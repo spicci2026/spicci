@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270415-Voucher%20nuovi%20nati%20dal%20secondo%20figlio%20(Campania)%2
+ 0https%3A%2F%2Fwww.regione.campania.it%2Fregione-informa%2Fnotizie%2Fsoste
+ gno-alla-genitorialita-voucher-secondogeniti-nati-nel-2026@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Scadenza · Voucher nuovi nati dal secondo figlio (Campania)
+DESCRIPTION:Per i nati nel 2026 attivazione entro il 15 aprile 2027\nVouche
+ r da 600 € per ogni figlio nato dopo il primo\nCosa fare: Dopo la nascit
+ a aspetta l'SMS o l'e-mail della Regione. Entro 90 giorni entra nel portal
+ e Salute del Cittadino con SPID\, CIE o CNS. Accetta l'informativa e attiv
+ a il voucher. Tieni pronto l'ISEE.\nScheda: https://spiccibonus.it/bonus/v
+ oucher-nuovi-nati-dal-secondo-figlio-campania.html\nFonte ufficiale • ht
+ tps://www.regione.campania.it/regione-informa/notizie/sostegno-alla-genito
+ rialita-voucher-secondogeniti-nati-nel-2026
+URL:https://www.regione.campania.it/regione-informa/notizie/sostegno-alla-g
+ enitorialita-voucher-secondogeniti-nati-nel-2026
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270408T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher nuovi nati dal secondo figlio (Campania) · Per i nati 
+ nel 2026 attivazione entro il 15 aprile 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270414T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher nuovi nati dal secondo figlio (Campania) · Per i nati 
+ nel 2026 attivazione entro il 15 aprile 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270331T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher nuovi nati dal secondo figlio (Campania) · Per i nati 
+ nel 2026 attivazione entro il 15 aprile 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270316T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher nuovi nati dal secondo figlio (Campania) · Per i nati 
+ nel 2026 attivazione entro il 15 aprile 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270131-Contributo%20per%20togliere%20l'amianto%20Carrara%20https%3A%2
+ F%2Fwww.comune.carrara.ms.it%2Fit%2Fnews%2Finterventi-di-rimozione-e-smalt
+ imento-dellamianto-il-comune-ha-pubblicato-un-bando-per-assegnare-un-contr
+ ibuto-a-fondo-perduto@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Scadenza · Contributo per togliere l'amianto Carrara
+DESCRIPTION:entro il 31 gennaio 2027\, salvo esaurimento fondi\nDa 250 a 45
+ 0 € in base al peso smaltito\nCosa fare: Conserva fatture e documenti de
+ llo smaltimento. Leggi il bando sul sito del Comune. Presenta la domanda c
+ ome indicato nel bando.\nScheda: https://spiccibonus.it/bonus/contributo-p
+ er-togliere-lamianto-carrara.html\nFonte ufficiale • https://www.comune.
+ carrara.ms.it/it/news/interventi-di-rimozione-e-smaltimento-dellamianto-il
+ -comune-ha-pubblicato-un-bando-per-assegnare-un-contributo-a-fondo-perduto
+URL:https://www.comune.carrara.ms.it/it/news/interventi-di-rimozione-e-smal
+ timento-dellamianto-il-comune-ha-pubblicato-un-bando-per-assegnare-un-cont
+ ributo-a-fondo-perduto
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270124T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per togliere l'amianto Carrara · entro il 31 gennai
+ o 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per togliere l'amianto Carrara · entro il 31 gennai
+ o 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270116T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per togliere l'amianto Carrara · entro il 31 gennai
+ o 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270101T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per togliere l'amianto Carrara · entro il 31 gennai
+ o 2027\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

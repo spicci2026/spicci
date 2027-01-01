@@ -1,0 +1,52 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20281231-Niente%20ticket%20sanitario%20per%20chi%20ha%20perso%20il%20la
+ voro%20(Emilia-Romagna)%20https%3A%2F%2Fsalute.regione.emilia-romagna.it%2
+ Fnotizie%2Fregione%2F2026%2Fagosto%2Fin-emilia-romagna-confermata-fino-al-
+ 2028-l2019esenzione-ticket-per-le-lavoratrici-e-i-lavoratori-colpiti-dalle
+ -crisi-aziendali@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:Scadenza · Niente ticket sanitario per chi ha perso il lavoro (Emi
+ lia-Romagna)
+DESCRIPTION:Valida fino al 31 dicembre 2028\nVisite ed esami senza ticket\n
+ Cosa fare: Entra nel Fascicolo sanitario elettronico con SPID o CIE. Fai l
+ 'autocertificazione\, una per ogni persona della famiglia.\nScheda: https:
+ //spiccibonus.it/bonus/niente-ticket-sanitario-per-chi-ha-perso-il-lavoro-
+ emilia-romagna.html\nFonte ufficiale • https://salute.regione.emilia-rom
+ agna.it/notizie/regione/2026/agosto/in-emilia-romagna-confermata-fino-al-2
+ 028-l2019esenzione-ticket-per-le-lavoratrici-e-i-lavoratori-colpiti-dalle-
+ crisi-aziendali
+URL:https://salute.regione.emilia-romagna.it/notizie/regione/2026/agosto/in
+ -emilia-romagna-confermata-fino-al-2028-l2019esenzione-ticket-per-le-lavor
+ atrici-e-i-lavoratori-colpiti-dalle-crisi-aziendali
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Niente ticket sanitario per chi ha perso il lavoro (Emilia-Roma
+ gna) · Valida fino al 31 dicembre 2028
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Niente ticket sanitario per chi ha perso il lavoro (Emilia-Roma
+ gna) · Valida fino al 31 dicembre 2028
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Niente ticket sanitario per chi ha perso il lavoro (Emilia-Roma
+ gna) · Valida fino al 31 dicembre 2028
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Niente ticket sanitario per chi ha perso il lavoro (Emilia-Roma
+ gna) · Valida fino al 31 dicembre 2028
+END:VALARM
+END:VEVENT
+END:VCALENDAR

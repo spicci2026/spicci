@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270630-Fare%20impresa%20nei%20paesi%20senza%20negozi%20(Trento)%20htt
+ ps%3A%2F%2Fwww.provincia.tn.it%2FServizi%2FBando-Fare-impresa-in-aree-a-ri
+ schio-desertificazione-commerciale-L.p.-6-2023@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270630T100000Z
+SUMMARY:Scadenza · Fare impresa nei paesi senza negozi (Trento)
+DESCRIPTION:Domande fino al 30 giugno 2027\, ore 12\n50% delle spese a fond
+ o perduto\, su investimenti da oltre 25.000 € fino a 300.000 €\nCosa f
+ are: Controlla nell'allegato del bando se il tuo Comune è tra quelli amme
+ ssi. Entra nella piattaforma Agorà con SPID o CIE. Compila la domanda e p
+ aga la marca da bollo da 16 €. Oltre 150.000 € serve una valutazione d
+ ella banca.\nScheda: https://spiccibonus.it/bonus/fare-impresa-nei-paesi-s
+ enza-negozi-trento-trentino-alto-adige.html\nFonte ufficiale • https://w
+ ww.provincia.tn.it/Servizi/Bando-Fare-impresa-in-aree-a-rischio-desertific
+ azione-commerciale-L.p.-6-2023
+URL:https://www.provincia.tn.it/Servizi/Bando-Fare-impresa-in-aree-a-rischi
+ o-desertificazione-commerciale-L.p.-6-2023
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270623T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Fare impresa nei paesi senza negozi (Trento) · Domande fino al
+  30 giugno 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270629T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Fare impresa nei paesi senza negozi (Trento) · Domande fino al
+  30 giugno 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270615T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Fare impresa nei paesi senza negozi (Trento) · Domande fino al
+  30 giugno 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270531T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Fare impresa nei paesi senza negozi (Trento) · Domande fino al
+  30 giugno 2027\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

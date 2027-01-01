@@ -40,4 +40,33 @@ for (const r of regioni) for (const t of temi) {
   assert(r.html.includes('value="'+t.slug+'"') && t.html.includes('value="'+r.slug+'"'));
   assert.deepEqual(r.filtra(t.slug), t.filtra(r.slug), r.slug + ' / ' + t.slug);
 }
+// Pagine delle campagne (aiuti/, dall'1/1/2027): niente menu, una sola ricerca da avviare, l'avvertenza e le preferenze sui cookie.
+const aiuti = files('aiuti'), mappa = read('sitemap.xml');
+for (const f of aiuti) {
+  const h = read('aiuti/' + f), nazionale = !regioni.some(r => f.endsWith('-' + r.slug + '.html'));
+  assert(h.includes('<body class="atterra">') && !h.includes('class="nav"'), f + ': la pagina di una campagna non ha il menu');
+  assert.equal((h.match(/<h1>/g) || []).length, 1, f);
+  assert.equal((h.match(/<form class="avvio"/g) || []).length, 1, f);
+  assert(h.includes('non è un sito della Pubblica Amministrazione') && h.includes('data-preferenze-cookie') && h.includes('privacy.html'), f);
+  // Quelle nazionali servono solo agli annunci: fuori dalla ricerca e dalla sitemap, per non fare concorrenza a temi/.
+  // Il valore esatto "noindex" spegnerebbe le statistiche (sito.js): per questo è "noindex, follow".
+  assert.equal(h.includes('<meta name="robots" content="noindex, follow">'), nazionale, f);
+  assert.equal(mappa.includes('/aiuti/' + f + '<'), !nazionale, f);
+  for (const m of h.matchAll(/href="\.\.\/bonus\/([^"#?]+)"/g)) if (m[1]) assert(schede.includes(m[1]), f + ' → ' + m[1]);
+}
+// Nessun link interno rotto, e ogni immagine di anteprima esiste.
+const tutte = ['bonus','regioni','comuni','temi','guide','aiuti'].flatMap(d => fs.readdirSync(d).filter(f => f.endsWith('.html')).map(f => d + '/' + f)).concat(fs.readdirSync('.').filter(f => f.endsWith('.html')));
+const esiste = new Map(), c_e = p => { if (!esiste.has(p)) esiste.set(p, fs.existsSync(p) && (!fs.statSync(p).isDirectory() || fs.existsSync(p + '/index.html'))); return esiste.get(p); };
+let interni = 0; const anteprime = new Set();
+for (const f of tutte) {
+  const h = read(f), base = new URL('https://spiccibonus.it/' + f);
+  for (const m of h.matchAll(/ (?:href|src)="([^"]+)"/g)) {
+    if (/^(?:mailto:|tel:|#|data:|javascript:)/.test(m[1])) continue;
+    const u = new URL(m[1].replace(/&amp;/g, '&'), base); if (u.origin !== base.origin) continue;
+    interni++; assert(c_e('.' + decodeURIComponent(u.pathname)), f + ': link interno rotto → ' + m[1]);
+  }
+  const og = /<meta property="og:image" content="https:\/\/spiccibonus\.it\/([^"]+)"/.exec(h);
+  if (og) { anteprime.add(og[1]); assert(c_e(og[1]), f + ': manca l’immagine ' + og[1]); }
+}
+console.log('Pagine per le campagne: '+aiuti.length+'. Link interni controllati: '+interni+'. Immagini di anteprima in uso: '+anteprime.size+'.');
 console.log('Verificati '+regioni.length*temi.length+' incroci Regione e categoria, '+schede.length+' schede e '+enti+' link agli enti.');

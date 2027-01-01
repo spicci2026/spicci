@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Ecobonus%20https%3A%2F%2Fwww.agenziaentrate.gov.it%2Fportale%2
+ Fschede%2Fagevolazioni%2Fdetrazione-riqualificazione-energetica-55-2016%2F
+ cosa-riqualificazione-55-2016-cittadini@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Ecobonus
+DESCRIPTION:Spese entro il 31 dicembre 2027\nDetrazione del 50% o 36%\nCosa
+  fare: Comunicazione a ENEA entro 90 giorni dalla fine lavori.\nScheda: ht
+ tps://spiccibonus.it/bonus/ecobonus.html\nFonte ufficiale • https://www.
+ agenziaentrate.gov.it/portale/schede/agevolazioni/detrazione-riqualificazi
+ one-energetica-55-2016/cosa-riqualificazione-55-2016-cittadini
+URL:https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/detrazion
+ e-riqualificazione-energetica-55-2016/cosa-riqualificazione-55-2016-cittad
+ ini
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Ecobonus · Spese entro il 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Ecobonus · Spese entro il 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Ecobonus · Spese entro il 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Ecobonus · Spese entro il 31 dicembre 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

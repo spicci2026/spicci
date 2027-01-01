@@ -5,13 +5,14 @@ import assert from 'node:assert/strict';
 const sorgente = fs.readFileSync('promemoria.js','utf8');
 const adesso = Date.parse('2027-01-01T22:30:00Z');
 
-function prova(scadenza, titolo='Bonus, famiglie; è ö 🐘 tutti', url='https://spicci.test/0?a=1&b=2') {
+function prova(scadenza, titolo='Bonus, famiglie; è ö 🐘 tutti', url='https://spicci.test/0?a=1&b=2', pronto='') {
   let dialogo, file, tempo = adesso;
   const btn = {
     hidden:true, textContent:'Promemoria', dataset:{promemoria:scadenza, titolo, ente:url},
     addEventListener(tipo, f) { this[tipo] = f; },
     setAttribute(k,v) {this[k]=v;}, focus() {this.focused = true;}
   };
+  if (pronto) btn.href = pronto;
   class Option {
     constructor(text, value, _, selected) {
       this.text=text; this.value=String(value); this.selected=selected;
@@ -37,6 +38,7 @@ function prova(scadenza, titolo='Bonus, famiglie; è ö 🐘 tutti', url='https:
   return {
     opts:opts.map(o=>o.text),
     select(i){sel.value=opts[i].value;sel.onchange();},
+    scelta:() => sel.value, bottone:() => salva.textContent, tocca(){file=null;salva.onclick();return file;},
     time(t){tempo=Date.parse(t);},
     output:async () => {
       file=null; salva.onclick();
@@ -93,4 +95,28 @@ p.time('2027-01-02T11:00:00Z');assert.equal(await p.output(),null);
 text=await prova('Domande entro il 31 gennaio 2027', 'Bonus\r\nURL:fraude', 'javascript:alert(1)').output();
 assert(!text.includes('\r\nURL:'));
 assert(!text.includes('javascript:'));
-console.log('Verifica promemoria superata.');
+// Con il file già pronto la prima scelta sono tutti gli avvisi e il tocco apre quel file; le altre scelte creano il file nel browser come prima.
+const PRONTO='https://spiccibonus.it/promemoria/prova.ics';
+p=prova('Domande entro il 31 marzo 2027, ore 20','Prova','https://ente.test/a',PRONTO);
+assert.deepEqual(p.opts,['30, 15, 7 giorni e 1 giorno prima','30 giorni prima','15 giorni prima','7 giorni prima','1 giorno prima','Solo la data']);
+assert.equal(p.scelta(),'tutti'); assert.equal(p.bottone(),'Aggiungi al calendario'); assert.equal(p.tocca(),PRONTO);
+p.select(3); assert.equal(p.bottone(),'Scarica .ics'); assert((await p.output()).includes('TRIGGER;VALUE=DATE-TIME:20270324T080000Z'));
+p.select(5); assert(!(await p.output()).includes('VALARM'));
+p.time('2027-03-31T18:30:00Z'); p.select(0); assert.equal(p.tocca(),null,'termine passato');
+p=prova('Domande entro il 4 gennaio 2027','Prova','https://ente.test/a',PRONTO);
+assert.deepEqual(p.opts,['Il giorno prima','Solo la data']); assert.equal(p.tocca(),PRONTO);
+p=prova('Domande entro il 2 gennaio 2027, ore 12:00','Prova','https://ente.test/a',PRONTO);
+assert.equal(p.opts.length,0); assert.equal(p.bottone(),'Aggiungi al calendario'); assert.equal(p.tocca(),PRONTO);
+// I file in promemoria/ esistono per ogni scadenza che l'app propone, sono validi e non promettono avvisi già passati.
+const ics=fs.readdirSync('promemoria').filter(f=>f.endsWith('.ics'));
+assert(ics.includes('controllo-lampo.ics'));
+const catalogo=/spicci-(\d{4}-\d{2}-\d{2})/.exec(fs.readFileSync('sw.js','utf8'))[1];
+for(const f of ics){
+  const raw=fs.readFileSync('promemoria/'+f,'utf8');
+  assert(raw.startsWith('BEGIN:VCALENDAR\r\n')&&raw.endsWith('END:VCALENDAR\r\n')&&!/[^\r]\n/.test(raw),f);
+  for(const row of raw.split('\r\n')) assert(Buffer.byteLength(row)<=75,f);
+  const full=raw.replace(/\r\n /g,'');
+  assert.equal((full.match(/BEGIN:VEVENT/g)||[]).length,1,f); assert(full.includes('SUMMARY:')&&/UID:[^\r]+@spiccibonus\.it/.test(full),f);
+  for(const m of full.matchAll(/TRIGGER;VALUE=DATE-TIME:(\d{4})(\d{2})(\d{2})/g)) assert(m.slice(1).join('-')>=catalogo,f+': avviso già passato');
+}
+console.log('Verifica promemoria superata ('+ics.length+' file pronti).');

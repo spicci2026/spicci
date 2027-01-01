@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270115-Contributo%20per%20la%20parrucca%20(Veneto)%20https%3A%2F%2Fsa
+ lute.regione.veneto.it%2Fcontributo-parrucche@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Scadenza · Contributo per la parrucca (Veneto)
+DESCRIPTION:entro il 15 gennaio 2027 per gli acquisti del 2026\, poi ogni a
+ nno\nFino a 400 €\nCosa fare: Chiedi il certificato medico. Conserva fat
+ tura o scontrino con il codice fiscale. Compila la domanda. Chiedi al Dist
+ retto della tua ULSS come consegnarla.\nScheda: https://spiccibonus.it/bon
+ us/contributo-per-la-parrucca-veneto.html\nFonte ufficiale • https://sal
+ ute.regione.veneto.it/contributo-parrucche
+URL:https://salute.regione.veneto.it/contributo-parrucche
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270108T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per la parrucca (Veneto) · entro il 15 gennaio 2027
+  per gli acquisti del 2026\, poi ogni anno
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270114T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per la parrucca (Veneto) · entro il 15 gennaio 2027
+  per gli acquisti del 2026\, poi ogni anno
+END:VALARM
+END:VEVENT
+END:VCALENDAR

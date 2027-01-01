@@ -1,4 +1,6 @@
-/* Promemoria di Spicci. L'unico output è un file iCalendar creato nel browser. */
+/* Promemoria di Spicci. L'unico output è un file iCalendar: quello già pronto in promemoria/ (tutti gli avvisi, si apre subito nel calendario
+   del telefono) oppure, se si sceglie un avviso diverso, uno creato nel browser. Niente account, niente email, nessun dato inviato.
+   strumenti/genera-pagine.mjs usa lo stesso codice per scrivere i file già pronti: la data che conta si legge in un posto solo. */
 (function () {
   'use strict';
   const GIORNO = 86400000;
@@ -57,18 +59,21 @@
     return out;
   }
   function data(ms) { return new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, ''); }
-  function evento(x, avviso) {
+  // I primi due avvisi sono quelli che contano di più: alcuni calendari ne tengono solo due.
+  const ANTICIPI = [7, 1, 15, 30];
+  function anticipi(x, adesso) { return ANTICIPI.filter(n => istante(x.giorno - n * GIORNO, 9, 0) > adesso); }
+  function evento(x, avvisi, adesso) {
     const titolo = testoIcs(x.titolo);
     const giorno = data(x.giorno).slice(0,8);
     const uid = giorno + '-' + encodeURIComponent(x.titolo + ' ' + x.url) + '@spiccibonus.it';
     const righe = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Spicci//Promemoria//IT','BEGIN:VEVENT',
-      'UID:' + uid, 'DTSTAMP:' + data(Date.now()), 'TRANSP:TRANSPARENT'];
+      'UID:' + uid, 'DTSTAMP:' + data(adesso || Date.now()), 'TRANSP:TRANSPARENT'];
     if (x.orario) righe.push('DTSTART:' + data(x.fine));
     else righe.push('DTSTART;VALUE=DATE:' + giorno, 'DTEND;VALUE=DATE:' + data(x.giorno + GIORNO).slice(0,8));
     righe.push('SUMMARY:Scadenza · ' + titolo,
-      'DESCRIPTION:' + testoIcs(x.testo + (x.url ? '\nFonte ufficiale • ' + x.url : '')));
+      'DESCRIPTION:' + testoIcs(x.testo + (x.nota ? '\n' + x.nota : '') + (x.url ? '\nFonte ufficiale • ' + x.url : '')));
     if (x.url) righe.push('URL:' + x.url);
-    if (avviso) righe.push('BEGIN:VALARM', 'TRIGGER;VALUE=DATE-TIME:' + data(avviso),
+    for (const avviso of [].concat(avvisi || [])) righe.push('BEGIN:VALARM', 'TRIGGER;VALUE=DATE-TIME:' + data(avviso),
       'ACTION:DISPLAY', 'DESCRIPTION:' + titolo + ' · ' + testoIcs(x.testo), 'END:VALARM');
     righe.push('END:VEVENT','END:VCALENDAR');
     return righe.map(piega).join('\r\n') + '\r\n';
@@ -89,11 +94,11 @@
     box.className = 'sp-ics';
     box.setAttribute('aria-labelledby','sp-ics-t');
     box.setAttribute('aria-describedby','sp-ics-d');
-    box.innerHTML = '<h2 id="sp-ics-t">Salva nel calendario</h2>' +
+    box.innerHTML = '<h2 id="sp-ics-t">Ricordamelo nel calendario</h2>' +
       '<div id="sp-ics-d"><strong></strong><p></p></div>' +
       '<label for="sp-ics-s">Quando vuoi l’avviso?</label><select id="sp-ics-s"></select>' +
       '<p class="sp-ics-time" aria-live="polite"></p>' +
-      '<p class="sp-ics-note">Apri il file .ics nel calendario e conferma l’importazione. Controlla gli avvisi nella tua app.</p>' +
+      '<p class="sp-ics-note"></p>' +
       '<div class="sp-ics-actions"><button type="button">Chiudi</button><button type="button">Scarica .ics</button></div>' +
       '<p role="status"></p>';
     box.querySelector('strong').textContent = x.titolo;
@@ -101,10 +106,21 @@
     const sel = box.querySelector('select');
     const quando = box.querySelector('.sp-ics-time');
     const stato = box.querySelector('[role=status]');
+    const nota = box.querySelector('.sp-ics-note');
     const [chiudi, salva] = box.querySelectorAll('button');
-    for (const n of [30, 15, 7, 1]) {
-      const ms = istante(x.giorno - n * GIORNO, 9, 0);
-      if (ms > Date.now()) sel.add(new Option(n === 1 ? '1 giorno prima' : n + ' giorni prima', ms, false, n === 7));
+    const liberi = anticipi(x, Date.now()).sort((a, b) => b - a);
+    // Il file già pronto ha tutti gli avvisi ancora utili: un tocco e si apre il calendario.
+    if (x.file && liberi.length) {
+      const giorni = liberi.filter(n => n > 1), uno = liberi.includes(1);
+      sel.add(new Option(giorni.length ? giorni.join(giorni.length > 2 ? ', ' : ' e ') + ' giorni' + (uno ? ' e 1 giorno prima' : ' prima') : 'Il giorno prima', 'tutti', false, true));
+    }
+    for (const n of liberi) if (!x.file || liberi.length > 1)
+      sel.add(new Option(n === 1 ? '1 giorno prima' : n + ' giorni prima', istante(x.giorno - n * GIORNO, 9, 0), false, n === 7 && !x.file));
+    const pronto = () => !!x.file && (!sel.length || sel.value === 'tutti');
+    function spiega() {
+      salva.textContent = pronto() ? 'Aggiungi al calendario' : 'Scarica .ics';
+      nota.textContent = pronto() ? 'Si apre il calendario del telefono: conferma e controlla gli avvisi. Se non si apre, trovi il file tra i download.' :
+        'Apri il file .ics nel calendario e conferma l’importazione. Controlla gli avvisi nella tua app.';
     }
     if (!sel.length) {
       sel.hidden = box.querySelector('label').hidden = true;
@@ -113,15 +129,24 @@
       sel.add(new Option('Solo la data', 0));
       sel.onchange = () => {
         stato.textContent = '';
-        quando.textContent = +sel.value ? giornoIT.format(+sel.value) + ' alle 09:00, ora italiana' : 'Senza avviso';
+        quando.textContent = sel.value === 'tutti' ? 'Alle 09:00, ora italiana' : +sel.value ? giornoIT.format(+sel.value) + ' alle 09:00, ora italiana' : 'Senza avviso';
+        spiega();
       };
       sel.onchange();
     }
+    spiega();
     function rimuovi() { box.remove(); b.focus(); }
     box.onclose = rimuovi;
     chiudi.onclick = () => box.close ? box.close() : rimuovi();
     salva.onclick = () => {
-      const avviso = +sel.value;
+      if (pronto() && x.fine > Date.now()) {
+        const a = document.createElement('a');
+        a.href = x.file;
+        document.body.appendChild(a); a.click(); a.remove();
+        stato.textContent = 'Conferma nel calendario per salvare la data.';
+        return;
+      }
+      const avviso = +sel.value || 0;
       if (x.fine <= Date.now() || (avviso && avviso <= Date.now())) {
         stato.textContent = 'L’orario è passato. Chiudi e aggiorna la pagina.';
         return;
@@ -138,7 +163,8 @@
     else { box.setAttribute('open',''); box.setAttribute('role','dialog'); chiudi.focus(); }
   }
 
-  function prepara(b, titolo, testo, link, conto) {
+  // `file` è l'indirizzo del file già pronto. Su un link (`<a href="promemoria/….ics">`) è il suo stesso indirizzo: senza JavaScript funziona comunque.
+  function prepara(b, titolo, testo, link, conto, file) {
     const t = termine(testo || '');
     if (!titolo || !t) return false;
     if (conto && b.classList.contains('sp-remind')) {
@@ -151,12 +177,12 @@
     }
     b.setAttribute('aria-label', b.textContent + ' per ' + titolo);
     b.setAttribute('aria-haspopup','dialog');
-    b.addEventListener('click', () => apri(b, {...t, titolo, testo, url}));
+    b.addEventListener('click', e => { if (e && e.preventDefault) e.preventDefault(); apri(b, {...t, titolo, testo, url, file: file || ''}); });
     b.hidden = false;
     return true;
   }
-  window.SpicciPromemoria = {prepara};
-  for (const b of document.querySelectorAll('button[data-promemoria]')) {
-    prepara(b, b.dataset.titolo, b.dataset.promemoria, b.dataset.ente);
+  window.SpicciPromemoria = {prepara, termine, anticipi, evento, istante};
+  for (const b of document.querySelectorAll('[data-promemoria]')) {
+    prepara(b, b.dataset.titolo, b.dataset.promemoria, b.dataset.ente, false, b.href);
   }
 })();

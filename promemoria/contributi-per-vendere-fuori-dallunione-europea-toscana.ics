@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270115-Contributi%20per%20vendere%20fuori%20dall'Unione%20europea%20(
+ Toscana)%20https%3A%2F%2Fwww.sviluppo.toscana.it%2Fbando%2Fbando-internazi
+ onalizzazione-2026%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270115T150000Z
+SUMMARY:Scadenza · Contributi per vendere fuori dall'Unione europea (Tosca
+ na)
+DESCRIPTION:entro il 15 gennaio 2027\, ore 16\nDal 25% al 50% della spesa a
+  fondo perduto\, secondo il servizio e la dimensione\nCosa fare: Leggi nel
+  bando i servizi ammessi. Prepara il progetto e i preventivi. Fai domanda 
+ online sul Sistema Fondi Toscana.\nScheda: https://spiccibonus.it/bonus/co
+ ntributi-per-vendere-fuori-dallunione-europea-toscana.html\nFonte ufficial
+ e • https://www.sviluppo.toscana.it/bando/bando-internazionalizzazione-2
+ 026/
+URL:https://www.sviluppo.toscana.it/bando/bando-internazionalizzazione-2026
+ /
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270108T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per vendere fuori dall'Unione europea (Toscana) · e
+ ntro il 15 gennaio 2027\, ore 16
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270114T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per vendere fuori dall'Unione europea (Toscana) · e
+ ntro il 15 gennaio 2027\, ore 16
+END:VALARM
+END:VEVENT
+END:VCALENDAR

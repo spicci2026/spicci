@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270128-Contributo%20affitto%20per%20dottorandi%20e%20specializzandi%2
+ 0DSU%20Toscana%20https%3A%2F%2Fwww.dsu.toscana.it%2Fcontributo-affitto@spi
+ ccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270128T120000Z
+SUMMARY:Scadenza · Contributo affitto per dottorandi e specializzandi DSU 
+ Toscana
+DESCRIPTION:entro il 28 gennaio 2027\, ore 13\nContributo affitto al posto 
+ dell'alloggio DSU\nCosa fare: Prepara il contratto d'affitto registrato. E
+ ntra nello sportello studente DSU con le tue credenziali. Compila il modul
+ o online e allega il contratto.\nScheda: https://spiccibonus.it/bonus/cont
+ ributo-affitto-per-dottorandi-e-specializzandi-dsu-toscana.html\nFonte uff
+ iciale • https://www.dsu.toscana.it/contributo-affitto
+URL:https://www.dsu.toscana.it/contributo-affitto
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270121T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo affitto per dottorandi e specializzandi DSU Toscana 
+ · entro il 28 gennaio 2027\, ore 13
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270127T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo affitto per dottorandi e specializzandi DSU Toscana 
+ · entro il 28 gennaio 2027\, ore 13
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270113T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo affitto per dottorandi e specializzandi DSU Toscana 
+ · entro il 28 gennaio 2027\, ore 13
+END:VALARM
+END:VEVENT
+END:VCALENDAR

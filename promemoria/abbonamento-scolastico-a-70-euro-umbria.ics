@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270531-Abbonamento%20scolastico%20a%2070%20%E2%82%AC%20https%3A%2F%2F
+ www.fsbusitalia.it%2Fit%2Fumbria%2Fabbonamenti-scolastici-annuali-umbria.h
+ tml@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:Scadenza · Abbonamento scolastico a 70 €
+DESCRIPTION:Acquisto entro il 31 maggio 2027\nAbbonamento annuale ai mezzi 
+ a 70 €\nCosa fare: Calcola l'ISEE. Compra l'abbonamento scolastico annua
+ le con le istruzioni di Busitalia Umbria.\nScheda: https://spiccibonus.it/
+ bonus/abbonamento-scolastico-a-70-euro-umbria.html\nFonte ufficiale • ht
+ tps://www.fsbusitalia.it/it/umbria/abbonamenti-scolastici-annuali-umbria.h
+ tml
+URL:https://www.fsbusitalia.it/it/umbria/abbonamenti-scolastici-annuali-umb
+ ria.html
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270524T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Abbonamento scolastico a 70 € · Acquisto entro il 31 maggio 
+ 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270530T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Abbonamento scolastico a 70 € · Acquisto entro il 31 maggio 
+ 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270516T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Abbonamento scolastico a 70 € · Acquisto entro il 31 maggio 
+ 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270501T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Abbonamento scolastico a 70 € · Acquisto entro il 31 maggio 
+ 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

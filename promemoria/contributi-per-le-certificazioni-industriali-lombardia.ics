@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271230-Contributi%20per%20le%20certificazioni%20industriali%20(Lombar
+ dia)%20https%3A%2F%2Fwww.regione.lombardia.it%2Fattivita-produttive-impres
+ e%2Fsostegno-alle-imprese%2Fcerificazioni-industriali-avanzate@spiccibonus
+ .it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20271230T140000Z
+SUMMARY:Scadenza · Contributi per le certificazioni industriali (Lombardia
+ )
+DESCRIPTION:fino al 30 dicembre 2027\, ore 15\n70% a fondo perduto\, fino a
+  220.000 €\nCosa fare: Fai domanda online su Bandi e Servizi della Regio
+ ne con SPID o CIE. Serve la firma del legale rappresentante. Le domande so
+ no valutate in ordine di arrivo.\nScheda: https://spiccibonus.it/bonus/con
+ tributi-per-le-certificazioni-industriali-lombardia.html\nFonte ufficiale 
+ • https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-
+ alle-imprese/cerificazioni-industriali-avanzate
+URL:https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-a
+ lle-imprese/cerificazioni-industriali-avanzate
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271223T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per le certificazioni industriali (Lombardia) · fin
+ o al 30 dicembre 2027\, ore 15
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271229T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per le certificazioni industriali (Lombardia) · fin
+ o al 30 dicembre 2027\, ore 15
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271215T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per le certificazioni industriali (Lombardia) · fin
+ o al 30 dicembre 2027\, ore 15
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per le certificazioni industriali (Lombardia) · fin
+ o al 30 dicembre 2027\, ore 15
+END:VALARM
+END:VEVENT
+END:VCALENDAR

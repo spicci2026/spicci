@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270831-Buono%20TPL%20Veneto%20per%20l'abbonamento%20a%20bus%20e%20tre
+ ni%20https%3A%2F%2Fwww.regione.veneto.it%2Fweb%2Fambiente-e-territorio%2F2
+ 027-tpl-chi-partecipa@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270831T100000Z
+SUMMARY:Scadenza · Buono TPL Veneto per l'abbonamento a bus e treni
+DESCRIPTION:fino al 31 agosto 2027\, ore 12\, salvo esaurimento fondi\nFino
+  a 200 € sull'abbonamento annuale\nCosa fare: Controlla che il tuo perco
+ rso parta o arrivi in un Comune sopra i 30.000 abitanti. Entra sulla piatt
+ aforma regionale BUONO TPL con SPID o CIE. Inserisci i dati del veicolo e 
+ dell'abbonamento. Al massimo due domande\, una per veicolo.\nScheda: https
+ ://spiccibonus.it/bonus/buono-tpl-veneto-per-labbonamento-a-bus-e-treni.ht
+ ml\nFonte ufficiale • https://www.regione.veneto.it/web/ambiente-e-terri
+ torio/2027-tpl-chi-partecipa
+URL:https://www.regione.veneto.it/web/ambiente-e-territorio/2027-tpl-chi-pa
+ rtecipa
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270824T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Buono TPL Veneto per l'abbonamento a bus e treni · fino al 31 
+ agosto 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270830T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Buono TPL Veneto per l'abbonamento a bus e treni · fino al 31 
+ agosto 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270816T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Buono TPL Veneto per l'abbonamento a bus e treni · fino al 31 
+ agosto 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270801T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Buono TPL Veneto per l'abbonamento a bus e treni · fino al 31 
+ agosto 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

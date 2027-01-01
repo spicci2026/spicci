@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270630-Bonus%20moto%20elettriche%20e%20cargo%20bike%20Lombardia%20htt
+ ps%3A%2F%2Fwww.regione.lombardia.it%2Fambiente-e-territorio%2Fqualita-dell
+ -aria%2Favv-bando-moto-cargobike-cittadini-2027@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270630T100000Z
+SUMMARY:Scadenza · Bonus moto elettriche e cargo bike Lombardia
+DESCRIPTION:Domande fino al 30 giugno 2027\, ore 12\nFino a 5.000 € per u
+ na cargo bike\, fino a 4.000 € per una moto elettrica\nCosa fare: Compra
+  il veicolo nuovo\, senza leasing. Fai domanda online su Bandi e Servizi d
+ i Regione Lombardia. Allega la fattura e\, se rottami\, il certificato di 
+ rottamazione.\nScheda: https://spiccibonus.it/bonus/bonus-moto-elettriche-
+ e-cargo-bike-lombardia.html\nFonte ufficiale • https://www.regione.lomba
+ rdia.it/ambiente-e-territorio/qualita-dell-aria/avv-bando-moto-cargobike-c
+ ittadini-2027
+URL:https://www.regione.lombardia.it/ambiente-e-territorio/qualita-dell-ari
+ a/avv-bando-moto-cargobike-cittadini-2027
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270623T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus moto elettriche e cargo bike Lombardia · Domande fino al
+  30 giugno 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270629T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus moto elettriche e cargo bike Lombardia · Domande fino al
+  30 giugno 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270615T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus moto elettriche e cargo bike Lombardia · Domande fino al
+  30 giugno 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270531T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus moto elettriche e cargo bike Lombardia · Domande fino al
+  30 giugno 2027\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270520-Buoni%20scuola%20infanzia%20paritaria%20Prato%20https%3A%2F%2F
+ www2.comune.prato.it%2Favvisi%2F2026%2Farchivio17_21_917.html@spiccibonus.
+ it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Scadenza · Buoni scuola infanzia paritaria Prato
+DESCRIPTION:Domande fino al 20 maggio 2027\nRimborso mensile di parte della
+  retta\, in base all'ISEE\nCosa fare: Domanda con il servizio online del C
+ omune di Prato.\nScheda: https://spiccibonus.it/bonus/buoni-scuola-infanzi
+ a-paritaria-prato.html\nFonte ufficiale • https://www2.comune.prato.it/a
+ vvisi/2026/archivio17_21_917.html
+URL:https://www2.comune.prato.it/avvisi/2026/archivio17_21_917.html
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270513T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Buoni scuola infanzia paritaria Prato · Domande fino al 20 mag
+ gio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270519T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Buoni scuola infanzia paritaria Prato · Domande fino al 20 mag
+ gio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270505T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Buoni scuola infanzia paritaria Prato · Domande fino al 20 mag
+ gio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270420T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Buoni scuola infanzia paritaria Prato · Domande fino al 20 mag
+ gio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

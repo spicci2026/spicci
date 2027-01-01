@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Voucher%20formazione%20Just%20in%20Time%20(Toscana)%20https%3A
+ %2F%2Fgiovanisi.it%2Fbando%2Fvoucher-just-in-time-per-loccupabilita-2-0%2F
+ @spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Voucher formazione Just in Time (Toscana)
+DESCRIPTION:Domande fino al 31 dicembre 2027\nFino a 5.000 € per un corso
+ \nCosa fare: Rivolgiti al Centro per l'impiego. Firma il progetto formativ
+ o. Entro 15 giorni fai domanda online con SPID o CNS. Paga la marca da bol
+ lo da 16 €.\nScheda: https://spiccibonus.it/bonus/voucher-formazione-jus
+ t-in-time-toscana.html\nFonte ufficiale • https://giovanisi.it/bando/vou
+ cher-just-in-time-per-loccupabilita-2-0/
+URL:https://giovanisi.it/bando/voucher-just-in-time-per-loccupabilita-2-0/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher formazione Just in Time (Toscana) · Domande fino al 31
+  dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher formazione Just in Time (Toscana) · Domande fino al 31
+  dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher formazione Just in Time (Toscana) · Domande fino al 31
+  dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher formazione Just in Time (Toscana) · Domande fino al 31
+  dicembre 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

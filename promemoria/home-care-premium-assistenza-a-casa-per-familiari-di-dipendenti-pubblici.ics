@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20280131-Home%20Care%20Premium%3A%20assistenza%20a%20casa%20per%20famil
+ iari%20di%20dipendenti%20pubblici%20https%3A%2F%2Fwww.inps.it%2Fcontent%2F
+ dam%2Finps-site%2Fit%2Fscorporati%2Fwelfare-bandi%2F2025%2F03%2FBando_121%
+ 2FAllegati%2F790_Bando-HCP-2025-2028-Assistenza-domiciliare.pdf@spiccibonu
+ s.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20280131T110000Z
+SUMMARY:Scadenza · Home Care Premium: assistenza a casa per familiari di d
+ ipendenti pubblici
+DESCRIPTION:Domande entro il 31 gennaio 2028\, ore 12\nFino a 1.380 € al 
+ mese per pagare l'assistente domiciliare\nCosa fare: Presenta la DSU per a
+ vere l'ISEE. Entra nel Portale prestazioni welfare dell'INPS con SPID o CI
+ E. Fai domanda per Home Care Premium. Controlla la graduatoria\, che esce 
+ ogni mese.\nScheda: https://spiccibonus.it/bonus/home-care-premium-assiste
+ nza-a-casa-per-familiari-di-dipendenti-pubblici.html\nFonte ufficiale • 
+ https://www.inps.it/content/dam/inps-site/it/scorporati/welfare-bandi/2025
+ /03/Bando_121/Allegati/790_Bando-HCP-2025-2028-Assistenza-domiciliare.pdf
+URL:https://www.inps.it/content/dam/inps-site/it/scorporati/welfare-bandi/2
+ 025/03/Bando_121/Allegati/790_Bando-HCP-2025-2028-Assistenza-domiciliare.p
+ df
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280124T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Home Care Premium: assistenza a casa per familiari di dipendent
+ i pubblici · Domande entro il 31 gennaio 2028\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Home Care Premium: assistenza a casa per familiari di dipendent
+ i pubblici · Domande entro il 31 gennaio 2028\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280116T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Home Care Premium: assistenza a casa per familiari di dipendent
+ i pubblici · Domande entro il 31 gennaio 2028\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280101T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Home Care Premium: assistenza a casa per familiari di dipendent
+ i pubblici · Domande entro il 31 gennaio 2028\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

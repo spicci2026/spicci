@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270215-Voucher%20Master%20Calabria%20https%3A%2F%2Fcalabriaeuropa.reg
+ ione.calabria.it%2Fvoucher-master-2026-2027-avviso-regione-calabria%2F@spi
+ ccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270215T110000Z
+SUMMARY:Scadenza · Voucher Master Calabria
+DESCRIPTION:entro il 15 febbraio 2027\, ore 12\nFino a 7.000 € (3.500 €
+  per i master online)\nCosa fare: Prepara l'iscrizione al master e l'ISEE.
+  Fai domanda sulla piattaforma regionale con SPID o CIE.\nScheda: https://
+ spiccibonus.it/bonus/voucher-master-calabria.html\nFonte ufficiale • htt
+ ps://calabriaeuropa.regione.calabria.it/voucher-master-2026-2027-avviso-re
+ gione-calabria/
+URL:https://calabriaeuropa.regione.calabria.it/voucher-master-2026-2027-avv
+ iso-regione-calabria/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270208T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher Master Calabria · entro il 15 febbraio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270214T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher Master Calabria · entro il 15 febbraio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270131T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher Master Calabria · entro il 15 febbraio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270116T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher Master Calabria · entro il 15 febbraio 2027\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270110-Bonus%20caro%20voli%20https%3A%2F%2Fwww.regione.sicilia.it%2Fl
+ a-regione-informa%2Fcaro-voli-aumenta-bonus-festivita-natalizie-schifani-a
+ rico-segnale-attenzione@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Scadenza · Bonus caro voli
+DESCRIPTION:Per i voli fino al 10 gennaio 2027\nSconto del 25% fino a 100 
+ € andata e ritorno\, 50% fino a 200 € per alcune categorie\nCosa fare:
+  Compra il biglietto e chiedi il rimborso sul portale della Regione con SP
+ ID o CIE.\nScheda: https://spiccibonus.it/bonus/bonus-caro-voli-sicilia.ht
+ ml\nFonte ufficiale • https://www.regione.sicilia.it/la-regione-informa/
+ caro-voli-aumenta-bonus-festivita-natalizie-schifani-arico-segnale-attenzi
+ one
+URL:https://www.regione.sicilia.it/la-regione-informa/caro-voli-aumenta-bon
+ us-festivita-natalizie-schifani-arico-segnale-attenzione
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270103T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus caro voli · Per i voli fino al 10 gennaio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270109T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus caro voli · Per i voli fino al 10 gennaio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

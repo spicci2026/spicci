@@ -1,0 +1,56 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270301-Contributo%20per%20togliere%20le%20barriere%20architettoniche%
+ 20in%20casa%20(Veneto)%20https%3A%2F%2Fsalute.regione.veneto.it%2Forganizz
+ azione-sssr%2Fil-servizio-socio-sanitario-regionale%2Fassistenza-distrettu
+ ale%2Fassistenza-sociosanitaria%2Fpersone-con-disabilit%25C3%25A0%2Felimin
+ azione-delle-barriere-architettoniche---contributi-statali-(legge-n.-13%2F
+ 1989)@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Scadenza · Contributo per togliere le barriere architettoniche in 
+ casa (Veneto)
+DESCRIPTION:Domande entro il 1° marzo 2027\, poi ogni anno\nContributo sul
+ la spesa dei lavori\, in base ai fondi dell'anno\nCosa fare: Scarica il mo
+ dello di domanda dalla pagina ufficiale. Presenta la domanda al Comune dov
+ e si trova la casa\, prima di iniziare i lavori. Aspetta l'esito del Comun
+ e.\nScheda: https://spiccibonus.it/bonus/contributo-per-togliere-le-barrie
+ re-architettoniche-in-casa-veneto.html\nFonte ufficiale • https://salute
+ .regione.veneto.it/organizzazione-sssr/il-servizio-socio-sanitario-regiona
+ le/assistenza-distrettuale/assistenza-sociosanitaria/persone-con-disabilit
+ %C3%A0/eliminazione-delle-barriere-architettoniche---contributi-statali-(l
+ egge-n.-13/1989)
+URL:https://salute.regione.veneto.it/organizzazione-sssr/il-servizio-socio-
+ sanitario-regionale/assistenza-distrettuale/assistenza-sociosanitaria/pers
+ one-con-disabilit%C3%A0/eliminazione-delle-barriere-architettoniche---cont
+ ributi-statali-(legge-n.-13/1989)
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270222T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per togliere le barriere architettoniche in casa (Ve
+ neto) · Domande entro il 1° marzo 2027\, poi ogni anno
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270228T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per togliere le barriere architettoniche in casa (Ve
+ neto) · Domande entro il 1° marzo 2027\, poi ogni anno
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270214T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per togliere le barriere architettoniche in casa (Ve
+ neto) · Domande entro il 1° marzo 2027\, poi ogni anno
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per togliere le barriere architettoniche in casa (Ve
+ neto) · Domande entro il 1° marzo 2027\, poi ogni anno
+END:VALARM
+END:VEVENT
+END:VCALENDAR

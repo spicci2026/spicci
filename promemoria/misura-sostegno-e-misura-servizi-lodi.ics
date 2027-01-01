@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271031-Misura%20Sostegno%20e%20Misura%20Servizi%20Lodi%20https%3A%2F%
+ 2Fwww.comune.lodi.it%2Fflex%2Fcm%2Fpages%2FServeBLOB.php%2FL%2FIT%2FIDPagi
+ na%2F12909@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20271031T110000Z
+SUMMARY:Scadenza · Misura Sostegno e Misura Servizi Lodi
+DESCRIPTION:Domande entro il 31 ottobre 2027\, ore 12\nContributo mensile p
+ er l'assistenza a casa\, importo secondo l'avviso\nCosa fare: Leggi l'avvi
+ so sul sito del Comune. Prepara l'ISEE. Invia la domanda per email all'Uff
+ icio di Piano di Lodi.\nScheda: https://spiccibonus.it/bonus/misura-sosteg
+ no-e-misura-servizi-lodi.html\nFonte ufficiale • https://www.comune.lodi
+ .it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/12909
+URL:https://www.comune.lodi.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/12
+ 909
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271024T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Misura Sostegno e Misura Servizi Lodi · Domande entro il 31 ot
+ tobre 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271030T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Misura Sostegno e Misura Servizi Lodi · Domande entro il 31 ot
+ tobre 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271016T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Misura Sostegno e Misura Servizi Lodi · Domande entro il 31 ot
+ tobre 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271001T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Misura Sostegno e Misura Servizi Lodi · Domande entro il 31 ot
+ tobre 2027\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

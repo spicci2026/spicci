@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270131-Voucher%20asili%20nido%20Isernia%20https%3A%2F%2Fcomune.iserni
+ a.it%2Fnovita%2Favviso-pubblico-per-lattribuzione-di-contributi-destinati-
+ a-favorire-lutilizzo-di-asili-nido-micronido-e-sezioni-primavera-anno-educ
+ ativo-2026%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270131T110000Z
+SUMMARY:Scadenza · Voucher asili nido Isernia
+DESCRIPTION:Domande entro il 31 gennaio 2027\, ore 12\nFino a 2.000 € per
+  bambino\nCosa fare: Scarica il modulo dall'avviso sul sito del Comune. Al
+ lega documento d'identità\, ISEE minorenni\, iscrizione al nido e ricevut
+ e delle rette. Invia la domanda via PEC a comuneisernia@pec.it o consegnal
+ a all'Ufficio Protocollo.\nScheda: https://spiccibonus.it/bonus/voucher-as
+ ili-nido-isernia.html\nFonte ufficiale • https://comune.isernia.it/novit
+ a/avviso-pubblico-per-lattribuzione-di-contributi-destinati-a-favorire-lut
+ ilizzo-di-asili-nido-micronido-e-sezioni-primavera-anno-educativo-2026/
+URL:https://comune.isernia.it/novita/avviso-pubblico-per-lattribuzione-di-c
+ ontributi-destinati-a-favorire-lutilizzo-di-asili-nido-micronido-e-sezioni
+ -primavera-anno-educativo-2026/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270124T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher asili nido Isernia · Domande entro il 31 gennaio 2027\
+ , ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher asili nido Isernia · Domande entro il 31 gennaio 2027\
+ , ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270116T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher asili nido Isernia · Domande entro il 31 gennaio 2027\
+ , ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270101T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher asili nido Isernia · Domande entro il 31 gennaio 2027\
+ , ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

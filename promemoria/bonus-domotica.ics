@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Bonus%20domotica%20https%3A%2F%2Fwww.efficienzaenergetica.enea
+ .it%2Fimages%2Fdetrazioni%2FVADEMECUM_2026%2FBUILDING%2520AUTOMATION.pdf@s
+ piccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Bonus domotica
+DESCRIPTION:Spese entro il 31 dicembre 2027\nDetrazione del 50% o 36%\nCosa
+  fare: Rientra nell'Ecobonus: pagamento tracciabile e comunicazione a ENEA
+ .\nScheda: https://spiccibonus.it/bonus/bonus-domotica.html\nFonte ufficia
+ le • https://www.efficienzaenergetica.enea.it/images/detrazioni/VADEMECU
+ M_2026/BUILDING%20AUTOMATION.pdf
+URL:https://www.efficienzaenergetica.enea.it/images/detrazioni/VADEMECUM_20
+ 26/BUILDING%20AUTOMATION.pdf
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus domotica · Spese entro il 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus domotica · Spese entro il 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus domotica · Spese entro il 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus domotica · Spese entro il 31 dicembre 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

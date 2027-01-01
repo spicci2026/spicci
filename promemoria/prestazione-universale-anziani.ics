@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Prestazione%20universale%20anziani%20https%3A%2F%2Fwww.inps.it
+ %2Fit%2Fit%2Fdettaglio-scheda.it.schede-servizio-strumento.schede-servizi.
+ decreto-anziani-prestazione-universale.html@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Prestazione universale anziani
+DESCRIPTION:Sperimentale fino al 31 dicembre 2027\nCirca 850 € al mese ol
+ tre all'accompagnamento\nCosa fare: Domanda INPS\, anche tramite patronato
+ .\nScheda: https://spiccibonus.it/bonus/prestazione-universale-anziani.htm
+ l\nFonte ufficiale • https://www.inps.it/it/it/dettaglio-scheda.it.sched
+ e-servizio-strumento.schede-servizi.decreto-anziani-prestazione-universale
+ .html
+URL:https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento
+ .schede-servizi.decreto-anziani-prestazione-universale.html
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Prestazione universale anziani · Sperimentale fino al 31 dicem
+ bre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Prestazione universale anziani · Sperimentale fino al 31 dicem
+ bre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Prestazione universale anziani · Sperimentale fino al 31 dicem
+ bre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Prestazione universale anziani · Sperimentale fino al 31 dicem
+ bre 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

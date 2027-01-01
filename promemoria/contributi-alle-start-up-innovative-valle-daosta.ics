@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270630-Contributi%20alle%20start-up%20innovative%20(Valle%20d'Aosta)%
+ 20https%3A%2F%2Fimprese.regione.vda.it%2Fbandi%2Favviso-sostegno-allo-svil
+ uppo-delle-startup-innovative@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Scadenza · Contributi alle start-up innovative (Valle d'Aosta)
+DESCRIPTION:Domande fino al 30 giugno 2027\nFino al 60% delle spese a fondo
+  perduto\, fino a 150.000 €\nCosa fare: Presenta la domanda prima di avv
+ iare il piano di sviluppo. Compila la domanda online sulla piattaforma SIS
+ PREG2014.\nScheda: https://spiccibonus.it/bonus/contributi-alle-start-up-i
+ nnovative-valle-daosta.html\nFonte ufficiale • https://imprese.regione.v
+ da.it/bandi/avviso-sostegno-allo-sviluppo-delle-startup-innovative
+URL:https://imprese.regione.vda.it/bandi/avviso-sostegno-allo-sviluppo-dell
+ e-startup-innovative
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270623T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle start-up innovative (Valle d'Aosta) · Domande 
+ fino al 30 giugno 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270629T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle start-up innovative (Valle d'Aosta) · Domande 
+ fino al 30 giugno 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270615T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle start-up innovative (Valle d'Aosta) · Domande 
+ fino al 30 giugno 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270531T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle start-up innovative (Valle d'Aosta) · Domande 
+ fino al 30 giugno 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

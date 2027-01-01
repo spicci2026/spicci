@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270430-Bonus%20SALGO%20per%20chi%20assume%20dopo%20il%20tirocinio%20(
+ Lazio)%20https%3A%2F%2Fwww.lazioeuropa.it%2Fbandi%2Fbonus-occupazionale-sa
+ lgo%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270430T150000Z
+SUMMARY:Scadenza · Bonus SALGO per chi assume dopo il tirocinio (Lazio)
+DESCRIPTION:entro il 30 aprile 2027\, ore 17\, salvo esaurimento fondi\nFin
+ o a 12.000 € per assunzione\, 14.000 € se la persona è disabile\nCosa
+  fare: Assumi il tirocinante entro 3 mesi dalla fine del tirocinio. Fai do
+ manda online su SiGeM entro 45 giorni dall'assunzione. Presenta una domand
+ a per ogni persona assunta.\nScheda: https://spiccibonus.it/bonus/bonus-sa
+ lgo-per-chi-assume-dopo-il-tirocinio-lazio.html\nFonte ufficiale • https
+ ://www.lazioeuropa.it/bandi/bonus-occupazionale-salgo/
+URL:https://www.lazioeuropa.it/bandi/bonus-occupazionale-salgo/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270423T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus SALGO per chi assume dopo il tirocinio (Lazio) · entro i
+ l 30 aprile 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270429T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus SALGO per chi assume dopo il tirocinio (Lazio) · entro i
+ l 30 aprile 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270415T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus SALGO per chi assume dopo il tirocinio (Lazio) · entro i
+ l 30 aprile 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270331T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus SALGO per chi assume dopo il tirocinio (Lazio) · entro i
+ l 30 aprile 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

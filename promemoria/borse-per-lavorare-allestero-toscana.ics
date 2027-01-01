@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Borse%20per%20lavorare%20all'estero%20Toscana%20https%3A%2F%2F
+ www.regione.toscana.it%2F-%2Flavorare-all-estero-borse-di-mobilit%25C3%25A
+ 0-professionale-per-disoccupati-o-inattivi-il-bando-2023@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Borse per lavorare all'estero Toscana
+DESCRIPTION:Domande fino al 31 dicembre 2027\, salvo esaurimento fondi\n500
+  € al mese con un contratto\, 750 € al mese con un tirocinio\, per 3-6
+  mesi\nCosa fare: Fai prima la consulenza Eures al Centro per l'impiego\, 
+ poi la domanda online sul portale FSE della Regione con SPID o CIE\, alleg
+ ando il contratto o la lettera del datore di lavoro.\nScheda: https://spic
+ cibonus.it/bonus/borse-per-lavorare-allestero-toscana.html\nFonte ufficial
+ e • https://www.regione.toscana.it/-/lavorare-all-estero-borse-di-mobili
+ t%C3%A0-professionale-per-disoccupati-o-inattivi-il-bando-2023
+URL:https://www.regione.toscana.it/-/lavorare-all-estero-borse-di-mobilit%C
+ 3%A0-professionale-per-disoccupati-o-inattivi-il-bando-2023
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Borse per lavorare all'estero Toscana · Domande fino al 31 dic
+ embre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Borse per lavorare all'estero Toscana · Domande fino al 31 dic
+ embre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Borse per lavorare all'estero Toscana · Domande fino al 31 dic
+ embre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Borse per lavorare all'estero Toscana · Domande fino al 31 dic
+ embre 2027\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

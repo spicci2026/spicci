@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270122-Ristori%20ai%20negozi%20vicino%20ai%20cantieri%20Carrara%20htt
+ ps%3A%2F%2Fwww.comune.carrara.ms.it%2Fit%2Fnews%2Fristori-per-i-commercian
+ ti-interessati-dai-cantieri-il-comune-ha-pubblicato-il-bando-le-domande-en
+ tro-il-22-gennaio-2027@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Scadenza · Ristori ai negozi vicino ai cantieri Carrara
+DESCRIPTION:entro il 22 gennaio 2027\nFino a 7.500 € a fondo perduto per 
+ attività\nCosa fare: Leggi il bando sul sito del Comune. Prepara i dati s
+ ul calo di fatturato. Invia la domanda via PEC.\nScheda: https://spiccibon
+ us.it/bonus/ristori-ai-negozi-vicino-ai-cantieri-carrara.html\nFonte uffic
+ iale • https://www.comune.carrara.ms.it/it/news/ristori-per-i-commercian
+ ti-interessati-dai-cantieri-il-comune-ha-pubblicato-il-bando-le-domande-en
+ tro-il-22-gennaio-2027
+URL:https://www.comune.carrara.ms.it/it/news/ristori-per-i-commercianti-int
+ eressati-dai-cantieri-il-comune-ha-pubblicato-il-bando-le-domande-entro-il
+ -22-gennaio-2027
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270115T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Ristori ai negozi vicino ai cantieri Carrara · entro il 22 gen
+ naio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270121T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Ristori ai negozi vicino ai cantieri Carrara · entro il 22 gen
+ naio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270107T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Ristori ai negozi vicino ai cantieri Carrara · entro il 22 gen
+ naio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

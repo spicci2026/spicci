@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270430-Nido%20comunale%20gratis%20o%20ridotto%20con%20ISEE%20Milano%2
+ 0https%3A%2F%2Fwww.comune.milano.it%2Fdocuments%2F20118%2F1101454%2FInform
+ azioni%2B2026-2027_quote_contributive_nidi%2Be%2Bsezioni_primavera.pdf%2Fb
+ 75fd0d6-61ed-5667-bf9c-678b022eaa27@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Scadenza · Nido comunale gratis o ridotto con ISEE Milano
+DESCRIPTION:Revisione della quota: fino al 30 aprile 2027\nRetta gratis con
+  ISEE fino a 6.500 €\, ridotta fino a 27.000 €\nCosa fare: Presenta l'
+ ISEE ordinario. Controlla la quota assegnata dal Comune. Se la tua situazi
+ one è peggiorata\, compila il modulo di revisione. Invialo con i document
+ i e il nuovo ISEE all'ufficio rette nidi del Comune.\nScheda: https://spic
+ cibonus.it/bonus/nido-comunale-gratis-o-ridotto-con-isee-milano.html\nFont
+ e ufficiale • https://www.comune.milano.it/documents/20118/1101454/Infor
+ mazioni+2026-2027_quote_contributive_nidi+e+sezioni_primavera.pdf/b75fd0d6
+ -61ed-5667-bf9c-678b022eaa27
+URL:https://www.comune.milano.it/documents/20118/1101454/Informazioni+2026-
+ 2027_quote_contributive_nidi+e+sezioni_primavera.pdf/b75fd0d6-61ed-5667-bf
+ 9c-678b022eaa27
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270423T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Nido comunale gratis o ridotto con ISEE Milano · Revisione del
+ la quota: fino al 30 aprile 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270429T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Nido comunale gratis o ridotto con ISEE Milano · Revisione del
+ la quota: fino al 30 aprile 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270415T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Nido comunale gratis o ridotto con ISEE Milano · Revisione del
+ la quota: fino al 30 aprile 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270331T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Nido comunale gratis o ridotto con ISEE Milano · Revisione del
+ la quota: fino al 30 aprile 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

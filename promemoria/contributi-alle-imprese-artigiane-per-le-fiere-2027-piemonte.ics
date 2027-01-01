@@ -1,0 +1,54 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270429-Contributi%20alle%20imprese%20artigiane%20per%20le%20fiere%202
+ 027%20(Piemonte)%20https%3A%2F%2Fbandi.regione.piemonte.it%2Fcontributi-fi
+ nanziamenti%2Fcontributi-regionali-promozione-partecipazione-imprese-artig
+ iane-piemontesi-eventi-fieristici-1deg@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270429T090000Z
+SUMMARY:Scadenza · Contributi alle imprese artigiane per le fiere 2027 (Pi
+ emonte)
+DESCRIPTION:Per le fiere del primo semestre 2027 domande entro il 29 aprile
+  2027\, ore 11\nDa 2.000 a 5.000 € a fondo perduto\nCosa fare: Fai doman
+ da sul portale ReStart prima di pagare la fiera. Allega il modulo con la m
+ arca da bollo da 16 € e il contratto della fiera.\nScheda: https://spicc
+ ibonus.it/bonus/contributi-alle-imprese-artigiane-per-le-fiere-2027-piemon
+ te.html\nFonte ufficiale • https://bandi.regione.piemonte.it/contributi-
+ finanziamenti/contributi-regionali-promozione-partecipazione-imprese-artig
+ iane-piemontesi-eventi-fieristici-1deg
+URL:https://bandi.regione.piemonte.it/contributi-finanziamenti/contributi-r
+ egionali-promozione-partecipazione-imprese-artigiane-piemontesi-eventi-fie
+ ristici-1deg
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270422T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle imprese artigiane per le fiere 2027 (Piemonte) 
+ · Per le fiere del primo semestre 2027 domande entro il 29 aprile 2027\, 
+ ore 11
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270428T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle imprese artigiane per le fiere 2027 (Piemonte) 
+ · Per le fiere del primo semestre 2027 domande entro il 29 aprile 2027\, 
+ ore 11
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270414T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle imprese artigiane per le fiere 2027 (Piemonte) 
+ · Per le fiere del primo semestre 2027 domande entro il 29 aprile 2027\, 
+ ore 11
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270330T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle imprese artigiane per le fiere 2027 (Piemonte) 
+ · Per le fiere del primo semestre 2027 domande entro il 29 aprile 2027\, 
+ ore 11
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270531-Voucher%20nido%20privato%20Ferrara%20https%3A%2F%2Fwww.comune.
+ ferrara.it%2Fit%2Fb%2F55041%2Fapertura-bando-per-le-richieste-voucher-abba
+ ttimento-retta-servizi-pri-3@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:Scadenza · Voucher nido privato Ferrara
+DESCRIPTION:Domande fino al 31 maggio 2027\nSconto mensile sulla retta\, 30
+ 0 € al mese in alcuni casi\nCosa fare: Domanda online con SPID\, CIE o C
+ NS sullo Sportello telematico polifunzionale\, voce "Voucher Nido Copertur
+ a Parziale Gestori Privati". Chi fa domanda entro il 30 novembre 2026 la o
+ ttiene con effetto retroattivo.\nScheda: https://spiccibonus.it/bonus/vouc
+ her-nido-privato-ferrara.html\nFonte ufficiale • https://www.comune.ferr
+ ara.it/it/b/55041/apertura-bando-per-le-richieste-voucher-abbattimento-ret
+ ta-servizi-pri-3
+URL:https://www.comune.ferrara.it/it/b/55041/apertura-bando-per-le-richiest
+ e-voucher-abbattimento-retta-servizi-pri-3
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270524T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher nido privato Ferrara · Domande fino al 31 maggio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270530T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher nido privato Ferrara · Domande fino al 31 maggio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270516T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher nido privato Ferrara · Domande fino al 31 maggio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270501T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher nido privato Ferrara · Domande fino al 31 maggio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

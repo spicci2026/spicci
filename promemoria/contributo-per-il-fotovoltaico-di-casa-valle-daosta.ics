@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270930-Contributo%20per%20il%20fotovoltaico%20di%20casa%20(Valle%20d'
+ Aosta)%20https%3A%2F%2Fwww.regione.vda.it%2Fenergia%2FContributifotovoltai
+ co%2Fdefault_i.aspx@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270930T100000Z
+SUMMARY:Scadenza · Contributo per il fotovoltaico di casa (Valle d'Aosta)
+DESCRIPTION:entro il 30 settembre 2027\, ore 12\, salvo esaurimento fondi\n
+ 40% della spesa\, fino a 12.000 € per i pannelli e 4.800 € per le batt
+ erie\nCosa fare: Conserva fatture e pagamenti intestati a te. Prepara la d
+ ichiarazione di conformità e la comunicazione di fine lavori. Fai domanda
+  online sul portale regionale.\nScheda: https://spiccibonus.it/bonus/contr
+ ibuto-per-il-fotovoltaico-di-casa-valle-daosta.html\nFonte ufficiale • h
+ ttps://www.regione.vda.it/energia/Contributifotovoltaico/default_i.aspx
+URL:https://www.regione.vda.it/energia/Contributifotovoltaico/default_i.asp
+ x
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270923T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per il fotovoltaico di casa (Valle d'Aosta) · entro
+  il 30 settembre 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270929T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per il fotovoltaico di casa (Valle d'Aosta) · entro
+  il 30 settembre 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270915T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per il fotovoltaico di casa (Valle d'Aosta) · entro
+  il 30 settembre 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270831T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per il fotovoltaico di casa (Valle d'Aosta) · entro
+  il 30 settembre 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

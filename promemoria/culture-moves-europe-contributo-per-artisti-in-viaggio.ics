@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270430-Culture%20Moves%20Europe%3A%20contributo%20per%20artisti%20in%
+ 20viaggio%20https%3A%2F%2Fculture.ec.europa.eu%2Fculture-moves-europe%2Fca
+ ll-for-individual-mobility@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Scadenza · Culture Moves Europe: contributo per artisti in viaggio
+DESCRIPTION:Selezione ogni mese\, fino al 30 aprile 2027\n85 € al giorno\
+ , più 400 o 800 € per il viaggio\nCosa fare: Trova un partner nel Paese
+  dove vuoi andare e chiedigli una lettera d'invito firmata. Registrati sul
+  portale domande del Goethe-Institut. Compila il modulo in inglese e alleg
+ a curriculum e portfolio. La prossima selezione chiude il 31 gennaio 2027.
+ \nScheda: https://spiccibonus.it/bonus/culture-moves-europe-contributo-per
+ -artisti-in-viaggio.html\nFonte ufficiale • https://culture.ec.europa.eu
+ /culture-moves-europe/call-for-individual-mobility
+URL:https://culture.ec.europa.eu/culture-moves-europe/call-for-individual-m
+ obility
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270423T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Culture Moves Europe: contributo per artisti in viaggio · Sele
+ zione ogni mese\, fino al 30 aprile 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270429T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Culture Moves Europe: contributo per artisti in viaggio · Sele
+ zione ogni mese\, fino al 30 aprile 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270415T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Culture Moves Europe: contributo per artisti in viaggio · Sele
+ zione ogni mese\, fino al 30 aprile 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270331T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Culture Moves Europe: contributo per artisti in viaggio · Sele
+ zione ogni mese\, fino al 30 aprile 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

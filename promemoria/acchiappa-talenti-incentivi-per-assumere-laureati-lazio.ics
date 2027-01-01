@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270615-Acchiappa%20Talenti%3A%20incentivi%20per%20assumere%20laureati
+ %20(Lazio)%20https%3A%2F%2Fregione.lazio.it%2Fnotizie%2Fformazione%2FDeter
+ minazione-G16915-27-11-2026@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270615T150000Z
+SUMMARY:Scadenza · Acchiappa Talenti: incentivi per assumere laureati (Laz
+ io)
+DESCRIPTION:Finestre mensili entro il 15 giugno 2027\, ore 17\n16.000 € p
+ er ogni giovane assunto (20.000 € per chi rientra nel Lazio\, 24.000 €
+  per alte professionalità)\nCosa fare: Scegli la persona da assumere e co
+ ntrolla i requisiti. Fai la domanda online sulla piattaforma regionale nel
+ la finestra del mese. Fatti seguire dal consulente del lavoro.\nScheda: ht
+ tps://spiccibonus.it/bonus/acchiappa-talenti-incentivi-per-assumere-laurea
+ ti-lazio.html\nFonte ufficiale • https://regione.lazio.it/notizie/formaz
+ ione/Determinazione-G16915-27-11-2026
+URL:https://regione.lazio.it/notizie/formazione/Determinazione-G16915-27-11
+ -2026
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270608T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Acchiappa Talenti: incentivi per assumere laureati (Lazio) · F
+ inestre mensili entro il 15 giugno 2027\, ore 17
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270614T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Acchiappa Talenti: incentivi per assumere laureati (Lazio) · F
+ inestre mensili entro il 15 giugno 2027\, ore 17
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270531T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Acchiappa Talenti: incentivi per assumere laureati (Lazio) · F
+ inestre mensili entro il 15 giugno 2027\, ore 17
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270516T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Acchiappa Talenti: incentivi per assumere laureati (Lazio) · F
+ inestre mensili entro il 15 giugno 2027\, ore 17
+END:VALARM
+END:VEVENT
+END:VCALENDAR

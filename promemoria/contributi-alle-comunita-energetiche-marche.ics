@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270129-Contributi%20alle%20comunit%C3%A0%20energetiche%20(Marche)%20h
+ ttps%3A%2F%2Fwww.regione.marche.it%2FEntra-in-Regione%2FBandi-e-opportunit
+ a%2FBandi-attivi%2Fp%2F2%3Fidb%3D28577@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Scadenza · Contributi alle comunità energetiche (Marche)
+DESCRIPTION:entro il 29 gennaio 2027\, salvo esaurimento fondi\nContributo 
+ massimo di 300.000 € per progetto\nCosa fare: Leggi il bando per le spes
+ e ammesse e i limiti per kW. Usa il simulatore Recon di ENEA. Il legale ra
+ ppresentante fa domanda online su SIGEF.\nScheda: https://spiccibonus.it/b
+ onus/contributi-alle-comunita-energetiche-marche.html\nFonte ufficiale •
+  https://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Bandi-
+ attivi/p/2?idb=28577
+URL:https://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Band
+ i-attivi/p/2?idb=28577
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270122T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle comunità energetiche (Marche) · entro il 29 g
+ ennaio 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270128T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle comunità energetiche (Marche) · entro il 29 g
+ ennaio 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270114T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle comunità energetiche (Marche) · entro il 29 g
+ ennaio 2027\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

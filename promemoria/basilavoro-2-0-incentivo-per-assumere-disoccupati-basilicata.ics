@@ -1,0 +1,52 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270630-Basilavoro%202.0%3A%20incentivo%20per%20assumere%20disoccupati
+ %20(Basilicata)%20https%3A%2F%2Fportalebandi.regione.basilicata.it%2Favvis
+ i-e-bandi%2Favviso-pubblico-basilavoro-2-0-incentivi-alle-imprese-per-lass
+ unzione-stabile-di-lavoratori-disoccupati-e-provenienti-da-crisi-industria
+ li%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270630T150000Z
+SUMMARY:Scadenza · Basilavoro 2.0: incentivo per assumere disoccupati (Bas
+ ilicata)
+DESCRIPTION:entro il 30 giugno 2027\, ore 17\, salvo esaurimento fondi\n15.
+ 000 € l'anno per 2 anni per ogni assunzione\, 17.000 € per chi viene d
+ a crisi industriali\nCosa fare: Leggi l'avviso. Fai domanda sulla Centrale
+  Bandi prima di assumere. Invia la prova dell'assunzione dopo l'approvazio
+ ne.\nScheda: https://spiccibonus.it/bonus/basilavoro-2-0-incentivo-per-ass
+ umere-disoccupati-basilicata.html\nFonte ufficiale • https://portaleband
+ i.regione.basilicata.it/avvisi-e-bandi/avviso-pubblico-basilavoro-2-0-ince
+ ntivi-alle-imprese-per-lassunzione-stabile-di-lavoratori-disoccupati-e-pro
+ venienti-da-crisi-industriali/
+URL:https://portalebandi.regione.basilicata.it/avvisi-e-bandi/avviso-pubbli
+ co-basilavoro-2-0-incentivi-alle-imprese-per-lassunzione-stabile-di-lavora
+ tori-disoccupati-e-provenienti-da-crisi-industriali/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270623T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Basilavoro 2.0: incentivo per assumere disoccupati (Basilicata)
+  · entro il 30 giugno 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270629T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Basilavoro 2.0: incentivo per assumere disoccupati (Basilicata)
+  · entro il 30 giugno 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270615T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Basilavoro 2.0: incentivo per assumere disoccupati (Basilicata)
+  · entro il 30 giugno 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270531T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Basilavoro 2.0: incentivo per assumere disoccupati (Basilicata)
+  · entro il 30 giugno 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

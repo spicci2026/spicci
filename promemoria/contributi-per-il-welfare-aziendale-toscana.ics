@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271030-Contributi%20per%20il%20welfare%20aziendale%20(Toscana)%20http
+ s%3A%2F%2Fwww.regione.toscana.it%2F-%2Fconciliazione-vita-lavoro-contribut
+ i-per-piani-di-welfare-aziendale-il-bando-2026-2027@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20271030T100000Z
+SUMMARY:Scadenza · Contributi per il welfare aziendale (Toscana)
+DESCRIPTION:A sportello entro il 30 ottobre 2027\, ore 12\, salvo esaurimen
+ to fondi\nFino a 25.000 € per progetto (fino a 100.000 € per chi ha pi
+ ù di 20 dipendenti)\nCosa fare: Registrati al Sistema informativo FSE del
+ la Regione con SPID o CIE. Compila il formulario online. Allega i document
+ i richiesti.\nScheda: https://spiccibonus.it/bonus/contributi-per-il-welfa
+ re-aziendale-toscana.html\nFonte ufficiale • https://www.regione.toscana
+ .it/-/conciliazione-vita-lavoro-contributi-per-piani-di-welfare-aziendale-
+ il-bando-2026-2027
+URL:https://www.regione.toscana.it/-/conciliazione-vita-lavoro-contributi-p
+ er-piani-di-welfare-aziendale-il-bando-2026-2027
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271023T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per il welfare aziendale (Toscana) · A sportello en
+ tro il 30 ottobre 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271029T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per il welfare aziendale (Toscana) · A sportello en
+ tro il 30 ottobre 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271015T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per il welfare aziendale (Toscana) · A sportello en
+ tro il 30 ottobre 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270930T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per il welfare aziendale (Toscana) · A sportello en
+ tro il 30 ottobre 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

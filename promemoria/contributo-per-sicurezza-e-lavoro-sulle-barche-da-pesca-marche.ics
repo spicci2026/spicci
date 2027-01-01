@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270114-Contributo%20per%20sicurezza%20e%20lavoro%20sulle%20barche%20d
+ a%20pesca%20(Marche)%20https%3A%2F%2Fwww.regione.marche.it%2FEntra-in-Regi
+ one%2FBandi-e-opportunita%2FBandi-attivi%3Fidb%3D28713@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Scadenza · Contributo per sicurezza e lavoro sulle barche da pesca
+  (Marche)
+DESCRIPTION:entro il 14 gennaio 2027\nFino al 50% della spesa\, su un massi
+ mo di 70.000 €\nCosa fare: Leggi nel bando quali interventi sono ammessi
+ . Prepara i preventivi e i moduli allegati. Fai domanda sulla piattaforma 
+ indicata nel bando.\nScheda: https://spiccibonus.it/bonus/contributo-per-s
+ icurezza-e-lavoro-sulle-barche-da-pesca-marche.html\nFonte ufficiale • h
+ ttps://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Bandi-at
+ tivi?idb=28713
+URL:https://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Band
+ i-attivi?idb=28713
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270107T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per sicurezza e lavoro sulle barche da pesca (Marche
+ ) · entro il 14 gennaio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270113T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per sicurezza e lavoro sulle barche da pesca (Marche
+ ) · entro il 14 gennaio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

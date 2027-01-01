@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270127-Borse%20per%20imparare%20un%20mestiere%20dai%20maestri%20artig
+ iani%20(Marche)%20https%3A%2F%2Fwww.regione.marche.it%2FEntra-in-Regione%2
+ FBandi-e-opportunita%2FBandi-attivi%3Fidb%3D28827@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270127T120000Z
+SUMMARY:Scadenza · Borse per imparare un mestiere dai maestri artigiani (M
+ arche)
+DESCRIPTION:Domande entro il 27 gennaio 2027\, ore 13\nBorsa per imparare i
+ n una bottega artigiana\nCosa fare: Leggi l'avviso sulla pagina della Regi
+ one. Fai domanda sulla piattaforma SIFORM2 con il codice BORSETEMATICHE_20
+ 26_28.\nScheda: https://spiccibonus.it/bonus/borse-per-imparare-un-mestier
+ e-dai-maestri-artigiani-marche.html\nFonte ufficiale • https://www.regio
+ ne.marche.it/Entra-in-Regione/Bandi-e-opportunita/Bandi-attivi?idb=28827
+URL:https://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Band
+ i-attivi?idb=28827
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270120T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Borse per imparare un mestiere dai maestri artigiani (Marche) 
+ · Domande entro il 27 gennaio 2027\, ore 13
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270126T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Borse per imparare un mestiere dai maestri artigiani (Marche) 
+ · Domande entro il 27 gennaio 2027\, ore 13
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270112T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Borse per imparare un mestiere dai maestri artigiani (Marche) 
+ · Domande entro il 27 gennaio 2027\, ore 13
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,56 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271215-Voucher%20per%20i%20servizi%20di%20cura%20delle%20donne%20che%
+ 20lavorano%20(Lombardia)%20https%3A%2F%2Fwww.bandi.regione.lombardia.it%2F
+ servizi%2Fservizio%2Fbandi%2Fdettaglio%2Fistruzione-formazione-lavoro%2Fla
+ voro-occupazione%2Flombardia-donne-voucher-servizi-cura-RLW12025050664@spi
+ ccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20271215T110000Z
+SUMMARY:Scadenza · Voucher per i servizi di cura delle donne che lavorano 
+ (Lombardia)
+DESCRIPTION:A sportello fino al 15 dicembre 2027\, ore 12\, salvo esaurimen
+ to fondi\nFino a 400 € al mese per 12 mesi (massimo 4.800 €)\nCosa far
+ e: Fai l'ISEE. Entra in Bandi e Servizi della Regione con SPID o CIE. Alle
+ ga l'attestazione bancaria con l'IBAN del tuo conto. Invia la domanda.\nSc
+ heda: https://spiccibonus.it/bonus/voucher-per-i-servizi-di-cura-delle-don
+ ne-che-lavorano-lombardia.html\nFonte ufficiale • https://www.bandi.regi
+ one.lombardia.it/servizi/servizio/bandi/dettaglio/istruzione-formazione-la
+ voro/lavoro-occupazione/lombardia-donne-voucher-servizi-cura-RLW1202505066
+ 4
+URL:https://www.bandi.regione.lombardia.it/servizi/servizio/bandi/dettaglio
+ /istruzione-formazione-lavoro/lavoro-occupazione/lombardia-donne-voucher-s
+ ervizi-cura-RLW12025050664
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271208T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per i servizi di cura delle donne che lavorano (Lombard
+ ia) · A sportello fino al 15 dicembre 2027\, ore 12\, salvo esaurimento f
+ ondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271214T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per i servizi di cura delle donne che lavorano (Lombard
+ ia) · A sportello fino al 15 dicembre 2027\, ore 12\, salvo esaurimento f
+ ondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per i servizi di cura delle donne che lavorano (Lombard
+ ia) · A sportello fino al 15 dicembre 2027\, ore 12\, salvo esaurimento f
+ ondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271115T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per i servizi di cura delle donne che lavorano (Lombard
+ ia) · A sportello fino al 15 dicembre 2027\, ore 12\, salvo esaurimento f
+ ondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

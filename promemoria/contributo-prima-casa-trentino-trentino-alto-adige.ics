@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270113-Contributo%20prima%20casa%20Trentino%20https%3A%2F%2Fwww.provi
+ ncia.tn.it%2FServizi%2FContributo-acquisto-prima-casa-Bando-2026@spiccibon
+ us.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Scadenza · Contributo prima casa Trentino
+DESCRIPTION:Dal 2 novembre 2026 al 13 gennaio 2027\n20.000 € per i giovan
+ i\, 25.000 per le coppie\, 30.000 per le famiglie numerose\nCosa fare: Dom
+ anda online sul portale della Provincia con SPID\, CIE o CPS\, anche con i
+ l solo compromesso o la proposta d'acquisto accettata. Fondi (3 milioni) i
+ n ordine di arrivo: conviene muoversi presto.\nScheda: https://spiccibonus
+ .it/bonus/contributo-prima-casa-trentino-trentino-alto-adige.html\nFonte u
+ fficiale • https://www.provincia.tn.it/Servizi/Contributo-acquisto-prima
+ -casa-Bando-2026
+URL:https://www.provincia.tn.it/Servizi/Contributo-acquisto-prima-casa-Band
+ o-2026
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270106T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo prima casa Trentino · Dal 2 novembre 2026 al 13 gen
+ naio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270112T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo prima casa Trentino · Dal 2 novembre 2026 al 13 gen
+ naio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

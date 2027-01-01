@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270301-Contributi%20alle%20famiglie%20affidatarie%20Palermo%20https%3
+ A%2F%2Fwww.comune.palermo.it%2Fnovita%2Faffidamento-familiare-il-comune-di
+ -palermo-promuove-una-campagna-di-sensibilizzazione-pubblicato-il-bando-20
+ 26-per-i-contributi-alle-famiglie-affidatarie%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270301T110000Z
+SUMMARY:Scadenza · Contributi alle famiglie affidatarie Palermo
+DESCRIPTION:entro il 1 marzo 2027\, ore 12\nContributi ordinari e straordin
+ ari\, importi indicati nel bando\nCosa fare: Leggi il bando sul portale so
+ ciale del Comune di Palermo. Entra con SPID o CIE. Compila la domanda onli
+ ne.\nScheda: https://spiccibonus.it/bonus/contributi-alle-famiglie-affidat
+ arie-palermo.html\nFonte ufficiale • https://www.comune.palermo.it/novit
+ a/affidamento-familiare-il-comune-di-palermo-promuove-una-campagna-di-sens
+ ibilizzazione-pubblicato-il-bando-2026-per-i-contributi-alle-famiglie-affi
+ datarie/
+URL:https://www.comune.palermo.it/novita/affidamento-familiare-il-comune-di
+ -palermo-promuove-una-campagna-di-sensibilizzazione-pubblicato-il-bando-20
+ 26-per-i-contributi-alle-famiglie-affidatarie/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270222T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle famiglie affidatarie Palermo · entro il 1 marz
+ o 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270228T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle famiglie affidatarie Palermo · entro il 1 marz
+ o 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270214T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle famiglie affidatarie Palermo · entro il 1 marz
+ o 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle famiglie affidatarie Palermo · entro il 1 marz
+ o 2027\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

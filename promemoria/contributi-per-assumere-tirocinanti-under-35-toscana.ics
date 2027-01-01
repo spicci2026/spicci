@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270110-Contributi%20per%20assumere%20tirocinanti%20under%2035%20https
+ %3A%2F%2Fwww.regione.toscana.it%2F-%2Fcontributi-ai-datori-di-lavoro-per-l
+ -occupazione-di-tirocinanti-under-35-il-bando-2026@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270110T225900Z
+SUMMARY:Scadenza · Contributi per assumere tirocinanti under 35
+DESCRIPTION:Domande fino al 10 gennaio 2027\, ore 23:59\, salvo esaurimento
+  fondi\nFino a 9.188\,49 € all'azienda per un'assunzione a tempo indeter
+ minato pieno\nCosa fare: Domanda all'Agenzia regionale toscana per l'impie
+ go (ARTI) secondo l'avviso 2026.\nScheda: https://spiccibonus.it/bonus/con
+ tributi-per-assumere-tirocinanti-under-35-toscana.html\nFonte ufficiale 
+ • https://www.regione.toscana.it/-/contributi-ai-datori-di-lavoro-per-l-
+ occupazione-di-tirocinanti-under-35-il-bando-2026
+URL:https://www.regione.toscana.it/-/contributi-ai-datori-di-lavoro-per-l-o
+ ccupazione-di-tirocinanti-under-35-il-bando-2026
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270103T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per assumere tirocinanti under 35 · Domande fino al
+  10 gennaio 2027\, ore 23:59\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270109T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per assumere tirocinanti under 35 · Domande fino al
+  10 gennaio 2027\, ore 23:59\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270110-Contributi%20per%20chi%20assume%20disoccupati%20(Toscana)%20ht
+ tps%3A%2F%2Fgiovanisi.it%2Fbando%2Fsostegno-alloccupazione-incentivi-ai-da
+ tori-di-lavoro-2%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270110T110000Z
+SUMMARY:Scadenza · Contributi per chi assume disoccupati (Toscana)
+DESCRIPTION:Domande entro il 10 gennaio 2027\, ore 12\nFino a 9.188\,49 €
+  per assunzione\nCosa fare: Registrati al Sistema informativo FSE con SPID
+  o CNS. Compila la domanda online. Paga la marca da bollo.\nScheda: https:
+ //spiccibonus.it/bonus/contributi-per-chi-assume-disoccupati-toscana.html\
+ nFonte ufficiale • https://giovanisi.it/bando/sostegno-alloccupazione-in
+ centivi-ai-datori-di-lavoro-2/
+URL:https://giovanisi.it/bando/sostegno-alloccupazione-incentivi-ai-datori-
+ di-lavoro-2/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270103T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per chi assume disoccupati (Toscana) · Domande entr
+ o il 10 gennaio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270109T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per chi assume disoccupati (Toscana) · Domande entr
+ o il 10 gennaio 2027\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

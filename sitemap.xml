@@ -3,21 +3,23 @@
   <url><loc>https://spiccibonus.it/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://spiccibonus.it/bonus/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/bonus-2027.html</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://spiccibonus.it/manovra-governo-2027.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/manovra-governo-2027.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/regioni/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/scadenze.html</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/temi/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/temi/nuovi-bonus.html</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/guide/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://spiccibonus.it/strumenti-utili.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/strumenti-utili.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/come-verifichiamo.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://spiccibonus.it/fonti.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/chi-siamo.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/contatti.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://spiccibonus.it/aiuto.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://spiccibonus.it/pro.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://spiccibonus.it/pubblicita.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://spiccibonus.it/privacy.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://spiccibonus.it/cookie.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://spiccibonus.it/privacy.html</loc><lastmod>2027-01-01</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://spiccibonus.it/cookie.html</loc><lastmod>2027-01-01</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://spiccibonus.it/termini.html</loc><lastmod>2027-01-01</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://spiccibonus.it/guide/aspetti-un-bambino.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/guide/e-nato-un-figlio.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -47,6 +49,69 @@
   <url><loc>https://spiccibonus.it/temi/bonus-animali.html</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/temi/bonus-associazioni.html</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/temi/bonus-estero.html</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/affitto-e-bollette-campania.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/affitto-e-bollette-emilia-romagna.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/affitto-e-bollette-lazio.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/affitto-e-bollette-liguria.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/affitto-e-bollette-lombardia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/affitto-e-bollette-marche.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/affitto-e-bollette-piemonte.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/affitto-e-bollette-sardegna.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/affitto-e-bollette-toscana.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-abruzzo.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-campania.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-emilia-romagna.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-friuli-venezia-giulia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-lazio.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-liguria.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-lombardia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-marche.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-piemonte.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-puglia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-sardegna.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-sicilia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-toscana.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-trentino-alto-adige.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-umbria.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/famiglia-e-figli-veneto.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-abruzzo.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-calabria.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-campania.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-emilia-romagna.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-lazio.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-liguria.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-lombardia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-marche.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-puglia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-sardegna.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-sicilia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-toscana.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/scuola-e-universita-trentino-alto-adige.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/lavoro-e-disoccupati-toscana.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/salute-e-assistenza-emilia-romagna.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/salute-e-assistenza-lazio.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/salute-e-assistenza-lombardia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/salute-e-assistenza-marche.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/salute-e-assistenza-piemonte.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/salute-e-assistenza-puglia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/salute-e-assistenza-sardegna.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/salute-e-assistenza-sicilia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/salute-e-assistenza-veneto.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/pensionati-e-over-65-emilia-romagna.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/pensionati-e-over-65-lazio.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/pensionati-e-over-65-lombardia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/partite-iva-e-imprese-basilicata.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/partite-iva-e-imprese-emilia-romagna.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/partite-iva-e-imprese-lazio.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/partite-iva-e-imprese-marche.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/partite-iva-e-imprese-piemonte.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/partite-iva-e-imprese-toscana.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/partite-iva-e-imprese-trentino-alto-adige.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/auto-e-trasporti-emilia-romagna.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/auto-e-trasporti-lazio.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/auto-e-trasporti-lombardia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/auto-e-trasporti-trentino-alto-adige.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://spiccibonus.it/aiuti/auto-e-trasporti-veneto.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://spiccibonus.it/regioni/abruzzo.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/basilicata.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/regioni/calabria.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -75,7 +140,6 @@
   <url><loc>https://spiccibonus.it/comuni/anzio.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/aosta.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/aprilia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spiccibonus.it/comuni/aquila.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/arezzo.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/bagheria.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/bari.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -117,6 +181,7 @@
   <url><loc>https://spiccibonus.it/comuni/imola.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/imperia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/isernia.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spiccibonus.it/comuni/aquila.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/lamezia-terme.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/latina.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spiccibonus.it/comuni/lecco.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>

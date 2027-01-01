@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270630-Fondo%20di%20Competitivit%C3%A0%3A%20prestiti%20per%20investir
+ e%20in%20Sardegna%20https%3A%2F%2Fwww.sfirs.it%2Ffondo-di-competitivita%2F
+ @spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270630T100000Z
+SUMMARY:Scadenza · Fondo di Competitività: prestiti per investire in Sard
+ egna
+DESCRIPTION:Domande fino al 30 giugno 2027\, ore 12\, salvo chiusura antici
+ pata\nPrestito da 100.000 a 5.000.000 €\nCosa fare: Prepara il piano di 
+ investimento. Entra nella piattaforma SIPES con SPID o CIE. Firma la doman
+ da con la firma digitale. Serve una PEC.\nScheda: https://spiccibonus.it/b
+ onus/fondo-di-competitivita-prestiti-per-investire-in-sardegna.html\nFonte
+  ufficiale • https://www.sfirs.it/fondo-di-competitivita/
+URL:https://www.sfirs.it/fondo-di-competitivita/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270623T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Fondo di Competitività: prestiti per investire in Sardegna · 
+ Domande fino al 30 giugno 2027\, ore 12\, salvo chiusura anticipata
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270629T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Fondo di Competitività: prestiti per investire in Sardegna · 
+ Domande fino al 30 giugno 2027\, ore 12\, salvo chiusura anticipata
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270615T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Fondo di Competitività: prestiti per investire in Sardegna · 
+ Domande fino al 30 giugno 2027\, ore 12\, salvo chiusura anticipata
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270531T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Fondo di Competitività: prestiti per investire in Sardegna · 
+ Domande fino al 30 giugno 2027\, ore 12\, salvo chiusura anticipata
+END:VALARM
+END:VEVENT
+END:VCALENDAR

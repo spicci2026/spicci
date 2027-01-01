@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20281003-Interessi%20pagati%20sui%20prestiti%20BEI%20per%20le%20imprese
+ %20(Lazio)%20https%3A%2F%2Fwww.lazioinnova.it%2Fbandi%2Ffinanziamenti-con-
+ provvista-bei-e-contributo-in-conto-interessi%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20281003T150000Z
+SUMMARY:Scadenza · Interessi pagati sui prestiti BEI per le imprese (Lazio
+ )
+DESCRIPTION:entro il 3 ottobre 2028\, ore 17\, salvo esaurimento fondi\nDal
+ l'80% al 100% degli interessi\, su prestiti da 100.000 € a 10 milioni\nC
+ osa fare: Chiedi il prestito BEI a una delle banche convenzionate. Fai dom
+ anda di contributo online su GeCoWEB Plus.\nScheda: https://spiccibonus.it
+ /bonus/interessi-pagati-sui-prestiti-bei-per-le-imprese-lazio.html\nFonte 
+ ufficiale • https://www.lazioinnova.it/bandi/finanziamenti-con-provvista
+ -bei-e-contributo-in-conto-interessi/
+URL:https://www.lazioinnova.it/bandi/finanziamenti-con-provvista-bei-e-cont
+ ributo-in-conto-interessi/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280926T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Interessi pagati sui prestiti BEI per le imprese (Lazio) · ent
+ ro il 3 ottobre 2028\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281002T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Interessi pagati sui prestiti BEI per le imprese (Lazio) · ent
+ ro il 3 ottobre 2028\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280918T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Interessi pagati sui prestiti BEI per le imprese (Lazio) · ent
+ ro il 3 ottobre 2028\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280903T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Interessi pagati sui prestiti BEI per le imprese (Lazio) · ent
+ ro il 3 ottobre 2028\, ore 17\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

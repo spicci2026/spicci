@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270228-Contributi%20alle%20imprese%20del%20centro%20storico%20Rimini%
+ 20https%3A%2F%2Fwww.comune.rimini.it%2Fnovita%2Fnotizie%2Fhub-rimini-centr
+ o-pubblicato-il-bando-2026-2027-contributi-fondo-perduto-alle@spiccibonus.
+ it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Scadenza · Contributi alle imprese del centro storico Rimini
+DESCRIPTION:entro il 28 febbraio 2027\nFino al 60% della spesa a fondo perd
+ uto\, massimo 10.200 €\nCosa fare: Controlla nell'avviso se la tua sede 
+ e la tua attività sono ammesse. Prepara i preventivi e la polizza catastr
+ ofale. Firma l'adesione all'accordo dell'Hub. Invia la domanda firmata dig
+ italmente via PEC allo sportello unico del Comune.\nScheda: https://spicci
+ bonus.it/bonus/contributi-alle-imprese-del-centro-storico-rimini.html\nFon
+ te ufficiale • https://www.comune.rimini.it/novita/notizie/hub-rimini-ce
+ ntro-pubblicato-il-bando-2026-2027-contributi-fondo-perduto-alle
+URL:https://www.comune.rimini.it/novita/notizie/hub-rimini-centro-pubblicat
+ o-il-bando-2026-2027-contributi-fondo-perduto-alle
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270221T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle imprese del centro storico Rimini · entro il 2
+ 8 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270227T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle imprese del centro storico Rimini · entro il 2
+ 8 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270213T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle imprese del centro storico Rimini · entro il 2
+ 8 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270129T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi alle imprese del centro storico Rimini · entro il 2
+ 8 febbraio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

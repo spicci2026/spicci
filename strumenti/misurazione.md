@@ -9,6 +9,8 @@ Dal 15 dicembre 2026, su decisione del titolare, le statistiche del sito usano *
 - Il codice di Spicci genera una sola `page_view` per documento visibile, con titolo e indirizzo della pagina pubblica **senza parametri né frammento**. Per la provenienza imposta solo l’origine HTTP o HTTPS. Le misurazioni automatiche dello stream di Google vanno controllate separatamente.
 - `sp_apri_ente` conta un clic sul link ufficiale HTTPS esterno di una scheda in `bonus/`. Il generatore lo identifica con `data-sp-ente` e `target="_blank"`. Il conteggio indica un clic, senza confermare la presentazione o l’accoglimento della domanda. Non sommarlo all’evento automatico `click` di Google.
 - `sp_contatto_pro` conta l’apertura del collegamento email Pro. I due eventi personalizzati sono privi di parametri aggiuntivi. Non inviamo eventi di ricerca, compilazione del profilo, scelta dei filtri o salvataggio dei promemoria.
+- Dall'1 gennaio 2027 la prima richiesta è una striscia in basso che non blocca la pagina. Dati raccolti, eventi e versione dell'informativa non sono cambiati, quindi chi aveva già scelto non rivede la domanda.
+- Le pagine delle campagne (`aiuti/`) si misurano come le altre: una `page_view` per visita, con il loro indirizzo. Ogni annuncio ha la sua pagina, quindi l'indirizzo dice già da quale annuncio arriva la visita, senza sigle nell'indirizzo. Vedi `strumenti/campagne.md`.
 - Scelta salvata nel browser (`spicci-consenso`, versione `ga1`, informativa `2026-12-15.2`) per sei mesi. Alla revoca o alla scadenza: consenso negato, `ga-disable-<ID>` e cancellazione dei cookie `_ga` e `_ga_*`.
 
 ## Impostazioni nella proprietà Google Analytics (da fare una volta, dal titolare)

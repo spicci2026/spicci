@@ -20,7 +20,7 @@ const m = html.match(/<script>([\s\S]*?)<\/script>/);
 if (!m) { console.error('Script principale non trovato'); process.exit(1); }
 let js = m[1];
 const fine = js.lastIndexOf('})');
-const esporta = "\n;globalThis.__S={ATTIVI:ATTIVI,ARRIVO:ARRIVO,NEWS:NEWS,SITI:SITI,LOC:LOC,REGIONI:REGIONI,match:match,urlFor:urlFor,profilo:profilo,disegna:function(){ renderAll(); renderMiei(); REGIONI.forEach(function(r){ apriRegione(r); }); }};\n";
+const esporta = "\n;globalThis.__S={ATTIVI:ATTIVI,ARRIVO:ARRIVO,NEWS:NEWS,SITI:SITI,LOC:LOC,REGIONI:REGIONI,match:match,urlFor:urlFor,profilo:profilo,gruppoDi:gruppoDi,BISOGNI:BISOGNI,paginaDi:paginaDi,save:save,rileggi:function(){ return profilo=read(); },disegna:function(){ QUANTE=1e6; renderAll(); renderMiei(); REGIONI.forEach(function(r){ apriRegione(r); }); },apri:function(x){ return dettagli(x,match(x)); }};\n";
 js = js.slice(0, fine) + esporta + js.slice(fine);
 
 function mk() {
@@ -31,7 +31,7 @@ function mk() {
 }
 
 function carica(profilo) {
-  const els = {};
+  const els = {}, scritti = {};
   const ctx = {
     console, Intl, JSON, Math, Date, Number, String, Array, Object, RegExp, setTimeout() {}, clearTimeout() {},
     document: { getElementById: (i) => els[i] || (els[i] = mk()), createElement: () => mk(), createTextNode: (t) => ({ textContent: t }),
@@ -39,12 +39,13 @@ function carica(profilo) {
     window: { scrollTo() {}, addEventListener() {}, location: { search: '', hash: '' }, matchMedia: () => ({ matches: false, addEventListener() {} }) },
     location: { search: '', hash: '' },
     navigator: { userAgent: 'node' },
-    localStorage: { getItem: () => (profilo ? JSON.stringify(profilo) : null), setItem() {}, removeItem() {} },
+    localStorage: { getItem: () => (profilo ? JSON.stringify(profilo) : null), setItem(k, v) { scritti[k] = v; }, removeItem() {} },
     URLSearchParams,
   };
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   vm.runInContext(js, ctx, { filename: 'index.html<script>' });
+  ctx.__S.scritti = scritti; ctx.__S.campo = (i) => els[i];
   ctx.__S.testi = () => { const t = [], gira = (n) => { if (!n) return; if (n.textContent) t.push(String(n.textContent)); (n.children || []).forEach(gira); }; Object.values(els).forEach(gira); return t; };
   return ctx.__S;
 }
@@ -78,6 +79,26 @@ S.ATTIVI.forEach((x, i) => {
   if (x.e && !S.urlFor(x.e)) (x.z ? errori : avvisi).push(`ATTIVI[${i}] "${x.t}": nessun link ufficiale per l'ente "${x.e}" (aggiungilo a SITI)`);
 });
 S.ARRIVO.forEach((x, i) => controllaVoce(x, i, 'ARRIVO', ['t', 'c', 'a', 'w', 'r']));
+// Ordine, gruppi e riassunti (dall'1/1/2027): `tu` tutele di base, `top` posto in classifica, `b` riassunto di due righe scritto a mano.
+{
+  const posti = new Map(), cifre = (t) => (String(t).match(/\d[\d.,]*\d|\d/g) || []);
+  for (const [lista, L] of [['ATTIVI', S.ATTIVI], ['ARRIVO', S.ARRIVO]]) L.forEach((x, i) => {
+    const id = `${lista}[${i}] "${x.t}"`;
+    if (x.tu !== undefined && x.tu !== 0 && x.tu !== 1) errori.push(`${id}: tu può essere solo 1 (tutela di base) o 0 (ha dir:1 ma è un aiuto da chiedere)`);
+    if (x.tu === 0 && !x.dir) errori.push(`${id}: tu:0 serve solo insieme a dir:1`);
+    if (x.tu === 1 && x.z) errori.push(`${id}: una misura locale sta tra gli aiuti di Regioni e Comuni, togli tu:1`);
+    if (x.top !== undefined) { const g = S.gruppoDi(x), k = g + x.top; if (!Number.isInteger(x.top) || x.top < 1 || x.top > 30 || x.z) errori.push(`${id}: top non valido (numero da 1 a 30, solo misure nazionali)`); if (posti.has(k)) errori.push(`${id}: top:${x.top} è già di "${posti.get(k)}"`); posti.set(k, x.t); }
+    if (x.b !== undefined) {
+      if (typeof x.b !== 'string' || x.b.length < 20 || x.b.length > 125 || fuga.test(x.b)) errori.push(`${id}: riassunto b non valido (da 20 a 125 caratteri)`);
+      // Un numero nel riassunto deve esserci anche nella scheda: se cambia un importo, il riassunto non resta indietro.
+      const tutti = new Set(cifre([x.a, x.r, x.todo, x.s, x.w].join(' ')));
+      for (const n of cifre(x.b)) if (!tutti.has(n)) errori.push(`${id}: il riassunto b cita ${n}, che non c'è nella scheda`);
+    }
+  });
+  const G = S.ATTIVI.reduce((o, x) => { const g = S.gruppoDi(x); o[g] = (o[g] || 0) + 1; return o; }, {});
+  for (const g of ['bonus', 'locali', 'tutele']) if (!G[g]) errori.push(`Nessuna misura attiva nel gruppo "${g}"`);
+  console.log(`Gruppi: ${G.bonus} bonus e contributi, ${G.locali} di Regioni e Comuni, ${G.tutele} tutele di base.`);
+}
 S.NEWS.forEach((x, i) => {
   for (const c of ['d', 't', 'p', 'src']) if (typeof x[c] !== 'string' || !x[c].trim()) errori.push(`NEWS[${i}] "${x.t}": campo "${c}" mancante`);
   if (x.reg && !regioni.has(x.reg)) errori.push(`NEWS[${i}]: regione "${x.reg}" sconosciuta`);
@@ -122,6 +143,8 @@ const profili = [
   ['Valle d\'Aosta senza comune', { regione: "Valle d'Aosta", isee: '' }],
   ['Sardegna Cagliari', { regione: 'Sardegna', comune: 'Cagliari', isee: '12000' }],
   ['Tutte le caselle Bologna', { regione: 'Emilia-Romagna', comune: 'Bologna', figli: '2', nucleo: '4', sfratto: true, mutuo: true, caldaia: true, attesa: true, nato: true, scuola: true, sport: true, solo: true, assumo: true, agri: true, corso: true, uni: true, estero: true, cura: true, disab: true, psico: true, mezzi: true, auto: true, animale: true, trasf: true, docente: true, malattia: true, debiti: true, legale: true, violenza: true, rientro: true }],
+  ['Solo il primo passo, Rimini', { eta: '35', genere: '', regione: 'Emilia-Romagna', comune: 'Rimini', lavoro: '', nucleo: '1', figli: '0', isee: '', affitto: false, lavori: false, impresa: false, under3: false, elettrico: false, bisogno: 'casa' }],
+  ['Solo Regione, famiglia, Abruzzo', { eta: '41', genere: '', regione: 'Abruzzo', lavoro: '', nucleo: '1', figli: '0', isee: '', affitto: false, lavori: false, impresa: false, under3: false, elettrico: false, bisogno: 'famiglia' }],
   ['Caregiver Palermo in attesa', { eta: '34', regione: 'Sicilia', comune: 'Palermo', lavoro: 'disoccupato', figli: '0', isee: '', attesa: true, cura: true, mezzi: true, impresa: false, lavori: false, affitto: false, under3: false }],
 ];
 const sintesi = [];
@@ -129,6 +152,14 @@ for (const [nome, over] of profili) {
   let T;
   try { T = carica({ ...base, ...over }); } catch (e) { errori.push(`Profilo "${nome}": l'app va in errore all'avvio: ${e.message}`); continue; }
   let ok = 0, chk = 0, arr = 0;
+  // La risposta sulla violenza non si salva mai, e quella rimasta da una versione vecchia si cancella all'apertura: chi guarda il telefono non deve trovarla.
+  if (over.violenza) {
+    const memoria = () => Object.entries(T.scritti).filter(([k]) => /profilo/.test(k)).map(([, v]) => v).join(' ');
+    if (!/"violenza":false/.test(memoria()) || /"violenza":true/.test(memoria()) || T.profilo.violenza) errori.push('La risposta sulla violenza salvata da una versione vecchia resta nella memoria del telefono: va cancellata all\'apertura');
+    T.campo('violenza').checked = true; T.save();
+    if (/"violenza":true/.test(memoria())) errori.push('La risposta sulla violenza finisce nella memoria del telefono: deve restare solo nella pagina aperta');
+    T.profilo = T.rileggi(); // da qui le misure per chi esce dalla violenza si provano come le altre
+  }
   T.ATTIVI.forEach((x) => {
     let r; try { r = T.match(x); } catch (e) { errori.push(`Profilo "${nome}": "${x.t}" va in errore: ${e.message}`); return; }
     if (r === null || r === undefined || r === false) return;
@@ -138,6 +169,8 @@ for (const [nome, over] of profili) {
   T.ARRIVO.forEach((x) => { if (!x.m) return; try { if (x.m(T.profilo)) arr++; } catch (e) { errori.push(`Profilo "${nome}": in arrivo "${x.t}" va in errore: ${e.message}`); } });
   // Ogni sezione dell'app deve disegnarsi per ogni profilo, senza errori e senza parole rotte.
   try { T.disegna(); } catch (e) { errori.push(`Profilo "${nome}": l'app va in errore mentre disegna le sezioni: ${e.message}`); }
+  // Anche i dettagli, che nell'app si disegnano solo quando si aprono.
+  try { T.ATTIVI.forEach((x) => T.apri(x)); } catch (e) { errori.push(`Profilo "${nome}": l'app va in errore mentre apre i dettagli: ${e.message}`); }
   for (const t of T.testi()) if (/undefined|NaN|\[object/.test(t)) errori.push(`Profilo "${nome}": testo rotto nell'app: "${t.slice(0, 80)}"`);
   sintesi.push(`${nome}: ${ok} sì, ${chk} da verificare, ${arr} in arrivo${T.profilo && T.profilo.loc ? ' (' + T.profilo.loc + ')' : ''}`);
   if (ok + chk === 0) avvisi.push(`Profilo "${nome}": nessuna misura trovata`);
@@ -173,8 +206,8 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
     if (config.SPICCI_CONFIG.criterio !== 'ga1' || config.SPICCI_CONFIG.statistiche !== (cfg.ga4 || '')) errori.push('Rigenerare sito-config.js e informative');
   }
   const terzi = /googletagmanager\.com|googlesyndication\.com|google-analytics\.com|doubleclick\.net|facebook\.net|connect\.facebook|hotjar|clarity\.ms/;
-  const pagineSito = [`bonus-${ANNO_NOVITA}.html`, `manovra-governo-${ANNO_NOVITA}.html`, 'chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html', 'pubblicita.html', 'strumenti-utili.html'];
-  for (const d of ['bonus', 'regioni', 'comuni', 'temi', 'guide']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) pagineSito.push(d + '/' + f);
+  const pagineSito = [`bonus-${ANNO_NOVITA}.html`, `manovra-governo-${ANNO_NOVITA}.html`, 'chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html', 'pubblicita.html', 'strumenti-utili.html', 'come-verifichiamo.html'];
+  for (const d of ['bonus', 'regioni', 'comuni', 'temi', 'guide', 'aiuti']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) pagineSito.push(d + '/' + f);
   let senzaScript = 0, senzaAvvertenza = 0;
   for (const f of pagineSito) {
     if (!fs.existsSync(f)) { errori.push(`Pagina mancante: ${f}`); continue; }
@@ -187,6 +220,12 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
   if (senzaAvvertenza) errori.push(`${senzaAvvertenza} pagine senza avvertenza, link alla privacy o "Preferenze cookie"`);
   if (terzi.test(html)) errori.push('index.html: contiene script di terze parti (statistiche e pubblicità passano solo da sito.js)');
   if (!/<script src="sito\.js" data-pagina="app"><\/script>/.test(html)) errori.push('index.html: manca <script src="sito.js" data-pagina="app"> (banner e regole dell\'app)');
+  // Gli altri script del sito lavorano solo sul dispositivo: niente invii, niente indirizzi esterni. azioni.js legge soltanto comuni.json.
+  for (const f of ['azioni.js', 'promemoria.js', 'filtri.js']) {
+    const t = fs.readFileSync(f, 'utf8');
+    if (terzi.test(t) || /XMLHttpRequest|sendBeacon|WebSocket|EventSource|importScripts|import\(/.test(t) || (t.match(/\bfetch\(/g) || []).length !== (t.match(/\bfetch\([a-z]+ \+ 'comuni\.json'\)/g) || []).length) errori.push(`${f}: non deve inviare o chiedere dati ad altri indirizzi`);
+    if (!new RegExp(`<script src="${f.replace('.', '\\.')}\\?v=[a-f0-9]+"`).test(html) && f !== 'filtri.js') errori.push(`index.html: manca ${f}`);
+  }
   if (/class="adv"/.test(html)) errori.push('index.html: nell\'app non ci sono spazi pubblicitari');
   for (const f of pagineSito) { const n = (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').match(/class="adv"/g) || [] : []).length; if (n > 2) errori.push(`${f}: ${n} spazi pubblicitari (massimo 2)`); }
   const sj = fs.existsSync('sito.js') ? fs.readFileSync('sito.js', 'utf8') : '';
@@ -198,6 +237,8 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
   execFileSync(process.execPath,['strumenti/verifica-promemoria.mjs'],{stdio:'inherit'});
   execFileSync(process.execPath,['strumenti/verifica-percorsi.mjs'],{stdio:'inherit'});
 }
+// Ogni scheda dell'app porta a una pagina che esiste.
+for (const x of [...S.ATTIVI, ...S.ARRIVO]) if (!fs.existsSync(S.paginaDi(x))) errori.push(`"${x.t}": la pagina ${S.paginaDi(x)} non esiste (nomiPagine nell'app e il generatore devono usare la stessa regola)`);
 for (const g of html.match(/href="guide\/[a-z0-9-]+\.html"/g) || []) { const f = g.slice(6, -1); if (!fs.existsSync(f)) errori.push(`index.html: la guida ${f} non esiste (rigenera le pagine o correggi il link in v-guide)`); }
 if (errori.length) { errori.forEach((e) => console.error('ERRORE: ' + e)); console.error(`\n${errori.length} errori: NON pubblicare.`); process.exit(1); }
 console.log('Verifica superata.');

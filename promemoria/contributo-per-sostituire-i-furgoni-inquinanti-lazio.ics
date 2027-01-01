@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Contributo%20per%20sostituire%20i%20furgoni%20inquinanti%20(La
+ zio)%20https%3A%2F%2Fwww.lazioeuropa.it%2Fbandi%2Fsostituzione-veicoli-com
+ merciali-inquinanti%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20271231T160000Z
+SUMMARY:Scadenza · Contributo per sostituire i furgoni inquinanti (Lazio)
+DESCRIPTION:entro il 31 dicembre 2027\, ore 17\, salvo esaurimento fondi\n1
+ 4.000 o 20.000 € per un furgone elettrico\, 7.000 o 10.000 € per ibrid
+ i\, GPL e metano\nCosa fare: Controlla la classe Euro e l'intestazione del
+  vecchio furgone. Leggi l'avviso prima di comprare quello nuovo. Fai doman
+ da online su GeCoWEB Plus.\nScheda: https://spiccibonus.it/bonus/contribut
+ o-per-sostituire-i-furgoni-inquinanti-lazio.html\nFonte ufficiale • http
+ s://www.lazioeuropa.it/bandi/sostituzione-veicoli-commerciali-inquinanti/
+URL:https://www.lazioeuropa.it/bandi/sostituzione-veicoli-commerciali-inqui
+ nanti/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per sostituire i furgoni inquinanti (Lazio) · entro
+  il 31 dicembre 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per sostituire i furgoni inquinanti (Lazio) · entro
+  il 31 dicembre 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per sostituire i furgoni inquinanti (Lazio) · entro
+  il 31 dicembre 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per sostituire i furgoni inquinanti (Lazio) · entro
+  il 31 dicembre 2027\, ore 17\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

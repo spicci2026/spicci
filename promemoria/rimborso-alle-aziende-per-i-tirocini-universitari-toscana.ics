@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271031-Rimborso%20alle%20aziende%20per%20i%20tirocini%20universitari%
+ 20(Toscana)%20https%3A%2F%2Fwww.dsu.toscana.it%2F-%2Ftirocini-curriculari-
+ a.a.-2026-2027@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Scadenza · Rimborso alle aziende per i tirocini universitari (Tosc
+ ana)
+DESCRIPTION:entro il 31 ottobre 2027\n400 € al mese per tirocinante\, 600
+  € se con disabilità o svantaggiato\, per massimo 6 mesi\nCosa fare: Fi
+ rma la convenzione con l'università. Chiedi l'accesso al Sistema Informat
+ ivo FSE. Fai domanda entro 15 giorni dall'inizio del tirocinio\, oppure en
+ tro il 31 gennaio 2027 se è iniziato tra ottobre e dicembre 2026.\nScheda
+ : https://spiccibonus.it/bonus/rimborso-alle-aziende-per-i-tirocini-univer
+ sitari-toscana.html\nFonte ufficiale • https://www.dsu.toscana.it/-/tiro
+ cini-curriculari-a.a.-2026-2027
+URL:https://www.dsu.toscana.it/-/tirocini-curriculari-a.a.-2026-2027
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271024T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso alle aziende per i tirocini universitari (Toscana) · 
+ entro il 31 ottobre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271030T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso alle aziende per i tirocini universitari (Toscana) · 
+ entro il 31 ottobre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271016T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso alle aziende per i tirocini universitari (Toscana) · 
+ entro il 31 ottobre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271001T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso alle aziende per i tirocini universitari (Toscana) · 
+ entro il 31 ottobre 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

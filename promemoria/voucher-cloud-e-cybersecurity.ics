@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270120-Voucher%20Cloud%20e%20Cybersecurity%20https%3A%2F%2Fwww.invita
+ lia.it%2Fincentivi-e-strumenti%2Fvoucher-cloud-e-cybersecurity@spiccibonus
+ .it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Scadenza · Voucher Cloud e Cybersecurity
+DESCRIPTION:Fino al 20 gennaio 2027\, salvo esaurimento\n50% della spesa\, 
+ fino a 20.000 €\nCosa fare: Raccogli i preventivi e invia la domanda onl
+ ine: i fondi possono finire prima.\nScheda: https://spiccibonus.it/bonus/v
+ oucher-cloud-e-cybersecurity.html\nFonte ufficiale • https://www.invital
+ ia.it/incentivi-e-strumenti/voucher-cloud-e-cybersecurity
+URL:https://www.invitalia.it/incentivi-e-strumenti/voucher-cloud-e-cybersec
+ urity
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270113T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher Cloud e Cybersecurity · Fino al 20 gennaio 2027\, salv
+ o esaurimento
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270119T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher Cloud e Cybersecurity · Fino al 20 gennaio 2027\, salv
+ o esaurimento
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270105T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher Cloud e Cybersecurity · Fino al 20 gennaio 2027\, salv
+ o esaurimento
+END:VALARM
+END:VEVENT
+END:VCALENDAR

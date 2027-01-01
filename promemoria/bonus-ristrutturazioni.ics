@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Bonus%20ristrutturazioni%20https%3A%2F%2Fwww.agenziaentrate.go
+ v.it%2Fportale%2Faree-tematiche%2Fcasa%2Fagevolazioni%2Fagevolazioni-per-l
+ e-ristrutturazioni-edilizie@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Bonus ristrutturazioni
+DESCRIPTION:Spese entro il 31 dicembre 2027\nDetrazione del 50% sulla prima
+  casa\, 36% sulle altre\nCosa fare: Paga con bonifico parlante e conserva 
+ le fatture.\nScheda: https://spiccibonus.it/bonus/bonus-ristrutturazioni.h
+ tml\nFonte ufficiale • https://www.agenziaentrate.gov.it/portale/aree-te
+ matiche/casa/agevolazioni/agevolazioni-per-le-ristrutturazioni-edilizie
+URL:https://www.agenziaentrate.gov.it/portale/aree-tematiche/casa/agevolazi
+ oni/agevolazioni-per-le-ristrutturazioni-edilizie
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus ristrutturazioni · Spese entro il 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus ristrutturazioni · Spese entro il 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus ristrutturazioni · Spese entro il 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus ristrutturazioni · Spese entro il 31 dicembre 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

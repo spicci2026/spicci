@@ -9,17 +9,21 @@ const host = 'https://spiccibonus.it';
 const GA = 'G-PF66EELP9N';
 const chiave = 'spicci-consenso';
 function prova({ url = host + '/bonus/prova.html?privato=segreto#segreto', id = GA, v = 'ga1', gpc = false, app = false, embedded = false, errore = false,
-  mem = new Map(), blocco = false, sessioneBloccata = false, sponsor = null, pagina = 'sito', cookie = '' } = {}) {
+  mem = new Map(), blocco = false, sessioneBloccata = false, sponsor = null, pagina = 'sito', cookie = '', striscia = false } = {}) {
   const segnali = {}; let tempo = Date.UTC(2026, 1, 1, 13); let biscotti = cookie;
   function listen(k, f) { segnali[k] = f; }
-  function el(tipo) {
+  let el = (tipo) => {
     const q = {};
     return { tipo, children: [], appendChild(n) { this.children.push(n); }, setAttribute() {}, addEventListener: listen,
       focus() {}, remove() { this.rimosso = true; }, querySelector(k) { return q[k] ||= el(k); } };
-  }
-  const main = el('main'), corpo = el('body'), testa = el('head'), ris = { hidden: false }, avviso = el('p'), revoca = el('button');
+  };
+  const main = el('main'), corpo = el('body'), classi = new Set();
+  // Nei browser veri la prima richiesta è una striscia che non blocca la pagina (dialog.show): qui si prova a parte.
+  if (striscia) { const crea = el; el = (tipo) => { const n = crea(tipo); if (tipo === 'dialog') { n.show = () => { n.aperta = 'striscia'; }; n.showModal = () => { n.aperta = 'finestra'; }; n.contains = () => false; } return n; };
+    corpo.prepend = (n) => { corpo.children = [n, ...corpo.children.filter((c) => c !== n)]; }; corpo.classList = { add: (c) => classi.add(c), remove: (c) => classi.delete(c) }; }
+  const testa = el('head'), ris = { hidden: false }, avviso = el('p'), revoca = el('button');
   const documento = { currentScript: { src: host + '/sito.js', getAttribute() { return pagina; } }, referrer: 'https://www.google.it/search?q=segreto',
-    title: 'Titolo', readyState: 'complete', body: corpo, head: testa, createElement: el,
+    title: 'Titolo', readyState: 'complete', body: corpo, head: testa, createElement: (tipo) => el(tipo),
     querySelector(q) { return q === 'main' ? main : (errore && q === 'meta[name="robots"][content="noindex"]' ? {} : null); }, querySelectorAll() { return []; },
     getElementById(k) { return k === 'v-perte' ? ris : k === 'sp-stato-locale' ? avviso : k === 'sp-revoca' ? revoca : null; }, addEventListener: listen };
   Object.defineProperty(documento, 'cookie', { get: () => biscotti, set: (s) => { const n = s.split('=')[0]; if (/expires=Thu, 01 Jan 1970/.test(s)) biscotti = biscotti.split(';').map((x) => x.trim()).filter((x) => x && x.split('=')[0] !== n).join('; '); } });
@@ -33,7 +37,7 @@ function prova({ url = host + '/bonus/prova.html?privato=segreto#segreto', id = 
   vm.runInNewContext(sorgente, W);
   const dl = () => JSON.parse(JSON.stringify((W.dataLayer || []).map((a) => Array.from(a))));
   return {
-    W, avviso, revoca, mem, segnali,
+    W, avviso, revoca, mem, segnali, classi,
     get richieste() { return dl().filter((a) => a[0] === 'event'); },
     get dataLayer() { return dl(); },
     get script() { return testa.children.filter((c) => c.tipo === 'script'); },
@@ -113,6 +117,15 @@ for (const opt of [{ url:host + '/index.html' }, { url:host + '/' }, { app:true 
 const altra = prova({ mem: t.mem, url: host + '/pro.html' }); altra.click(); assert.equal(altra.richieste.length, 1);
 altra.click({ pro:true, href:'mailto:segreto@ente.example' }); assert.deepEqual(altra.richieste.at(-1), ['event', 'sp_contatto_pro', {}]);
 assert(!altra.dialogo());
+// 3b. La striscia della prima visita: stesse scelte, stesso effetto, niente prima del consenso. Da "Preferenze cookie" si apre la finestra intera.
+for (const scelta of ['X', 'Rifiuta', 'Accetta']) {
+  const s = prova({ striscia: true }); assert.equal(s.dialogo().aperta, 'striscia'); assert(s.dialogo().className.includes('sp-striscia')); assert(s.classi.has('sp-con-striscia'));
+  assert.deepEqual(Array.from(s.bottoni(), (b) => b.textContent), ['Rifiuta', 'Accetta statistiche']); assert.equal(s.richieste.length, 0); assert.equal(s.script.length, 0);
+  assert(/Google Analytics/.test(s.dialogo().querySelector('#sp-cons-p').textContent) && /rifiuti/.test(s.dialogo().querySelector('#sp-cons-p').textContent));
+  if (scelta === 'X') s.dialogo().querySelector('.sp-close').onclick(); else s.bottoni()[scelta === 'Rifiuta' ? 0 : 1].onclick();
+  assert(!s.dialogo() && !s.classi.has('sp-con-striscia')); assert.equal(JSON.parse(s.mem.get(chiave)).stat, scelta === 'Accetta'); assert.equal(s.richieste.length, scelta === 'Accetta' ? 1 : 0);
+  s.apri(); assert.equal(s.dialogo().aperta, 'finestra'); assert(!s.dialogo().className.includes('sp-striscia'));
+}
 // 4. Revoca: niente più invii, Google Analytics disattivato, cookie _ga cancellati.
 const biscotti = '_ga=GA1.1.1; _ga_PF66EELP9N=GS1; altro=1';
 const r = prova({ mem:new Map(t.mem), cookie:biscotti });

@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270930-Voucher%20per%20la%20formazione%20professionale%20(Valle%20d'A
+ osta)%20https%3A%2F%2Flavoro.regione.vda.it%2Fcittadini%2Fformazione%2Fvou
+ cher-formativi%2Fvoucher-per-la-formazione-professionale-2026@spiccibonus.
+ it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:Scadenza · Voucher per la formazione professionale (Valle d'Aosta)
+DESCRIPTION:entro il 30 settembre 2027\, salvo esaurimento fondi\n80% del c
+ osto del corso\, massimo 5.000 € per corso e 10.000 € per persona\nCos
+ a fare: Iscriviti al corso. Paga la marca da bollo da 16 €. Fai domanda 
+ online sul sistema SOL. Chiedi il saldo entro 120 giorni dalla fine del co
+ rso.\nScheda: https://spiccibonus.it/bonus/voucher-per-la-formazione-profe
+ ssionale-valle-daosta.html\nFonte ufficiale • https://lavoro.regione.vda
+ .it/cittadini/formazione/voucher-formativi/voucher-per-la-formazione-profe
+ ssionale-2026
+URL:https://lavoro.regione.vda.it/cittadini/formazione/voucher-formativi/vo
+ ucher-per-la-formazione-professionale-2026
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270923T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per la formazione professionale (Valle d'Aosta) · entr
+ o il 30 settembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270929T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per la formazione professionale (Valle d'Aosta) · entr
+ o il 30 settembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270915T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per la formazione professionale (Valle d'Aosta) · entr
+ o il 30 settembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270831T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per la formazione professionale (Valle d'Aosta) · entr
+ o il 30 settembre 2027\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

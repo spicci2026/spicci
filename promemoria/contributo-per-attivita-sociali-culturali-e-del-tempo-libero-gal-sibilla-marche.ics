@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270409-Contributo%20per%20attivit%C3%A0%20sociali%2C%20culturali%20e%
+ 20del%20tempo%20libero%2C%20GAL%20Sibilla%20(Marche)%20https%3A%2F%2Fwww.r
+ egione.marche.it%2FEntra-in-Regione%2FBandi-e-opportunita%2FBandi-attivi%2
+ Fp%2F2%3Fidb%3D29969@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270409T110000Z
+SUMMARY:Scadenza · Contributo per attività sociali\, culturali e del temp
+ o libero\, GAL Sibilla (Marche)
+DESCRIPTION:entro il 9 aprile 2027\, ore 13\n70% della spesa a fondo perdut
+ o\, massimo 50.000 €\nCosa fare: Controlla che il tuo Comune sia nell'el
+ enco del bando. Prepara il progetto e i preventivi. Fai domanda online su 
+ SIAR con la firma digitale.\nScheda: https://spiccibonus.it/bonus/contribu
+ to-per-attivita-sociali-culturali-e-del-tempo-libero-gal-sibilla-marche.ht
+ ml\nFonte ufficiale • https://www.regione.marche.it/Entra-in-Regione/Ban
+ di-e-opportunita/Bandi-attivi/p/2?idb=29969
+URL:https://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Band
+ i-attivi/p/2?idb=29969
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270402T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per attività sociali\, culturali e del tempo libero
+ \, GAL Sibilla (Marche) · entro il 9 aprile 2027\, ore 13
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270408T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per attività sociali\, culturali e del tempo libero
+ \, GAL Sibilla (Marche) · entro il 9 aprile 2027\, ore 13
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270325T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per attività sociali\, culturali e del tempo libero
+ \, GAL Sibilla (Marche) · entro il 9 aprile 2027\, ore 13
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270310T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per attività sociali\, culturali e del tempo libero
+ \, GAL Sibilla (Marche) · entro il 9 aprile 2027\, ore 13
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271031-Voucher%20conciliazione%20vita-lavoro%20https%3A%2F%2Fwww.regi
+ one.toscana.it%2F-%2Fsostegno-della-conciliazione-vita-lavoro-voucher-per-
+ servizi-a-favore-dei-familiari@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Scadenza · Voucher conciliazione vita-lavoro
+DESCRIPTION:Domande fino al 31 ottobre 2027\, salvo esaurimento fondi\nFino
+  a 2.000 €\nCosa fare: Prepara l'ISEE. Fai domanda online sul sistema FS
+ E della Regione Toscana con SPID o CIE. Scegli l'avviso contributi indipen
+ denti\, linea 1.\nScheda: https://spiccibonus.it/bonus/voucher-conciliazio
+ ne-vita-lavoro-toscana.html\nFonte ufficiale • https://www.regione.tosca
+ na.it/-/sostegno-della-conciliazione-vita-lavoro-voucher-per-servizi-a-fav
+ ore-dei-familiari
+URL:https://www.regione.toscana.it/-/sostegno-della-conciliazione-vita-lavo
+ ro-voucher-per-servizi-a-favore-dei-familiari
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271024T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher conciliazione vita-lavoro · Domande fino al 31 ottobre
+  2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271030T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher conciliazione vita-lavoro · Domande fino al 31 ottobre
+  2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271016T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher conciliazione vita-lavoro · Domande fino al 31 ottobre
+  2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271001T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher conciliazione vita-lavoro · Domande fino al 31 ottobre
+  2027\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

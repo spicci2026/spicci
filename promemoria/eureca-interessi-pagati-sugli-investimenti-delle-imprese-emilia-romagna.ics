@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270331-Eureca%3A%20interessi%20pagati%20sugli%20investimenti%20delle%
+ 20imprese%20(Emilia-Romagna)%20https%3A%2F%2Fimprese.regione.emilia-romagn
+ a.it%2Fleggi-atti-bandi%2Ftutti-i-bandi%2Ffinanza%2Fsostegno-agli-investim
+ enti-innovativi-e-sostenibili-delle-imprese@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270331T110000Z
+SUMMARY:Scadenza · Eureca: interessi pagati sugli investimenti delle impre
+ se (Emilia-Romagna)
+DESCRIPTION:entro il 31 marzo 2027\, ore 13\, salvo esaurimento fondi\n80% 
+ dei costi del finanziamento più 10.000 €\, massimo 150.000 € per impr
+ esa\nCosa fare: Chiedi a un Confidi di Eureca la garanzia sul finanziament
+ o. Prepara i documenti dell'investimento. Invia la domanda via PEC ad Arti
+ giancredito.\nScheda: https://spiccibonus.it/bonus/eureca-interessi-pagati
+ -sugli-investimenti-delle-imprese-emilia-romagna.html\nFonte ufficiale •
+  https://imprese.regione.emilia-romagna.it/leggi-atti-bandi/tutti-i-bandi/
+ finanza/sostegno-agli-investimenti-innovativi-e-sostenibili-delle-imprese
+URL:https://imprese.regione.emilia-romagna.it/leggi-atti-bandi/tutti-i-band
+ i/finanza/sostegno-agli-investimenti-innovativi-e-sostenibili-delle-impres
+ e
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270324T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Eureca: interessi pagati sugli investimenti delle imprese (Emil
+ ia-Romagna) · entro il 31 marzo 2027\, ore 13\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270330T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Eureca: interessi pagati sugli investimenti delle imprese (Emil
+ ia-Romagna) · entro il 31 marzo 2027\, ore 13\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270316T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Eureca: interessi pagati sugli investimenti delle imprese (Emil
+ ia-Romagna) · entro il 31 marzo 2027\, ore 13\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270301T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Eureca: interessi pagati sugli investimenti delle imprese (Emil
+ ia-Romagna) · entro il 31 marzo 2027\, ore 13\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

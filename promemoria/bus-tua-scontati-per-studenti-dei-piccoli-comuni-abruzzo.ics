@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270630-Bus%20TUA%20scontati%20per%20studenti%20dei%20piccoli%20Comuni
+ %20(Abruzzo)%20https%3A%2F%2Fwww.tuabruzzo.it%2Fsistema-tariffario%2Fstude
+ nti-residenti-in-aree-svantaggiate-e-comuni-con-popolazione-inferiore-ai-5
+ -000-abitanti%2F55-24.html@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Scadenza · Bus TUA scontati per studenti dei piccoli Comuni (Abruz
+ zo)
+DESCRIPTION:Anno scolastico 2026/2027\, fino al 30 giugno 2027\n10% di scon
+ to sugli abbonamenti studenti mensili e annuali\nCosa fare: Controlla se i
+ l tuo Comune è nell'elenco della pagina ufficiale. Chiedi il profilo dedi
+ cato sull'app o sul portale TuaGO. Compra l'abbonamento online\, in biglie
+ tteria o in agenzia.\nScheda: https://spiccibonus.it/bonus/bus-tua-scontat
+ i-per-studenti-dei-piccoli-comuni-abruzzo.html\nFonte ufficiale • https:
+ //www.tuabruzzo.it/sistema-tariffario/studenti-residenti-in-aree-svantaggi
+ ate-e-comuni-con-popolazione-inferiore-ai-5-000-abitanti/55-24.html
+URL:https://www.tuabruzzo.it/sistema-tariffario/studenti-residenti-in-aree-
+ svantaggiate-e-comuni-con-popolazione-inferiore-ai-5-000-abitanti/55-24.ht
+ ml
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270623T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bus TUA scontati per studenti dei piccoli Comuni (Abruzzo) · A
+ nno scolastico 2026/2027\, fino al 30 giugno 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270629T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bus TUA scontati per studenti dei piccoli Comuni (Abruzzo) · A
+ nno scolastico 2026/2027\, fino al 30 giugno 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270615T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bus TUA scontati per studenti dei piccoli Comuni (Abruzzo) · A
+ nno scolastico 2026/2027\, fino al 30 giugno 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270531T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bus TUA scontati per studenti dei piccoli Comuni (Abruzzo) · A
+ nno scolastico 2026/2027\, fino al 30 giugno 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

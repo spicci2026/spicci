@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20290630-Microfinanza%3A%20prestito%20a%20tasso%20zero%20per%20mettersi
+ %20in%20proprio%20(Basilicata)%20https%3A%2F%2Fwww.sviluppobasilicata.it%2
+ Fkweb-sviluppobasilicata%2Fsito%2Fsb%2Fincentivi%2F10005%2F205925@spiccibo
+ nus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20290630
+DTEND;VALUE=DATE:20290701
+SUMMARY:Scadenza · Microfinanza: prestito a tasso zero per mettersi in pro
+ prio (Basilicata)
+DESCRIPTION:entro il 30 giugno 2029\, salvo esaurimento fondi\nPrestito da 
+ 5.000 a 36.000 € a tasso zero\nCosa fare: Leggi l'avviso sul sito di Svi
+ luppo Basilicata. Prepara il progetto della tua attività. Fai domanda onl
+ ine sulla Centrale Bandi della Regione.\nScheda: https://spiccibonus.it/bo
+ nus/microfinanza-prestito-a-tasso-zero-per-mettersi-in-proprio-basilicata.
+ html\nFonte ufficiale • https://www.sviluppobasilicata.it/kweb-sviluppob
+ asilicata/sito/sb/incentivi/10005/205925
+URL:https://www.sviluppobasilicata.it/kweb-sviluppobasilicata/sito/sb/incen
+ tivi/10005/205925
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20290623T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Microfinanza: prestito a tasso zero per mettersi in proprio (Ba
+ silicata) · entro il 30 giugno 2029\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20290629T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Microfinanza: prestito a tasso zero per mettersi in proprio (Ba
+ silicata) · entro il 30 giugno 2029\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20290615T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Microfinanza: prestito a tasso zero per mettersi in proprio (Ba
+ silicata) · entro il 30 giugno 2029\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20290531T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Microfinanza: prestito a tasso zero per mettersi in proprio (Ba
+ silicata) · entro il 30 giugno 2029\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

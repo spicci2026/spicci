@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270107-Fellowship%20ONU%3A%20un%20anno%20di%20lavoro%20nella%20cooper
+ azione%20https%3A%2F%2Fwww.undesa.it%2Findex.php%2Ffellowships-programme%2
+ Fcallforapplications%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270107T140000Z
+SUMMARY:Scadenza · Fellowship ONU: un anno di lavoro nella cooperazione
+DESCRIPTION:entro il 7 gennaio 2027\, ore 15\nAssegno mensile secondo il Pa
+ ese\, volo di andata e ritorno e assicurazione\nCosa fare: Leggi i profili
+  delle posizioni aperte. Scegli al massimo due posizioni. Prepara il certi
+ ficato di laurea in PDF. Invia la domanda online in inglese.\nScheda: http
+ s://spiccibonus.it/bonus/fellowship-onu-un-anno-di-lavoro-nella-cooperazio
+ ne.html\nFonte ufficiale • https://www.undesa.it/index.php/fellowships-p
+ rogramme/callforapplications/
+URL:https://www.undesa.it/index.php/fellowships-programme/callforapplicatio
+ ns/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270106T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Fellowship ONU: un anno di lavoro nella cooperazione · entro i
+ l 7 gennaio 2027\, ore 15
+END:VALARM
+END:VEVENT
+END:VCALENDAR

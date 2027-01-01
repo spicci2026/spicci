@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270831-Bus%20e%20treni%20a%20prezzo%20ridotto%20(Marche)%20https%3A%2
+ F%2Fwww.regione.marche.it%2FRegione-Utile%2FTrasporti%2FTrasporto-pubblico
+ -locale@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:Scadenza · Bus e treni a prezzo ridotto (Marche)
+DESCRIPTION:Fino al 31 agosto 2027\nMensile bus gratis o ridotto dal 50% al
+  95%\, mensile treno a metà prezzo\nCosa fare: Chiedi al tuo Comune la ce
+ rtificazione per l'agevolazione. Porta l'ISEE se la tua categoria lo richi
+ ede. Presenta la certificazione all'azienda di trasporto e compra l'abbona
+ mento ridotto.\nScheda: https://spiccibonus.it/bonus/bus-e-treni-a-prezzo-
+ ridotto-marche.html\nFonte ufficiale • https://www.regione.marche.it/Reg
+ ione-Utile/Trasporti/Trasporto-pubblico-locale
+URL:https://www.regione.marche.it/Regione-Utile/Trasporti/Trasporto-pubblic
+ o-locale
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270824T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bus e treni a prezzo ridotto (Marche) · Fino al 31 agosto 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270830T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bus e treni a prezzo ridotto (Marche) · Fino al 31 agosto 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270816T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bus e treni a prezzo ridotto (Marche) · Fino al 31 agosto 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270801T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Bus e treni a prezzo ridotto (Marche) · Fino al 31 agosto 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

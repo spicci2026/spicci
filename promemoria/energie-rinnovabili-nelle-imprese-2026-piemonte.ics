@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270218-Energie%20rinnovabili%20nelle%20imprese%202026%20(Piemonte)%20
+ https%3A%2F%2Fwww.finpiemonte.it%2Fagevolazioni%2Fpr-fesr-21-27-promozione
+ -dellutilizzo-delle-energie-rinnovabili-nelle-imprese-2026@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270218T110000Z
+SUMMARY:Scadenza · Energie rinnovabili nelle imprese 2026 (Piemonte)
+DESCRIPTION:entro il 18 febbraio 2027\, ore 12\, salvo esaurimento fondi\nP
+ restito in parte a tasso zero più una quota a fondo perduto\nCosa fare: L
+ eggi il bando sul sito di Finpiemonte. Contatta una banca convenzionata pe
+ r il finanziamento. Prepara la documentazione del progetto. Fai domanda on
+ line sul portale della Regione Piemonte.\nScheda: https://spiccibonus.it/b
+ onus/energie-rinnovabili-nelle-imprese-2026-piemonte.html\nFonte ufficiale
+  • https://www.finpiemonte.it/agevolazioni/pr-fesr-21-27-promozione-dell
+ utilizzo-delle-energie-rinnovabili-nelle-imprese-2026
+URL:https://www.finpiemonte.it/agevolazioni/pr-fesr-21-27-promozione-dellut
+ ilizzo-delle-energie-rinnovabili-nelle-imprese-2026
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270211T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Energie rinnovabili nelle imprese 2026 (Piemonte) · entro il 1
+ 8 febbraio 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270217T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Energie rinnovabili nelle imprese 2026 (Piemonte) · entro il 1
+ 8 febbraio 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270203T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Energie rinnovabili nelle imprese 2026 (Piemonte) · entro il 1
+ 8 febbraio 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270119T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Energie rinnovabili nelle imprese 2026 (Piemonte) · entro il 1
+ 8 febbraio 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

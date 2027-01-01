@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20280131-Voucher%20master%20Specializzarsi%20per%20competere%20(Liguria
+ )%20https%3A%2F%2Fwww.filse.it%2Fit%2Fbandi-attivi-nascosto%2Fpubliccompet
+ ition%2F356%3Aavviso-pubblico-per-l-erogazione-di-voucher-a-rimborso-dei-c
+ osti-di-iscrizione-a-master-di-i-e-di-ii-livello-specializzarsi-per-compet
+ ere-2026.html@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Scadenza · Voucher master Specializzarsi per competere (Liguria)
+DESCRIPTION:A sportello fino a esaurimento fondi\, entro il 31 gennaio 2028
+ \nFino a 6.000 € (80% dell'iscrizione)\nCosa fare: Controlla i requisiti
+  sul bando. Fai domanda online su Bandi on line di FILSE con SPID o CIE. T
+ i serve una PEC personale.\nScheda: https://spiccibonus.it/bonus/voucher-m
+ aster-specializzarsi-per-competere-liguria.html\nFonte ufficiale • https
+ ://www.filse.it/it/bandi-attivi-nascosto/publiccompetition/356:avviso-pubb
+ lico-per-l-erogazione-di-voucher-a-rimborso-dei-costi-di-iscrizione-a-mast
+ er-di-i-e-di-ii-livello-specializzarsi-per-competere-2026.html
+URL:https://www.filse.it/it/bandi-attivi-nascosto/publiccompetition/356:avv
+ iso-pubblico-per-l-erogazione-di-voucher-a-rimborso-dei-costi-di-iscrizion
+ e-a-master-di-i-e-di-ii-livello-specializzarsi-per-competere-2026.html
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280124T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher master Specializzarsi per competere (Liguria) · A spor
+ tello fino a esaurimento fondi\, entro il 31 gennaio 2028
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher master Specializzarsi per competere (Liguria) · A spor
+ tello fino a esaurimento fondi\, entro il 31 gennaio 2028
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280116T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher master Specializzarsi per competere (Liguria) · A spor
+ tello fino a esaurimento fondi\, entro il 31 gennaio 2028
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280101T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher master Specializzarsi per competere (Liguria) · A spor
+ tello fino a esaurimento fondi\, entro il 31 gennaio 2028
+END:VALARM
+END:VEVENT
+END:VCALENDAR

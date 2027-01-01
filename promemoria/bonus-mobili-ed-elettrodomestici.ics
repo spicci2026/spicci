@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Bonus%20mobili%20ed%20elettrodomestici%20https%3A%2F%2Fwww.age
+ nziaentrate.gov.it%2Fportale%2Faree-tematiche%2Fcasa%2Fagevolazioni%2Fbonu
+ s-mobili-ed-elettrodomestici@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Bonus mobili ed elettrodomestici
+DESCRIPTION:Acquisti entro il 31 dicembre 2027\n50% su una spesa fino a 5.0
+ 00 €\nCosa fare: Paga con bonifico o carta\, mai in contanti.\nScheda: h
+ ttps://spiccibonus.it/bonus/bonus-mobili-ed-elettrodomestici.html\nFonte u
+ fficiale • https://www.agenziaentrate.gov.it/portale/aree-tematiche/casa
+ /agevolazioni/bonus-mobili-ed-elettrodomestici
+URL:https://www.agenziaentrate.gov.it/portale/aree-tematiche/casa/agevolazi
+ oni/bonus-mobili-ed-elettrodomestici
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus mobili ed elettrodomestici · Acquisti entro il 31 dicemb
+ re 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus mobili ed elettrodomestici · Acquisti entro il 31 dicemb
+ re 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus mobili ed elettrodomestici · Acquisti entro il 31 dicemb
+ re 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus mobili ed elettrodomestici · Acquisti entro il 31 dicemb
+ re 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Incentivi%20per%20chi%20assume%20giovani%2C%20donne%20e%20diso
+ ccupati%20https%3A%2F%2Fwww.inps.it%2Fit%2Fit%2Finps-comunica%2Fnotizie%2F
+ dettaglio-news-page.news.2026.06.bonus-inps-2026-al-via-le-domande-per-gio
+ vani-donne-e-zes.html@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Incentivi per chi assume giovani\, donne e disoccupati
+DESCRIPTION:Per le assunzioni fino al 31 dicembre 2027\nContributi azzerati
+  fino a 500-800 € al mese per lavoratore\, fino a 24 mesi\nCosa fare: La
+  domanda la fa il datore di lavoro sul Portale delle Agevolazioni INPS\; v
+ erifica i requisiti con il consulente del lavoro.\nScheda: https://spiccib
+ onus.it/bonus/incentivi-per-chi-assume-giovani-donne-e-disoccupati.html\nF
+ onte ufficiale • https://www.inps.it/it/it/inps-comunica/notizie/dettagl
+ io-news-page.news.2026.06.bonus-inps-2026-al-via-le-domande-per-giovani-do
+ nne-e-zes.html
+URL:https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.new
+ s.2026.06.bonus-inps-2026-al-via-le-domande-per-giovani-donne-e-zes.html
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per chi assume giovani\, donne e disoccupati · Per l
+ e assunzioni fino al 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per chi assume giovani\, donne e disoccupati · Per l
+ e assunzioni fino al 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per chi assume giovani\, donne e disoccupati · Per l
+ e assunzioni fino al 31 dicembre 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per chi assume giovani\, donne e disoccupati · Per l
+ e assunzioni fino al 31 dicembre 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

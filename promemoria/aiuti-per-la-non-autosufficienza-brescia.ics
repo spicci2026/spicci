@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Aiuti%20per%20la%20non%20autosufficienza%20Brescia%20https%3A%
+ 2F%2Fcomune.brescia.it%2Fit%2Fservizi%2Ffondo-per-le-non-autosufficienze@s
+ piccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Aiuti per la non autosufficienza Brescia
+DESCRIPTION:fino al 31 dicembre 2027\nDa 100 a 800 € al mese\, secondo la
+  misura\nCosa fare: Leggi l'avviso e scegli la misura adatta. Prepara ISEE
+ \, documento e verbali di disabilità. Fai domanda online dai link nella p
+ agina del Comune. Se ti serve aiuto\, contatta il Servizio Sociale Territo
+ riale della tua zona.\nScheda: https://spiccibonus.it/bonus/aiuti-per-la-n
+ on-autosufficienza-brescia.html\nFonte ufficiale • https://comune.bresci
+ a.it/it/servizi/fondo-per-le-non-autosufficienze
+URL:https://comune.brescia.it/it/servizi/fondo-per-le-non-autosufficienze
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Aiuti per la non autosufficienza Brescia · fino al 31 dicembre
+  2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Aiuti per la non autosufficienza Brescia · fino al 31 dicembre
+  2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Aiuti per la non autosufficienza Brescia · fino al 31 dicembre
+  2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Aiuti per la non autosufficienza Brescia · fino al 31 dicembre
+  2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

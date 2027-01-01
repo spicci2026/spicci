@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270102-Sto%20a%20Ragusa%3A%20contributi%20per%20aprire%20in%20centro%
+ 20storico%20https%3A%2F%2Fcomune.ragusa.it%2Fen%2Fnews%2F2078389@spiccibon
+ us.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270102T110000Z
+SUMMARY:Scadenza · Sto a Ragusa: contributi per aprire in centro storico
+DESCRIPTION:Domande entro il 2 gennaio 2027\, ore 12:00\nFino a 8.000 € a
+  fondo perduto (massimo 60% della spesa)\nCosa fare: Leggi la rettifica de
+ l 14 dicembre e controlla il codice attività. Prepara il piano delle spes
+ e. Invia la domanda via PEC con oggetto "STO A RAGUSA 2026".\nScheda: http
+ s://spiccibonus.it/bonus/sto-a-ragusa-contributi-per-aprire-in-centro-stor
+ ico.html\nFonte ufficiale • https://comune.ragusa.it/en/news/2078389
+URL:https://comune.ragusa.it/en/news/2078389
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270101T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Sto a Ragusa: contributi per aprire in centro storico · Domand
+ e entro il 2 gennaio 2027\, ore 12:00
+END:VALARM
+END:VEVENT
+END:VCALENDAR

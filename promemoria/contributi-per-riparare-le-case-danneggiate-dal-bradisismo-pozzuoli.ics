@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270208-Contributi%20per%20riparare%20le%20case%20danneggiate%20dal%20
+ bradisismo%20Pozzuoli%20https%3A%2F%2Fwww.comune.pozzuoli.na.it%2Fit%2Fnov
+ ita%2Fpage%2Fcontributi-per-la-riparazione-degli-edifici-danneggiati-dal-b
+ radisismo@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:Scadenza · Contributi per riparare le case danneggiate dal bradisi
+ smo Pozzuoli
+DESCRIPTION:Domande entro l'8 febbraio 2027\nContributo per i lavori di rip
+ arazione (calcolo nel decreto\, importo non indicato nella pagina)\nCosa f
+ are: Fatti aiutare da un tecnico. Compila il modello Allegato A. Presenta 
+ la domanda solo allo Sportello Unico per l'Edilizia.\nScheda: https://spic
+ cibonus.it/bonus/contributi-per-riparare-le-case-danneggiate-dal-bradisism
+ o-pozzuoli.html\nFonte ufficiale • https://www.comune.pozzuoli.na.it/it/
+ novita/page/contributi-per-la-riparazione-degli-edifici-danneggiati-dal-br
+ adisismo
+URL:https://www.comune.pozzuoli.na.it/it/novita/page/contributi-per-la-ripa
+ razione-degli-edifici-danneggiati-dal-bradisismo
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per riparare le case danneggiate dal bradisismo Pozz
+ uoli · Domande entro l'8 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270207T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per riparare le case danneggiate dal bradisismo Pozz
+ uoli · Domande entro l'8 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270124T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per riparare le case danneggiate dal bradisismo Pozz
+ uoli · Domande entro l'8 febbraio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270109T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per riparare le case danneggiate dal bradisismo Pozz
+ uoli · Domande entro l'8 febbraio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

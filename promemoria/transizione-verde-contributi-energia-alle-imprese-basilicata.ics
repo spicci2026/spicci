@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270130-Transizione%20verde%3A%20contributi%20energia%20alle%20imprese
+ %20(Basilicata)%20https%3A%2F%2Fportalebandi.regione.basilicata.it%2Favvis
+ i-e-bandi%2Favviso-pubblico-fondo-regionale-per-la-transizione-verde-contr
+ ibuti-alle-mpmi-per-gli-investimenti-nella-transizione-energetica-ecologic
+ a%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270130T110000Z
+SUMMARY:Scadenza · Transizione verde: contributi energia alle imprese (Bas
+ ilicata)
+DESCRIPTION:entro il 30 gennaio 2027\, ore 12\nFino a 40.000 €\, dal 40% 
+ al 65% delle spese\nCosa fare: Leggi l'avviso sul portale della Regione. F
+ ai preparare la relazione tecnica con firma digitale. Accedi a Centrale Ba
+ ndi con SPID\, CIE o CNS. Invia la domanda online.\nScheda: https://spicci
+ bonus.it/bonus/transizione-verde-contributi-energia-alle-imprese-basilicat
+ a.html\nFonte ufficiale • https://portalebandi.regione.basilicata.it/avv
+ isi-e-bandi/avviso-pubblico-fondo-regionale-per-la-transizione-verde-contr
+ ibuti-alle-mpmi-per-gli-investimenti-nella-transizione-energetica-ecologic
+ a/
+URL:https://portalebandi.regione.basilicata.it/avvisi-e-bandi/avviso-pubbli
+ co-fondo-regionale-per-la-transizione-verde-contributi-alle-mpmi-per-gli-i
+ nvestimenti-nella-transizione-energetica-ecologica/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270123T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Transizione verde: contributi energia alle imprese (Basilicata)
+  · entro il 30 gennaio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270129T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Transizione verde: contributi energia alle imprese (Basilicata)
+  · entro il 30 gennaio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270115T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Transizione verde: contributi energia alle imprese (Basilicata)
+  · entro il 30 gennaio 2027\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

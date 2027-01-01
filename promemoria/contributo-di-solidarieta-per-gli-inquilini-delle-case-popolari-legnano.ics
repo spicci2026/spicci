@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270131-Contributo%20di%20solidariet%C3%A0%20per%20gli%20inquilini%20d
+ elle%20case%20popolari%20Legnano%20https%3A%2F%2Fcomune.legnano.mi.it%2Fno
+ tizie%2F3681276%2Fbando-erogazione-contributo-regionale-solidarieta@spicci
+ bonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Scadenza · Contributo di solidarietà per gli inquilini delle case
+  popolari Legnano
+DESCRIPTION:Domande dal 1° dicembre 2026 al 31 gennaio 2027\nContributo re
+ gionale per affitto e spese\nCosa fare: Leggi l'informativa sul sito del C
+ omune. Prendi appuntamento con l'Ufficio Alloggi. Porta l'ISEE e i documen
+ ti richiesti.\nScheda: https://spiccibonus.it/bonus/contributo-di-solidari
+ eta-per-gli-inquilini-delle-case-popolari-legnano.html\nFonte ufficiale 
+ • https://comune.legnano.mi.it/notizie/3681276/bando-erogazione-contribu
+ to-regionale-solidarieta
+URL:https://comune.legnano.mi.it/notizie/3681276/bando-erogazione-contribut
+ o-regionale-solidarieta
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270124T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo di solidarietà per gli inquilini delle case popolar
+ i Legnano · Domande dal 1° dicembre 2026 al 31 gennaio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo di solidarietà per gli inquilini delle case popolar
+ i Legnano · Domande dal 1° dicembre 2026 al 31 gennaio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270116T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo di solidarietà per gli inquilini delle case popolar
+ i Legnano · Domande dal 1° dicembre 2026 al 31 gennaio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270101T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo di solidarietà per gli inquilini delle case popolar
+ i Legnano · Domande dal 1° dicembre 2026 al 31 gennaio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270131-STEP%202026%3A%20prestiti%20all'1%25%20per%20grandi%20investim
+ enti%20(Umbria)%20https%3A%2F%2Fgepafin.it%2Fservizi%2Fprestiti-diretti%2F
+ bando-step-2026%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270131T110000Z
+SUMMARY:Scadenza · STEP 2026: prestiti all'1% per grandi investimenti (Umb
+ ria)
+DESCRIPTION:entro il 31 gennaio 2027\, ore 12\nPrestito all'1% per 7 anni\,
+  con cancellazione del debito fino al 50%\nCosa fare: Verifica che il prog
+ etto rientri nelle tecnologie STEP. Prepara il piano di investimento. Fai 
+ domanda online sul portale bandi di Gepafin.\nScheda: https://spiccibonus.
+ it/bonus/step-2026-prestiti-all1-per-grandi-investimenti-umbria.html\nFont
+ e ufficiale • https://gepafin.it/servizi/prestiti-diretti/bando-step-202
+ 6/
+URL:https://gepafin.it/servizi/prestiti-diretti/bando-step-2026/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270124T080000Z
+ACTION:DISPLAY
+DESCRIPTION:STEP 2026: prestiti all'1% per grandi investimenti (Umbria) · 
+ entro il 31 gennaio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:STEP 2026: prestiti all'1% per grandi investimenti (Umbria) · 
+ entro il 31 gennaio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270116T080000Z
+ACTION:DISPLAY
+DESCRIPTION:STEP 2026: prestiti all'1% per grandi investimenti (Umbria) · 
+ entro il 31 gennaio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270101T080000Z
+ACTION:DISPLAY
+DESCRIPTION:STEP 2026: prestiti all'1% per grandi investimenti (Umbria) · 
+ entro il 31 gennaio 2027\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

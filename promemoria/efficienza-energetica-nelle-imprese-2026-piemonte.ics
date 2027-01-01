@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270218-Efficienza%20energetica%20nelle%20imprese%202026%20(Piemonte)%
+ 20https%3A%2F%2Fwww.regione.piemonte.it%2Fweb%2Ftemi%2Ffondi-progetti-euro
+ pei%2Ffondo-europeo-sviluppo-regionale-fesr%2Fprogramma-regionale-fesr-202
+ 1-2027%2Fbando-efficienza-energetica-nelle-imprese-2026@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270218T110000Z
+SUMMARY:Scadenza · Efficienza energetica nelle imprese 2026 (Piemonte)
+DESCRIPTION:entro il 18 febbraio 2027\, ore 12\, salvo esaurimento fondi\nC
+ ontributi per consumare meno energia in produzione\nCosa fare: Leggi la sc
+ heda del bando sul portale bandi della Regione Piemonte. Prepara il proget
+ to. Fai domanda online.\nScheda: https://spiccibonus.it/bonus/efficienza-e
+ nergetica-nelle-imprese-2026-piemonte.html\nFonte ufficiale • https://ww
+ w.regione.piemonte.it/web/temi/fondi-progetti-europei/fondo-europeo-svilup
+ po-regionale-fesr/programma-regionale-fesr-2021-2027/bando-efficienza-ener
+ getica-nelle-imprese-2026
+URL:https://www.regione.piemonte.it/web/temi/fondi-progetti-europei/fondo-e
+ uropeo-sviluppo-regionale-fesr/programma-regionale-fesr-2021-2027/bando-ef
+ ficienza-energetica-nelle-imprese-2026
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270211T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Efficienza energetica nelle imprese 2026 (Piemonte) · entro il
+  18 febbraio 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270217T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Efficienza energetica nelle imprese 2026 (Piemonte) · entro il
+  18 febbraio 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270203T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Efficienza energetica nelle imprese 2026 (Piemonte) · entro il
+  18 febbraio 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270119T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Efficienza energetica nelle imprese 2026 (Piemonte) · entro il
+  18 febbraio 2027\, ore 12\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20281231-Garanzia%20sui%20prestiti%20per%20nuove%20imprese%20(Molise)%2
+ 0https%3A%2F%2Fwww.finmolise.it%2Fgaranzia-diretta-finmolise.html@spiccibo
+ nus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:Scadenza · Garanzia sui prestiti per nuove imprese (Molise)
+DESCRIPTION:Domande entro il 31 dicembre 2028\, salvo esaurimento fondi\nGa
+ ranzia fino all'80% del finanziamento\nCosa fare: Leggi il regolamento per
+  le start-up. Prepara il programma di investimento. Presenta la domanda su
+ l portale FinmoliSelf.\nScheda: https://spiccibonus.it/bonus/garanzia-sui-
+ prestiti-per-nuove-imprese-molise.html\nFonte ufficiale • https://www.fi
+ nmolise.it/garanzia-diretta-finmolise.html
+URL:https://www.finmolise.it/garanzia-diretta-finmolise.html
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Garanzia sui prestiti per nuove imprese (Molise) · Domande ent
+ ro il 31 dicembre 2028\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Garanzia sui prestiti per nuove imprese (Molise) · Domande ent
+ ro il 31 dicembre 2028\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Garanzia sui prestiti per nuove imprese (Molise) · Domande ent
+ ro il 31 dicembre 2028\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Garanzia sui prestiti per nuove imprese (Molise) · Domande ent
+ ro il 31 dicembre 2028\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

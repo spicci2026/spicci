@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270201-Bando%20sicurezza%20casa%20Udine%20https%3A%2F%2Fwww.comune.ud
+ ine.it%2FNovita%2FAvvisi%2FBando-Sicurezza-2026-Contributi-per-Sistemi-Ant
+ ifurto-e-Videosorveglianza@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Scadenza · Bando sicurezza casa Udine
+DESCRIPTION:Domande entro il 1° febbraio 2027\n60% della spesa\, fino a 1.
+ 800 €\nCosa fare: Domanda online sul sito del Comune con SPID o CIE\; se
+ rve una marca da bollo da 16 €.\nScheda: https://spiccibonus.it/bonus/ba
+ ndo-sicurezza-casa-udine.html\nFonte ufficiale • https://www.comune.udin
+ e.it/Novita/Avvisi/Bando-Sicurezza-2026-Contributi-per-Sistemi-Antifurto-e
+ -Videosorveglianza
+URL:https://www.comune.udine.it/Novita/Avvisi/Bando-Sicurezza-2026-Contribu
+ ti-per-Sistemi-Antifurto-e-Videosorveglianza
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270125T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bando sicurezza casa Udine · Domande entro il 1° febbraio 202
+ 7
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270131T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bando sicurezza casa Udine · Domande entro il 1° febbraio 202
+ 7
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270117T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bando sicurezza casa Udine · Domande entro il 1° febbraio 202
+ 7
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270102T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bando sicurezza casa Udine · Domande entro il 1° febbraio 202
+ 7
+END:VALARM
+END:VEVENT
+END:VCALENDAR

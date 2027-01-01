@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270120-Bonus%20Famiglia%20IRFIS%20https%3A%2F%2Fwww.irfis.it%2Fcontri
+ buti-a-fondo-perduto-per-labbattimento-degli-interessi-sui-prestiti-al-con
+ sumo-per-lacquisto-di-beni-durevoli-annualita-2026%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270120T110000Z
+SUMMARY:Scadenza · Bonus Famiglia IRFIS
+DESCRIPTION:Domande entro il 20 gennaio 2027\, ore 12\nFino a 5.000 € (70
+ % degli interessi\, minimo 150 €)\nCosa fare: Prepara l'ISEE e il contra
+ tto del prestito. Fai domanda sul portale di IRFIS FinSicilia.\nScheda: ht
+ tps://spiccibonus.it/bonus/bonus-famiglia-irfis-sicilia.html\nFonte uffici
+ ale • https://www.irfis.it/contributi-a-fondo-perduto-per-labbattimento-
+ degli-interessi-sui-prestiti-al-consumo-per-lacquisto-di-beni-durevoli-ann
+ ualita-2026/
+URL:https://www.irfis.it/contributi-a-fondo-perduto-per-labbattimento-degli
+ -interessi-sui-prestiti-al-consumo-per-lacquisto-di-beni-durevoli-annualit
+ a-2026/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270113T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus Famiglia IRFIS · Domande entro il 20 gennaio 2027\, ore 
+ 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270119T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus Famiglia IRFIS · Domande entro il 20 gennaio 2027\, ore 
+ 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270105T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus Famiglia IRFIS · Domande entro il 20 gennaio 2027\, ore 
+ 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

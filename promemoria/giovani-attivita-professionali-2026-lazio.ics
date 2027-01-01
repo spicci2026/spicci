@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271110-Giovani%20Attivit%C3%A0%20Professionali%202026%20https%3A%2F%2
+ Fwww.lazioeuropa.it%2Fbandi%2Fgiovani-attivita-professionali-2026%2F@spicc
+ ibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271111
+SUMMARY:Scadenza · Giovani Attività Professionali 2026
+DESCRIPTION:Domande fino al 10 novembre 2027\, salvo esaurimento fondi\nFin
+ o a 20.000 € a fondo perduto\nCosa fare: Domanda su GeCoWEB Plus di Lazi
+ o Innova. Funziona a sportello: chi arriva prima è servito prima.\nScheda
+ : https://spiccibonus.it/bonus/giovani-attivita-professionali-2026-lazio.h
+ tml\nFonte ufficiale • https://www.lazioeuropa.it/bandi/giovani-attivita
+ -professionali-2026/
+URL:https://www.lazioeuropa.it/bandi/giovani-attivita-professionali-2026/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271103T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Giovani Attività Professionali 2026 · Domande fino al 10 nove
+ mbre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271109T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Giovani Attività Professionali 2026 · Domande fino al 10 nove
+ mbre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271026T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Giovani Attività Professionali 2026 · Domande fino al 10 nove
+ mbre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271011T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Giovani Attività Professionali 2026 · Domande fino al 10 nove
+ mbre 2027\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270726-Voucher%20per%20master%20e%20corsi%20post-laurea%20(Marche)%20
+ https%3A%2F%2Fwww.regione.marche.it%2FEntra-in-Regione%2FBandi-e-opportuni
+ ta%2FBandi-attivi%3Fidb%3D7171@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:Scadenza · Voucher per master e corsi post-laurea (Marche)
+DESCRIPTION:A sportello fino a esaurimento fondi\, entro il 26 luglio 2027\
+ nFino a 3.780 € per un master annuale\, 7.560 € per un master biennale
+ \nCosa fare: Fai domanda su SIFORM2 con SPID o CNS. Allega curriculum\, pr
+ ogramma del corso e certificato di iscrizione. Paga la marca da bollo da 1
+ 6 €.\nScheda: https://spiccibonus.it/bonus/voucher-per-master-e-corsi-po
+ st-laurea-marche.html\nFonte ufficiale • https://www.regione.marche.it/E
+ ntra-in-Regione/Bandi-e-opportunita/Bandi-attivi?idb=7171
+URL:https://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Band
+ i-attivi?idb=7171
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270719T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per master e corsi post-laurea (Marche) · A sportello 
+ fino a esaurimento fondi\, entro il 26 luglio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270725T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per master e corsi post-laurea (Marche) · A sportello 
+ fino a esaurimento fondi\, entro il 26 luglio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270711T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per master e corsi post-laurea (Marche) · A sportello 
+ fino a esaurimento fondi\, entro il 26 luglio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270626T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per master e corsi post-laurea (Marche) · A sportello 
+ fino a esaurimento fondi\, entro il 26 luglio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

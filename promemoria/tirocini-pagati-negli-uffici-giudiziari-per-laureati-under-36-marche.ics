@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Tirocini%20pagati%20negli%20uffici%20giudiziari%20per%20laurea
+ ti%20under%2036%20(Marche)%20https%3A%2F%2Fwww.regione.marche.it%2FEntra-i
+ n-Regione%2FBandi-e-opportunita%2FBandi-attivi%2Fp%2F2%3Fidb%3D7502@spicci
+ bonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Tirocini pagati negli uffici giudiziari per laureati un
+ der 36 (Marche)
+DESCRIPTION:entro il 31 dicembre 2027\, salvo esaurimento fondi\n700 € lo
+ rdi al mese per 6 mesi (massimo 4.200 €)\nCosa fare: Contatta l'ufficio 
+ tirocini della tua università per la preselezione. Prepara la marca da bo
+ llo da 16 €. Fai domanda online su SIFORM2 con SPID o CNS.\nScheda: http
+ s://spiccibonus.it/bonus/tirocini-pagati-negli-uffici-giudiziari-per-laure
+ ati-under-36-marche.html\nFonte ufficiale • https://www.regione.marche.i
+ t/Entra-in-Regione/Bandi-e-opportunita/Bandi-attivi/p/2?idb=7502
+URL:https://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Band
+ i-attivi/p/2?idb=7502
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Tirocini pagati negli uffici giudiziari per laureati under 36 (
+ Marche) · entro il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Tirocini pagati negli uffici giudiziari per laureati under 36 (
+ Marche) · entro il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Tirocini pagati negli uffici giudiziari per laureati under 36 (
+ Marche) · entro il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Tirocini pagati negli uffici giudiziari per laureati under 36 (
+ Marche) · entro il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270120-Vulcanus%20in%20Japan%3A%20tirocinio%20in%20azienda%20in%20Gia
+ ppone%20https%3A%2F%2Fwww.eu-japan.eu%2Fevents%2Fvulcanus-japan@spiccibonu
+ s.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270120T220000Z
+SUMMARY:Scadenza · Vulcanus in Japan: tirocinio in azienda in Giappone
+DESCRIPTION:Domande fino al 20 gennaio 2027\, ore 23\nFino a 9.200 € in t
+ otale\, più l'alloggio\nCosa fare: Scarica il modulo e la guida\, in ingl
+ ese. Prepara curriculum\, lettera di motivazione\, lettera di un professor
+ e\, esami e certificato di iscrizione. Carica i documenti come indicato ne
+ lla guida. Invia il modulo online: si può fare una volta sola.\nScheda: h
+ ttps://spiccibonus.it/bonus/vulcanus-in-japan-tirocinio-in-azienda-in-giap
+ pone.html\nFonte ufficiale • https://www.eu-japan.eu/events/vulcanus-jap
+ an
+URL:https://www.eu-japan.eu/events/vulcanus-japan
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270113T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Vulcanus in Japan: tirocinio in azienda in Giappone · Domande 
+ fino al 20 gennaio 2027\, ore 23
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270119T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Vulcanus in Japan: tirocinio in azienda in Giappone · Domande 
+ fino al 20 gennaio 2027\, ore 23
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270105T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Vulcanus in Japan: tirocinio in azienda in Giappone · Domande 
+ fino al 20 gennaio 2027\, ore 23
+END:VALARM
+END:VEVENT
+END:VCALENDAR

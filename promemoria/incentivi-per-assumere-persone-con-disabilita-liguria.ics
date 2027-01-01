@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Incentivi%20per%20assumere%20persone%20con%20disabilit%C3%A0%2
+ 0(Liguria)%20https%3A%2F%2Fwww.filse.it%2Fit%2Fbandi-attivi-nascosto%2Fpub
+ liccompetition%2F361%3Aavviso-pubblico-per-la-presentazione-di-domande-di-
+ incentivi-a-fondo-perduto-destinati-ai-datori-di-lavoro-privati-per-l-assu
+ nzione-di-lavoratori-con-disabilita.html@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Incentivi per assumere persone con disabilità (Liguria
+ )
+DESCRIPTION:Domande fino al 31 dicembre 2027\, salvo chiusura anticipata\n4
+ .500 € per contratti da 6 a 12 mesi\, 9.000 € per almeno 12 mesi\, 12.
+ 000 € a tempo indeterminato\nCosa fare: Assumi la persona tramite il Col
+ locamento mirato. Entra in "Bandi On Line" di FILSE con SPID o CIE. Compil
+ a la domanda online.\nScheda: https://spiccibonus.it/bonus/incentivi-per-a
+ ssumere-persone-con-disabilita-liguria.html\nFonte ufficiale • https://w
+ ww.filse.it/it/bandi-attivi-nascosto/publiccompetition/361:avviso-pubblico
+ -per-la-presentazione-di-domande-di-incentivi-a-fondo-perduto-destinati-ai
+ -datori-di-lavoro-privati-per-l-assunzione-di-lavoratori-con-disabilita.ht
+ ml
+URL:https://www.filse.it/it/bandi-attivi-nascosto/publiccompetition/361:avv
+ iso-pubblico-per-la-presentazione-di-domande-di-incentivi-a-fondo-perduto-
+ destinati-ai-datori-di-lavoro-privati-per-l-assunzione-di-lavoratori-con-d
+ isabilita.html
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per assumere persone con disabilità (Liguria) · Dom
+ ande fino al 31 dicembre 2027\, salvo chiusura anticipata
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per assumere persone con disabilità (Liguria) · Dom
+ ande fino al 31 dicembre 2027\, salvo chiusura anticipata
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per assumere persone con disabilità (Liguria) · Dom
+ ande fino al 31 dicembre 2027\, salvo chiusura anticipata
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Incentivi per assumere persone con disabilità (Liguria) · Dom
+ ande fino al 31 dicembre 2027\, salvo chiusura anticipata
+END:VALARM
+END:VEVENT
+END:VCALENDAR

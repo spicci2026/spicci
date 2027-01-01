@@ -1,0 +1,52 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20280131-Long%20Term%20Care%3A%20contributo%20per%20la%20retta%20della%
+ 20RSA%20https%3A%2F%2Fwww.inps.it%2Fit%2Fit%2Fdettaglio-scheda.it.schede-s
+ ervizio-strumento.schede-servizi.ltc---ricovero-in-strutture-residenziali-
+ long-term-care--50211.ltc-ricovero-in-strutture-residenziali-long-term-car
+ e-domanda-e-gestione-benefici.html@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20280131T110000Z
+SUMMARY:Scadenza · Long Term Care: contributo per la retta della RSA
+DESCRIPTION:Domande entro il 31 gennaio 2028\, ore 12\, salvo sospensione p
+ er fondi esauriti\nFino a 1.800 € al mese\nCosa fare: Presenta la DSU pe
+ r avere l'ISEE. Fai domanda nel Portale prestazioni welfare dell'INPS con 
+ SPID o CIE\, o con un patronato. Controlla la graduatoria.\nScheda: https:
+ //spiccibonus.it/bonus/long-term-care-contributo-per-la-retta-della-rsa.ht
+ ml\nFonte ufficiale • https://www.inps.it/it/it/dettaglio-scheda.it.sche
+ de-servizio-strumento.schede-servizi.ltc---ricovero-in-strutture-residenzi
+ ali-long-term-care--50211.ltc-ricovero-in-strutture-residenziali-long-term
+ -care-domanda-e-gestione-benefici.html
+URL:https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento
+ .schede-servizi.ltc---ricovero-in-strutture-residenziali-long-term-care--5
+ 0211.ltc-ricovero-in-strutture-residenziali-long-term-care-domanda-e-gesti
+ one-benefici.html
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280124T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Long Term Care: contributo per la retta della RSA · Domande en
+ tro il 31 gennaio 2028\, ore 12\, salvo sospensione per fondi esauriti
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Long Term Care: contributo per la retta della RSA · Domande en
+ tro il 31 gennaio 2028\, ore 12\, salvo sospensione per fondi esauriti
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280116T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Long Term Care: contributo per la retta della RSA · Domande en
+ tro il 31 gennaio 2028\, ore 12\, salvo sospensione per fondi esauriti
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280101T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Long Term Care: contributo per la retta della RSA · Domande en
+ tro il 31 gennaio 2028\, ore 12\, salvo sospensione per fondi esauriti
+END:VALARM
+END:VEVENT
+END:VCALENDAR

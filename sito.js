@@ -237,6 +237,7 @@
     if (!dialogo) return;
     if (dialogo.open && dialogo.close) dialogo.close();
     dialogo.remove(); dialogo = null;
+    if (document.body.classList) document.body.classList.remove('sp-con-striscia');
     if (precedente && precedente.focus) precedente.focus();
     precedente = null;
   }
@@ -283,7 +284,10 @@
     var opz=stat || spot;
     precedente=document.activeElement;
     dialogo=document.createElement('dialog');
-    dialogo.className='sp-cons'; dialogo.tabIndex=-1;
+    // Alla prima visita la richiesta è una striscia in basso: chi arriva da un annuncio vede subito quello che cercava e può scegliere senza essere bloccato.
+    // Da "Preferenze cookie", o se c'è anche uno sponsor da chiedere, resta la finestra intera con tutte le voci.
+    var striscia = !manuale && stat && !spot && typeof dialogo.show === 'function';
+    dialogo.className='sp-cons'+(striscia?' sp-striscia':''); dialogo.tabIndex=-1;
     dialogo.setAttribute('aria-labelledby','sp-cons-t');
     dialogo.setAttribute('aria-describedby','sp-cons-p');
     dialogo.innerHTML='<div class="sp-top"><span class="sp-eyebrow">'+
@@ -298,6 +302,10 @@
     p.textContent = opz ? 'Puoi cercare i bonus anche se rifiuti. Cambia idea in qualsiasi momento da “Preferenze cookie” a fondo pagina.'+
       (iniziale?' Con la X rifiuti le nuove opzioni.':'') :
       'Le tue risposte restano nel browser. Puoi cercare i bonus gratis, senza pubblicità personalizzata.';
+    if (striscia) {
+      dialogo.querySelector('#sp-cons-t').textContent='Possiamo contare le visite?';
+      p.textContent='Solo con il tuo consenso usiamo Google Analytics (cookie _ga) per contare visite, pagine e clic verso gli enti. Se rifiuti o chiudi con la X funziona tutto lo stesso. Cambi idea da “Preferenze cookie”, in fondo.';
+    }
     function riga(t,descr,stato,sceltaAttiva) {
       var d=document.createElement(stato ? 'div' : 'label');
       d.className='sp-riga';
@@ -337,6 +345,12 @@
     dialogo.addEventListener('cancel',function(e){e.preventDefault();x.onclick();});
     dialogo.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();x.onclick();}});
     document.body.appendChild(dialogo);
+    if (striscia) {
+      // In cima al documento, così si incontra per prima anche da tastiera e con i lettori di schermo; il fuoco resta dove stava.
+      document.body.prepend(dialogo); dialogo.show(); document.body.classList.add('sp-con-striscia');
+      if (dialogo.contains(document.activeElement)) document.activeElement.blur();
+      return;
+    }
     if (dialogo.showModal) dialogo.showModal();
     else {dialogo.setAttribute('open',''); dialogo.setAttribute('role','dialog');}
     dialogo.focus();
@@ -398,8 +412,16 @@
 .sp-spot small{font-size:12px;color:#415c57;letter-spacing:.6px}
 .sp-spot strong{font-size:19px;margin:7px 0}
 .sp-spot button{margin-left:14px;border:0;background:transparent;font-size:12px;text-decoration:underline}
-@media(max-width:540px){dialog.sp-cons{width:calc(100vw - 16px);padding:16px 15px;border-radius:19px;margin:auto auto max(8px,env(safe-area-inset-bottom));max-height:calc(100dvh - 18px - env(safe-area-inset-bottom))}.sp-cons .sp-riga{padding:11px;gap:6px}.sp-cons h2#sp-cons-t{font-size:22px}.sp-cons .sp-altro{gap:7px 12px}.sp-cons .sp-stato{font-size:11px}.sp-cons .sp-azioni button{font-size:13px;min-height:48px}}
+@media(max-width:540px){dialog.sp-cons:not(.sp-striscia){width:calc(100vw - 16px);padding:16px 15px;border-radius:19px;margin:auto auto max(8px,env(safe-area-inset-bottom));max-height:calc(100dvh - 18px - env(safe-area-inset-bottom))}.sp-cons .sp-riga{padding:11px;gap:6px}.sp-cons h2#sp-cons-t{font-size:22px}.sp-cons .sp-altro{gap:7px 12px}.sp-cons .sp-stato{font-size:11px}.sp-cons .sp-azioni button{font-size:13px;min-height:48px}}
 .sp-cons [hidden]{display:none!important}
+dialog.sp-striscia{inset:auto 12px max(12px,env(safe-area-inset-bottom)) auto;margin:0;width:min(440px,calc(100vw - 24px));padding:14px 16px 14px;border-radius:18px;box-shadow:0 8px 36px #0e373338}
+.sp-striscia .sp-eyebrow,.sp-striscia .sp-elenco{display:none!important}
+.sp-striscia .sp-top{position:absolute;top:4px;right:4px;margin:0}
+.sp-striscia button.sp-close{background:none}
+.sp-striscia h2#sp-cons-t{font-size:17px;letter-spacing:-.3px;margin:3px 44px 5px 0}
+.sp-striscia p#sp-cons-p{font-size:13px;line-height:1.42;margin:0}
+.sp-striscia .sp-altro{margin:6px 0 10px}
+body.sp-con-striscia{padding-bottom:230px}
 .sp-cons .sp-azioni button{line-height:1.26;min-height:48px;display:flex;align-items:center;justify-content:center;letter-spacing:0;border-width:1.5px}
 .sp-cons .sp-azioni button:first-child:not(:only-child),.sp-cons .sp-azioni button:nth-child(2){color:#005d50;background:#eef9f4;border-color:#0a7060}
 .sp-cons .sp-azioni button:first-child:not(:only-child):hover,.sp-cons .sp-azioni button:nth-child(2):hover{background:#d7f0e5}

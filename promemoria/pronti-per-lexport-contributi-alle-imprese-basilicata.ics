@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20271231-Pronti%20per%20l'Export%3A%20contributi%20alle%20imprese%20(Ba
+ silicata)%20https%3A%2F%2Fportalebandi.regione.basilicata.it%2Favvisi-e-ba
+ ndi%2Favviso-pubblico-pronti-per-lexport-misure-di-internazionalizzazione-
+ per-le-imprese-lucane%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scadenza · Pronti per l'Export: contributi alle imprese (Basilicat
+ a)
+DESCRIPTION:entro il 31 dicembre 2027\, salvo esaurimento fondi\nDal 50% al
+  65% delle spese\, fino a 150.000 € per progetto\nCosa fare: Leggi l'avv
+ iso sul portale della Regione. Raccogli i preventivi. Attiva PEC e firma d
+ igitale. Invia la domanda online sulla piattaforma Avvisi e Bandi.\nScheda
+ : https://spiccibonus.it/bonus/pronti-per-lexport-contributi-alle-imprese-
+ basilicata.html\nFonte ufficiale • https://portalebandi.regione.basilica
+ ta.it/avvisi-e-bandi/avviso-pubblico-pronti-per-lexport-misure-di-internaz
+ ionalizzazione-per-le-imprese-lucane/
+URL:https://portalebandi.regione.basilicata.it/avvisi-e-bandi/avviso-pubbli
+ co-pronti-per-lexport-misure-di-internazionalizzazione-per-le-imprese-luca
+ ne/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271224T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Pronti per l'Export: contributi alle imprese (Basilicata) · en
+ tro il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271230T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Pronti per l'Export: contributi alle imprese (Basilicata) · en
+ tro il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271216T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Pronti per l'Export: contributi alle imprese (Basilicata) · en
+ tro il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20271201T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Pronti per l'Export: contributi alle imprese (Basilicata) · en
+ tro il 31 dicembre 2027\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

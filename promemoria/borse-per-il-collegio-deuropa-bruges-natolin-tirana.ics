@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270113-Borse%20per%20il%20Collegio%20d'Europa%20(Bruges%2C%20Natolin%
+ 2C%20Tirana)%20https%3A%2F%2Fwww.esteri.it%2Fit%2Fservizi-opportunita%2Fop
+ portunita%2Fborse-di-studio%2Fdi_studio%2Fprogetti-speciali-italiani%2Fcol
+ legio-d-europa-di-bruges-e-natolin%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Scadenza · Borse per il Collegio d'Europa (Bruges\, Natolin\, Tira
+ na)
+DESCRIPTION:Domande fino al 13 gennaio 2027\n14.300 € a borsa\nCosa fare:
+  Fai la domanda di ammissione sul sito del Collegio d'Europa. Entro marzo 
+ controlla la mail: chi passa la preselezione è invitato al colloquio. Con
+ ferma la presenza al Ministero degli Esteri. Preparati a un colloquio in i
+ nglese e francese.\nScheda: https://spiccibonus.it/bonus/borse-per-il-coll
+ egio-deuropa-bruges-natolin-tirana.html\nFonte ufficiale • https://www.e
+ steri.it/it/servizi-opportunita/opportunita/borse-di-studio/di_studio/prog
+ etti-speciali-italiani/collegio-d-europa-di-bruges-e-natolin/
+URL:https://www.esteri.it/it/servizi-opportunita/opportunita/borse-di-studi
+ o/di_studio/progetti-speciali-italiani/collegio-d-europa-di-bruges-e-natol
+ in/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270106T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Borse per il Collegio d'Europa (Bruges\, Natolin\, Tirana) · D
+ omande fino al 13 gennaio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270112T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Borse per il Collegio d'Europa (Bruges\, Natolin\, Tirana) · D
+ omande fino al 13 gennaio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270331-Dote%20Lavoro%20Giovani%3A%20tirocini%20e%20assunzioni%20under
+ %2035%20(Abruzzo)%20https%3A%2F%2Fcoesione.regione.abruzzo.it%2Favvisi-pub
+ blici%2Ffse%2Fdote-lavoro-giovani@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270331T180000Z
+SUMMARY:Scadenza · Dote Lavoro Giovani: tirocini e assunzioni under 35 (Ab
+ ruzzo)
+DESCRIPTION:Domande entro il 31 marzo 2027\, ore 20\nFondo perduto da 50.00
+ 0 a 250.000 € a progetto\nCosa fare: Leggi l'avviso e le FAQ sulla pagin
+ a ufficiale. Vai sullo sportello digitale della Regione Abruzzo. Cerca "Az
+ ione 4.A.4" e invia la domanda online.\nScheda: https://spiccibonus.it/bon
+ us/dote-lavoro-giovani-tirocini-e-assunzioni-under-35-abruzzo.html\nFonte 
+ ufficiale • https://coesione.regione.abruzzo.it/avvisi-pubblici/fse/dote
+ -lavoro-giovani
+URL:https://coesione.regione.abruzzo.it/avvisi-pubblici/fse/dote-lavoro-gio
+ vani
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270324T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Dote Lavoro Giovani: tirocini e assunzioni under 35 (Abruzzo) 
+ · Domande entro il 31 marzo 2027\, ore 20
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270330T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Dote Lavoro Giovani: tirocini e assunzioni under 35 (Abruzzo) 
+ · Domande entro il 31 marzo 2027\, ore 20
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270316T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Dote Lavoro Giovani: tirocini e assunzioni under 35 (Abruzzo) 
+ · Domande entro il 31 marzo 2027\, ore 20
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270301T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Dote Lavoro Giovani: tirocini e assunzioni under 35 (Abruzzo) 
+ · Domande entro il 31 marzo 2027\, ore 20
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270201-Aiuti%20alle%20aziende%20agricole%20per%20l'alluvione%20di%20s
+ ettembre%202024%20(Marche)%20https%3A%2F%2Fwww.regione.marche.it%2FEntra-i
+ n-Regione%2FBandi-e-opportunita%2FBandi-attivi%2Fp%2F2%3Fidb%3D28948@spicc
+ ibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270201T110000Z
+SUMMARY:Scadenza · Aiuti alle aziende agricole per l'alluvione di settembr
+ e 2024 (Marche)
+DESCRIPTION:entro il 1 febbraio 2027\, ore 12\nFino a 450.000 € per sede\
+ , secondo i danni accertati\nCosa fare: Ritrova il modulo C1 già inviato.
+  Fai preparare la perizia asseverata da un tecnico. Fai domanda sulla piat
+ taforma regionale Alluvione 2024 indicando la PEC.\nScheda: https://spicci
+ bonus.it/bonus/aiuti-alle-aziende-agricole-per-lalluvione-di-settembre-202
+ 4-marche.html\nFonte ufficiale • https://www.regione.marche.it/Entra-in-
+ Regione/Bandi-e-opportunita/Bandi-attivi/p/2?idb=28948
+URL:https://www.regione.marche.it/Entra-in-Regione/Bandi-e-opportunita/Band
+ i-attivi/p/2?idb=28948
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270125T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Aiuti alle aziende agricole per l'alluvione di settembre 2024 (
+ Marche) · entro il 1 febbraio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270131T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Aiuti alle aziende agricole per l'alluvione di settembre 2024 (
+ Marche) · entro il 1 febbraio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270117T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Aiuti alle aziende agricole per l'alluvione di settembre 2024 (
+ Marche) · entro il 1 febbraio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270102T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Aiuti alle aziende agricole per l'alluvione di settembre 2024 (
+ Marche) · entro il 1 febbraio 2027\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

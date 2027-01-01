@@ -8,6 +8,8 @@
   const selezione = root.querySelector('select');
   const stato = root.querySelector('[role=status]');
   const gruppi = Array.from(root.querySelectorAll('[data-gruppo]'));
+  // Un titolo che raccoglie più gruppi ("Dei Comuni", "Di Regioni e Comuni") sparisce se sotto non resta niente.
+  const raccoglitori = Array.from(root.querySelectorAll('[data-contiene]'));
   function filtra() {
     const valore = selezione.value;
     let attive = 0, attese = 0, locali = 0;
@@ -27,11 +29,12 @@
       else attive += n;
       if (g.dataset.gruppo === 'nazionali') g.open = !!valore || !locali;
     }
+    for (const c of raccoglitori) c.hidden = !c.querySelector('[data-gruppo]:not([hidden])');
     const arr = root.querySelector('[data-gruppo="arrivo"]');
     if (arr) arr.open = !attive && !!attese;
-    let msg = (attive === 1 ? '1 misura aperta' : attive + ' misure aperte') + ' · ' + attese + ' in arrivo';
-    if (!attive && !attese) msg = 'Nessuna misura trovata. Prova a cambiare il filtro.';
-    else if (valore && attive && !locali) msg += ' · Solo misure nazionali aperte';
+    let msg = (attive === 1 ? '1 aiuto aperto' : attive + ' aiuti aperti') + ' e ' + attese + ' in arrivo';
+    if (!attive && !attese) msg = 'Nessun aiuto trovato. Prova a cambiare il filtro.';
+    else if (valore && attive && !locali) msg += '. Oggi aperti solo quelli nazionali, che valgono anche qui.';
     stato.textContent = msg;
   }
   function leggi() {

@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270331-Rimborso%20dei%20voli%20per%20i%20residenti%20in%20Sardegna%20
+ https%3A%2F%2Fsardegnatrasporti.regione.sardegna.it%2Fassets%2Fdocuments%2
+ FDEL36-35_Allegato.pdf@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Scadenza · Rimborso dei voli per i residenti in Sardegna
+DESCRIPTION:entro il 31 marzo 2027 per i voli del 2026\n40% del biglietto\,
+  fino a 1.500 € all'anno\nCosa fare: Entra nel portale SardegnaTrasporti
+  con SPID. Carica biglietto e carta d'imbarco. Indica l'IBAN.\nScheda: htt
+ ps://spiccibonus.it/bonus/rimborso-dei-voli-per-i-residenti-in-sardegna.ht
+ ml\nFonte ufficiale • https://sardegnatrasporti.regione.sardegna.it/asse
+ ts/documents/DEL36-35_Allegato.pdf
+URL:https://sardegnatrasporti.regione.sardegna.it/assets/documents/DEL36-35
+ _Allegato.pdf
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270324T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso dei voli per i residenti in Sardegna · entro il 31 ma
+ rzo 2027 per i voli del 2026
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270330T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso dei voli per i residenti in Sardegna · entro il 31 ma
+ rzo 2027 per i voli del 2026
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270316T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso dei voli per i residenti in Sardegna · entro il 31 ma
+ rzo 2027 per i voli del 2026
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270301T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Rimborso dei voli per i residenti in Sardegna · entro il 31 ma
+ rzo 2027 per i voli del 2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR

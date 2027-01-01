@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270228-Sostegno%20ai%20caregiver%20familiari%20Anzio%20https%3A%2F%2F
+ comune.anzio.roma.it%2Fnovita%2Favviso-pubblico-le-misure-di-sostegno-ai-c
+ aregiver-familiari@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Scadenza · Sostegno ai caregiver familiari Anzio
+DESCRIPTION:entro il 28 febbraio 2027\nContributo una tantum\, supporto psi
+ cologico e assistenza indiretta\nCosa fare: Leggi l'avviso sul sito del Co
+ mune. Prepara l'ISEE. Consegna la domanda al protocollo in piazza Cesare B
+ attisti 25 oppure inviala via PEC a servizisociali.comuneanzio@pec.it.\nSc
+ heda: https://spiccibonus.it/bonus/sostegno-ai-caregiver-familiari-anzio.h
+ tml\nFonte ufficiale • https://comune.anzio.roma.it/novita/avviso-pubbli
+ co-le-misure-di-sostegno-ai-caregiver-familiari
+URL:https://comune.anzio.roma.it/novita/avviso-pubblico-le-misure-di-sosteg
+ no-ai-caregiver-familiari
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270221T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Sostegno ai caregiver familiari Anzio · entro il 28 febbraio 2
+ 027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270227T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Sostegno ai caregiver familiari Anzio · entro il 28 febbraio 2
+ 027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270213T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Sostegno ai caregiver familiari Anzio · entro il 28 febbraio 2
+ 027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270129T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Sostegno ai caregiver familiari Anzio · entro il 28 febbraio 2
+ 027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

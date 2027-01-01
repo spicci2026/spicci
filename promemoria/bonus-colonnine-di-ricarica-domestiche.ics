@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270131-Bonus%20colonnine%20di%20ricarica%20domestiche%20https%3A%2F%2
+ Fwww.mimit.gov.it%2Fit%2Fincentivi%2Fbonus-colonnine-domestiche@spiccibonu
+ s.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270131T110000Z
+SUMMARY:Scadenza · Bonus colonnine di ricarica domestiche
+DESCRIPTION:Domande fino al 31 gennaio 2027\, ore 12\nFino a 1.500 € (80%
+  della spesa)\nCosa fare: Tieni la fattura e la prova del pagamento. Fai d
+ omanda sulla piattaforma Invitalia con SPID\, CIE o CNS.\nScheda: https://
+ spiccibonus.it/bonus/bonus-colonnine-di-ricarica-domestiche.html\nFonte uf
+ ficiale • https://www.mimit.gov.it/it/incentivi/bonus-colonnine-domestic
+ he
+URL:https://www.mimit.gov.it/it/incentivi/bonus-colonnine-domestiche
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270124T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus colonnine di ricarica domestiche · Domande fino al 31 ge
+ nnaio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270130T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus colonnine di ricarica domestiche · Domande fino al 31 ge
+ nnaio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270116T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus colonnine di ricarica domestiche · Domande fino al 31 ge
+ nnaio 2027\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270101T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Bonus colonnine di ricarica domestiche · Domande fino al 31 ge
+ nnaio 2027\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR

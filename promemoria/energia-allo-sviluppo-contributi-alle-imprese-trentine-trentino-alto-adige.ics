@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270130-Energia%20allo%20Sviluppo%3A%20contributi%20alle%20imprese%20t
+ rentine%20https%3A%2F%2Fwww.provincia.tn.it%2FServizi%2FBando-Energia-allo
+ -Sviluppo-L.p.-6-2023@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Scadenza · Energia allo Sviluppo: contributi alle imprese trentine
+DESCRIPTION:Domande fino al 30 gennaio 2027\n30% delle spese\, su investime
+ nti da oltre 25.000 € fino a 500.000 €\nCosa fare: Verifica che il tuo
+  codice ATECO sia tra quelli ammessi. Presenta la domanda online sulla pia
+ ttaforma S.I. Pat. Paga la marca da bollo da 16 €. Puoi presentare una s
+ ola domanda.\nScheda: https://spiccibonus.it/bonus/energia-allo-sviluppo-c
+ ontributi-alle-imprese-trentine-trentino-alto-adige.html\nFonte ufficiale 
+ • https://www.provincia.tn.it/Servizi/Bando-Energia-allo-Sviluppo-L.p.-6
+ -2023
+URL:https://www.provincia.tn.it/Servizi/Bando-Energia-allo-Sviluppo-L.p.-6-
+ 2023
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270123T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Energia allo Sviluppo: contributi alle imprese trentine · Doma
+ nde fino al 30 gennaio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270129T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Energia allo Sviluppo: contributi alle imprese trentine · Doma
+ nde fino al 30 gennaio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270115T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Energia allo Sviluppo: contributi alle imprese trentine · Doma
+ nde fino al 30 gennaio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270430-RI-SALGO%3A%20tirocinio%20e%20assunzione%20https%3A%2F%2Fwww.l
+ azioeuropa.it%2Fbandi%2Fbonus-occupazionale-ri-salgo%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270430T150000Z
+SUMMARY:Scadenza · RI-SALGO: tirocinio e assunzione
+DESCRIPTION:Bonus per le aziende: domande entro il 30 aprile 2027\, ore 17\
+ nTirocinio pagato\; l'azienda che ti assume riceve fino a 12.000 €\nCosa
+  fare: Iscriviti tramite gli enti attuatori o sul portale bandi della Regi
+ one Lazio. Per le aziende: domanda su SiGeM.\nScheda: https://spiccibonus.
+ it/bonus/ri-salgo-tirocinio-e-assunzione-lazio.html\nFonte ufficiale • h
+ ttps://www.lazioeuropa.it/bandi/bonus-occupazionale-ri-salgo/
+URL:https://www.lazioeuropa.it/bandi/bonus-occupazionale-ri-salgo/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270423T070000Z
+ACTION:DISPLAY
+DESCRIPTION:RI-SALGO: tirocinio e assunzione · Bonus per le aziende: doman
+ de entro il 30 aprile 2027\, ore 17
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270429T070000Z
+ACTION:DISPLAY
+DESCRIPTION:RI-SALGO: tirocinio e assunzione · Bonus per le aziende: doman
+ de entro il 30 aprile 2027\, ore 17
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270415T070000Z
+ACTION:DISPLAY
+DESCRIPTION:RI-SALGO: tirocinio e assunzione · Bonus per le aziende: doman
+ de entro il 30 aprile 2027\, ore 17
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270331T070000Z
+ACTION:DISPLAY
+DESCRIPTION:RI-SALGO: tirocinio e assunzione · Bonus per le aziende: doman
+ de entro il 30 aprile 2027\, ore 17
+END:VALARM
+END:VEVENT
+END:VCALENDAR

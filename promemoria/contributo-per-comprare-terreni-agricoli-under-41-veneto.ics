@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270702-Contributo%20per%20comprare%20terreni%20agricoli%20under%2041%
+ 20(Veneto)%20https%3A%2F%2Fwww.regione.veneto.it%2Farticle-detail%3Farticl
+ eId%3D14446466@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+SUMMARY:Scadenza · Contributo per comprare terreni agricoli under 41 (Vene
+ to)
+DESCRIPTION:entro il 2 luglio 2027\n80% della spesa\, fino a 60.000 € o 1
+ 00.000 €\nCosa fare: Leggi nel bando il periodo di insediamento richiest
+ o. Prepara i documenti del terreno. Presenta la domanda ad Avepa.\nScheda:
+  https://spiccibonus.it/bonus/contributo-per-comprare-terreni-agricoli-und
+ er-41-veneto.html\nFonte ufficiale • https://www.regione.veneto.it/artic
+ le-detail?articleId=14446466
+URL:https://www.regione.veneto.it/article-detail?articleId=14446466
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270625T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per comprare terreni agricoli under 41 (Veneto) · e
+ ntro il 2 luglio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270701T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per comprare terreni agricoli under 41 (Veneto) · e
+ ntro il 2 luglio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270617T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per comprare terreni agricoli under 41 (Veneto) · e
+ ntro il 2 luglio 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270602T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo per comprare terreni agricoli under 41 (Veneto) · e
+ ntro il 2 luglio 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

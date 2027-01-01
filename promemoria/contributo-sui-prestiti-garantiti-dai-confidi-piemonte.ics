@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270831-Contributo%20sui%20prestiti%20garantiti%20dai%20Confidi%20(Pie
+ monte)%20https%3A%2F%2Fwww.finpiemonte.it%2Fagevolazioni%2Faccesso-credito
+ @spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:Scadenza · Contributo sui prestiti garantiti dai Confidi (Piemonte
+ )
+DESCRIPTION:entro il 31 agosto 2027\n5% del finanziamento a fondo perduto\,
+  fino a 10.000 €\nCosa fare: Scegli uno dei Confidi selezionati da Finpi
+ emonte. Chiedi la garanzia sul finanziamento. Presenta la domanda di contr
+ ibuto tramite il Confidi.\nScheda: https://spiccibonus.it/bonus/contributo
+ -sui-prestiti-garantiti-dai-confidi-piemonte.html\nFonte ufficiale • htt
+ ps://www.finpiemonte.it/agevolazioni/accesso-credito
+URL:https://www.finpiemonte.it/agevolazioni/accesso-credito
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270824T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo sui prestiti garantiti dai Confidi (Piemonte) · ent
+ ro il 31 agosto 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270830T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo sui prestiti garantiti dai Confidi (Piemonte) · ent
+ ro il 31 agosto 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270816T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo sui prestiti garantiti dai Confidi (Piemonte) · ent
+ ro il 31 agosto 2027
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270801T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo sui prestiti garantiti dai Confidi (Piemonte) · ent
+ ro il 31 agosto 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270121-Voucher%20per%20le%20fiere%20internazionali%202027%20(Lazio)%2
+ 0https%3A%2F%2Fwww.lazioinnova.it%2Fbandi%2Fvoucher-internazionalizzazione
+ -pmi-2027%2F@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270121T160000Z
+SUMMARY:Scadenza · Voucher per le fiere internazionali 2027 (Lazio)
+DESCRIPTION:entro il 21 gennaio 2027\, ore 17\n15.240 € a fondo perduto p
+ er ogni fiera\, massimo 3 fiere nel 2027\nCosa fare: Scegli le fiere del 2
+ 027 ammesse dal bando. Prepara il contratto diretto con l'organizzatore. F
+ ai domanda online su GeCoWEB Plus.\nScheda: https://spiccibonus.it/bonus/v
+ oucher-per-le-fiere-internazionali-2027-lazio.html\nFonte ufficiale • ht
+ tps://www.lazioinnova.it/bandi/voucher-internazionalizzazione-pmi-2027/
+URL:https://www.lazioinnova.it/bandi/voucher-internazionalizzazione-pmi-202
+ 7/
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270114T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per le fiere internazionali 2027 (Lazio) · entro il 21
+  gennaio 2027\, ore 17
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270120T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per le fiere internazionali 2027 (Lazio) · entro il 21
+  gennaio 2027\, ore 17
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270106T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Voucher per le fiere internazionali 2027 (Lazio) · entro il 21
+  gennaio 2027\, ore 17
+END:VALARM
+END:VEVENT
+END:VCALENDAR

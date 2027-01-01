@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270107-Contributo%20spese%20veterinarie%20Pordenone%20https%3A%2F%2Fw
+ ww.comune.pordenone.it%2Fit%2Famministrazione%2Fbandi-di-gara-e-avvisi-pub
+ blici%2Faltri-bandi-e-avvisi-pubblici%2Fcontributi-a-sostegno-delle-spese-
+ veterinarie-per-gli-animali-daffezione%2Fallegato-a-bando-2026.pdf%2F%40%4
+ 0download%2Ffile@spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Scadenza · Contributo spese veterinarie Pordenone
+DESCRIPTION:Domande fino al 7 gennaio 2027\, salvo esaurimento fondi\nFino 
+ a 1.000 € l'anno per ogni animale\nCosa fare: Domanda via PEC o allo Spo
+ rtello sociale su appuntamento\, con documento d'identità\, ISEE 2026 e f
+ atture del veterinario. I fondi vanno in ordine di arrivo.\nScheda: https:
+ //spiccibonus.it/bonus/contributo-spese-veterinarie-pordenone.html\nFonte 
+ ufficiale • https://www.comune.pordenone.it/it/amministrazione/bandi-di-
+ gara-e-avvisi-pubblici/altri-bandi-e-avvisi-pubblici/contributi-a-sostegno
+ -delle-spese-veterinarie-per-gli-animali-daffezione/allegato-a-bando-2026.
+ pdf/@@download/file
+URL:https://www.comune.pordenone.it/it/amministrazione/bandi-di-gara-e-avvi
+ si-pubblici/altri-bandi-e-avvisi-pubblici/contributi-a-sostegno-delle-spes
+ e-veterinarie-per-gli-animali-daffezione/allegato-a-bando-2026.pdf/@@downl
+ oad/file
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270106T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributo spese veterinarie Pordenone · Domande fino al 7 gen
+ naio 2027\, salvo esaurimento fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

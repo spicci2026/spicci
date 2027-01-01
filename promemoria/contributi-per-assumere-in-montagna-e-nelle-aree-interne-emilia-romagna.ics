@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20270215-Contributi%20per%20assumere%20in%20montagna%20e%20nelle%20aree
+ %20interne%20(Emilia-Romagna)%20https%3A%2F%2Fimprese.regione.emilia-romag
+ na.it%2Fleggi-atti-bandi%2Ftutti-i-bandi%2Findustria-aritigianato-cooperaz
+ ione%2Fcontributi-allassunzione-nei-territori-montani-e-nelle-aree-interne
+ @spiccibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20270215T130000Z
+SUMMARY:Scadenza · Contributi per assumere in montagna e nelle aree intern
+ e (Emilia-Romagna)
+DESCRIPTION:Domande entro il 15 febbraio 2027\, ore 14\, salvo esaurimento 
+ fondi\n15.000 € per ogni assunzione a tempo pieno (7.500 € part-time)\
+ nCosa fare: Controlla che il tuo Comune sia nell'elenco del bando. Fai la 
+ domanda online su Elixforms con SPID o CIE.\nScheda: https://spiccibonus.i
+ t/bonus/contributi-per-assumere-in-montagna-e-nelle-aree-interne-emilia-ro
+ magna.html\nFonte ufficiale • https://imprese.regione.emilia-romagna.it/
+ leggi-atti-bandi/tutti-i-bandi/industria-aritigianato-cooperazione/contrib
+ uti-allassunzione-nei-territori-montani-e-nelle-aree-interne
+URL:https://imprese.regione.emilia-romagna.it/leggi-atti-bandi/tutti-i-band
+ i/industria-aritigianato-cooperazione/contributi-allassunzione-nei-territo
+ ri-montani-e-nelle-aree-interne
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270208T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per assumere in montagna e nelle aree interne (Emili
+ a-Romagna) · Domande entro il 15 febbraio 2027\, ore 14\, salvo esaurimen
+ to fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270214T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per assumere in montagna e nelle aree interne (Emili
+ a-Romagna) · Domande entro il 15 febbraio 2027\, ore 14\, salvo esaurimen
+ to fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270131T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per assumere in montagna e nelle aree interne (Emili
+ a-Romagna) · Domande entro il 15 febbraio 2027\, ore 14\, salvo esaurimen
+ to fondi
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20270116T080000Z
+ACTION:DISPLAY
+DESCRIPTION:Contributi per assumere in montagna e nelle aree interne (Emili
+ a-Romagna) · Domande entro il 15 febbraio 2027\, ore 14\, salvo esaurimen
+ to fondi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

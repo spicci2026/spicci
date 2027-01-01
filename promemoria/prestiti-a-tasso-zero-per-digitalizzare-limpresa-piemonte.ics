@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Spicci//Promemoria//IT
+BEGIN:VEVENT
+UID:20281029-Prestiti%20a%20tasso%20zero%20per%20digitalizzare%20l'impresa%
+ 20(Piemonte)%20https%3A%2F%2Fwww.regione.piemonte.it%2Fweb%2Ftemi%2Ffondi-
+ progetti-europei%2Ffondo-europeo-sviluppo-regionale-fesr%2Fagevolazioni-pe
+ r-progetti-digitalizzazione-efficientamento-produttivo-delle-imprese@spicc
+ ibonus.it
+DTSTAMP:20270101T000000Z
+TRANSP:TRANSPARENT
+DTSTART:20281029T110000Z
+SUMMARY:Scadenza · Prestiti a tasso zero per digitalizzare l'impresa (Piem
+ onte)
+DESCRIPTION:fino al 29 ottobre 2028\, ore 12\nFino al 100% delle spese\, 70
+ % a tasso zero\nCosa fare: Ottieni la delibera di una banca convenzionata.
+  Poi fai domanda online su servizi.regione.piemonte.it.\nScheda: https://s
+ piccibonus.it/bonus/prestiti-a-tasso-zero-per-digitalizzare-limpresa-piemo
+ nte.html\nFonte ufficiale • https://www.regione.piemonte.it/web/temi/fon
+ di-progetti-europei/fondo-europeo-sviluppo-regionale-fesr/agevolazioni-per
+ -progetti-digitalizzazione-efficientamento-produttivo-delle-imprese
+URL:https://www.regione.piemonte.it/web/temi/fondi-progetti-europei/fondo-e
+ uropeo-sviluppo-regionale-fesr/agevolazioni-per-progetti-digitalizzazione-
+ efficientamento-produttivo-delle-imprese
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281022T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Prestiti a tasso zero per digitalizzare l'impresa (Piemonte) ·
+  fino al 29 ottobre 2028\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281028T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Prestiti a tasso zero per digitalizzare l'impresa (Piemonte) ·
+  fino al 29 ottobre 2028\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20281014T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Prestiti a tasso zero per digitalizzare l'impresa (Piemonte) ·
+  fino al 29 ottobre 2028\, ore 12
+END:VALARM
+BEGIN:VALARM
+TRIGGER;VALUE=DATE-TIME:20280929T070000Z
+ACTION:DISPLAY
+DESCRIPTION:Prestiti a tasso zero per digitalizzare l'impresa (Piemonte) ·
+  fino al 29 ottobre 2028\, ore 12
+END:VALARM
+END:VEVENT
+END:VCALENDAR
