@@ -96,30 +96,35 @@
   var KMIEI = 'spicci-miei-v1';
   function miei() { try { var o = JSON.parse(localStorage.getItem(KMIEI) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
   function ricorda(o) { try { localStorage.setItem(KMIEI, JSON.stringify(o)); } catch (e) {} }
-  // Comune, età e tema passano all'app dalla memoria di questa scheda del browser: mai dall'indirizzo, così non finiscono in nessun registro.
+  // Comune e tema passano all'app dalla memoria di questa scheda del browser: mai dall'indirizzo, così non finiscono in nessun registro.
   function prepara(o) { o.t = Date.now(); try { sessionStorage.setItem('spicci-inizio', JSON.stringify(o)); } catch (e) {} }
+  // Un passo fatto (zona scelta, bonus salvato o condiviso): il segnale resta nella pagina, senza nomi né valori. Lo legge sito.js.
+  function passo(n, da) { try { (da || document).dispatchEvent(new CustomEvent('spicci-passo', { detail: n, bubbles: true })); } catch (e) {} }
   function pagine() {
     // Le pagine portano la data di chiusura: i giorni che mancano li calcola il browser, così sono giusti in qualunque momento.
     var oggi = new Date(); oggi = Date.UTC(oggi.getFullYear(), oggi.getMonth(), oggi.getDate());
     Array.prototype.forEach.call(document.querySelectorAll('[data-fine]'), function (e) { var g = Math.round((Date.parse(e.getAttribute('data-fine') + 'T00:00:00Z') - oggi) / 864e5); if (g > 45 || isNaN(g)) return;
       e.textContent = g < 0 ? 'Termine passato: controlla' : g === 0 ? 'Scade oggi' : g === 1 ? 'Scade domani' : 'Scade tra ' + g + ' giorni'; e.className = e.className.replace('b-quando', 'b-scade'); });
+    // Uscita rapida dalle pagine dei momenti difficili: niente ritorno con il tasto Indietro.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-esci]'), function (b) { b.addEventListener('click', function () { location.replace('https://www.google.it/'); }); });
     var L = document.querySelectorAll('[data-condividi]');
-    Array.prototype.forEach.call(L, function (b) { b.hidden = false; b.addEventListener('click', function () { scegli(JSON.parse(b.getAttribute('data-condividi')), avviso); }); });
+    Array.prototype.forEach.call(L, function (b) { b.hidden = false; b.addEventListener('click', function () { passo('condividi', b); scegli(JSON.parse(b.getAttribute('data-condividi')), avviso); }); });
     // Passi e documenti spuntati: la stessa memoria di "I miei bonus" nell'app.
     Array.prototype.forEach.call(document.querySelectorAll('[data-passi]'), function (B) {
       var k = B.getAttribute('data-passi'), C = B.querySelectorAll('input[type=checkbox]'), o = miei(), f = o[k] && o[k].f || [];
-      Array.prototype.forEach.call(C, function (c, i) { c.checked = f.indexOf(i) >= 0; c.addEventListener('change', function () { var m = miei(), r = m[k]; if (!r || !r.d) { r = m[k] = { d: Date.now(), f: [] }; avviso('Salvato in “I miei bonus” nell’app Spicci'); } if (!r.f || !r.f.slice) r.f = []; var j = r.f.indexOf(i); if (c.checked && j < 0) r.f.push(i); if (!c.checked && j >= 0) r.f.splice(j, 1); ricorda(m); }); });
+      Array.prototype.forEach.call(C, function (c, i) { c.checked = f.indexOf(i) >= 0; c.addEventListener('change', function () { var m = miei(), r = m[k]; if (!r || !r.d) { r = m[k] = { d: Date.now(), f: [] }; avviso('Salvato in “I miei bonus” nell’app Spicci'); passo('salva', c); } if (!r.f || !r.f.slice) r.f = []; var j = r.f.indexOf(i); if (c.checked && j < 0) r.f.push(i); if (!c.checked && j >= 0) r.f.splice(j, 1); ricorda(m); }); });
     });
     document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[data-inizia]'); if (a) { var o = {}; ['regione', 'bisogno', 'comune'].forEach(function (c) { if (a.getAttribute('data-' + c)) o[c] = a.getAttribute('data-' + c); }); prepara(o); } });
     Array.prototype.forEach.call(document.querySelectorAll('form[data-inizia]'), function (f) {
-      var com = f.querySelector('[name=comune]'), eta = f.querySelector('[name=eta]'), er = f.querySelector('[role=alert]'), D = f.querySelector('datalist'), ISTAT = null, chiesto = false;
+      var com = f.querySelector('[name=comune]'), er = f.querySelector('[role=alert]'), D = f.querySelector('datalist'), ISTAT = null, chiesto = false;
       var norma = function (s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’`]/g, "'").trim(); };
       function suggerisci() { if (!ISTAT || !D) return; var v = norma(com.value), n = 0, r = f.getAttribute('data-regione'), A = []; D.textContent = ''; if (v.length < 2) return;
         ISTAT.comuni.forEach(function (c) { if (norma(c[0]).indexOf(v) === 0) A.push([c[0], ISTAT.regioni[c[1]]]); }); A.sort(function (a, b) { return (b[1] === r) - (a[1] === r); }); A.slice(0, 20).forEach(function (c) { var o = el('option'); o.value = c[0]; o.label = c[0] + ', ' + c[1]; D.appendChild(o); n++; }); }
       com.addEventListener('focus', function () { if (chiesto) return; chiesto = true; fetch(radice + 'comuni.json').then(function (r) { return r.json(); }).then(function (d) { ISTAT = d; suggerisci(); }).catch(function () {}); });
       com.addEventListener('input', suggerisci);
-      f.addEventListener('submit', function (e) { var c = com.value.trim(), a = parseInt(eta.value, 10); e.preventDefault(); er.textContent = !c ? 'Scrivi il tuo Comune.' : !(a >= 16 && a <= 110) ? 'Scrivi la tua età, tra 16 e 110 anni.' : ''; er.hidden = !er.textContent; if (er.textContent) { (c ? eta : com).focus(); return; }
-        prepara({ comune: c, eta: a, bisogno: f.getAttribute('data-bisogno') || '', regione: f.getAttribute('data-regione') || '' }); location.href = radice; });
+      // Basta il Comune: l'età si può dire dopo, dai risultati (dal 2/1/2027).
+      f.addEventListener('submit', function (e) { var c = com.value.trim(); e.preventDefault(); er.textContent = c ? '' : 'Scrivi il tuo Comune.'; er.hidden = !!c; if (!c) { com.focus(); return; }
+        passo('zona', f); prepara({ comune: c, bisogno: f.getAttribute('data-bisogno') || '', regione: f.getAttribute('data-regione') || '' }); location.href = radice; });
     });
   }
   if (!document.body || !document.body.classList.contains('app')) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pagine); else pagine(); }

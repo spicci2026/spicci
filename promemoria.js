@@ -88,6 +88,8 @@
     finally { a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
   }
 
+  // Un promemoria salvato è un passo fatto: il segnale resta nella pagina, senza titolo né data. Lo legge sito.js.
+  function segnala(b) { try { b.dispatchEvent(new CustomEvent('spicci-passo', {detail:'promemoria', bubbles:true})); } catch (_) {} }
   function apri(b, x) {
     if (x.fine <= Date.now()) { b.hidden = true; return; }
     const box = document.createElement('dialog');
@@ -143,6 +145,7 @@
         const a = document.createElement('a');
         a.href = x.file;
         document.body.appendChild(a); a.click(); a.remove();
+        segnala(b);
         stato.textContent = 'Conferma nel calendario per salvare la data.';
         return;
       }
@@ -153,6 +156,7 @@
       }
       try {
         scarica(x, avviso);
+        segnala(b);
         stato.textContent = 'Apri il file scaricato per completare il salvataggio.';
       } catch (_) {
         stato.textContent = 'Download non riuscito. Riprova nel browser del telefono o del computer.';

@@ -1,5 +1,5 @@
-const V='spicci-2027-01-01f';
-const PRE=["./", "index.html", "spicci.css?v=a9a2487d42", "riviera.svg", "dm-400Regular.woff", "dm-700Bold.woff", "comuni.json", "scadenze.html", "strumenti-utili.html", "privacy.html", "cookie.html", "pubblicita.html", "termini.html", "fonti.html", "come-verifichiamo.html", "aiuto.html", "pro.html", "azioni.js?v=8ba75c4a69", "sito.js", "sito-config.js", "promemoria.js?v=35743d75a9", "manifest.webmanifest", "favicon.ico", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
+const V='spicci-2027-01-01g';
+const PRE=["./", "index.html", "spicci.css?v=a7e878792f", "riviera.svg", "dm-400Regular.woff", "dm-700Bold.woff", "comuni.json", "scadenze.html", "strumenti-utili.html", "privacy.html", "cookie.html", "pubblicita.html", "termini.html", "fonti.html", "come-verifichiamo.html", "aiuto.html", "pro.html", "azioni.js?v=ef750d6fe6", "sito.js", "sito-config.js", "promemoria.js?v=a445cf8bc5", "manifest.webmanifest", "favicon.ico", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 // A ogni pubblicazione riempie la nuova cache senza riprendere file vecchi da quella HTTP.
 self.addEventListener('install',e=>{
   const richieste=PRE.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'}));

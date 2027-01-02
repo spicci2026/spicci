@@ -91,7 +91,7 @@
   .toast{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-size:14px;font-weight:600;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25);width:max-content;max-width:min(90vw,420px);text-align:center}
   [hidden]{display:none!important}
 </style>
-<link href="spicci.css?v=a9a2487d42" rel="stylesheet">
+<link href="spicci.css?v=a7e878792f" rel="stylesheet">
 </head>
 <body class="app">
 <header class="mast"><div class="brand">
@@ -111,8 +111,9 @@
     <div class="intro">
       <div class="intro-copy">
         <p class="kicker"><span></span><em id="kicker">Aiuti di Stato, Regioni e Comuni</em></p>
-        <h1>Quanti aiuti stai<br><span>lasciando sul tavolo?</span></h1>
-        <p class="lead">Scrivi dove vivi e cosa ti serve: vedi subito gli aiuti che potrebbero fare per te, con importi, scadenze e pagina ufficiale.</p>
+        <h1>Scopri quali bonus<br>stai <span>lasciando sul tavolo</span><br>nella tua città</h1>
+        <p class="sicuro"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2q3 3 8 3v6q0 7-8 11-8-4-8-11V5q5 0 8-3zM8 12l3 3 5-6"/></svg>Gratis e senza registrazione. Le risposte restano sul tuo dispositivo.</p>
+        <p class="lead">Scrivi dove vivi e cosa ti serve: vedi subito gli aiuti aperti, con importi, scadenze e pagina ufficiale.</p>
       </div>
       <div class="esempio" id="esempio" hidden>
         <p class="es-chi" id="esChi"></p>
@@ -130,10 +131,9 @@
         <legend class="solo-lettore">Dove vivi e cosa ti serve</legend>
         <div class="grid where">
           <div class="place"><div class="city-row"><label for="comune">Dove vivi?</label><button id="soloReg" type="button" aria-controls="regBox" aria-expanded="false">Solo Regione</button></div><div class="pin"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><input id="comune" type="search" list="comuniList" placeholder="Il tuo Comune" autocomplete="off" aria-describedby="comuneHint"><datalist id="comuniList"></datalist></div></div>
-          <div class="age"><label for="eta">Età</label><input id="eta" type="number" inputmode="numeric" min="16" max="110" placeholder="35" required></div>
           <div class="hint full" id="comuneHint" hidden role="status"></div>
           <div id="regBox" hidden><label for="regione">La tua Regione</label><select id="regione"><option value="">Scegli la Regione</option></select></div>
-          <div id="provBox"><label for="provincia">Provincia</label><select id="provincia"><option value="">Preferisco non dirlo</option><option value="Trento">Trento</option><option value="Bolzano">Bolzano</option></select></div>
+          <div id="provBox"><label for="provincia">Provincia</label><select id="provincia"><option value="">Salta per ora</option><option value="Trento">Trento</option><option value="Bolzano">Bolzano</option></select></div>
         </div>
         <p class="lab2" id="bisogniT">Cosa ti serve di più adesso?</p>
         <div class="bisogni" id="bisogni" role="radiogroup" aria-labelledby="bisogniT">
@@ -148,11 +148,13 @@
           <label class="bis"><input type="radio" name="bis" value="tutto"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Un po’ di tutto</span></label>
         </div>
         <input type="hidden" id="bisogno">
+        <button type="button" class="apri2" id="apri2" aria-controls="passo2" aria-expanded="false"><b class="n2" aria-hidden="true">2</b><span class="tx"><b>Affina, se vuoi</b><small id="apri2S">Età, famiglia, ISEE, lavoro: tutto facoltativo</small></span></button>
       </fieldset>
 
       <fieldset class="step" id="passo2" hidden>
         <legend class="solo-lettore">Affina la ricerca</legend>
         <p class="steph">Tutto facoltativo. Più rispondi, meno aiuti fuori posto vedi.</p>
+        <div class="eta-riga"><label for="eta">Quanti anni hai?</label><input id="eta" type="number" inputmode="numeric" min="16" max="110" placeholder="Es. 35" aria-describedby="etaHint"><p class="hint" id="etaHint">Serve per gli aiuti legati all’età, come quelli per giovani e over 65.</p></div>
         <p class="lab2" id="sitT">Quali ti riguardano?</p>
         <div class="opts" id="sitScelte" role="group" aria-labelledby="sitT"></div>
         <div class="grid fam">
@@ -207,7 +209,7 @@
           <label class="opt"><input type="checkbox" id="animale"><span>Ho un animale domestico</span></label>
           <label class="opt"><input type="checkbox" id="trasf"><span>Vorrei trasferirmi in un piccolo Comune o al Sud</span></label>
         </div></div>
-        <div class="sit"><label class="sit-t" for="genere">Genere, serve solo per pochi aiuti</label><select id="genere"><option value="">Preferisco non dirlo</option><option value="f">Donna</option><option value="m">Uomo</option></select></div>
+        <div class="sit"><label class="sit-t" for="genere">Genere, serve solo per pochi aiuti</label><select id="genere"><option value="">Salta per ora</option><option value="f">Donna</option><option value="m">Uomo</option></select></div>
         </details>
 
         <details class="grp delicate" id="delicate"><summary><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2q3 3 8 3v6q0 7-8 11-8-4-8-11V5q5 0 8-3zM12 16c-3-2-4.2-3.5-4.2-5a2.1 2.1 0 0 1 4.2-.6 2.1 2.1 0 0 1 4.2.6c0 1.500-1.200 3-4.200 5z"/></svg><span class="tx"><b>Stai passando un momento difficile?</b><small>Affitto arretrato, debiti, avvocato, violenza</small></span><span class="cnt" hidden></span></summary>
@@ -218,6 +220,7 @@
           <label class="opt"><input type="checkbox" id="legale"><span>Mi serve un avvocato ma ho un reddito basso</span></label>
           <label class="opt"><input type="checkbox" id="violenza"><span>Sto uscendo da una situazione di violenza</span></label>
         </div>
+        <button type="button" class="link2" id="vediDiff">Guarda questi aiuti senza rispondere</button>
         <div class="sos" id="sos"><p><b>Se sei in pericolo adesso, chiama il <a href="tel:112">112</a>.</b> Per parlare con qualcuno c’è il <a href="tel:1522">1522</a>: gratuito, anonimo, attivo 24 ore su 24.</p>
         <p>La risposta sulla violenza non viene salvata: sparisce quando chiudi la pagina.</p>
         <button type="button" id="esci">Esci subito da questa pagina</button></div>
@@ -226,14 +229,12 @@
 
       <p class="err" id="formErr" role="alert" hidden></p>
       <div class="barra1" id="barra1">
-        <p class="conta" id="conta" aria-live="polite" aria-atomic="true" hidden><b id="contaN"></b> <span id="contaL"></span></p>
-        <button type="button" class="cta" id="avanti">Continua <svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        <button type="submit" class="cta" id="go1"><span id="go1T">Vedi i miei aiuti</span> <svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
       </div>
       <div class="barra2" id="barra2" hidden>
         <button type="button" class="indietro" id="indietro">Indietro</button>
         <button type="submit" class="cta" id="go">Vedi i miei aiuti</button>
       </div>
-      <p class="trust"><svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2q3 3 8 3v6q0 7-8 11-8-4-8-11V5q5 0 8-3zM8 12l3 3 5-6"/></svg>Gratis e senza registrazione. Le risposte restano sul tuo dispositivo.</p>
     </form>
     <p class="oltre">Oppure guarda senza rispondere: <a href="regioni/">per Regione</a>, <a href="temi/">per categoria</a> o <a href="?v=tutti">tutti gli aiuti</a>.</p>
     <div class="profili">
@@ -255,12 +256,12 @@
   </section>
 
   <section id="v-perte" hidden>
-    <div class="card hero"><div class="n" id="heroN">0</div><div class="l" id="heroL"></div><div class="eu" id="heroE" hidden></div><div class="sum" id="heroS"></div></div>
+    <div class="card hero"><div class="n" id="heroN" aria-hidden="true">0</div><div class="l" id="heroL" role="heading" aria-level="1"></div><div class="eu" id="heroE" hidden></div><div class="sum" id="heroS"></div></div>
     <div id="listPerte"></div>
   </section>
 
   <section id="v-tutti" hidden>
-    <h2>Tutti gli aiuti aperti</h2>
+    <h2 role="heading" aria-level="1">Tutti gli aiuti aperti</h2>
     <input id="q" type="search" placeholder="Cerca un bonus, un luogo o un ente" aria-label="Cerca un bonus, un luogo o un ente">
     <div class="segmenti" id="segTutti" role="group" aria-label="Che cosa vuoi vedere"></div>
     <p class="sub" id="subTutti"></p>
@@ -270,7 +271,7 @@
   </section>
 
   <section id="v-sezioni" hidden>
-    <h2>Sezioni</h2>
+    <h2 role="heading" aria-level="1">Sezioni</h2>
     <p class="sub">Scegli cosa ti interessa.</p>
     <div class="tiles">
       <button type="button" class="tile wide" data-go="lampo"><i>⏱️</i>Controllo lampo<span id="lampoTile">Due minuti per non perdere niente in questa stagione</span></button>
@@ -282,26 +283,27 @@
       <button type="button" class="tile" data-go="pensione"><i>🧓</i>Pensionati e over 65<span>Pensione, salute, sconti</span></button>
       <button type="button" class="tile" data-go="diritti"><i>🎟️</i>Diritti, sconti e scadenze<span>Esenzioni, servizi gratuiti e cose da ricordare</span></button>
       <button type="button" class="tile" data-go="news"><i>📰</i>Notizie utili<span>Scadenze e aperture</span></button>
+      <button type="button" class="tile wide quieta" data-go="difficili"><i>🕊️</i>Momenti difficili<span>Debiti, avvocato, violenza: aiuti e numeri utili</span></button>
     </div>
   </section>
 
   <section id="v-lampo" hidden>
     <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
-    <h2 id="lampoT">Controllo lampo</h2>
+    <h2 role="heading" aria-level="1" id="lampoT">Controllo lampo</h2>
     <p class="sub" id="lampoS"></p>
     <div id="listLampo"></div>
   </section>
 
   <section id="v-diritti" hidden>
     <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
-    <div class="banner biz"><h2>Diritti, sconti e scadenze</h2><div class="k">Esenzioni, servizi gratuiti e scadenze che valgono per tutti</div></div>
+    <div class="banner biz"><h2 role="heading" aria-level="1">Diritti, sconti e scadenze</h2><div class="k">Esenzioni, servizi gratuiti e scadenze che valgono per tutti</div></div>
     <p class="sub">Non sono bonus da chiedere entro una data: sono esenzioni, sconti e servizi che valgono sempre, se hai i requisiti.</p>
     <div id="listDiritti"></div>
   </section>
 
   <section id="v-guide" hidden>
     <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
-    <h2>Cosa fare quando…</h2>
+    <h2 role="heading" aria-level="1">Cosa fare quando…</h2>
     <p class="sub">Per ogni momento della vita, gli aiuti da chiedere e i passi da fare, con i link ufficiali.</p>
     <div id="listGuide"><a class="card guida" href="guide/aspetti-un-bambino.html"><i>🤰</i><b>Aspetti un bambino</b><span>›</span></a><a class="card guida" href="guide/e-nato-un-figlio.html"><i>👶</i><b>È nato un figlio</b><span>›</span></a><a class="card guida" href="guide/hai-perso-il-lavoro.html"><i>🧾</i><b>Hai perso il lavoro</b><span>›</span></a><a class="card guida" href="guide/vai-a-vivere-in-affitto.html"><i>🔑</i><b>Vai a vivere in affitto</b><span>›</span></a><a class="card guida" href="guide/compri-la-prima-casa.html"><i>🏠</i><b>Compri la prima casa</b><span>›</span></a><a class="card guida" href="guide/vai-all-universita.html"><i>🎓</i><b>Vai all'università</b><span>›</span></a><a class="card guida" href="guide/apri-una-partita-iva.html"><i>💼</i><b>Apri una partita IVA</b><span>›</span></a><a class="card guida" href="guide/assisti-un-familiare.html"><i>🤝</i><b>Assisti un familiare</b><span>›</span></a><a class="card guida" href="guide/vai-in-pensione.html"><i>🧓</i><b>Vai in pensione</b><span>›</span></a><a class="card guida" href="guide/hai-debiti-o-serve-un-avvocato.html"><i>⚖️</i><b>Hai debiti o ti serve un avvocato</b><span>›</span></a><a class="card guida" href="strumenti-utili.html"><i>🧮</i><b>Strumenti: rata del mutuo e lettere pronte</b><span>›</span></a></div>
   </section>
@@ -309,7 +311,7 @@
   <section id="v-regioni" hidden>
     <div id="regList">
       <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
-      <h2>Bonus per Regione</h2>
+      <h2 role="heading" aria-level="1">Bonus per Regione</h2>
       <p class="sub">Tocca una Regione per vedere incentivi e bonus regionali, attivi e in arrivo.</p>
       <div id="regButtons"></div>
     </div>
@@ -317,7 +319,7 @@
   </section>
 
   <section id="v-arrivo" hidden>
-    <h2>In arrivo</h2>
+    <h2 role="heading" aria-level="1">In arrivo</h2>
     <p class="sub">Aiuti annunciati, oppure chiusi e attesi di nuovo. Salvali con la stella per ritrovarli quando riaprono.</p>
     <div class="segmenti due" id="segArrivo" role="group" aria-label="Che cosa vuoi vedere"></div>
     <div id="zonaArrivo"></div>
@@ -326,29 +328,38 @@
 
   <section id="v-imprese" hidden>
     <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
-    <div class="banner biz"><h2>Imprese e partite IVA</h2><div class="k">Incentivi per aprire, far crescere o finanziare un'attività</div></div>
+    <div class="banner biz"><h2 role="heading" aria-level="1">Imprese e partite IVA</h2><div class="k">Incentivi per aprire, far crescere o finanziare un'attività</div></div>
     <p class="sub">Per chi ha una partita IVA, vuole aprire un'attività o assumere. Con il profilo compilato vedi anche i bandi della tua Regione.</p>
     <div id="listImprese"></div>
-    <div class="card pro"><h3>Sei un commercialista, un CAF o un consulente?</h3><p>Stiamo preparando <b>Spicci Pro</b>: ricerca dei bonus cliente per cliente e avvisi sulle scadenze. Per i cittadini Spicci resta gratis.</p><a class="golink" href="pro.html">Scopri Spicci Pro →</a></div>
+    <div class="card pro"><h3 aria-level="2">Sei un commercialista, un CAF o un consulente?</h3><p>Stiamo preparando <b>Spicci Pro</b>: ricerca dei bonus cliente per cliente e avvisi sulle scadenze. Per i cittadini Spicci resta gratis.</p><a class="golink" href="pro.html">Scopri Spicci Pro →</a></div>
   </section>
 
   <section id="v-pensione" hidden>
     <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
-    <div class="banner biz pens"><h2>Pensionati e over 65</h2><div class="k">Aumenti sulla pensione, aiuti per la casa, la salute e gli spostamenti</div></div>
+    <div class="banner biz pens"><h2 role="heading" aria-level="1">Pensionati e over 65</h2><div class="k">Aumenti sulla pensione, aiuti per la casa, la salute e gli spostamenti</div></div>
     <p class="sub">Per chi è in pensione o ha più di 65 anni, e per chi aiuta un genitore o un nonno. Molte cose arrivano da sole: qui vedi se ti manca qualcosa.</p>
     <div id="listPensione"></div>
   </section>
 
+  <section id="v-difficili" data-riservata="1" hidden>
+    <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
+    <h2 role="heading" aria-level="1">Momenti difficili</h2>
+    <p class="sub">Debiti, bisogno di un avvocato, violenza: qui trovi gli aiuti pensati per questi casi, con calma. Non serve rispondere a niente, e quello che apri qui non viene contato.</p>
+    <div class="sos"><p><b>Se sei in pericolo adesso, chiama il <a href="tel:112">112</a>.</b> Per parlare con qualcuno c’è il <a href="tel:1522">1522</a>: gratuito, anonimo, attivo 24 ore su 24.</p>
+    <button type="button" id="esci2">Esci subito da questa pagina</button></div>
+    <div id="listDifficili"></div>
+  </section>
+
   <section id="v-miei" hidden>
     <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
-    <h2>I miei bonus</h2>
+    <h2 role="heading" aria-level="1">I miei bonus</h2>
     <p class="sub">Quelli che hai salvato con la stella, con i promemoria e i passi già fatti. Restano solo su questo dispositivo.</p>
     <div id="listMiei"></div>
   </section>
 
   <section id="v-news" hidden>
     <button type="button" class="back" data-go="sezioni">‹ Sezioni</button>
-    <h2>Novità utili</h2>
+    <h2 role="heading" aria-level="1">Novità utili</h2>
     <p class="sub">Solo cose pratiche: scadenze, aperture, soldi. Niente politica.</p>
     <div id="listNews"></div>
   </section>
@@ -358,7 +369,7 @@
   <p>"Potresti averne diritto" non è una conferma: prima di fare domanda controlla sempre il bando ufficiale, l'ente indicato o un CAF.</p>
   <div class="legal">
     <div><b>Trova un aiuto</b><a href="bonus/">Elenco di tutti i bonus</a><a href="bonus-2027.html">Bonus 2027</a><a href="temi/">Bonus per tema</a><a href="temi/nuovi-bonus.html">Nuovi bonus</a><a href="regioni/">Regioni e Comuni</a><a href="scadenze.html">Scadenze</a></div>
-    <div><b>Capire meglio</b><a href="guide/">Guide: cosa fare quando</a><a href="manovra-governo-2027.html">Manovra governo 2027</a><a href="strumenti-utili.html">Strumenti utili</a><a href="aiuto.html">Aiuto</a></div>
+    <div><b>Capire meglio</b><a href="guide/">Guide: cosa fare quando</a><a href="manovra-governo-2027.html">Manovra governo 2027</a><a href="strumenti-utili.html">Strumenti utili</a><a href="momenti-difficili.html">Momenti difficili</a><a href="aiuto.html">Aiuto</a></div>
     <div><b>Spicci</b><a href="come-verifichiamo.html">Come verifichiamo</a><a href="fonti.html">Fonti ufficiali</a><a href="chi-siamo.html">Chi siamo</a><a href="contatti.html">Contatti</a><a href="pubblicita.html">Diventa sponsor</a></div>
     <div><b>Seguici e privacy</b><a href="https://www.instagram.com/spiccibonus/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/spiccibonus/" rel="me noopener">Facebook</a><a href="https://www.youtube.com/@spiccibonus" rel="me noopener">YouTube</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a><a href="termini.html">Termini</a><a href="#" data-preferenze-cookie>Preferenze cookie</a></div>
   </div></footer>
@@ -366,7 +377,7 @@
 
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="promemoria.js?v=35743d75a9"></script>
+<script src="promemoria.js?v=a445cf8bc5"></script>
 
 <script>
 (function(){
@@ -378,6 +389,8 @@
   var KEY='contochiaro-profilo-v3';
   var FIELDS=['eta','genere','regione','provincia','lavoro','nucleo','figli','isee','iseeFascia','comune','bisogno'];
   var CHECKS=['affitto','sfratto','compra','mutuo','lavori','caldaia','attesa','nato','under3','scuola','sport','solo','casalinga','impresa','assumo','agri','corso','uni','estero','docente','cura','disab','psico','malattia','debiti','legale','violenza','mezzi','auto','elettrico','animale','trasf','rientro'];
+  // Le situazioni che parlano dei propri figli: chi ne spunta una ha almeno un figlio, anche se non ha detto quanti (il secondo passo è facoltativo).
+  var CON_FIGLI=['nato','under3','scuola','sport','solo'];
   var ICO={Impresa:'💡',Famiglia:'👶',Casa:'🏠',Giovani:'🚀',Reddito:'🛒',Lavoro:'💼',Mobilità:'🛵',Salute:'🩺',Animali:'🐶',Europa:'🇪🇺',Studio:'🎓'};
   var profilo=null;
   var RUB=['savignano','savignano sul rubicone','savignano mare','san mauro pascoli','san mauro mare','gatteo','gatteo a mare','roncofreddo','longiano','borghi','gambettola','sogliano','sogliano al rubicone','cesenatico'];
@@ -387,16 +400,19 @@
   var regAuto=false;
   function provToggle(){ var t=$('regione').value==='Trentino-Alto Adige'; $('provBox').hidden=!t; if(!t) $('provincia').value=''; }
 
+  // L'età è facoltativa (dal 2/1/2027): se manca vale null e le misure si provano a ogni età (vedi valuta).
+  // Le caselle che dipendono dall'età: uno studente sotto i 20 anni va a scuola, dai 18 può essere all'università.
+  function etaDi(p,e){ p.eta=e; p.scuola=(p.scuola0===undefined?!!p.scuola:!!p.scuola0)||(!!p.stud&&e!==null&&e<20); p.uni=(p.uni0===undefined?!!p.uni:!!p.uni0)||(!!p.stud&&e!==null&&e>=18); return p; }
   function read(){
     var p={};
-    p.eta=parseInt($('eta').value,10)||0; p.genere=$('genere').value; p.regione=$('regione').value; p.lavs=String($('lavoro').value||'').split(',').filter(function(v){return !!v;}); p.lavoro=p.lavs[0]||'';
+    var en=parseInt($('eta').value,10); p.eta=(en>=16&&en<=110)?en:null; p.genere=$('genere').value; p.regione=$('regione').value; p.lavs=String($('lavoro').value||'').split(',').filter(function(v){return !!v;}); p.lavoro=p.lavs[0]||'';
     p.nucleo=parseInt($('nucleo').value,10)||1; p.figli=parseInt($('figli').value,10)||0;
     var fa=$('iseeFascia').value, i=parseFloat(String($('isee').value).replace(',','.')); p.isee=null;
     if(fa&&fa!=='preciso'&&fa!=='nonso'){ var fb=fa.split('-'); p.isee=+fb[0]; p.iseeMax=fb[1]?+fb[1]:Infinity; } else if(fa==='preciso'){ p.isee=(isFinite(i)&&$('isee').value!=='')?i:null; }
     CHECKS.forEach(function(c){ p[c]=$(c).checked; });
     if(p.sfratto) p.affitto=true;
-    var stud=p.lavs.indexOf('studente')>=0; if(stud&&p.eta<20) p.scuola=true;
-    if(stud&&p.eta>=18) p.uni=true;
+    if(p.figli<1&&CON_FIGLI.some(function(c){ return p[c]; })) p.figli=1; if(p.nucleo<=p.figli) p.nucleo=p.figli+1;
+    p.stud=p.lavs.indexOf('studente')>=0; p.scuola0=p.scuola; p.uni0=p.uni; etaDi(p,p.eta);
     p.comune=String($('comune').value||'').toLowerCase().trim(); p.er=p.regione==='Emilia-Romagna';
     p.loc=trovaLoc(p.comune); if(p.loc&&LOC[p.loc].reg!==p.regione) p.loc=null; p.rub=p.loc==='Rubicone e Mare'; p.prov=$('provincia').value; p.bisogno=$('bisogno').value;
     return p;
@@ -2095,6 +2111,8 @@
   function regDi(z){ return z ? (LOC[z] ? LOC[z].reg : z) : null; }
   function scena(r,cls){ var d=el('div',cls||'scene'); d.innerHTML=SC.svg(r); return d; }
   function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+  // Titolo di un riquadro che sta da solo (non sotto un gruppo): resta un h3 per l'aspetto, ma per i lettori di schermo è di secondo livello, subito sotto il titolo della vista.
+  function h3b(t){ var h=el('h3',null,t); h.setAttribute('aria-level','2'); return h; }
   function bott(cls,text,f){ var b=el('button',cls,text); b.type='button'; b.addEventListener('click',f); return b; }
   function row(label,text){ var r=el('div','row'); r.appendChild(el('b',null,label)); r.appendChild(document.createTextNode(text)); return r; }
   // Icone a tratto, le stesse della barra in basso. Nelle schede c'è una sola emoji: quella della misura.
@@ -2104,15 +2122,47 @@
 
   // Misure di una Regione o di un Comune: solo per chi ci abita (vale anche se la funzione m si dimentica di controllarlo).
   function abitaIn(p,z){ return LOC[z] ? p.loc===z : p.regione===z; }
+  // Da quali risposte dipende ogni misura aperta: le caselle (e il numero di figli) citate nella sua regola o nel campo k.
+  // Serve all'anteprima "che cosa apre questa situazione" (apre): si riprovano solo le misure che quella risposta può cambiare.
+  var DIP=CHECKS.concat(['figli','nucleo']);
+  ATTIVI.forEach(function(x){ if(!x.m) return; var t=String(x.m), d={}; DIP.forEach(function(c){ if(t.indexOf('p.'+c)>=0) d[c]=1; }); if(t.indexOf('giovane(')>=0) d.impresa=1;
+    String(x.k||'').split('|').forEach(function(c){ if(c) d[c]=1; }); x.dp=d; });
   [ATTIVI,ARRIVO].forEach(function(L){ L.forEach(function(x){ if(!x.z||!x.m) return; var f=x.m, z=x.z;
     x.m=function(p){ return abitaIn(p,z) ? f(p) : (L===ATTIVI?null:false); }; }); });
   [ATTIVI,ARRIVO].forEach(function(L){ L.forEach(function(x){ if(!x.k||!x.m) return; var f=x.m, ks=x.k.split('|');
     x.m=function(p){ for(var i=0;i<ks.length;i++){ if(p[ks[i]]) return f(p); } return L===ATTIVI?null:false; }; }); });
   // Più lavori scelti: prova la misura con ognuno e tiene il risultato migliore.
-  function valuta(x,p){ if(!x.m) return null; if(!p.lavs||p.lavs.length<2) return x.m(p); var best=null;
+  function valuta1(x,p){ if(!p.lavs||p.lavs.length<2) return x.m(p); var best=null;
     for(var i=0;i<p.lavs.length;i++){ var q={}; for(var k in p) q[k]=p[k]; q.lavoro=p.lavs[i]; var r=x.m(q); if(r&&(!best||(r.s==='ok'&&best.s!=='ok'))) best=r; } return best; }
+  // ETÀ NON DETTA — dal 2/1/2027 l'età è facoltativa: senza, la misura si prova a ogni età da 18 a 100 anni.
+  // Se il risultato non cambia vale com'è; se vale solo per alcune età torna "da verificare" con la fascia (eta:true) e sta in un gruppo a parte.
+  var ETA_DA=18, ETA_A=100;
+  function perEta(p){ if(!p._e){ var E=[]; for(var e=ETA_DA;e<=ETA_A;e++){ var q={}; for(var k in p) q[k]=p[k]; E.push(etaDi(q,e)); } p._e=E; } return p._e; }
+  function fasciaEta(da,a,buchi){ return buchi?'vale solo per alcune età':da<=ETA_DA?'vale fino a '+a+' anni':a>=ETA_A?'vale da '+da+' anni in su':'vale tra '+da+' e '+a+' anni'; }
+  function valuta(x,p){ if(!x.m) return null; if(p.eta!==null) return valuta1(x,p);
+    if(x.z&&!abitaIn(p,x.z)) return null;
+    var E=perEta(p), n=0, da=-1, a=-1, buchi=false, ref=null, uguali=true, tuttiOk=true;
+    for(var i=0;i<E.length;i++){ var r=valuta1(x,E[i]); if(!r) continue; n++; if(da<0) da=E[i].eta; else if(a!==E[i].eta-1) buchi=true; a=E[i].eta;
+      if(!ref) ref=r; else if(r.s!==ref.s||r.why!==ref.why||r.amount!==ref.amount) uguali=false; if(r.s!=='ok') tuttiOk=false; }
+    if(!n) return null;
+    if(n===E.length) return uguali?ref:{s:tuttiOk?'ok':'check',why:'Vale a ogni età, ma le condizioni cambiano: scrivi la tua per un risultato preciso.',amount:undefined};
+    return {s:'check',why:'Dipende dall’età: '+fasciaEta(da,a,buchi)+'.',amount:uguali?ref.amount:undefined,eta:true}; }
   function match(x){ return profilo ? valuta(x,profilo) : null; }
+  // In arrivo: senza l'età, "potrebbe riguardarti" solo se vale a qualunque età.
+  function riguarda(x){ if(!profilo||!x.m) return false; if(profilo.eta!==null) return !!x.m(profilo); if(x.z&&!abitaIn(profilo,x.z)) return false;
+    var E=perEta(profilo); for(var i=0;i<E.length;i++) if(!x.m(E[i])) return false; return true; }
   function altrove(x){ if(!profilo||!x.z) return false; if(LOC[x.z]) return profilo.loc!==x.z; return x.z!==profilo.regione; }
+  // MOMENTI DIFFICILI — debiti, avvocato, violenza (richiesta del titolare del 2/1/2027): le misure legate a queste caselle stanno in una sezione a parte.
+  // Gli elenchi generali usano GEN_A e GEN_F; ATTIVI e ARRIVO restano completi per le pagine, i preferiti e la verifica.
+  function riservata(x){ return /(^|\|)(debiti|legale|violenza)(\||$)/.test(x.k||''); }
+  var GEN_A=ATTIVI.filter(function(x){ return !riservata(x); }), GEN_F=ARRIVO.filter(function(x){ return !riservata(x); }), RIS_A=ATTIVI.filter(riservata), RIS_F=ARRIVO.filter(riservata);
+  function rimando(t,s){ var b=bott('mieibox quieta',undefined,function(){ show('difficili'); }), tx=el('span','tx'); tx.appendChild(el('b',null,t)); tx.appendChild(el('small',null,s)); b.appendChild(tx); b.appendChild(el('i',null,'›')); return b; }
+  // MISURE — solo il fatto che un passo è avvenuto (zona, categoria, dettaglio, ente, salva, condividi), mai che cosa hai scritto o scelto.
+  // Il segnale resta nella pagina: lo raccoglie sito.js, che decide se contarlo (solo con il consenso, mai dentro un elemento data-riservata).
+  function passoFatto(n,da){ try{ (da&&da.dispatchEvent?da:document).dispatchEvent(new CustomEvent('spicci-passo',{detail:n,bubbles:true})); }catch(e){} }
+  // L'invito a installare aspetta che tu abbia trovato almeno un bonus utile: un dettaglio aperto, un sito ufficiale visitato o un bonus salvato.
+  var utile=false;
+  function segnaUtile(){ if(utile) return; utile=true; pronte.perte=0; try{ if(vista==='perte'&&ultimiHits){ var ra=ricordaApp(); if(ra) $('listPerte').appendChild(ra); } }catch(e){} }
 
   // TRE GRUPPI — bonus e contributi, aiuti di Regioni e Comuni, tutele di base (richiesta del titolare dell'1/1/2027).
   // Le misure con z sono locali. Le nazionali con tu:1 sono tutele (lavoro, salute, pensione); quelle con dir:1 lo sono se non hanno tu:0.
@@ -2210,6 +2260,9 @@
     if(corto) g.appendChild(el('small',null,c.pre+' ')); g.appendChild(el('b',null,c.n));
     var u=/^(al mese|al giorno|l['’]anno|all['’]anno|una tantum|a figlio|a studente)\b/i.exec(c.post), post=c.post; if(u){ g.appendChild(el('small',null,' '+u[0])); post=post.slice(u[0].length).replace(/^[,:;]? ?/,''); }
     return {pre:corto?'':c.pre,g:g,post:post}; }
+  // Importo in parole brevi per le anteprime ("Fino a 3.600 € l'anno"); vuoto se in `a` non c'è una cifra.
+  function cifraTesto(a){ var c=cifra(a); if(c.n===undefined) return ''; var u=/^(al mese|al giorno|l['’]anno|all['’]anno|una tantum|a figlio|a studente)\b/i.exec(c.post);
+    return ((c.pre&&c.pre.length<=18?c.pre+' ':'')+c.n+(u?' '+u[0]:'')).replace(/\u00a0/g,' '); }
   function elImpatto(a){ var p=el('p','impatto'), c=gettone(a); if(!c){ p.className+=' parole'; p.textContent=a; return p; }
     if(c.pre){ p.appendChild(el('span','pre',c.pre)); p.appendChild(document.createTextNode(' ')); } p.appendChild(c.g); if(c.post){ p.appendChild(document.createTextNode(' ')); p.appendChild(el('span','post'+(/^[\d(]/.test(c.post)||c.post.length>34?' sotto':c.post.length<20?' corta':''),c.post)); } return p; }
   function host(u){ var m=/^https?:\/\/(?:www\.)?([^\/?#]+)/.exec(u||''); return m?m[1]:''; }
@@ -2233,7 +2286,7 @@
     else { var q=quandoBreve(x); var ef=/esauriment/i.test(q.t); if(q.t) p(q.t,ef?'b-fondi':q.c); if(fondiLimitati(x)&&!ef) p('I fondi possono finire','b-fondi'); if(graduatoria(x)) p('Con graduatoria','b-fondi'); }
     if(!o.arrivo&&nuova(x)) p('Nuovo','pillnew'); if(x.dub) p('Fonti discordi','b-fondi'); return S; }
   function rigaVerifica(x){ var d=dataIt(x.v), h=host(x.u); if(!d&&!h) return null; return el('p','verif',(d?'Verificato il '+d:'Fonte ufficiale')+(h?(d?' su ':': ')+h:'')); }
-  function scheda(x,res,o){ o=o||{}; var c=el('article','card item scheda'); striscia(c,x);
+  function scheda(x,res,o){ o=o||{}; var c=el('article','card item scheda'); if(riservata(x)) c.setAttribute('data-riservata','1'); striscia(c,x);
     var T=el('div','s-testa'), b=el('div','s-tit'), st=bottoneStella(x); T.appendChild(el('div','ico',x.i||ICO[x.c]||'💶')); b.appendChild(el('h3',null,x.t)); b.appendChild(el('div','cat',x.c+', '+luogoDi(x))); T.appendChild(b); T.appendChild(st); c.appendChild(T);
     c.appendChild(elImpatto((res&&res.amount)||x.a));
     c.appendChild(el('p','riass',breve(x)));
@@ -2245,48 +2298,59 @@
     var A=el('div','acts'), det=null, u=x.u||null;
     function prog(){ var P=passi(x.todo).length, F=Math.min(P,fatti(x).length); pg.hidden=!F; pg.textContent=F?F+' di '+P+(P===1?' passo fatto':' passi fatti'):''; }
     if(!o.arrivo){ var tb=bott('bt pri','Come averlo',apri); tb.setAttribute('aria-expanded','false'); A.appendChild(tb); prog(); }
-    function apri(){ if(!det){ det=dettagli(x,res,function(){ st.upd(); prog(); }); c.insertBefore(det,A); } else det.hidden=!det.hidden; tb.setAttribute('aria-expanded',String(!det.hidden)); tb.textContent=det.hidden?'Come averlo':'Chiudi'; }
-    if(u){ var a=linkFuori('bt'+(o.arrivo?' pri':''),o.arrivo?'Pagina ufficiale':'Sito ufficiale',u); a.appendChild(ic('fuori')); A.appendChild(a); }
-    var sh=bott(u||!o.arrivo?'bt quad':'bt',u||!o.arrivo?'':'Condividi',function(){ condividiBonus(x); }); sh.appendChild(ic('condividi')); sh.setAttribute('aria-label','Condividi '+x.t); A.appendChild(sh); c.appendChild(A);
+    function apri(){ if(!det){ det=dettagli(x,res,function(){ st.upd(); prog(); }); c.insertBefore(det,A); } else det.hidden=!det.hidden; tb.setAttribute('aria-expanded',String(!det.hidden)); tb.textContent=det.hidden?'Come averlo':'Chiudi';
+      if(!det.hidden){ passoFatto('dettaglio',c); segnaUtile(); } }
+    if(u){ var a=linkFuori('bt'+(o.arrivo?' pri':''),o.arrivo?'Pagina ufficiale':'Sito ufficiale',u); a.appendChild(ic('fuori')); a.addEventListener('click',function(){ passoFatto('ente',c); segnaUtile(); }); A.appendChild(a); }
+    var sh=bott(u||!o.arrivo?'bt quad':'bt',u||!o.arrivo?'':'Condividi',function(){ passoFatto('condividi',c); condividiBonus(x); }); sh.appendChild(ic('condividi')); sh.setAttribute('aria-label','Condividi '+x.t); A.appendChild(sh); c.appendChild(A);
     var v=rigaVerifica(x); if(v) c.appendChild(v);
     return c; }
   // PROMEMORIA — promemoria.js legge la data di chiusura (solo se completa e univoca) e propone gli avvisi; il file già pronto è promemoria/<scheda>.ics.
   function ricorda(x,classe,testo){ if(x.dub||!window.SpicciPromemoria) return null; nomiPagine(); var b=el('button',classe); b.type='button'; b.appendChild(ic('calendario')); if(testo) b.appendChild(el('span',null,testo));
     if(!window.SpicciPromemoria.prepara(b,x.t,x.s,x.u||'',false,'promemoria/'+x.pg+'.ics')) return null;
     b.setAttribute('aria-label','Ricordami la scadenza di '+x.t); return b; }
+  // RIQUADRO DI VERIFICA — quando abbiamo riletto la fonte, qual è la pagina ufficiale, chi gestisce il bando, e se ci sono graduatorie o fondi che finiscono.
+  function riquadroVerifica(x){ var b=el('div','verifica-box'), U=el('ul'), d=dataIt(x.v), h=host(x.u), cat=''; try{ cat=String($('dataCat').textContent||''); }catch(e){}
+    function riga(k,v,u){ var li=el('li'); li.appendChild(el('span','k',k)); if(u){ var a=linkFuori(null,v,u); a.addEventListener('click',function(){ passoFatto('ente',b); segnaUtile(); }); li.appendChild(a); } else li.appendChild(el('span','v',v)); U.appendChild(li); }
+    b.appendChild(el('b','vt','Verifica'));
+    riga('Ultima revisione',d||(cat?'Catalogo del '+cat:'Con l’ultimo aggiornamento del catalogo'));
+    if(h) riga('Fonte ufficiale',h,x.u);
+    riga('Gestore del bando',x.e||'Indicato sulla pagina ufficiale'); b.appendChild(U);
+    avvisi(x).forEach(function(a){ var n=el('div','avvertenza'); n.appendChild(el('b',null,a[0])); n.appendChild(el('span',null,a[1])); b.appendChild(n); });
+    var l=el('a','come','Come verifichiamo i bandi'); l.href='come-verifichiamo.html'; b.appendChild(l); return b; }
   // I dettagli si disegnano solo quando si aprono.
   function dettagli(x,res,cambiato){ var d=el('div','det');
     if(res&&res.s==='ok'&&res.why) d.appendChild(row('Perché lo vedi',res.why)); d.appendChild(row('Per chi',x.r)); cosaFare(x,d,cambiato); var sv=rigaServe(x); if(sv) d.appendChild(sv);
-    avvisi(x).forEach(function(a){ var n=el('div','avvertenza'); n.appendChild(el('b',null,a[0])); n.appendChild(el('span',null,a[1])); d.appendChild(n); });
     var q=row('Entro quando',x.s), r=ricorda(x,'ricorda','Ricordamelo nel calendario'); if(r) q.appendChild(r); d.appendChild(q);
-    d.appendChild(row('Chi lo gestisce',x.e||'Indicato sulla pagina ufficiale'));
+    d.appendChild(riquadroVerifica(x));
     var L=el('p','altre'), pag=el('a',null,'Scheda completa con domande e risposte'); pag.href=paginaDi(x); L.appendChild(pag); d.appendChild(L); return d; }
   var cardFeed=function(x,res){ return scheda(x,res); };
   function cardArrivo(x,me){ return scheda(x,null,{arrivo:true,me:me}); }
   // Un elenco lungo si apre un po' alla volta.
   var QUANTE=12;
-  function elenco(L,arr,fn,quante){ var n=0, passo=Math.max(quante||QUANTE,QUANTE>1000?QUANTE:0), B=el('div','lista'), altri=null; L.appendChild(B);
-    function avanti(){ arr.slice(n,n+passo).forEach(function(o){ B.appendChild(fn(o)); }); n+=passo; passo=Math.max(passo,QUANTE); if(altri){ if(n<arr.length) { var q=arr.length-n; altri.textContent=q===1?'Mostra l’ultimo':q<=passo?'Mostra gli altri '+q:'Mostra altri '+passo+' di '+q; } else altri.hidden=true; } }
+  // piatto: l'elenco non ha un titolo di gruppo sopra, quindi i titoli delle schede sono di secondo livello per i lettori di schermo.
+  function elenco(L,arr,fn,quante,piatto){ var n=0, passo=Math.max(quante||QUANTE,QUANTE>1000?QUANTE:0), B=el('div','lista'), altri=null; L.appendChild(B);
+    function avanti(){ arr.slice(n,n+passo).forEach(function(o){ var c=fn(o); if(piatto) try{ c.querySelector('h3').setAttribute('aria-level','2'); }catch(e){} B.appendChild(c); }); n+=passo; passo=Math.max(passo,QUANTE); if(altri){ if(n<arr.length) { var q=arr.length-n; altri.textContent=q===1?'Mostra l’ultimo':q<=passo?'Mostra gli altri '+q:'Mostra altri '+passo+' di '+q; } else altri.hidden=true; } }
     if(arr.length>passo) altri=bott('altri','',avanti); avanti(); if(altri) L.appendChild(altri); return B; }
   function titolo(L,t,n,sotto){ var h=el('h2','gruppo-ris',t); if(n!==undefined) h.appendChild(el('span',null,String(n))); L.appendChild(h); if(sotto) L.appendChild(el('p','gruppo-sub',sotto)); return h; }
   function grp(L,t,arr,fn,sotto,quante){ if(!arr.length) return; titolo(L,t,arr.length,sotto); elenco(L,arr,fn,quante); }
 
   function renderPensione(){ var L=$('listPensione'); L.textContent='';
-    var naz=ATTIVI.filter(function(x){ return x.pens&&!x.z; }), locali=ATTIVI.filter(function(x){ return x.pens&&x.z&&!altrove(x); }), fut=ARRIVO.filter(function(x){ return x.pens&&!altrove(x); }), card=function(x){ return scheda(x,match(x)); };
+    var naz=GEN_A.filter(function(x){ return x.pens&&!x.z; }), locali=GEN_A.filter(function(x){ return x.pens&&x.z&&!altrove(x); }), fut=GEN_F.filter(function(x){ return x.pens&&!altrove(x); }), card=function(x){ return scheda(x,match(x)); };
     grp(L,'Pensione e reddito',naz.filter(function(x){ return x.c==='Reddito'; }),card);
     grp(L,'Salute e assistenza',naz.filter(function(x){ return x.c==='Salute'; }),card);
     grp(L,'Altre agevolazioni',naz.filter(function(x){ return x.c!=='Reddito'&&x.c!=='Salute'; }),card);
     grp(L,profilo?'Nella tua Regione e nel tuo Comune':'Nelle Regioni e nei Comuni',locali,card);
-    grp(L,'In arrivo',fut,function(x){ return cardArrivo(x,!!(profilo&&x.m&&x.m(profilo))); }); }
+    grp(L,'In arrivo',fut,function(x){ return cardArrivo(x,riguarda(x)); }); }
   function renderDiritti(){ var L=$('listDiritti'); L.textContent='';
-    var tutti=ATTIVI.filter(function(x){ return x.dir&&!altrove(x); }), gia=[], card=function(x){ return scheda(x,match(x)); };
+    var tutti=GEN_A.filter(function(x){ return x.dir&&!altrove(x); }), gia=[], card=function(x){ return scheda(x,match(x)); };
     function prendi(f){ var a=tutti.filter(function(x){ return gia.indexOf(x)<0&&f(x); }); gia=gia.concat(a); return a; }
     grp(L,'Scadenze da ricordare',prendi(function(x){ return x.c==='Scadenze'; }),card);
     grp(L,'Salute',prendi(function(x){ return x.c==='Salute'; }),card);
     grp(L,'Lavoro e volontariato',prendi(function(x){ return x.c==='Lavoro'; }),card);
     grp(L,'Documenti e tutela',prendi(function(x){ return x.c==='Servizi'||/legale/.test(x.k||''); }),card);
     grp(L,'Bollette, telefono e banca',prendi(function(x){ return x.c==='Reddito'; }),card);
-    grp(L,'Altre agevolazioni',prendi(function(){ return true; }),card); }
+    grp(L,'Altre agevolazioni',prendi(function(){ return true; }),card);
+    L.appendChild(rimando('Momenti difficili','Avvocato gratuito, debiti, 1522: in una sezione a parte')); }
   function ins(p,n,ref){ if(p.insertBefore&&ref&&ref.parentNode===p) p.insertBefore(n,ref); else p.appendChild(n); }
   var NOVITA_GIORNI=4; // una misura resta tra le novità per questi giorni dalla data `n` (il catalogo si aggiorna lunedì, mercoledì e venerdì)
   // Novità dall'ultima visita: se manchi da più giorni, restano "nuove" le misure arrivate nel frattempo (al massimo 30 giorni). La data resta sul dispositivo.
@@ -2296,13 +2360,13 @@
     localStorage.setItem(KU,og.getFullYear()+'-'+('0'+(og.getMonth()+1)).slice(-2)+'-'+('0'+og.getDate()).slice(-2)); }catch(e){}
   function nuova(x,giorni){ if(!x.n) return false; var d=new Date(x.n+'T00:00:00'); if(isNaN(d)) return false; var g=giorniA(d); return g<=0&&g>=-(giorni||GIORNI_NUOVE); }
   function renderImprese(){ var L=$('listImprese'); L.textContent='';
-    var naz=ATTIVI.filter(function(x){ return isImp(x)&&!x.z; }), locali=ATTIVI.filter(function(x){ return isImp(x)&&x.z&&!altrove(x); }), fut=ARRIVO.filter(function(x){ return isImp(x)&&!altrove(x); }), card=function(x){ return scheda(x,match(x)); };
+    var naz=GEN_A.filter(function(x){ return isImp(x)&&!x.z; }), locali=GEN_A.filter(function(x){ return isImp(x)&&x.z&&!altrove(x); }), fut=GEN_F.filter(function(x){ return isImp(x)&&!altrove(x); }), card=function(x){ return scheda(x,match(x)); };
     grp(L,'Aprire un\'attività',naz.filter(function(x){ return /impresa/.test(x.k||'')||x.imp||/ON –/.test(x.t); }),card);
     grp(L,'Finanziare e far crescere',naz.filter(function(x){ return !(/impresa|assumo|agri/.test(x.k||'')||x.imp||/ON –/.test(x.t)); }),card);
     grp(L,'Assumere',naz.filter(function(x){ return /assumo/.test(x.k||''); }),card);
     grp(L,'Agricoltura',naz.filter(function(x){ return /agri/.test(x.k||'')&&!/impresa|assumo/.test(x.k||''); }),card);
     grp(L,profilo?'Nella tua Regione':'Nelle Regioni',locali,card);
-    grp(L,'In arrivo',fut,function(x){ return cardArrivo(x,!!(profilo&&x.m&&x.m(profilo))); }); }
+    grp(L,'In arrivo',fut,function(x){ return cardArrivo(x,riguarda(x)); }); }
 
   var SITI=[['Comune di Bitonto','https://www.comune.bitonto.ba.it'],['Comune di Civitavecchia','https://www.comune.civitavecchia.rm.it'],['Comune di Rho','https://www.comune.rho.mi.it'],['Comune di Bagheria','https://www.comune.bagheria.pa.it'],['Comune di Bisceglie','https://www.comune.bisceglie.bt.it'],['Comune di Manfredonia','https://www.comune.manfredonia.fg.it'],['Comune di Moncalieri','https://www.comune.moncalieri.to.it'],['Comune di Cerignola','https://comune.cerignola.fg.it'],['Comune di Marano di Napoli','https://www.comune.marano.na.it'],['Comune di Foligno','https://www.comune.foligno.pg.it'],['Comune di Montesilvano','https://www.comune.montesilvano.pe.it'],['DSU Toscana','https://www.dsu.toscana.it'],['Comune di Anzio','https://comune.anzio.roma.it'],['Comune di Carrara','https://www.comune.carrara.ms.it'],['Comune di Fano','https://www.comune.fano.pu.it'],['Comune di Legnano','https://www.comune.legnano.mi.it'],['STA Alto Adige','https://www.suedtirolmobil.info'],['Comune di Pomezia','https://www.comune.pomezia.rm.it'],['Comune di Vigevano','https://comune.vigevano.pv.it'],['Comune di Viareggio','https://www.comune.viareggio.lu.it'],['Comune di Castellammare di Stabia','https://comune.castellammare-di-stabia.napoli.it'],['IRFIS FinSicilia','https://www.irfis.it'],['Trenitalia','https://www.trenitalia.com'],['Comune di Altamura','https://www.comune.altamura.ba.it'],['Comune di Imola','https://www.comune.imola.bo.it'],["Comune di Quartu Sant'Elena",'https://www.comune.quartu.ca.it'],['Comune di Lamezia Terme','https://www.comune.lamezia-terme.cz.it'],['Dipartimento della funzione pubblica','https://www.inpa.gov.it'],['Dipartimento della Protezione Civile','https://www.protezionecivile.gov.it'],['Dipartimento per le Pari Opportunità','https://www.pariopportunita.gov.it'],['Ministero dell\'Economia','https://www.mef.gov.it'],['AGCOM','https://www.agcom.it'],['Dipartimento per la trasformazione digitale','https://innovazione.gov.it'],['Istituto Superiore di Sanità','https://www.iss.it'],['Garante per la protezione dei dati personali','https://www.garanteprivacy.it'],['Comune di Sesto San Giovanni','https://www.comune.sestosangiovanni.mi.it'],['Comune di Pozzuoli','https://www.comune.pozzuoli.na.it'],['Comune di Aprilia','https://www.comune.aprilia.lt.it'],['Comune di Casoria','https://comune.casoria.na.it'],['Finpiemonte','https://www.finpiemonte.it'],['Ispettorato Nazionale del Lavoro','https://www.ispettorato.gov.it'],['SFIRS','https://www.sfirs.it'],['Gepafin','https://gepafin.it'],['CATA Artigianato FVG','https://www.cata.fvg.it'],['Camera di Commercio di Genova','https://www.ge.camcom.gov.it'],['Sviluppo Italia Molise','https://www.sviluppoitaliamolise.com'],['Comune di Lecco','https://www.comune.lecco.it'],['Comune di Guidonia Montecelio','https://www.comune.guidoniamontecelio.rm.it'],['Comune di Busto Arsizio','https://www.comune.bustoarsizio.va.it'],['Comune di Fiumicino','https://www.comune.fiumicino.rm.it'],['Comune di Marsala','https://www.comune.marsala.tp.it'],["Regione Valle d'Aosta",'https://www.regione.vda.it'],['Comune di Isernia','https://comune.isernia.it'],['Comune di Sondrio','https://comune.sondrio.it'],['Comune di Urbino','https://www.comune.urbino.pu.it'],['Comune di Oristano','https://comune.oristano.it'],['Comune di Verbania','https://www.comune.verbania.it'],['Comune di Carbonia','https://www.comune.carbonia.su.it'],['Comune di Ancona','https://www.comune.ancona.it'],['Comune di Imperia','https://www.comune.imperia.it'],['Comune di Fermo','https://www.comune.fermo.it'],['Comune di Aosta','https://www.comune.aosta.it'],['Comune di Biella','https://comune.biella.it'],['Comune di Lodi','https://www.comune.lodi.it'],['Comune di Frosinone','https://comune.frosinone.it'],['Agenzia delle entrate-Riscossione','https://www.agenziaentrateriscossione.gov.it'],['Banca d\'Italia','https://www.bancaditalia.it'],['Ministero del Lavoro','https://www.lavoro.gov.it'],['GSE','https://www.gse.it'],['Ministero della Giustizia','https://www.giustizia.it'],['Ministero della Cultura','https://cultura.gov.it'],['Ministero dell\'Istruzione e del Merito','https://www.mim.gov.it'],['Regioni e ACI','https://www.aci.it'],['INAIL','https://www.inail.it'],['Comune di Teramo','https://www.comune.teramo.it'],['Comune di Chieti','https://comune.chieti.it'],['Comune di Cesena','https://www.comune.cesena.fc.it'],['Comune di Pesaro','https://www.comune.pesaro.pu.it'],['Comune di Alessandria','https://www.comune.alessandria.it'],['Comune di Ragusa','https://www.comune.ragusa.it'],['Comune di Carpi','https://www.comune.carpi.mo.it'],['Comune di Como','https://www.comune.como.it'],['Comune di Pordenone','https://www.comune.pordenone.it'],['Comune di Massa','https://www.comune.massa.ms.it'],['Comune di Olbia','https://www.comune.olbia.ot.it'],['Comune di Caltanissetta','https://www.comune.caltanissetta.it'],['Comune di Savona','https://www.comune.savona.it'],['Comune di Benevento','https://comune.benevento.it'],['Comune di Agrigento','https://comune.agrigento.it'],['Comune di Matera','https://comune.matera.it'],['Comune di Padova','https://www.comune.padova.it'],['Comune di Lucca','https://www.comune.lucca.it'],['Comune di Pisa','https://www.comune.pisa.it'],['Comune di Mantova','https://www.comune.mantova.it'],['Comune di Siena','https://www.comune.siena.it'],['Comune di Pistoia','https://comune.pistoia.it'],['Comune di Arezzo','https://www.comune.arezzo.it'],['Fondo di garanzia','https://www.fondidigaranzia.it'],['Ente nazionale per il microcredito','https://www.microcredito.gov.it'],['Camere di commercio','https://www.puntoimpresadigitale.camcom.it'],['MUR','https://www.mur.gov.it'],['Regioni e università','https://www.mur.gov.it'],['Comune di Piacenza','https://www.comune.piacenza.it'],['Comune di Andria','https://www.comune.andria.bt.it'],['Comune di Trani','https://www.comune.trani.bt.it'],['Comune di Udine','https://www.comune.udine.it'],['Dipartimento per le politiche giovanili','https://www.politichegiovanili.gov.it'],['Comune di Vicenza','https://www.comune.vicenza.it'],['Comune di Bolzano','https://www.comune.bolzano.bz.it'],['Comune di Terni','https://www.comune.terni.it'],['Comune di Novara','https://www.comune.novara.it'],['Comune di Reggio Emilia','https://www.comune.reggioemilia.it'],['Comune di Forlì','https://www.comune.forli.fc.it'],['Comune di Latina','https://www.comune.latina.it'],['Comune di Siracusa','https://www.comune.siracusa.it'],['Comune di Messina','https://www.comune.messina.it'],['Comune di Parma','https://www.comune.parma.it'],['Comune di Sassari','https://www.comune.sassari.it'],['Comune di Reggio Calabria','https://servizi-online.reggiocal.it'],['Comune di Taranto','https://www.comune.taranto.it'],['Comune di Foggia','https://www.comune.foggia.it'],['Comune di Giugliano','https://giugliano5.publisys.it/siaweb/'],['Comune di Salerno','https://www.comune.salerno.it'],['Comune di Pescara','https://www.comune.pescara.it'],['Comune di Livorno','https://www.comune.livorno.it'],['Comune di Prato','https://www.comune.prato.it'],['Comune di Ferrara','https://www.comune.ferrara.it'],['Comune di Modena','https://www.comune.modena.it'],['Comune di Rimini','https://www.comune.rimini.it'],['Comune di Monza','https://www.comune.monza.it'],['Comune di Bergamo','https://www.comune.bergamo.it'],['Comune di Campobasso','https://www.comune.campobasso.it'],['Comune di Bari','https://www.comune.bari.it'],['Comune di Firenze','https://www.comune.firenze.it'],['Provincia autonoma di Bolzano','https://mycivis.civis.bz.it'],['Trieste Educazione','https://www.triesteducazione.it'],['Comune di Trieste','https://bandieconcorsi.comune.trieste.it'],['Città metropolitana di Venezia','https://www.famiglieavenezia.it'],['Comune di Genova','https://www.comune.genova.it'],['Comune di Torino','https://www.comune.torino.it'],['Comune di Venezia','https://www.comune.venezia.it'],['Roma Capitale','https://www.comune.roma.it'],['Comune di Bologna','https://www.comune.bologna.it'],['Comune di Napoli','https://bandisociali.comune.napoli.it'],['Milano Abitare','https://www.milanoabitare.org'],['Comune di Milano','https://www.comune.milano.it'],['FILSE','https://bandifilse.regione.liguria.it'],['Puglia Sviluppo','https://www.sistema.puglia.it/nidi'],['DiSCo','https://laziodisco.it'],['Regione Veneto e ULSS','https://www.regione.veneto.it/web/sanita/impegnativa-di-cura-domiciliare'],['UnicoCampania','https://www.unicocampania.it'],['Regione Campania e Ambiti','https://www.regione.campania.it'],['Lazio Innova','https://www.lazioinnova.it'],['INPS','https://www.inps.it'],['Agenzia delle Entrate','https://www.agenziaentrate.gov.it'],['Invitalia','https://www.invitalia.it'],['MIMIT','https://www.mimit.gov.it'],['Consap','https://www.consap.it'],['ARERA','https://www.arera.it'],['Unione Europea','https://youth.europa.eu'],['Ministero dei Trasporti','https://www.mit.gov.it'],['Ministero della Salute','https://www.salute.gov.it'],['Unione Rubicone e Mare','https://www.unionerubiconemare.it'],['EU-Japan Centre','https://www.eu-japan.eu'],['Commissione europea','https://culture.ec.europa.eu'],['Ministero degli Affari Esteri','https://www.esteri.it'],['UN/DESA','https://www.undesa.it'],['SIMEST','https://www.simest.it'],['Sviluppo Toscana','https://www.sviluppo.toscana.it'],['IRCA','https://www.ircasicilia.it'],['TUA Abruzzo','https://www.tuabruzzo.it'],['Finmolise','https://www.finmolise.it'],['USL Toscana sud est','https://www.uslsudest.toscana.it'],['ASL Roma 1','https://www.aslroma1.it'],['ASL Cagliari','https://www.asl8cagliari.it'],['Azienda USL Valle d\'Aosta','https://www.ausl.vda.it'],['AUSL della Romagna','https://www.auslromagna.it'],['ASL 3 Liguria','https://www.asl3.liguria.it'],['ULSS 8 Berica','https://www.aulss8.veneto.it'],['Comune di Palermo','https://www.comune.palermo.it'],['Comune di Brescia','https://comune.brescia.it'],['Comune di Verona','https://www.comune.verona.it'],['Regione Emilia-Romagna','https://www.regione.emilia-romagna.it'],['Regione Lombardia','https://www.regione.lombardia.it'],['Regione Lazio','https://www.regione.lazio.it'],['Regione Veneto','https://www.regione.veneto.it'],['Regione Siciliana','https://www.regione.sicilia.it'],['Regione Piemonte','https://www.regione.piemonte.it'],['Regione Puglia','https://www.regione.puglia.it'],['Regione Toscana','https://www.regione.toscana.it'],['Regione Abruzzo','https://www.regione.abruzzo.it'],['Regione Calabria','https://www.regione.calabria.it'],['Regione Friuli Venezia Giulia','https://www.regione.fvg.it'],['Provincia autonoma di Trento','https://www.provincia.tn.it'],["Regione Valle d'Aosta",'https://www.regione.vda.it'],['Regione Campania','https://www.regione.campania.it'],['Regione Liguria','https://www.regione.liguria.it'],['Regione Marche','https://www.regione.marche.it'],['Regione Sardegna','https://www.regione.sardegna.it'],['Regione Umbria','https://www.regione.umbria.it'],['Regione Basilicata','https://www.regione.basilicata.it'],['Regione Molise','https://www.regione.molise.it']];
   function urlFor(e){ for(var i=0;i<SITI.length;i++){ if(e.indexOf(SITI[i][0])>=0) return SITI[i][1]; } return null; }
@@ -2316,14 +2380,17 @@
     var H=$('heroN').parentNode; if(H&&H.querySelector&&H.insertBefore){ var old=H.querySelector('.scene'); if(old&&old.parentNode===H) H.removeChild(old);
       if(profilo&&SC.col(profilo.regione)) H.insertBefore(scena(profilo.regione),H.firstChild); }
     var HS=$('heroS'); HS.textContent=''; $('heroE').hidden=true;
-    if(!profilo){ $('heroN').textContent='Per te'; $('heroL').textContent='Due passi e vedi gli aiuti più vicini alla tua situazione.';
+    if(!profilo){ $('heroN').textContent='Per te'; $('heroL').textContent='Due passi e vedi gli aiuti più vicini alla tua situazione.'; $('heroL').setAttribute('aria-label','Per te. Due passi e vedi gli aiuti più vicini alla tua situazione.');
       HS.appendChild(bott(null,'Inizia la ricerca',function(){ show('profilo'); })); return; }
-    var hits=[]; ATTIVI.forEach(function(x){ var r=match(x); if(r) hits.push({x:x,r:r}); }); hits=inOrdine(hits); ultimiHits=hits.length;
-    var gia=hits.map(function(o){ return o.x; }), tuttiAll=ATTIVI.filter(function(x){ return x.tutti && gia.indexOf(x)<0 && !altrove(x); });
+    // Tre mucchi: gli aiuti per te, quelli che dipendono dall'età (se non l'hai detta) e quelli dei momenti difficili, che restano nella loro sezione.
+    var hits=[], perEtaL=[], ris=0; GEN_A.forEach(function(x){ var r=match(x); if(r) (r.eta?perEtaL:hits).push({x:x,r:r}); }); RIS_A.forEach(function(x){ if(match(x)) ris++; });
+    hits=inOrdine(hits); perEtaL=inOrdine(perEtaL); ultimiHits=hits.length; ultimiX=hits.map(function(o){ return o.x; });
+    var gia=hits.concat(perEtaL).map(function(o){ return o.x; }), tuttiAll=GEN_A.filter(function(x){ return x.tutti && gia.indexOf(x)<0 && !altrove(x); });
     var nOk=hits.filter(function(o){ return o.r.s==='ok'; }).length, nChk=hits.length-nOk, vicine=[];
     hits.forEach(function(o){ var d=fineDi(o.x); if(d){ var g=giorniA(d); if(g>=0&&g<=45) vicine.push({x:o.x,g:g}); } }); vicine.sort(function(a,b){ return a.g-b.g; });
     $('heroN').textContent=hits.length;
     $('heroL').textContent=!hits.length?'Per ora nessun aiuto legato al tuo profilo':(hits.length===1?'aiuto da controllare':'aiuti da controllare')+(String($('comune').value||'').trim()?' per chi vive a '+dovePersona():' in '+profilo.regione);
+    $('heroL').setAttribute('aria-label',hits.length?hits.length+' '+$('heroL').textContent:$('heroL').textContent);
     var tot=0, nt=0; hits.forEach(function(o){ var v=importo(o); if(v){ tot+=v; nt++; } });
     if(tot&&nt){ var E=$('heroE'); E.hidden=false; E.textContent=''; E.appendChild(el('b',null,'Fino a '+eur(tot))); E.appendChild(el('span',null,(nt===1?'con l’unico aiuto a importo fisso':'sommando '+nt+' aiuti a importo fisso')+'. È un massimo indicativo, non una promessa: assegni mensili, detrazioni e prestiti sono a parte.')); }
     HS.appendChild(el('span',null,[nOk?nOk+(nOk===1?' probabile':' probabili'):'',nChk?nChk+' da verificare':''].filter(Boolean).join(' e ')));
@@ -2334,28 +2401,46 @@
     if(cats.indexOf(filtroPerte)<0) filtroPerte='Tutti';
     var filtrato=filtroPerte!=='Tutti', vedi=function(x){ return !filtrato||(filtroPerte==='Novità'?nuova(x)&&gia.indexOf(x)>=0:x.c===filtroPerte); };
     var MB=el('div'); L.appendChild(MB); mieiBoxEl=MB; fillMieiBox();
-    if(cats.length>3){ var C=el('div','chips'); cats.forEach(function(k){ var b=bott('chip',k==='Novità'?nuovi+(nuovi===1?' novità':' novità'):k,function(){ filtroPerte=k; renderPerte(); }); b.setAttribute('aria-pressed',String(k===filtroPerte)); C.appendChild(b); }); L.appendChild(C); }
-    var hv=hits.filter(function(o){ return vedi(o.x); }), B=BISOGNI[profilo.bisogno], card=function(o){ return scheda(o.x,o.r); };
+    var hv=hits.filter(function(o){ return vedi(o.x); }), B=BISOGNI[profilo.bisogno], card=function(o){ return scheda(o.x,o.r); }, invSu=null;
     function prendi(f){ var si=hv.filter(function(o){ return f(o.x); }); hv=hv.filter(function(o){ return !f(o.x); }); return si; }
+    // La ricompensa subito: in cima il tema scelto e le situazioni che aprono altri aiuti (con il nome del primo); poi l'età, i filtri e i tre gruppi.
+    if(!filtrato){ if(B&&B.t){ var tema=prendi(B.f); invSu=invito(true); if(tema.length) grp(L,B.t,tema,card,null,invSu?3:6); } else if(!spuntate()) invSu=invito(); if(invSu) L.appendChild(invSu); }
+    if(!filtrato&&profilo.eta===null) L.appendChild(chiediEta(perEtaL.length));
+    if(!filtrato&&ris) L.appendChild(rimando('Per il momento che stai passando',(ris===1?'Un aiuto':ris+' aiuti')+' in una sezione a parte, con i numeri utili'));
+    if(cats.length>3){ var C=el('div','chips'); cats.forEach(function(k){ var b=bott('chip',k==='Novità'?nuovi+(nuovi===1?' novità':' novità'):k,function(){ filtroPerte=k; renderPerte(); }); b.setAttribute('aria-pressed',String(k===filtroPerte)); C.appendChild(b); }); L.appendChild(C); }
     if(!filtrato&&!vicine.length&&!hits.length) L.appendChild(el('div','card empty','Prova ad aggiungere una situazione nel profilo, oppure guarda l’elenco completo in “Tutti”.'));
-    // Prima il tema scelto, poi i tre gruppi: niente elenco unico.
-    if(B&&B.t&&!filtrato){ var tema=prendi(B.f); if(tema.length) grp(L,B.t,tema,card,null,6); var inv0=invito(true); if(inv0) L.appendChild(inv0); }
+    // Poi i tre gruppi: niente elenco unico.
     grp(L,'Bonus e contributi',prendi(function(x){ return gruppoDi(x)==='bonus'; }),card,'Da chiedere o da usare, validi in tutta Italia.',6);
-    grp(L,'Nella tua zona',prendi(function(x){ return gruppoDi(x)==='locali'; }),card,'Della Regione '+profilo.regione+(profilo.loc?' e di '+luogoDi({z:profilo.loc}):'')+'.',6);
+    var miaZona=prendi(function(x){ return gruppoDi(x)==='locali'; });
+    grp(L,'Nella tua zona',miaZona,card,'Della Regione '+profilo.regione+(profilo.loc?' e di '+luogoDi({z:profilo.loc}):'')+'.',6);
     if(!filtrato){ var nome=String($('comune').value||'').trim();
+      // La zona ha sempre una riga: gli aiuti aperti nel territorio che oggi non vedi perché dipendono da una situazione non detta. Il Comune si nomina solo se ne ha di suoi.
+      var quiL=GEN_A.filter(function(x){ return x.z&&!altrove(x)&&gia.indexOf(x)<0; }), qui=quiL.length, nCom=quiL.filter(function(x){ return !!LOC[x.z]; }).length,
+        doveZ=!nCom?profilo.regione:nCom===qui?luogoDi({z:profilo.loc}):profilo.regione+' e '+luogoDi({z:profilo.loc});
+      if(qui) L.appendChild(bott('locali-link',doveZ+': '+(miaZona.length?(qui===1?'un altro aiuto aperto':'altri '+qui+' aiuti aperti'):(qui===1?'un aiuto aperto':qui+' aiuti aperti'))+'. Guarda se ti riguardano',function(){ segT='locali'; zonaT=null; pronte.tutti=0; show('tutti'); }));
       if(nome&&!profilo.loc) L.appendChild(el('div','lock','Per '+nome+' ci sono le misure nazionali e regionali. I bandi del tuo Comune non sono ancora in catalogo: guarda anche il suo sito.'));
-      var futuri=ARRIVO.filter(function(x){ return x.z&&!altrove(x)&&x.m&&x.m(profilo); }).length;
+      var futuri=GEN_F.filter(function(x){ return x.z&&!altrove(x)&&riguarda(x); }).length;
       if(futuri) L.appendChild(bott('locali-link',futuri+(futuri===1?' aiuto della tua zona in arrivo':' aiuti della tua zona in arrivo'),function(){ segA='locali'; pronte.arrivo=0; show('arrivo'); })); }
     grp(L,'Tutele di base',prendi(function(x){ return gruppoDi(x)==='tutele'; }),card,'Diritti su lavoro, salute e pensione. Valgono sempre: qui controlli se ne stai saltando uno.',4);
+    var pe=perEtaL.filter(function(o){ return vedi(o.x); }); if(pe.length) grp(L,'Dipendono dall’età',pe,card,'Valgono solo per alcune età: scrivi la tua e restano quelli giusti.',3);
     if(!filtrato&&vicine.length){ var S2=el('div','tot'); S2.id='secScad'; S2.appendChild(el('h2',null,'Scadono presto')); vicine.slice(0,8).forEach(function(o){ var r=el('div','scad'); r.appendChild(el('span','g'+(o.g<=7?' urg':''),o.g===0?'Oggi':o.g===1?'Domani':o.g+' giorni')); r.appendChild(el('span','t',o.x.t));
         var cb=ricorda(o.x,'cal',''); if(cb) r.appendChild(cb); S2.appendChild(r); }); L.appendChild(S2); }
-    if(!filtrato&&spuntate()<3&&!(B&&B.t)){ var inv=invito(); if(inv) L.appendChild(inv); }
-    if(!filtrato){ var la=riquadroLampo(); if(la) L.appendChild(la); var ra=ricordaApp(); if(ra) L.appendChild(ra); }
+    if(!filtrato&&!invSu&&spuntate()<3&&!(B&&B.t)){ var inv=invito(); if(inv) L.appendChild(inv); }
+    if(!filtrato){ var la=riquadroLampo(); if(la) L.appendChild(la); if(hits.length&&(utile||mieiLista().length)){ var ra=ricordaApp(); if(ra) L.appendChild(ra); } }
     if(hits.length&&!filtrato) L.appendChild(bott('share','Fallo scoprire a qualcuno',function(){ condividi(hits.length); }));
     var tutti=tuttiAll.filter(vedi);
     if(tutti.length&&filtroPerte!=='Novità') grp(L,'Valgono per tutti',tutti,function(x){ return scheda(x,{s:'tutti',why:''}); },'Nessun requisito personale: controlla le condizioni sulla pagina dell’ente.',3);
     if(filtrato&&!hits.filter(function(o){ return vedi(o.x); }).length&&!tutti.length) L.appendChild(el('div','card empty','Nessun aiuto in questa categoria.'));
   }
+
+  // L'età si può dire anche dai risultati: l'elenco si aggiorna subito.
+  function chiediEta(n){ var c=el('div','card eta-box'), f=el('div','eta-f'), i=el('input');
+    c.appendChild(h3b('Quanti anni hai?'));
+    c.appendChild(el('p','sub',n?(n===1?'Un altro aiuto dipende':'Altri '+n+' aiuti dipendono')+' dall’età: scrivila e vedi subito quali valgono per te.':'Con l’età l’elenco diventa più preciso.'));
+    i.type='number'; i.min='16'; i.max='110'; i.placeholder='Es. 35'; i.setAttribute('inputmode','numeric'); i.setAttribute('aria-label','La tua età');
+    function ok(){ var e=parseInt(i.value,10); if(!(e>=16&&e<=110)){ avviso('Scrivi un’età tra 16 e 110 anni'); return; } $('eta').value=String(e); profilo=read(); save(); rinnova(); avviso('Elenco aggiornato con la tua età'); try{ window.scrollTo(0,0); }catch(err){} }
+    i.addEventListener('keydown',function(ev){ if(ev.key==='Enter'){ if(ev.preventDefault) ev.preventDefault(); ok(); } });
+    f.appendChild(i); f.appendChild(bott('bt pri','Aggiorna',ok)); c.appendChild(f); return c; }
 
   // TUTTI — tre elenchi separati. La ricerca guarda in tutti e tre.
   var segT='bonus', segA='italia', zonaT=null, zonaA=null;
@@ -2374,21 +2459,34 @@
     grp(L,mio.length?'Altri Comuni':'Comuni',C,card,null,6); if(!R.length&&!C.length&&!mio.length) L.appendChild(el('div','card empty','Nessun aiuto locale in questo momento.')); }
   function renderTutti(){
     var L=$('listTutti'), q=nl($('q').value).trim(), G={bonus:[],locali:[],tutele:[]}, card=function(x){ return scheda(x,match(x)); }; L.textContent=''; $('zonaTutti').textContent='';
-    ATTIVI.forEach(function(x){ if(q&&nl(x.t+' '+x.r+' '+x.c+' '+x.a+' '+(x.z||'')+' '+(regDi(x.z)||'')+' '+(x.e||'')).indexOf(q)<0) return; G[gruppoDi(x)].push(x); });
-    var tot=G.bonus.length+G.locali.length+G.tutele.length;
+    function dice(x){ return nl(x.t+' '+x.r+' '+x.c+' '+x.a+' '+(x.z||'')+' '+(regDi(x.z)||'')+' '+(x.e||'')).indexOf(q)>=0; }
+    GEN_A.forEach(function(x){ if(q&&!dice(x)) return; G[gruppoDi(x)].push(x); });
+    var tot=G.bonus.length+G.locali.length+G.tutele.length, nr=q?RIS_A.filter(dice).length:0;
     segmenti($('segTutti'),[['bonus','Bonus e contributi',G.bonus.length],['locali','Regioni e Comuni',G.locali.length],['tutele','Tutele di base',G.tutele.length]],q?'':segT,function(k){ segT=k; if(q) $('q').value=''; renderTutti(); });
     $('subTutti').textContent=q?'':GRUPPI[segT][1]; $('subTutti').hidden=!!q;
     $('nTutti').textContent=q?(tot===1?'1 risultato':tot+' risultati')+' per “'+$('q').value.trim()+'”':'';
-    if(q){ if(!tot) L.appendChild(el('div','card empty','Nessun aiuto con queste parole. Prova con una parola sola, per esempio “affitto”, oppure con il nome del Comune.'));
+    if(q){ if(nr) L.appendChild(rimando('Momenti difficili','Per questa ricerca ci sono aiuti in una sezione a parte'));
+      if(!tot&&!nr) L.appendChild(el('div','card empty','Nessun aiuto con queste parole. Prova con una parola sola, per esempio “affitto”, oppure con il nome del Comune.'));
       ['bonus','locali','tutele'].forEach(function(k){ var A=inOrdine(G[k]); if(k==='locali') A=A.filter(function(x){ return !altrove(x); }).concat(A.filter(altrove)); grp(L,GRUPPI[k][0],A,card,null,8); }); return; }
-    if(segT==='locali'){ var z=zonaMia(zonaT); sceltaZona($('zonaTutti'),G.locali,z,function(r){ zonaT=r; renderTutti(); }); elencoZona(L,G.locali,z,card); return; }
-    elenco(L,inOrdine(G[segT]),card);
+    if(segT==='locali'){ var z=zonaMia(zonaT); sceltaZona($('zonaTutti'),G.locali,z,function(r){ zonaT=r; renderTutti(); }); elencoZona(L,G.locali,z,card); if(!z) return; }
+    else elenco(L,inOrdine(G[segT]),card,0,true);
+    L.appendChild(rimando('Momenti difficili','Debiti, avvocato, violenza: gli aiuti sono in una sezione a parte'));
   }
+  // La sezione a parte: niente risposte da dare, i numeri utili in alto, l'uscita rapida. Qui dentro niente viene contato.
+  function renderDifficili(){ var L=$('listDifficili'); L.textContent=''; var qui=RIS_A.filter(function(x){ return !altrove(x); }), card=function(x){ return scheda(x,match(x)); };
+    var A=inOrdine(qui.filter(function(x){ return !x.z; })).concat(inOrdine(qui.filter(function(x){ return !!x.z; }))); // prima quelli validi in tutta Italia
+    function di(k){ var si=A.filter(function(x){ return haK(x,[k]); }); A=A.filter(function(x){ return si.indexOf(x)<0; }); return si; }
+    grp(L,'Se hai debiti che non riesci a pagare',di('debiti'),card,'Rate, accordi e procedure per ripartire.');
+    grp(L,'Se ti serve un avvocato',di('legale'),card,'Assistenza legale gratuita o pagata dallo Stato.');
+    grp(L,'Se stai uscendo da una situazione di violenza',di('violenza'),card,'Il 1522 risponde a ogni ora: è gratuito e anonimo.');
+    grp(L,'In arrivo',RIS_F.filter(function(x){ return !altrove(x); }),function(x){ return cardArrivo(x,false); });
+    var g=el('a','golink','Guida: hai debiti o ti serve un avvocato'); g.href='guide/hai-debiti-o-serve-un-avvocato.html'; L.appendChild(g);
+    if(!profilo) L.appendChild(el('p','sub','Vedi gli aiuti di tutta Italia e quelli di alcune Regioni e Comuni. Se nella ricerca scrivi dove vivi, restano solo quelli della tua zona.')); }
   function renderArrivo(){
-    var L=$('listArrivo'), naz=ARRIVO.filter(function(x){ return !x.z; }), loc=ARRIVO.filter(function(x){ return !!x.z; }); L.textContent=''; $('zonaArrivo').textContent='';
-    function me(x){ return !!(profilo&&x.m&&x.m(profilo)); } function card(x){ return cardArrivo(x,me(x)); } function prima(A){ return A.filter(me).concat(A.filter(function(x){ return !me(x); })); }
+    var L=$('listArrivo'), naz=GEN_F.filter(function(x){ return !x.z; }), loc=GEN_F.filter(function(x){ return !!x.z; }); L.textContent=''; $('zonaArrivo').textContent='';
+    function me(x){ return riguarda(x); } function card(x){ return cardArrivo(x,me(x)); } function prima(A){ return A.filter(me).concat(A.filter(function(x){ return !me(x); })); }
     segmenti($('segArrivo'),[['italia','In tutta Italia',naz.length],['locali','Regioni e Comuni',loc.length]],segA,function(k){ segA=k; renderArrivo(); });
-    if(segA==='italia'){ elenco(L,prima(naz),card); return; }
+    if(segA==='italia'){ elenco(L,prima(naz),card,0,true); return; }
     var z=zonaMia(zonaA); sceltaZona($('zonaArrivo'),loc,z,function(r){ zonaA=r; renderArrivo(); }); elencoZona(L,prima(loc),z,card);
   }
   var COMUNI_DI={}; for(var lk in LOC){ COMUNI_DI[lk]=LOC[lk].reg; }
@@ -2397,7 +2495,7 @@
   function renderRegioni(){
     var B=$('regButtons'); B.textContent=''; $('regList').hidden=false; $('regDetail').hidden=true;
     REGIONI.forEach(function(r){
-      var na=ATTIVI.filter(function(x){ return diRegione(x,r)||diComuni(x,r); }).length, nf=ARRIVO.filter(function(x){ return diRegione(x,r)||diComuni(x,r); }).length;
+      var na=GEN_A.filter(function(x){ return diRegione(x,r)||diComuni(x,r); }).length, nf=GEN_F.filter(function(x){ return diRegione(x,r)||diComuni(x,r); }).length;
       var b=bott('reg',undefined,function(){ apriRegione(r); }); b.appendChild(scena(r,'scene th'));
       var n=el('span','n',r); n.appendChild(el('span','k', na+(na===1?' aperto':' aperti')+', '+nf+' in arrivo')); b.appendChild(n);
       if(profilo&&profilo.regione===r) b.appendChild(el('span','mia','La tua'));
@@ -2406,17 +2504,18 @@
   function apriRegione(r){
     var D=$('regDetail'); D.textContent=''; $('regList').hidden=true; D.hidden=false;
     D.appendChild(bott('back','‹ Tutte le Regioni',renderRegioni));
-    var bn=el('div','banner'); bn.style.background=SC.col(r)||'#444'; bn.appendChild(scena(r)); bn.appendChild(el('h2',null,r)); D.appendChild(bn);
-    var mia=!!(profilo&&profilo.regione===r), card=function(x){ return scheda(x,mia?match(x):null); }, cardA=function(x){ return cardArrivo(x,mia&&!!(x.m&&x.m(profilo))); };
-    var att=ATTIVI.filter(function(x){ return diRegione(x,r); }), fut=ARRIVO.filter(function(x){ return diRegione(x,r); }), catt=ATTIVI.filter(function(x){ return diComuni(x,r); }), cfut=ARRIVO.filter(function(x){ return diComuni(x,r); });
+    var bn=el('div','banner'); bn.style.background=SC.col(r)||'#444'; bn.appendChild(scena(r)); var hr=el('h2',null,r); hr.setAttribute('role','heading'); hr.setAttribute('aria-level','1'); bn.appendChild(hr); D.appendChild(bn);
+    var mia=!!(profilo&&profilo.regione===r), card=function(x){ return scheda(x,mia?match(x):null); }, cardA=function(x){ return cardArrivo(x,mia&&riguarda(x)); };
+    var att=GEN_A.filter(function(x){ return diRegione(x,r); }), fut=GEN_F.filter(function(x){ return diRegione(x,r); }), catt=GEN_A.filter(function(x){ return diComuni(x,r); }), cfut=GEN_F.filter(function(x){ return diComuni(x,r); });
     if(att.length) grp(D,'Della Regione, aperti ora',att,card); else D.appendChild(el('div','card empty','Nessun bonus regionale aperto in questo momento.'));
     grp(D,'Dei Comuni, aperti ora',catt,card);
     grp(D,'Della Regione, in arrivo',fut,cardA,null,6); grp(D,'Dei Comuni, in arrivo',cfut,cardA,null,6);
+    if(RIS_A.concat(RIS_F).some(function(x){ return diRegione(x,r)||diComuni(x,r); })) D.appendChild(rimando('Momenti difficili','Debiti, avvocato, violenza: gli aiuti di questa zona sono in una sezione a parte'));
     try{ window.scrollTo(0,0); }catch(e){}
   }
   function renderNews(){
     var L=$('listNews'); L.textContent='';
-    NEWS.forEach(function(n){ if(n.loc&&!(profilo&&profilo.rub)) return; if(n.reg&&!(profilo&&profilo.regione===n.reg)) return; var c=el('div','card news'); c.appendChild(el('div','d',n.d)); c.appendChild(el('h3',null,n.t)); c.appendChild(el('p',null,n.p)); c.appendChild(el('div','meta','Fonte: '+n.src)); L.appendChild(c); });
+    NEWS.forEach(function(n){ if(n.loc&&!(profilo&&profilo.rub)) return; if(n.reg&&!(profilo&&profilo.regione===n.reg)) return; var c=el('div','card news'); c.appendChild(el('div','d',n.d)); c.appendChild(h3b(n.t)); c.appendChild(el('p',null,n.p)); c.appendChild(el('div','meta','Fonte: '+n.src)); L.appendChild(c); });
   }
   // I MIEI BONUS — stella e passaggi fatti. Tutto resta in questo telefono (localStorage), niente esce.
   var KMIEI='spicci-miei-v1';
@@ -2435,7 +2534,7 @@
     out.sort(function(a,b){ return b.r.d-a.r.d; }); return out; }
   var tAvv=null;
   function avviso(t){ var T=$('toast'); T.textContent=t; T.hidden=false; try{ if(tAvv) clearTimeout(tAvv); tAvv=setTimeout(function(){ T.hidden=true; },3600); }catch(e){} }
-  function bottoneStella(x){ var b=bott('star','',function(ev){ if(ev&&ev.stopPropagation) ev.stopPropagation(); var s=toggleSalva(x); upd(); avviso(s?'Salvato in “I miei bonus”':'Tolto dai miei bonus'); fillMieiBox(); }); b.appendChild(ic('stella'));
+  function bottoneStella(x){ var b=bott('star','',function(ev){ if(ev&&ev.stopPropagation) ev.stopPropagation(); var s=toggleSalva(x); upd(); avviso(s?'Salvato in “I miei bonus”':'Tolto dai miei bonus'); fillMieiBox(); if(s){ passoFatto('salva',b); segnaUtile(); } }); b.appendChild(ic('stella'));
     function upd(){ var s=salvato(x); b.setAttribute('aria-pressed',String(s)); b.setAttribute('aria-label',(s?'Togli dai miei bonus: ':'Salva nei miei bonus: ')+x.t); }
     upd(); b.upd=upd; return b; }
   // Divide "Cosa fare" in passaggi da spuntare.
@@ -2446,7 +2545,7 @@
     var T=el('div','todo'), F=fatti(x);
     P.forEach(function(s,i){ var lab=el('label','passo'+(F.indexOf(i)>=0?' ok':'')), cb=el('input'); cb.type='checkbox'; cb.checked=F.indexOf(i)>=0;
       cb.addEventListener('change',function(){ var era=salvato(x); segnaFatto(x,i,cb.checked); lab.className='passo'+(cb.checked?' ok':'');
-        if(cb.checked&&!era) avviso('Salvato in “I miei bonus” con i passi fatti'); fillMieiBox(); if(onch) onch(); });
+        if(cb.checked&&!era){ avviso('Salvato in “I miei bonus” con i passi fatti'); passoFatto('salva',lab); segnaUtile(); } fillMieiBox(); if(onch) onch(); });
       lab.appendChild(cb); lab.appendChild(el('span',null,s)); T.appendChild(lab); });
     r.appendChild(T); box.appendChild(r); }
   // AIUTO SULLE PAROLE DIFFICILI — spiegazioni brevi con il link alla pagina ufficiale
@@ -2477,8 +2576,8 @@
     var att=M.filter(function(o){ return o.tipo==='attivo'; }), arr=M.filter(function(o){ return o.tipo==='arrivo'; }), via=M.filter(function(o){ return o.tipo==='via'; });
     att.sort(function(a,b){ var da=fineDi(a.x), db=fineDi(b.x); return (da?da.getTime():9e15)-(db?db.getTime():9e15); });
     var docs=[]; att.forEach(function(o){ serveL(o.x).forEach(function(d){ if(docs.indexOf(d)<0) docs.push(d); }); });
-    if(docs.length){ var dc=el('div','card'); dc.appendChild(el('h3',null,'Documenti da preparare')); var U=el('ul','documenti'); docs.forEach(function(d){ var li=el('li'); li.appendChild(el('span',null,d.charAt(0).toUpperCase()+d.slice(1))); U.appendChild(li); }); dc.appendChild(U); L.appendChild(dc); }
-    grp(L,'Aperti ora',att,function(o){ return scheda(o.x,match(o.x)); }); grp(L,'In arrivo',arr,function(o){ return cardArrivo(o.x,!!(profilo&&o.x.m&&o.x.m(profilo))); });
+    if(docs.length){ var dc=el('div','card'); dc.appendChild(h3b('Documenti da preparare')); var U=el('ul','documenti'); docs.forEach(function(d){ var li=el('li'); li.appendChild(el('span',null,d.charAt(0).toUpperCase()+d.slice(1))); U.appendChild(li); }); dc.appendChild(U); L.appendChild(dc); }
+    grp(L,'Aperti ora',att,function(o){ return scheda(o.x,match(o.x)); }); grp(L,'In arrivo',arr,function(o){ return cardArrivo(o.x,riguarda(o.x)); });
     if(via.length){ titolo(L,'Non più in catalogo',via.length); via.forEach(function(o){ var c=el('div','card item'); c.appendChild(el('h3',null,o.k.split('|')[0]));
         c.appendChild(el('p','sub','Questo bonus non è più tra quelli aperti. Guarda in “In arrivo” se è attesa una nuova edizione.'));
         c.appendChild(bott('back','Togli dalla lista',function(){ var m=mieiGet(); delete m[o.k]; mieiSet(m); renderMiei(); fillMieiBox(); })); L.appendChild(c); }); }
@@ -2490,7 +2589,7 @@
   function lampoGet(){ try{ var o=JSON.parse(localStorage.getItem(KLAMPO)||'null'); return o&&o.p===stagione().id&&o.f&&o.f.slice?o.f:[]; }catch(e){ return []; } }
   function lampoSet(F){ try{ localStorage.setItem(KLAMPO,JSON.stringify({p:stagione().id,f:F})); }catch(e){} }
   function cerca1(re){ for(var i=0;i<ATTIVI.length;i++) if(re.test(ATTIVI[i].t)) return ATTIVI[i]; return null; }
-  function domandeLampo(){ var s=stagione(), D=[], base=profilo?ATTIVI.filter(function(x){ return !!match(x); }):ATTIVI.filter(function(x){ return !x.z; }), is=cerca1(/^ISEE: scade/), au=cerca1(/^Assegno unico: rinnova/);
+  function domandeLampo(){ var s=stagione(), D=[], base=profilo?GEN_A.filter(function(x){ return !!match(x); }):GEN_A.filter(function(x){ return !x.z; }), is=cerca1(/^ISEE: scade/), au=cerca1(/^Assegno unico: rinnova/);
     function apri(x){ return function(){ $('q').value=x.t; pronte.tutti=0; show('tutti'); }; }
     if(is) D.push(s.q===0?{k:'isee',t:'Hai già l’ISEE '+s.a+'?',p:'Quello del '+(s.a-1)+' vale fino al 31 dicembre '+(s.a-1)+'. Molti bonus, l’università e lo sconto in bolletta chiedono quello nuovo.',b:[['Come si rifà',apri(is)]]}:{k:'isee',t:'Il tuo ISEE è quello del '+s.a+'?',p:'Vale fino al 31 dicembre '+s.a+'. Se un bonus lo chiede e non ce l’hai, puoi farlo anche adesso.',b:[['Come si fa',apri(is)]]});
     if(s.q===0&&au&&(!profilo||profilo.figli>0)) D.push({k:'assegno',t:'Prendi l’assegno unico?',p:'Con il nuovo ISEE l’importo non scende al minimo da marzo. La domanda già accolta non va rifatta.',b:[['Leggi la scheda',apri(au)]]});
@@ -2498,13 +2597,13 @@
     var sc=base.map(function(x){ var d=fineDi(x); return {x:x,g:d?giorniA(d):-1}; }).filter(function(o){ return o.g>=0&&o.g<=30; }).sort(function(a,b){ return a.g-b.g; }); D.push({k:'scad',t:sc.length?(sc.length===1?'Una scadenza':sc.length+' scadenze')+' nei prossimi 30 giorni':'Niente in scadenza nei prossimi 30 giorni',p:sc.length?'Se una ti riguarda, mettila in calendario adesso.':'Ricontrolla tra un mese.',x:sc.slice(0,4).map(function(o){ return o.x; }),cal:true});
     if(s.q===1){ var de=base.filter(function(x){ return /730/.test((x.s||'')+' '+(x.todo||'')); }); if(de.length) D.push({k:'730',t:'Hai spese da mettere nel 730?',p:de.length+' aiuti passano dalla dichiarazione dei redditi.',x:inOrdine(de).slice(0,4)}); }
     if(s.q===3){ var fa=base.filter(function(x){ var d=fineDi(x); return d&&d.getFullYear()===s.a&&d.getMonth()===11&&giorniA(d)>=0; }); if(fa.length) D.push({k:'dicembre',t:'Cosa chiude a dicembre',p:'Conta la data della spesa o della domanda: controllala nella scheda.',x:inOrdine(fa).slice(0,4)}); }
-    if(profilo){ var ar=ARRIVO.filter(function(x){ return !altrove(x)&&x.m&&x.m(profilo); }); if(ar.length) D.push({k:'arrivo',t:ar.length===1?'Un aiuto che potrebbe riaprire':ar.length+' aiuti che potrebbero aprire o riaprire',p:'Salva quelli che ti interessano: li ritrovi nei tuoi bonus.',b:[['Guardali',function(){ show('arrivo'); }]]}); }
+    if(profilo){ var ar=GEN_F.filter(function(x){ return !altrove(x)&&riguarda(x); }); if(ar.length) D.push({k:'arrivo',t:ar.length===1?'Un aiuto che potrebbe riaprire':ar.length+' aiuti che potrebbero aprire o riaprire',p:'Salva quelli che ti interessano: li ritrovi nei tuoi bonus.',b:[['Guardali',function(){ show('arrivo'); }]]}); }
     D.push(profilo?{k:'profilo',t:'È cambiato qualcosa a casa tua?',p:'Un trasloco, un lavoro nuovo, un figlio: cambia anche l’elenco degli aiuti.',b:[['Aggiorna le risposte',function(){ show('profilo'); vaiPasso(2); }]]}:{k:'profilo',t:'Vuoi vedere solo i tuoi?',p:'Con Comune, età e una risposta il controllo diventa su misura.',b:[['Inizia la ricerca',function(){ show('profilo'); }]]});
     return D; }
   function renderLampo(){ var s=stagione(), L=$('listLampo'), D=domandeLampo(), F=lampoGet(); L.textContent='';
     $('lampoT').textContent='Controllo lampo di '+s.n; $('lampoS').textContent='Due minuti, '+D.length+' cose da guardare. Spunta quelle fatte: la lista si rinnova ogni tre mesi.';
     var fine=el('div','card lampo-fine'); function stato(){ var n=D.filter(function(d){ return F.indexOf(d.k)>=0; }).length, fatto=n===D.length; fine.textContent='';
-      fine.appendChild(el('h3',null,fatto?'Fatto. Il prossimo controllo è ad '+s.poi:n+' di '+D.length+' fatte')); if(/^[^aeiou]/.test(s.poi)) fine.firstChild&&(fine.firstChild.textContent=fine.firstChild.textContent.replace(' ad ',' a '));
+      fine.appendChild(h3b(fatto?'Fatto. Il prossimo controllo è ad '+s.poi:n+' di '+D.length+' fatte')); if(/^[^aeiou]/.test(s.poi)) fine.firstChild&&(fine.firstChild.textContent=fine.firstChild.textContent.replace(' ad ',' a '));
       fine.appendChild(el('p','sub','Te lo ricordiamo noi? Un avviso ogni tre mesi nel calendario del telefono, senza lasciare email.')); var a=el('a','ricorda','Ricordamelo ogni tre mesi'); a.href='promemoria/controllo-lampo.ics'; fine.appendChild(a); }
     D.forEach(function(d){ var c=el('div','card lampo'+(F.indexOf(d.k)>=0?' ok':'')), lab=el('label','lampo-t'), cb=el('input'); cb.type='checkbox'; cb.checked=F.indexOf(d.k)>=0; lab.appendChild(cb); lab.appendChild(el('span',null,d.t)); c.appendChild(lab); c.appendChild(el('p',null,d.p));
       if(d.x&&d.x.length){ var U=el('ul','lampo-l'); d.x.forEach(function(x){ var li=el('li'), a=el('a',null,x.t); a.href=paginaDi(x); li.appendChild(a); var f=fineDi(x); if(d.cal&&f){ li.appendChild(el('span','g',mancano(giorniA(f)))); var k=ricorda(x,'cal',''); if(k) li.appendChild(k); } else li.appendChild(el('span','g',x.a)); U.appendChild(li); }); c.appendChild(U); }
@@ -2517,7 +2616,7 @@
 
   // L'INVITO A INSTALLARE arriva dopo i risultati, mai nella prima schermata (lì c'è una cosa sola da fare: la ricerca).
   var installa=null;
-  function ricordaApp(){ try{ if(localStorage.getItem('cc_ioshint')==='1') return null; }catch(e){ return null; } if(!installa) return null; var c=el('div','card app-invito'); c.appendChild(el('h3',null,'Ritrova Spicci con un tocco'));
+  function ricordaApp(){ try{ if(localStorage.getItem('cc_ioshint')==='1') return null; }catch(e){ return null; } if(!installa) return null; var c=el('div','card app-invito'); c.appendChild(h3b('Ritrova Spicci con un tocco'));
     c.appendChild(el('p','sub',installa.ios?'Tocca Condividi in Safari, poi “Aggiungi alla schermata Home”. Niente da scaricare.':'Aggiungilo alla schermata Home: niente da scaricare dallo store.')); var A=el('div','acts'); if(!installa.ios) A.appendChild(bott('bt pri','Aggiungi',function(){ installa.fai(function(){ c.hidden=true; }); }));
     A.appendChild(bott('bt','No, grazie',function(){ c.hidden=true; try{ localStorage.setItem('cc_ioshint','1'); }catch(e){} })); c.appendChild(A); return c; }
   window.spicciInstalla=function(o){ installa=o; pronte.perte=pronte.miei=0; disegna(vista); };
@@ -2525,33 +2624,55 @@
   // INVITO A COMPLETARE — le situazioni del tema scelto che non hai ancora detto (o le più comuni, se hai risposto a poco)
   function testoCasella(c){ try{ return $(c).parentNode.querySelector('span').textContent; }catch(e){ return c; } }
   function spuntate(){ var n=0; CHECKS.forEach(function(c){ if($(c).checked) n++; }); return n; }
-  var ultimiHits=0;
+  var ultimiHits=0, ultimiX=[];
+  // ANTEPRIMA — che cosa apre una situazione non ancora detta: gli aiuti che oggi non vedi e che con quella casella varrebbero per te, i più vicini per primi.
+  // Si calcola sul telefono con le stesse regole dell'elenco: la casella si spunta per un attimo, si legge il profilo e si rimette com'era.
+  // Il conto si fa una volta per profilo: finché le risposte non cambiano si riusa (firma = tutte le risposte, che restano sul telefono).
+  var apreM={f:'',v:{},r:[]};
+  function firma(p){ var t=[]; for(var k in p) if(k.charAt(0)!=='_') t.push(k+'='+p[k]); return t.join('&'); }
+  function apre(c){ var o=$(c), L=[], q=null; if(!profilo||o.checked) return L; var f=firma(profilo); if(apreM.f!==f) apreM={f:f,v:{},r:[]}; if(apreM.v[c]) return apreM.v[c];
+    o.checked=true; try{ q=read(); }catch(e){} o.checked=false; if(!q) return L;
+    var D=DIP.filter(function(k){ return String(q[k]||0)!==String(profilo[k]||0); }), R=apreM.r;
+    GEN_A.forEach(function(x,j){ var d=x.dp, si=false; if(!d) return; for(var i=0;i<D.length;i++) if(d[D[i]]){ si=true; break; } if(!si) return;
+      try{ if(R[j]===undefined) R[j]=match(x)||null; var r0=R[j]; if(r0&&!r0.eta) return; var r=valuta(x,q); if(r&&!(r.eta&&r0)) L.push({x:x,r:r}); }catch(e){} });
+    L=inOrdine(L); return apreM.v[c]=L.filter(function(a){ return !a.r.eta; }).concat(L.filter(function(a){ return a.r.eta; })); }
+  // Quale aiuto nominare nell'anteprima: uno la cui regola parla proprio di quella situazione, valido in tutta Italia e che non sia un semplice promemoria;
+  // poi quelli in evidenza (top), poi quello con più parole in comune con la casella, poi l'ordine dell'elenco. Quelli legati all'età non si nominano.
+  function parole(t){ return nl(t).split(/[^a-z]+/).filter(function(w){ return w.length>4&&w!=='vorrei'; }); }
+  function inVetrina(c,A){ var W=parole(testoCasella(c)), meglio=null, mp=-1e9; A.forEach(function(a,i){ var x=a.x, T=parole(x.t), n=0; W.forEach(function(w){ if(T.indexOf(w)>=0) n++; });
+      if(a.r.eta) return; var p=(x.dp&&x.dp[c]?8000:0)+(x.c==='Scadenze'?0:4000)+(x.z?0:2500)+(x.top?(100-x.top)*20:0)+n*10-i/1000; if(p>mp){ mp=p; meglio=a; } }); return meglio?meglio.x:null; }
   function invito(tema){ var p=profilo, B=BISOGNI[p.bisogno], cand;
     if(tema){ cand=B.s; if(cand.some(function(c){ return $(c).checked; })) return null; }
     else if(p.eta>=65||p.lavoro==='pensionato') cand=['cura','mezzi','lavori','malattia','animale','affitto'];
     else if(p.lavoro==='studente') cand=['uni','mezzi','affitto','estero','corso','psico'];
     else if(p.figli>0) cand=['scuola','sport','under3','affitto','mezzi','lavori','cura'];
     else cand=['affitto','compra','mezzi','lavori','attesa','corso','cura'];
-    cand=cand.filter(function(c){ return !$(c).checked; }).slice(0,tema?6:4); if(!cand.length) return null;
-    var box=el('div','card invito'); box.appendChild(el('h3',null,tema?B.n+': quale ti riguarda?':'Manca qualcosa?'));
-    box.appendChild(el('p','sub',tema?'Alcuni aiuti compaiono solo se ce lo dici. Tocca quello che vale per te.':'Tocca una situazione che vale per te: l’elenco si aggiorna subito.'));
-    var W=el('div','opts'); cand.forEach(function(c){ var b=bott('opt',undefined,function(){ var prima=ultimiHits; $(c).checked=true; aggiornaGruppi(); profilo=read(); save(); rinnova();
-        var d=ultimiHits-prima; avviso(d>0?(d===1?'Un aiuto in più per te':d+' aiuti in più per te'):'Profilo aggiornato'); try{ window.scrollTo(0,0); }catch(e){} }); b.appendChild(el('span',null,testoCasella(c))); W.appendChild(b); });
+    // Ogni situazione dice che cosa apre: il primo aiuto per nome e quanti sono. Prima quelle che portano qualcosa.
+    var R=cand.filter(function(c){ return !$(c).checked; }).map(function(c){ var A=apre(c), n=0; A.forEach(function(a){ if(!a.r.eta) n++; }); return {c:c,A:A,n:n}; });
+    R=R.filter(function(o){ return o.n; }).concat(R.filter(function(o){ return !o.n&&o.A.length; }),R.filter(function(o){ return !o.A.length; })).slice(0,tema?6:4); if(!R.length) return null;
+    var box=el('div','card invito'); box.appendChild(h3b(tema?B.n+': quale ti riguarda?':spuntate()?'Manca qualcosa?':'Qual è la tua situazione?'));
+    box.appendChild(el('p','sub',R[0].n?'Ogni situazione apre altri aiuti da controllare. Tocca quella che vale per te.':tema?'Alcuni aiuti compaiono solo se ce lo dici. Tocca quello che vale per te.':'Tocca una situazione che vale per te: l’elenco si aggiorna subito.'));
+    var W=el('div','sblocca'); R.forEach(function(o){ var c=o.c, x=inVetrina(c,o.A), tx=el('span','tx'), b=bott('opt',undefined,function(){ var prima=ultimiX; $(c).checked=true; aggiornaGruppi(); profilo=read(); save(); rinnova();
+        var d=ultimiX.filter(function(x){ return prima.indexOf(x)<0; }).length; avviso(d>0?(d===1?'Un aiuto in più per te':d+' aiuti in più per te'):'Profilo aggiornato'); try{ window.scrollTo(0,0); }catch(e){} });
+      tx.appendChild(el('b',null,testoCasella(c)));
+      if(x){ var ci=cifraTesto(x.a); tx.appendChild(el('small',null,x.t+(ci?': '+ci.charAt(0).toLowerCase()+ci.slice(1):''))); }
+      else if(o.A.length) tx.appendChild(el('small',null,'Ci sono aiuti legati all’età: scrivila per vedere quali.'));
+      b.appendChild(tx); if(o.n) b.appendChild(el('span','quanti',o.n===1?'1 aiuto':o.n+' aiuti')); W.appendChild(b); });
     box.appendChild(W); box.appendChild(bott('link','Vedi tutte le situazioni',function(){ show('profilo'); vaiPasso(3); })); return box; }
 
-  // LA RICERCA IN DUE PASSI — 1: dove vivi, età e cosa ti serve; 2 (facoltativo): situazioni, famiglia, ISEE, lavoro.
+  // LA RICERCA IN DUE PASSI (dal 2/1/2027) — 1: dove vivi e cosa ti serve, poi subito i risultati; 2 (chiuso, facoltativo): età, situazioni, famiglia, ISEE, lavoro.
   function errore(t){ var e=$('formErr'); e.textContent=t||''; e.hidden=!t; }
-  function controlloA(){ var e=parseInt($('eta').value,10);
-    if(!$('regione').value) return 'Scrivi il tuo Comune, oppure tocca “Solo Regione”.';
-    if(!(e>=16&&e<=110)||e!==Number($('eta').value)) return 'Scrivi la tua età, tra 16 e 110 anni.'; return ''; }
-  function controlloB(){ if($('iseeFascia').value==='preciso'&&(!$('isee').value||+$('isee').value<0)) return 'Scrivi il tuo ISEE, oppure scegli “Non lo so”.';
+  function controlloA(){ return $('regione').value?'':'Scrivi il tuo Comune, oppure tocca “Solo Regione”.'; }
+  function controlloB(){ var ev=String($('eta').value||'').trim(), e=parseInt(ev,10);
+    if(ev!==''&&(!(e>=16&&e<=110)||e!==Number(ev))) return 'Controlla l’età: tra 16 e 110 anni. Oppure lasciala vuota.';
+    if($('iseeFascia').value==='preciso'&&(!$('isee').value||+$('isee').value<0)) return 'Scrivi il tuo ISEE, oppure scegli “Non lo so”.';
     if($('figli').value===''||+$('figli').value>=+$('nucleo').value||!Number.isInteger(+$('figli').value)||!Number.isInteger(+$('nucleo').value)||+$('nucleo').value>15||+$('figli').value>12||+$('figli').value<0) return 'Controlla le persone in famiglia: devono comprendere te e i figli.'; return ''; }
   function controllo1(){ return controlloA()||controlloB(); }
   var passo=1, inAttesa=0;
   function inCima(){ try{ var t=$('form').getBoundingClientRect().top+window.pageYOffset-10; window.scrollTo({top:Math.max(0,t),behavior:'smooth'}); }catch(e){} }
   function vaiPasso(n,fermo){ errore('');
-    if(n>1){ hintComune(true); var er=controlloA(); if(!$('regione').value&&$('comune').value&&!ISTAT&&typeof fetch==='function'){ inAttesa=n; caricaComuni(); errore('Un attimo, cerco il tuo Comune.'); return false; } if(er){ if(passo!==1) vaiPasso(1,true); errore(er); try{ $($('regione').value?'eta':'comune').focus(); }catch(e){} return false; } if(!$('bisogno').value){ $('bisogno').value='tutto'; syncBisogno(); } situazioni(); }
-    passo=n>1?2:1; $('v-profilo').className=passo===2?'affina':''; $('passo1').hidden=passo!==1; $('passo2').hidden=passo!==2; $('barra1').hidden=passo!==1; $('barra2').hidden=passo!==2; $('vai1').setAttribute('aria-current',passo===1?'step':'false'); $('vai2').setAttribute('aria-current',passo===2?'step':'false');
+    if(n>1){ hintComune(true); var er=controlloA(); if(!$('regione').value&&$('comune').value&&!ISTAT&&typeof fetch==='function'){ inAttesa=n; caricaComuni(); errore('Un attimo, cerco il tuo Comune.'); return false; } if(er){ if(passo!==1) vaiPasso(1,true); errore(er); try{ $('comune').focus(); }catch(e){} return false; } if(!$('bisogno').value){ $('bisogno').value='tutto'; syncBisogno(); } situazioni(); }
+    passo=n>1?2:1; $('v-profilo').className=passo===2?'affina':''; $('passo1').hidden=passo!==1; $('passo2').hidden=passo!==2; $('barra1').hidden=passo!==1; $('barra2').hidden=passo!==2; $('vai1').setAttribute('aria-current',passo===1?'step':'false'); $('vai2').setAttribute('aria-current',passo===2?'step':'false'); $('apri2').setAttribute('aria-expanded',String(passo===2));
     if(n===3){ $('altreSit').open=true; } if(!fermo){ if(n===3) try{ $('altreSit').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} else inCima(); }
     if(passo===2&&!fermo) try{ if(!(history.state&&history.state.spicci)) history.pushState({spicci:2},''); }catch(e){}
     contaLive(); return true; }
@@ -2569,11 +2690,20 @@
   var contaT=null;
   // La scelta si vede anche nei browser senza :has() (iPhone prima di iOS 15.4): qui si mette la classe, il resto è in spicci.css.
   function segna(){ var L=document.querySelectorAll('#form .opt,#form .bis'); for(var i=0;i<L.length;i++){ var c=L[i].querySelector('input'); if(c) L[i].classList[c.checked?'add':'remove']('on'); } }
-  function contaLive(){ segna(); errore(''); clearTimeout(contaT); contaT=setTimeout(function(){ var p=read(), n=0;
-      ATTIVI.forEach(function(x){ try{ if(valuta(x,p)) n++; }catch(e){} });
-      $('conta').hidden=!!controlloA(); $('contaN').textContent=String(n); $('contaL').textContent=n===1?'aiuto da controllare, per ora':'aiuti da controllare, per ora';
-      $('go').textContent=controllo1()||!n?'Vedi i miei aiuti':n===1?'Vedi il mio aiuto':'Vedi i miei '+n+' aiuti'; },120); }
-  function aggiornaGruppi(){ var G=document.querySelectorAll('.grp'); for(var i=0;i<G.length;i++){ var I=G[i].querySelectorAll('input[type=checkbox]'), n=0;
+  // Quanti aiuti, per ora: quelli che dipendono da un'età non detta si contano a parte.
+  function contaAiuti(p){ var n=0, e=0; GEN_A.forEach(function(x){ try{ var r=valuta(x,p); if(r){ if(r.eta) e++; else n++; } }catch(err){} }); return {n:n,e:e}; }
+  function risposteDate(p){ return (p.eta!==null?1:0)+(p.isee!==null||$('iseeFascia').value==='nonso'?1:0)+(p.lavs.length?1:0)+(p.nucleo>1||p.figli>0?1:0)+spuntate(); }
+  function contaLive(){ segna(); errore(''); clearTimeout(contaT); contaT=setTimeout(function(){ var p=read(), c=contaAiuti(p), n=c.n, r=risposteDate(p),
+        t=controllo1()||!n?'Vedi i miei aiuti':n===1?'Vedi il mio aiuto':'Vedi i miei '+n+' aiuti';
+      $('go').textContent=t; $('go1T').textContent=t;
+      $('etaHint').textContent=p.eta===null&&c.e&&!controlloA()?(c.e===1?'Un aiuto dipende':c.e+' aiuti dipendono')+' dall’età: scrivila per sapere quali valgono per te.':'Serve per gli aiuti legati all’età, come quelli per giovani e over 65.';
+      $('apri2S').textContent=r?(r===1?'Una risposta data':r+' risposte date')+': tocca per cambiarle':'Età, famiglia, ISEE, lavoro: tutto facoltativo'; },120); }
+  // Una situazione che parla dei figli porta "Figli a carico" almeno a 1 (e la famiglia a 2): nel secondo passo si vede e si può correggere.
+  // Se poi la casella si toglie, il numero messo da qui torna com'era; quello scritto dalla persona non si tocca.
+  function figliMinimi(){ var F=$('figli'), N=$('nucleo'), ha=CON_FIGLI.some(function(c){ return $(c).checked; });
+    if(ha&&!(parseInt(F.value,10)>0)){ F.value='1'; F.setAttribute('data-auto','1'); if(!(parseInt(N.value,10)>1)){ N.value='2'; N.setAttribute('data-auto','1'); } }
+    else if(!ha&&F.getAttribute('data-auto')==='1'){ if(String(F.value)==='1') F.value='0'; F.setAttribute('data-auto',''); if(N.getAttribute('data-auto')==='1'){ if(String(N.value)==='2') N.value='1'; N.setAttribute('data-auto',''); } } }
+  function aggiornaGruppi(){ figliMinimi(); var G=document.querySelectorAll('.grp'); for(var i=0;i<G.length;i++){ var I=G[i].querySelectorAll('input[type=checkbox]'), n=0;
       for(var j=0;j<I.length;j++){ var lab=I[j].parentNode; if(I[j].checked){ if(!lab.hidden) n++; lab.classList.add('on'); } else lab.classList.remove('on'); }
       var T=G[i].querySelectorAll('.sit'); for(var t=0;t<T.length;t++){ var O=T[t].querySelectorAll('.opt'), v=0; for(var o=0;o<O.length;o++) if(!O[o].hidden) v++; if(O.length) T[t].hidden=!v; }
       var cn=G[i].querySelector('.cnt'); if(cn){ cn.textContent=n?String(n):''; cn.hidden=!n; } } }
@@ -2582,13 +2712,13 @@
   function normC(s){ s=String(s||'').toLowerCase(); try{ s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,''); }catch(e){} return s.replace(/[’`´]/g,"'").replace(/^comune di /,'').replace(/\s*\(.*\)\s*$/,'').replace(/\s+/g,' ').trim(); }
   function caricaComuni(){ if(ISTAT||istatInCarico||typeof fetch!=='function') return; istatInCarico=true;
     fetch('comuni.json').then(function(r){ return r.json(); }).then(function(d){ ISTAT=d; ISTATidx={};
-      d.comuni.forEach(function(e){ var k=normC(e[0]); (ISTATidx[k]=ISTATidx[k]||[]).push(e); }); hintComune(!!inAttesa||(!!$('comune').value&&document.activeElement!==$('comune'))); suggerisci(); contaLive(); var a=inAttesa; inAttesa=0; if(a) vaiPasso(a); })
+      d.comuni.forEach(function(e){ var k=normC(e[0]); (ISTATidx[k]=ISTATidx[k]||[]).push(e); }); hintComune(!!inAttesa||(!!$('comune').value&&document.activeElement!==$('comune'))); suggerisci(); contaLive(); var a=inAttesa; inAttesa=0; if(a==='ris') invia(); else if(a) vaiPasso(a); })
       .catch(function(){ istatInCarico=false; if(inAttesa){ inAttesa=0; $('regBox').hidden=false; errore('L’elenco dei Comuni non si è caricato: scegli la Regione qui sopra.'); } }); }
   function trovaIstat(v){ return ISTATidx ? (ISTATidx[normC(v)]||null) : null; }
   function suggerisci(){ var D=$('comuniList'), v=normC($('comune').value); if(!D||!ISTAT) return; D.textContent=''; if(v.length<2) return;
     var n=0, L=ISTAT.comuni; for(var i=0;i<L.length&&n<25;i++){ if(normC(L[i][0]).indexOf(v)===0){ var o=document.createElement('option'); o.value=L[i][0]; o.label=L[i][0]+', '+ISTAT.regioni[L[i][1]]; D.appendChild(o); n++; } } }
   // Quanti aiuti ci sono davvero in quel posto: si vede appena il Comune è riconosciuto.
-  function contaZona(k,r){ var c=0, g=0, n=0, t=[]; ATTIVI.forEach(function(x){ if(!x.z) n++; else if(k&&x.z===k) c++; else if(x.z===r) g++; }); if(c) t.push(c+(k==='Rubicone e Mare'?' dell’Unione':' del Comune')); if(g) t.push(g+' della Regione'); t.push(n+' in tutta Italia'); return 'Aperti oggi: '+t.join(', ')+'.'; }
+  function contaZona(k,r){ var c=0, g=0, n=0, t=[]; GEN_A.forEach(function(x){ if(!x.z) n++; else if(k&&x.z===k) c++; else if(x.z===r) g++; }); if(c) t.push(c+(k==='Rubicone e Mare'?' dell’Unione':' del Comune')); if(g) t.push(g+' della Regione'); t.push(n+' in tutta Italia'); return 'Aperti oggi: '+t.join(', ')+'.'; }
   function hintComune(pieno){
     $('soloReg').hidden=!!$('comune').value;
     $('soloReg').setAttribute('aria-expanded',String(!!pieno||!!$('regione').value));
@@ -2621,20 +2751,20 @@
     {chi:'29 anni, senza lavoro a Bari, idea d’impresa',d:{eta:29,regione:'Puglia',comune:'bari',lavs:['disoccupato'],nucleo:1,figli:0,isee:0,iseeMax:8000,impresa:1,corso:1},v:[/^Resto al Sud/,/^Supporto formazione e lavoro$/]}];
   var nEs=0;
   function profiloFinto(d){ var p={genere:'',prov:'',bisogno:''}; CHECKS.forEach(function(c){ p[c]=!!d[c]; }); for(var k in d) p[k]=d[k]; p.lavoro=p.lavs[0]; p.er=p.regione==='Emilia-Romagna'; p.loc=trovaLoc(p.comune); p.rub=p.loc==='Rubicone e Mare'; return p; }
-  function esempio(){ var E=ESEMPI[nEs%ESEMPI.length], p=profiloFinto(E.d), H=[], L=$('esL'); ATTIVI.forEach(function(x){ try{ var r=valuta(x,p); if(r) H.push({x:x,r:r}); }catch(e){} });
+  function esempio(){ var E=ESEMPI[nEs%ESEMPI.length], p=profiloFinto(E.d), H=[], L=$('esL'); GEN_A.forEach(function(x){ try{ var r=valuta(x,p); if(r) H.push({x:x,r:r}); }catch(e){} });
     var prime=[]; E.v.forEach(function(re){ H.forEach(function(o){ if(prime.length<2&&re.test(o.x.t)) prime.push(o); }); }); inOrdine(H).forEach(function(o){ if(prime.length<2&&prime.indexOf(o)<0&&/€/.test(o.x.a)) prime.push(o); });
     $('esChi').textContent='Esempio: '+E.chi; $('esN').textContent=String(H.length); $('esT').textContent='aiuti da controllare'; L.textContent='';
     prime.forEach(function(o){ var li=el('li'), g=gettone((o.r&&o.r.amount)||o.x.a); if(g){ g.g.className+=' mini'; li.appendChild(g.g); li.appendChild(document.createTextNode(' ')); } li.appendChild(el('span',null,o.x.t)); L.appendChild(li); });
     $('esempio').hidden=!H.length; }
 
-  var DISEGNA={perte:renderPerte,tutti:renderTutti,regioni:renderRegioni,imprese:renderImprese,pensione:renderPensione,diritti:renderDiritti,arrivo:renderArrivo,news:renderNews,miei:renderMiei,lampo:renderLampo};
+  var DISEGNA={perte:renderPerte,tutti:renderTutti,regioni:renderRegioni,imprese:renderImprese,pensione:renderPensione,diritti:renderDiritti,arrivo:renderArrivo,news:renderNews,miei:renderMiei,lampo:renderLampo,difficili:renderDifficili};
   var pronte={}, vista='profilo';
   function disegna(v){ if(!DISEGNA[v]||pronte[v]) return; pronte[v]=1; DISEGNA[v](); }
   function rinnova(){ pronte={}; disegna(vista); }
   function renderAll(){ for(var v in DISEGNA) DISEGNA[v](); }
 
-  var VIEWS=['perte','tutti','sezioni','lampo','regioni','imprese','pensione','diritti','guide','arrivo','news','miei','profilo'];
-  var SOTTO={lampo:'sezioni',regioni:'sezioni',imprese:'sezioni',pensione:'sezioni',diritti:'sezioni',guide:'sezioni',news:'sezioni',miei:'sezioni'};
+  var VIEWS=['perte','tutti','sezioni','lampo','regioni','imprese','pensione','diritti','guide','arrivo','news','miei','difficili','profilo'];
+  var SOTTO={lampo:'sezioni',regioni:'sezioni',imprese:'sezioni',pensione:'sezioni',diritti:'sezioni',guide:'sezioni',news:'sezioni',miei:'sezioni',difficili:'sezioni'};
   function show(v){
     if(VIEWS.indexOf(v)<0) return; vista=v;
     VIEWS.forEach(function(k){ $('v-'+k).hidden = k!==v; });
@@ -2642,17 +2772,25 @@
     var nv=SOTTO[v]||v, bs=document.querySelectorAll('nav button'); for(var i=0;i<bs.length;i++){ bs[i].setAttribute('aria-selected', bs[i].getAttribute('data-v')===nv); }
     try{ window.scrollTo(0,0); }catch(e){}
   }
-  function risultati(){ profilo=read(); filtroPerte='Tutti'; zonaT=zonaA=null; save(); pronte={}; show('perte'); }
+  function risultati(){ profilo=read(); filtroPerte='Tutti'; zonaT=zonaA=null; save(); pronte={}; show('perte');
+    try{ if(!(history.state&&history.state.spicci)) history.pushState({spicci:2},''); }catch(e){} } // il tasto Indietro del telefono torna alla ricerca
   var bs=document.querySelectorAll('nav button');
   for(var i=0;i<bs.length;i++){ (function(b){ b.addEventListener('click',function(){ show(b.getAttribute('data-v')); }); })(bs[i]); }
   var gs=document.querySelectorAll('[data-go]'); for(var gi=0;gi<gs.length;gi++){ (function(g){ g.addEventListener('click',function(){ show(g.getAttribute('data-go')); }); })(gs[gi]); }
   $('q').addEventListener('input',function(){ clearTimeout(cercaT); cercaT=setTimeout(renderTutti,140); }); var cercaT=null;
-  $('form').addEventListener('submit',function(e){ e.preventDefault(); if(passo===1){ vaiPasso(2); return; } hintComune(true); var er=controlloA(); if(er){ vaiPasso(1); errore(er); return; }
-    er=controlloB(); if(er){ errore(er); $('formErr').scrollIntoView({block:'center'}); return; } risultati(); });
-  $('avanti').addEventListener('click',function(){ vaiPasso(2); }); $('indietro').addEventListener('click',function(){ vaiPasso(1); }); $('vai1').addEventListener('click',function(){ vaiPasso(1); }); $('vai2').addEventListener('click',function(){ vaiPasso(2); });
+  // "Vedi i miei aiuti" porta ai risultati da tutti e due i passi: il secondo è facoltativo.
+  function invia(){ hintComune(true);
+    if(!$('regione').value&&$('comune').value&&!ISTAT&&typeof fetch==='function'){ inAttesa='ris'; caricaComuni(); errore('Un attimo, cerco il tuo Comune.'); return; }
+    var er=controlloA(); if(er){ if(passo!==1) vaiPasso(1,true); errore(er); try{ $('comune').focus(); }catch(e){} return; }
+    er=controlloB(); if(er){ if(passo!==2) vaiPasso(2,true); errore(er); try{ $('formErr').scrollIntoView({block:'center'}); }catch(e){} return; }
+    if(!$('bisogno').value){ $('bisogno').value='tutto'; syncBisogno(); } passoFatto('zona',$('form')); risultati(); }
+  $('form').addEventListener('submit',function(e){ e.preventDefault(); invia(); });
+  $('apri2').addEventListener('click',function(){ vaiPasso(2); }); $('vediDiff').addEventListener('click',function(){ show('difficili'); });
+  function esciSubito(){ try{ $('violenza').checked=false; var r=JSON.parse(localStorage.getItem(KEY)||'null'); if(r){ r.violenza=false; localStorage.setItem(KEY,JSON.stringify(r)); } }catch(e){} location.replace('https://www.google.it/'); }
+  $('esci2').addEventListener('click',esciSubito); $('indietro').addEventListener('click',function(){ vaiPasso(1); }); $('vai1').addEventListener('click',function(){ vaiPasso(1); }); $('vai2').addEventListener('click',function(){ vaiPasso(2); });
   // Il tasto Indietro del telefono torna al primo passo invece di chiudere il sito.
   window.addEventListener('popstate',function(e){ if(e.state&&e.state.spicci) return; show('profilo'); vaiPasso(1,true); });
-  var rb=document.querySelectorAll('#bisogni input'); for(var ri=0;ri<rb.length;ri++){ (function(r){ r.addEventListener('change',function(){ if(r.checked) $('bisogno').value=r.value; }); })(rb[ri]); }
+  var rb=document.querySelectorAll('#bisogni input'); for(var ri=0;ri<rb.length;ri++){ (function(r){ r.addEventListener('change',function(){ if(r.checked){ $('bisogno').value=r.value; passoFatto('categoria',$('form')); } }); })(rb[ri]); }
   $('form').addEventListener('input',contaLive); $('form').addEventListener('change',contaLive);
   var lp=document.querySelectorAll('#lavoroPills .pillb'); for(var li=0;li<lp.length;li++){ (function(b){ b.addEventListener('click',function(){
     var v=b.getAttribute('data-lav'), L=String($('lavoro').value||'').split(',').filter(function(x){return !!x;}), k=L.indexOf(v);
@@ -2661,10 +2799,11 @@
     var v=b.getAttribute('data-f'); $('iseeFascia').value=($('iseeFascia').value===v?'':v); syncPills(); contaLive(); if(v==='preciso'&&!$('iseeEsatto').hidden) try{ $('isee').focus(); }catch(e){} }); })(ip[ii]); }
   var sp=document.querySelectorAll('[data-inc],[data-dec]'); for(var sj=0;sj<sp.length;sj++){ (function(b){ b.addEventListener('click',function(){
     var id=b.getAttribute('data-inc')||b.getAttribute('data-dec'), I=$(id), d=b.getAttribute('data-inc')?1:-1, v=(parseInt(I.value,10)||0)+d;
-    v=Math.max(+I.min||0,Math.min(+I.max||99,v)); I.value=v; if(id==='figli'&&+$('nucleo').value<=v) $('nucleo').value=Math.min(15,v+1); contaLive(); }); })(sp[sj]); }
+    v=Math.max(+I.min||0,Math.min(+I.max||99,v)); I.value=v; I.setAttribute('data-auto',''); if(id==='figli'&&+$('nucleo').value<=v) $('nucleo').value=Math.min(15,v+1); contaLive(); }); })(sp[sj]); }
   CHECKS.forEach(function(c){ $(c).addEventListener('change',aggiornaGruppi); });
+  ['figli','nucleo'].forEach(function(i){ $(i).addEventListener('input',function(){ $(i).setAttribute('data-auto',''); }); });
   // Uscita rapida: niente ritorno con il tasto Indietro e niente traccia della risposta.
-  $('esci').addEventListener('click',function(){ try{ $('violenza').checked=false; var r=JSON.parse(localStorage.getItem(KEY)||'null'); if(r){ r.violenza=false; localStorage.setItem(KEY,JSON.stringify(r)); } }catch(e){} location.replace('https://www.google.it/'); });
+  $('esci').addEventListener('click',esciSubito);
   // Secondo profilo: mette da parte il tuo (sempre e solo sul dispositivo) per cercare per un familiare o un amico.
   var KMIO=KEY+'-mio';
   try{ var haMio=!!localStorage.getItem(KMIO); $('perAltro').hidden=!haMio; $('altro').hidden=haMio; }catch(e){}
@@ -2677,22 +2816,25 @@
     if(!$('regBox').hidden){ $('regione').focus(); }
     else { $('regione').value=''; regAuto=false; provToggle(); contaLive(); }
   });
-  $('regione').addEventListener('change',function(){ regAuto=false; provToggle(); hintComune(true); });
+  $('regione').addEventListener('change',function(){ regAuto=false; provToggle(); hintComune(true); if($('regione').value) passoFatto('zona',$('form')); });
   $('comune').addEventListener('input',function(){ hintComune(false); suggerisci(); });
   $('comune').addEventListener('focus',caricaComuni);
-  $('comune').addEventListener('change',function(){ hintComune(true); });
+  $('comune').addEventListener('change',function(){ hintComune(true); if($('regione').value) passoFatto('zona',$('form')); });
   $('iseeAiuto').appendChild(spiegazione('ISEE valido'));
   $('iseeQ').addEventListener('click',function(){ var A=$('iseeAiuto'); A.hidden=!A.hidden; $('iseeQ').setAttribute('aria-expanded',String(!A.hidden)); });
   $('esAltro').addEventListener('click',function(){ nEs++; esempio(); });
 
-  // Chi arriva da una pagina pubblica trova già scritto quello che ha detto lì (Comune, età, tema). Passa dalla memoria della scheda del browser, mai dall'indirizzo.
+  // Chi arriva da una pagina pubblica trova già scritto quello che ha detto lì (Comune e tema). Passa dalla memoria della scheda del browser, mai dall'indirizzo.
   function daPagina(){ try{ var t=sessionStorage.getItem('spicci-inizio'); if(!t) return null; sessionStorage.removeItem('spicci-inizio'); var o=JSON.parse(t); return o&&typeof o==='object'&&Date.now()-o.t<3600000?o:null; }catch(e){ return null; } }
   $('kicker').textContent=ATTIVI.length+' aiuti aperti oggi in Italia'; esempio();
   var inizio=daPagina(), caricato=load(); $('clear').hidden=!caricato&&!mieiLista().length;
   if(inizio){ if(inizio.comune){ $('comune').value=String(inizio.comune).slice(0,60); $('regione').value=''; } else if(!caricato&&REGIONI.indexOf(inizio.regione)>=0) $('regione').value=inizio.regione;
     if(+inizio.eta>=16&&+inizio.eta<=110) $('eta').value=String(parseInt(inizio.eta,10)); if(BISOGNI[inizio.bisogno]) $('bisogno').value=inizio.bisogno; }
   if($('comune').value) caricaComuni(); provToggle(); syncPills(); syncBisogno(); aggiornaGruppi(); hintComune(!!caricato||!!inizio); contaLive();
-  if(caricato&&!controllo1()){ if(inizio) save(); profilo=read(); show('perte'); } else if(inizio&&!controlloA()) vaiPasso(2,true); else if(caricato) profilo=read();
+  // Chi arriva da una pagina con il Comune già scritto vede subito i risultati; gli altri partono dal primo passo, già compilato.
+  if(caricato&&!controllo1()){ if(inizio) save(); profilo=read(); show('perte'); }
+  else if(inizio&&inizio.comune){ if(!controlloA()) invia(); else if(!ISTAT) inAttesa='ris'; }
+  else if(caricato) profilo=read();
   try{ var v=new URLSearchParams(location.search).get('v'); if(v) show(v); }catch(e){}
 })();
 </script>
@@ -2708,7 +2850,7 @@
   window.addEventListener('appinstalled',function(){ window.spicciInstalla(null); });
 })();
 </script>
-<script src="azioni.js?v=8ba75c4a69"></script>
+<script src="azioni.js?v=ef750d6fe6"></script>
 <script src="sito-config.js"></script><script src="sito.js" data-pagina="app"></script>
 </body>
 </html>

@@ -44,6 +44,8 @@
   }
   selezione.addEventListener('change', () => {
     filtra();
+    // Una zona o una categoria scelta è un passo fatto: il segnale non dice quale. Lo legge sito.js.
+    if (selezione.value) try { root.dispatchEvent(new CustomEvent('spicci-passo', {detail: campo === 'regione' ? 'zona' : 'categoria', bubbles:true})); } catch (_) {}
     const url = new URL(location.href);
     if (selezione.value) url.searchParams.set(campo, selezione.value);
     else url.searchParams.delete(campo);

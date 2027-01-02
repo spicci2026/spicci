@@ -20,7 +20,7 @@ const m = html.match(/<script>([\s\S]*?)<\/script>/);
 if (!m) { console.error('Script principale non trovato'); process.exit(1); }
 let js = m[1];
 const fine = js.lastIndexOf('})');
-const esporta = "\n;globalThis.__S={ATTIVI:ATTIVI,ARRIVO:ARRIVO,NEWS:NEWS,SITI:SITI,LOC:LOC,REGIONI:REGIONI,match:match,urlFor:urlFor,profilo:profilo,gruppoDi:gruppoDi,BISOGNI:BISOGNI,paginaDi:paginaDi,save:save,rileggi:function(){ return profilo=read(); },disegna:function(){ QUANTE=1e6; renderAll(); renderMiei(); REGIONI.forEach(function(r){ apriRegione(r); }); },apri:function(x){ return dettagli(x,match(x)); }};\n";
+const esporta = "\n;globalThis.__S={ATTIVI:ATTIVI,ARRIVO:ARRIVO,NEWS:NEWS,SITI:SITI,LOC:LOC,REGIONI:REGIONI,match:match,urlFor:urlFor,profilo:profilo,gruppoDi:gruppoDi,BISOGNI:BISOGNI,paginaDi:paginaDi,save:save,rileggi:function(){ return profilo=read(); },disegna:function(){ QUANTE=1e6; renderAll(); renderMiei(); REGIONI.forEach(function(r){ apriRegione(r); }); },apri:function(x){ return dettagli(x,match(x)); },riguarda:riguarda,riservata:riservata,generali:function(){ return {a:GEN_A,f:GEN_F}; },contaAiuti:function(){ return contaAiuti(read()); },CHECKS:CHECKS,apre:apre,valuta:valuta,leggi:function(){ return read(); }};\n";
 js = js.slice(0, fine) + esporta + js.slice(fine);
 
 function mk() {
@@ -145,6 +145,9 @@ const profili = [
   ['Tutte le caselle Bologna', { regione: 'Emilia-Romagna', comune: 'Bologna', figli: '2', nucleo: '4', sfratto: true, mutuo: true, caldaia: true, attesa: true, nato: true, scuola: true, sport: true, solo: true, assumo: true, agri: true, corso: true, uni: true, estero: true, cura: true, disab: true, psico: true, mezzi: true, auto: true, animale: true, trasf: true, docente: true, malattia: true, debiti: true, legale: true, violenza: true, rientro: true }],
   ['Solo il primo passo, Rimini', { eta: '35', genere: '', regione: 'Emilia-Romagna', comune: 'Rimini', lavoro: '', nucleo: '1', figli: '0', isee: '', affitto: false, lavori: false, impresa: false, under3: false, elettrico: false, bisogno: 'casa' }],
   ['Solo Regione, famiglia, Abruzzo', { eta: '41', genere: '', regione: 'Abruzzo', lavoro: '', nucleo: '1', figli: '0', isee: '', affitto: false, lavori: false, impresa: false, under3: false, elettrico: false, bisogno: 'famiglia' }],
+  // Dal 2/1/2027 l'età è facoltativa: questi profili si fermano al primo passo, senza dirla.
+  ['Senza età, casa, Rimini', { eta: '', genere: '', regione: 'Emilia-Romagna', comune: 'Rimini', lavoro: '', nucleo: '1', figli: '0', isee: '', affitto: false, lavori: false, impresa: false, under3: false, elettrico: false, bisogno: 'casa' }],
+  ['Senza età, studente e dipendente, Napoli', { eta: '', regione: 'Campania', comune: 'Napoli', lavoro: 'studente,dipendente', isee: '9000', nucleo: '4', figli: '0', under3: false, mezzi: true, uni: true }],
   ['Caregiver Palermo in attesa', { eta: '34', regione: 'Sicilia', comune: 'Palermo', lavoro: 'disoccupato', figli: '0', isee: '', attesa: true, cura: true, mezzi: true, impresa: false, lavori: false, affitto: false, under3: false }],
 ];
 const sintesi = [];
@@ -166,7 +169,7 @@ for (const [nome, over] of profili) {
     if (typeof r !== 'object' || !['ok', 'check'].includes(r.s) || typeof r.why !== 'string' || fuga.test(r.why)) { errori.push(`Profilo "${nome}": "${x.t}" restituisce un risultato non valido: ${JSON.stringify(r).slice(0, 120)}`); return; }
     r.s === 'ok' ? ok++ : chk++;
   });
-  T.ARRIVO.forEach((x) => { if (!x.m) return; try { if (x.m(T.profilo)) arr++; } catch (e) { errori.push(`Profilo "${nome}": in arrivo "${x.t}" va in errore: ${e.message}`); } });
+  T.ARRIVO.forEach((x) => { if (!x.m) return; try { if (T.riguarda(x)) arr++; } catch (e) { errori.push(`Profilo "${nome}": in arrivo "${x.t}" va in errore: ${e.message}`); } });
   // Ogni sezione dell'app deve disegnarsi per ogni profilo, senza errori e senza parole rotte.
   try { T.disegna(); } catch (e) { errori.push(`Profilo "${nome}": l'app va in errore mentre disegna le sezioni: ${e.message}`); }
   // Anche i dettagli, che nell'app si disegnano solo quando si aprono.
@@ -176,6 +179,80 @@ for (const [nome, over] of profili) {
   if (ok + chk === 0) avvisi.push(`Profilo "${nome}": nessuna misura trovata`);
 }
 
+// ETÀ FACOLTATIVA (dal 2/1/2027): senza età una misura deve comparire se e solo se vale per almeno un'età tra 18 e 100 anni;
+// se vale solo per alcune deve dirlo ("Dipende dall'età", da verificare) e non entrare nel conto degli aiuti sicuri.
+for (const [nome, over] of [['Rimini, solo il primo passo', { regione: 'Emilia-Romagna', comune: 'Rimini', lavoro: '', nucleo: '1', figli: '0', isee: '', affitto: false, lavori: false, impresa: false, under3: false, elettrico: false }],
+  ['Torino, tante caselle', { regione: 'Piemonte', comune: 'Torino', lavoro: 'studente,dipendente', figli: '2', nucleo: '4', isee: '9000', scuola: true, uni: true, cura: true, mezzi: true, corso: true, assumo: true, debiti: true, legale: true }],
+  ['Solo Regione Sicilia, pensionato', { regione: 'Sicilia', comune: '', lavoro: 'pensionato', nucleo: '2', figli: '0', isee: '', impresa: false, under3: false, malattia: true }]]) {
+  let T; try { T = carica({ ...base, ...over, eta: '' }); } catch (e) { errori.push(`Età facoltativa, "${nome}": l'app va in errore: ${e.message}`); continue; }
+  if (!T.profilo && !T.rileggi()) { errori.push(`Età facoltativa, "${nome}": senza età il profilo non parte`); continue; }
+  T.rileggi();
+  const senza = T.ATTIVI.map((x) => T.match(x)), attese = T.ARRIVO.map((x) => T.riguarda(x)), conto = T.contaAiuti(), visto = T.ATTIVI.map(() => [0, 0]), sempre = T.ARRIVO.map(() => true);
+  for (let e = 18; e <= 100; e++) { T.campo('eta').value = String(e); T.rileggi(); T.ATTIVI.forEach((x, i) => { visto[i][T.match(x) ? 0 : 1]++; }); T.ARRIVO.forEach((x, i) => { if (!T.riguarda(x)) sempre[i] = false; }); }
+  let sicuri = 0, eta = 0;
+  T.ATTIVI.forEach((x, i) => { const r = senza[i], [si, no] = visto[i];
+    if (!r && si) errori.push(`Età facoltativa, "${nome}": "${x.t}" sparisce senza età ma vale per ${si} età`);
+    if (r && !si) errori.push(`Età facoltativa, "${nome}": "${x.t}" compare senza età ma non vale a nessuna età`);
+    if (r && !!r.eta !== (si > 0 && no > 0)) errori.push(`Età facoltativa, "${nome}": "${x.t}" non dice bene se dipende dall'età`);
+    if (r && r.eta && (r.s !== 'check' || !/^Dipende dall’età: vale /.test(r.why))) errori.push(`Età facoltativa, "${nome}": "${x.t}" dipende dall'età ma non lo spiega`);
+    if (r && !T.riservata(x)) r.eta ? eta++ : sicuri++; });
+  T.ARRIVO.forEach((x, i) => { if (x.m && attese[i] !== sempre[i]) errori.push(`Età facoltativa, "${nome}": in arrivo "${x.t}" è segnata male senza età`); });
+  if (conto.n !== sicuri || conto.e !== eta) errori.push(`Età facoltativa, "${nome}": il conto sul pulsante (${conto.n} + ${conto.e}) non torna con l'elenco (${sicuri} + ${eta})`);
+  console.log(`  Senza età, ${nome}: ${sicuri} aiuti subito, altri ${eta} dipendono dall'età.`);
+}
+// MOMENTI DIFFICILI (dal 2/1/2027): debiti, avvocato e violenza stanno in una sezione a parte, mai negli elenchi generali.
+{
+  const R = S.ATTIVI.filter(S.riservata), g = S.generali();
+  if (R.length < 5) errori.push(`Solo ${R.length} misure nella sezione dei momenti difficili: controlla le caselle k (debiti, legale, violenza)`);
+  if (g.a.some(S.riservata) || g.f.some(S.riservata) || g.a.length + R.length !== S.ATTIVI.length) errori.push('Una misura dei momenti difficili è finita negli elenchi generali');
+  for (const x of [...S.ATTIVI, ...S.ARRIVO]) if (S.riservata(x) && x.tutti) errori.push(`"${x.t}": una misura dei momenti difficili non può avere tutti:1`);
+  try {
+    const T = carica({ ...base, regione: 'Piemonte', comune: 'Torino', debiti: true, legale: true }); T.campo('violenza').checked = true; T.rileggi(); T.disegna();
+    const testi = (n, out = []) => { if (!n) return out; if (n.textContent) out.push(String(n.textContent)); (n.children || []).forEach((c) => testi(c, out)); return out; };
+    const titoli = R.map((x) => x.t), qui = R.filter((x) => !x.z || x.z === 'Piemonte' || x.z === 'Comune di Torino').map((x) => x.t);
+    for (const id of ['listPerte', 'listTutti', 'listDiritti', 'listPensione', 'listImprese', 'listArrivo', 'regDetail', 'listLampo']) { const v = testi(T.campo(id)); for (const k of titoli) if (v.includes(k)) errori.push(`"${k}" compare in ${id}: le misure dei momenti difficili stanno solo nella loro sezione`); }
+    const d = testi(T.campo('listDifficili')); for (const k of qui) if (!d.includes(k)) errori.push(`"${k}" manca nella sezione dei momenti difficili`);
+    if (!testi(T.campo('listPerte')).includes('Per il momento che stai passando')) errori.push('Con una casella dei momenti difficili spuntata, "Per te" deve rimandare alla sezione a parte');
+  } catch (e) { errori.push('Momenti difficili: l\'app va in errore: ' + e.message); }
+}
+// PRIMA SCHERMATA E RICERCA (piano del titolare del 2/1/2027): promessa, rassicurazione subito sotto, primo passo con zona e bisogno, secondo chiuso.
+{
+  const p1 = html.slice(html.indexOf('id="passo1"'), html.indexOf('id="passo2"')), h1 = html.indexOf('<h1>'), sic = html.indexOf('class="sicuro"'), modulo = html.indexOf('<form id="form"');
+  if (!p1 || /id="eta"|type="number"/.test(p1) || !/id="comune"/.test(p1) || !/id="bisogni"/.test(p1) || !/id="apri2"/.test(p1)) errori.push('Primo passo della ricerca: solo Comune o Regione e un bisogno, con il secondo passo chiuso (apri2). L\'età sta nel secondo');
+  if (!/<button type="submit" class="cta" id="go1">/.test(html)) errori.push('Primo passo della ricerca: il pulsante deve portare subito ai risultati');
+  if (!/id="eta"[^>]*>/.test(html) || /id="eta"[^>]*required/.test(html)) errori.push('L\'età deve restare nel secondo passo, facoltativa');
+  if (h1 < 0 || sic < h1 || modulo < sic || !/lasciando sul tavolo/.test(html.slice(h1, sic))) errori.push('Prima schermata: la promessa nel titolo e subito sotto la rassicurazione (gratis, risposte sul dispositivo), prima della ricerca');
+  if (/Preferisco non dirlo|Non lo dico/.test(html)) errori.push('Etichetta grezza nel modulo: usa “Salta per ora”');
+  if (!/<section id="v-difficili" data-riservata="1"/.test(html) || !/id="esci2"/.test(html)) errori.push('Manca la sezione a parte dei momenti difficili, con il segno data-riservata e l\'uscita rapida');
+  if (!/if\(hits\.length&&\(utile\|\|mieiLista\(\)\.length\)\)\{ var ra=ricordaApp\(\)/.test(html)) errori.push('L\'invito a installare deve aspettare un bonus utile (dettaglio aperto, sito ufficiale o bonus salvato)');
+}
+// RICOMPENSA SUBITO (2/1/2027): dopo il primo passo "Per te" propone le situazioni del bisogno scelto e dice che cosa apre ognuna
+// (il primo aiuto per nome e quanti sono). Il conto annunciato deve essere quello vero: le stesse misure che compaiono spuntando la casella.
+{
+  const delicate = ['sfratto', 'debiti', 'legale', 'violenza'];
+  for (const [k, B] of Object.entries(S.BISOGNI)) for (const c of B.s) if (delicate.includes(c)) errori.push(`Bisogno "${k}": la casella ${c} è dei momenti difficili e non può stare tra le situazioni proposte`);
+  const inv = html.slice(html.indexOf('function invito('), html.indexOf('// LA RICERCA IN DUE PASSI'));
+  if (inv.length < 200 || /'(sfratto|debiti|legale|violenza)'/.test(inv)) errori.push('L\'invito a completare non deve proporre le caselle dei momenti difficili');
+  if (!/inVetrina\(c,o\.A\)/.test(inv) || !/class="?sblocca|'sblocca'/.test(inv)) errori.push('L\'invito a completare deve dire che cosa apre ogni situazione (apre, inVetrina)');
+  const solo1 = { lavoro: '', nucleo: '1', figli: '0', isee: '', affitto: false, lavori: false, impresa: false, under3: false, elettrico: false };
+  for (const [nome, over] of [['Bari senza età', { eta: '', regione: 'Puglia', comune: 'Bari' }], ['Milano, 34 anni, ISEE 12.000', { eta: '34', regione: 'Lombardia', comune: 'Milano', isee: '12000' }], ['Solo Regione Veneto, pensionato senza età', { eta: '', regione: 'Veneto', lavoro: 'pensionato' }]]) {
+    let T; try { T = carica({ ...base, ...solo1, ...over }); T.rileggi(); } catch (e) { errori.push(`Anteprima, "${nome}": l'app va in errore: ${e.message}`); continue; }
+    const g = T.generali().a, prima = g.map((x) => T.match(x)); let aperti = 0;
+    for (const c of T.CHECKS) { if (delicate.includes(c) || T.campo(c).checked) continue;
+      const A = T.apre(c), nomi = new Set(A.map((a) => a.x.t));
+      T.campo(c).checked = true; const q = T.leggi(); T.campo(c).checked = false;
+      const veri = g.filter((x, i) => { const r0 = prima[i]; if (r0 && !r0.eta) return false; const r = T.valuta(x, q); return r && !(r.eta && r0); });
+      if (veri.length !== A.length || veri.some((x) => !nomi.has(x.t))) errori.push(`Anteprima, "${nome}": per la casella ${c} l'invito annuncia ${A.length} aiuti, ma spuntandola ne compaiono ${veri.length}: una regola legge una risposta in un modo che le dipendenze (DIP) non vedono`);
+      if (A.some((a) => T.riservata(a.x))) errori.push(`Anteprima, "${nome}": la casella ${c} annuncia una misura dei momenti difficili`);
+      aperti += A.length; }
+    if (!aperti) errori.push(`Anteprima, "${nome}": nessuna situazione apre aiuti, l'invito resterebbe vuoto`);
+  }
+  // Chi spunta una situazione che parla dei suoi figli ha almeno un figlio, anche se non ha detto quanti (il secondo passo è facoltativo).
+  try { const T = carica({ ...base, ...solo1, eta: '', regione: 'Puglia', comune: 'Bari', under3: true }), p = T.rileggi(), au = T.ATTIVI.find((x) => x.t === 'Assegno unico universale');
+    if (p.figli !== 1 || p.nucleo !== 2 || !au || !T.match(au)) errori.push('Con "Ho un figlio sotto i 3 anni" e nessun numero di figli il profilo deve contare un figlio, e l\'assegno unico deve comparire');
+    const U = carica({ ...base, ...solo1, eta: '', regione: 'Puglia', comune: 'Bari' }), u = U.rileggi(); if (u.figli !== 0 || u.nucleo !== 1) errori.push('Senza situazioni che parlano dei figli il numero dei figli resta quello scritto');
+  } catch (e) { errori.push('Figli dedotti dalle caselle: l\'app va in errore: ' + e.message); }
+}
 // Regola del titolare (18/11/2026): ogni misura attiva deve avere il link alla pagina precisa. Senza link, la misura non può stare in ATTIVI.
 S.ATTIVI.forEach((x, i) => { if (!x.u) errori.push(`ATTIVI[${i}] "${x.t}": manca il link u alla pagina ufficiale precisa (trovalo, oppure sposta la misura in ARRIVO)`); });
 const senzaLink = S.ATTIVI.filter((x) => !x.u).length;
@@ -208,7 +285,7 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
     if (config.SPICCI_CONFIG.criterio !== 'ga1' || config.SPICCI_CONFIG.statistiche !== (cfg.ga4 || '')) errori.push('Rigenerare sito-config.js e informative');
   }
   const terzi = /googletagmanager\.com|googlesyndication\.com|google-analytics\.com|doubleclick\.net|facebook\.net|connect\.facebook|hotjar|clarity\.ms|goatcounter\.com\/count|gc\.zgo\.at/;
-  const pagineSito = [`bonus-${ANNO_NOVITA}.html`, `manovra-governo-${ANNO_NOVITA}.html`, 'chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html', 'pubblicita.html', 'strumenti-utili.html', 'come-verifichiamo.html'];
+  const pagineSito = [`bonus-${ANNO_NOVITA}.html`, `manovra-governo-${ANNO_NOVITA}.html`, 'chi-siamo.html', 'contatti.html', 'privacy.html', 'cookie.html', 'termini.html', 'scadenze.html', 'fonti.html', 'aiuto.html', 'pro.html', 'pubblicita.html', 'strumenti-utili.html', 'come-verifichiamo.html', 'momenti-difficili.html'];
   for (const d of ['bonus', 'regioni', 'comuni', 'temi', 'guide', 'aiuti']) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) pagineSito.push(d + '/' + f);
   let senzaScript = 0, senzaAvvertenza = 0;
   for (const f of pagineSito) {
@@ -233,7 +310,7 @@ try { const cj = JSON.parse(fs.readFileSync('comuni.json', 'utf8')); if (!Array.
   const sj = fs.existsSync('sito.js') ? fs.readFileSync('sito.js', 'utf8') : '';
   // sito.js è l'unico file che può caricare Google Analytics, e solo dopo il consenso, mai nell'app.
   if (!sj.includes('inApp()') || !sj.includes("pagina === 'app'") || !sj.includes('!consentito()') ||
-      !sj.includes("ad_storage:'denied'") || !sj.includes('allow_google_signals:false') ||
+      !sj.includes("ad_storage:'denied'") || !sj.includes('allow_google_signals:false') || !sj.includes("closest('[data-riservata]')") || !sj.includes('spicci-riservata') ||
       /googlesyndication|doubleclick|facebook|hotjar|clarity/.test(sj)) errori.push('Controllare consenso, origine e riservatezza');
   execFileSync(process.execPath,['strumenti/verifica-statistiche.mjs'],{stdio:'inherit'});
   execFileSync(process.execPath,['strumenti/verifica-promemoria.mjs'],{stdio:'inherit'});

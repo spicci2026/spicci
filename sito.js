@@ -1,15 +1,20 @@
-/* Spicci | Conteggio anonimo degli ingressi, per tutti, e statistiche facoltative con Google Analytics 4, solo dopo il consenso. Vedi strumenti/misurazione.md. */
+/* Spicci | Conteggio anonimo degli ingressi, per tutti, e statistiche facoltative con Google Analytics 4 (pagine viste e passi fatti), solo dopo il consenso. Vedi strumenti/misurazione.md. */
 (function () {
   'use strict';
   var C = window.SPICCI_CONFIG || {};
-  var CHIAVE = 'spicci-consenso', VERSIONE = 'ga1', INFORMATIVA = '2026-12-15.2';
+  var CHIAVE = 'spicci-consenso', VERSIONE = 'ga1', INFORMATIVA = '2027-01-02.1';
   var pagina = (document.currentScript && document.currentScript.getAttribute('data-pagina')) || 'sito';
   var root = new URL('./', document.currentScript.src);
   // ID di misurazione di Google Analytics 4 (da strumenti/sito.json, campo ga4)
   var id = typeof C.statistiche === 'string' && /^G-[A-Z0-9]{4,15}$/.test(C.statistiche) ? C.statistiche : '';
   var attivo = location.origin === 'https://spiccibonus.it' && root.origin === location.origin &&
     !!id && C.criterio === VERSIONE;
-  var eventi = ['page_view', 'sp_apri_ente', 'sp_contatto_pro'];
+  // Eventi ammessi, tutti senza parametri: pagina vista, contatto Pro e i passi fatti (dal 2/1/2027, richiesta del titolare).
+  var eventi = ['page_view', 'sp_apri_ente', 'sp_contatto_pro', 'sp_sceglie_zona', 'sp_sceglie_categoria', 'sp_apri_dettaglio', 'sp_salva', 'sp_promemoria', 'sp_condividi'];
+  // Il ponte (misura.html) è una pagina vuota che la schermata dell'app apre in un riquadro nascosto: Google Analytics si carica lì,
+  // mai nella pagina dove si scrive il profilo, e riceve dall'app soltanto il nome di un passo fatto.
+  var PONTE = false;
+  try { PONTE = pagina === 'ponte' && window.parent !== window && window.parent === window.top && window.parent.location.origin === location.origin && /\/misura\.html$/.test(location.pathname); } catch (e) {}
   var erroreMemoria = false;
   var ora = function () { return Date.now(); };
   function scadenza(t) {
@@ -105,8 +110,9 @@
       else if (u.protocol === 'https:' || u.protocol === 'http:') da = u.origin;
       else if (u.protocol === 'android-app:') da = 'android-app://' + (u.host || u.pathname.split('/')[2] || '');
     } catch (e) {}
-    var qui = k ? new URL(k.href).pathname : '/pagina-non-trovata';
-    manda(qui, document.title.replace(/ \| Spicci$/, ''), da, false);
+    // Le pagine dei momenti difficili si contano tutte sotto lo stesso nome: quale hai aperto non parte.
+    var qui = riservataPag ? '/momenti-difficili' : k ? new URL(k.href).pathname : '/pagina-non-trovata';
+    manda(qui, riservataPag ? 'Momenti difficili' : document.title.replace(/ \| Spicci$/, ''), da, false);
     // Un ingresso è una visita che comincia: passare da una pagina all'altra di Spicci non conta di nuovo. Il servizio conta una sola volta chi rientra entro 8 ore.
     if (!interna) manda('ingressi', 'Ingressi nel sito', da, true);
   }
@@ -125,11 +131,14 @@
 
   var timer = 0, dialogo = null, precedente = null, vista = false, sospeso = false;
   // La pagina 404 di GitHub Pages conserva nel browser il percorso richiesto.
+  // Le pagine dei momenti difficili (debiti, avvocato, violenza) portano il segno spicci-riservata: niente richiesta sui cookie e niente statistiche.
+  var riservataPag = !!document.querySelector('meta[name="spicci-riservata"]');
   var pagineInfo = /\/(cookie|privacy|termini|404)(?:\.html)?\/?$/i.test(location.pathname) ||
-    !!document.querySelector('meta[name="robots"][content="noindex"]');
-  // Mai nella schermata dell'app (index.html): lì ci sono le risposte del profilo.
-  var esclusa = APP || pagina === 'app' || /^\/(?:index\.html)?$/i.test(location.pathname) ||
-    pagineInfo || window.top !== window || navigator.globalPrivacyControl === true;
+    !!document.querySelector('meta[name="robots"][content="noindex"]') || riservataPag;
+  // Mai nella schermata dell'app (index.html): lì ci sono le risposte del profilo. I passi fatti nell'app passano dal ponte.
+  var esclusa = PONTE ? (APP || navigator.globalPrivacyControl === true) : (APP || pagina === 'app' || pagina === 'ponte' || /^\/(?:index\.html)?$/i.test(location.pathname) ||
+    pagineInfo || window.top !== window || navigator.globalPrivacyControl === true);
+  var SCHEDA = /^\/bonus\/(?!index(?:\.html)?\/?$)[a-z0-9-]+(?:\.html)?\/?$/.test(location.pathname);
   var MISURA = 'spicci-misura', caricato = false;
   // Cancella anche la memoria della vecchia misurazione sp1, non più usata.
   function pulisci() {
@@ -154,12 +163,13 @@
     if (!consentito()) pulisci();
   }
   // Indirizzo della pagina senza parametri né frammenti: nessun dato digitato arriva a Google.
-  function indirizzo() { return location.origin + location.pathname; }
-  // Del sito di provenienza teniamo solo l'origine, mai percorso, ricerca o frammento.
+  // Dal ponte l'indirizzo è quello della schermata dell'app, senza niente dopo la barra.
+  function indirizzo() { return PONTE ? location.origin + '/' : location.origin + location.pathname; }
+  // Del sito di provenienza teniamo solo l'origine, mai percorso, ricerca o frammento. Il ponte la riceve dall'app, già ridotta così.
   function provenienza() {
     try {
-      var u = new URL(document.referrer);
-      if (u.protocol === 'https:' || u.protocol === 'http:') return u.origin + '/';
+      var u = new URL(PONTE ? decodeURIComponent(location.hash.slice(1)) : document.referrer);
+      if ((u.protocol === 'https:' || u.protocol === 'http:') && !(PONTE && u.origin === location.origin)) return u.origin + '/';
     } catch (e) {}
     return '';
   }
@@ -220,12 +230,13 @@
       window.gtag('consent', 'update', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     }
     sospeso = false;
-    if (!vista && !document.hidden) { vista = true; registra('page_view'); }
+    // La pagina di un bonus è anche "un dettaglio aperto", come il pulsante "Come averlo" nell'app.
+    if (!vista && !document.hidden) { vista = true; registra('page_view'); if (SCHEDA) registra('sp_apri_dettaglio'); }
   }
   // Solo campagne approvate per una pagina pubblica. Il profilo non viene letto.
   var CHIAVE_SP = 'spicci-sponsor', edizione = 'contesto-1', offerta = C.sponsor;
   var inserzione = null, timerSponsor = 0;
-  function libero() { return !APP && window.top === window && navigator.globalPrivacyControl !== true; }
+  function libero() { return !APP && (window.top === window || PONTE) && navigator.globalPrivacyControl !== true; }
   function campagna() {
     if (!offerta || !/^[a-f0-9]{20}$/.test(offerta.versione) || location.origin !== 'https://spiccibonus.it' || root.origin !== location.origin ||
         offerta.tipo !== edizione || !Array.isArray(offerta.pagine) ||
@@ -351,7 +362,7 @@
       'Le tue risposte restano nel browser. Puoi cercare i bonus gratis, senza pubblicità personalizzata.';
     if (striscia) {
       dialogo.querySelector('#sp-cons-t').textContent=CONTA?'Possiamo usare Google Analytics?':'Possiamo contare le visite?';
-      p.textContent=(CONTA?'Contiamo già gli ingressi in modo anonimo, senza cookie. Se accetti usiamo anche Google Analytics (cookie _ga) per misurare':'Solo con il tuo consenso usiamo Google Analytics (cookie _ga) per contare')+' visite, pagine e clic verso gli enti. Se rifiuti o chiudi con la X funziona tutto lo stesso. Cambi idea da “Preferenze cookie”, in fondo.';
+      p.textContent=(CONTA?'Contiamo già gli ingressi in modo anonimo, senza cookie. Se accetti usiamo anche Google Analytics (cookie _ga) per misurare':'Solo con il tuo consenso usiamo Google Analytics (cookie _ga) per contare')+' visite, pagine e passi fatti, come i dettagli aperti e i clic verso gli enti. Mai le tue risposte. Se rifiuti o chiudi con la X funziona tutto lo stesso. Cambi idea da “Preferenze cookie”, in fondo.';
     }
     function riga(t,descr,stato,sceltaAttiva) {
       var d=document.createElement(stato ? 'div' : 'label');
@@ -366,7 +377,7 @@
     }
     riga('Funzioni essenziali','Profilo e preferiti restano in questo browser.'+(CONTA?' Gli ingressi si contano in modo anonimo, senza cookie.':''),'Sempre attive');
     var unica=stat && !spot;
-    var a=riga('Statistiche',stat ? 'Con il tuo consenso usiamo Google Analytics (cookie _ga) per contare visite, pagine viste e clic verso gli enti. Google non riceve le risposte del profilo.' : 'Nessuna statistica da questa pagina.',stat?(unica?(s?(s.stat?'Accettate':'Rifiutate'):'Facoltative'):null):'Non attive',s && s.stat);
+    var a=riga('Statistiche',stat ? 'Con il tuo consenso usiamo Google Analytics (cookie _ga) per contare visite, pagine viste e passi fatti: zona e categoria scelte, dettagli aperti, clic verso gli enti, bonus salvati, promemoria e condivisioni. Google non riceve le risposte del profilo, né quale zona o categoria hai scelto.' : 'Nessuna statistica da questa pagina.',stat?(unica?(s?(s.stat?'Accettate':'Rifiutate'):'Facoltative'):null):'Non attive',s && s.stat);
     var b=(spot || revSpot || !stat) ? riga('Sponsor',spot ? 'Mostra i messaggi di '+offerta.nome+' in base alla pagina pubblica che apri. Nessun uso del profilo o tracciamento del partner.' : 'Le aziende non ricevono le tue ricerche, il tuo ISEE o i tuoi recapiti.',spot?null:'Non attivi',z && z.si) : null;
     if(unica){dialogo.querySelector('.sp-come').hidden=true;dialogo.querySelector('.sp-come').setAttribute('hidden','');}
     function azione(testo,f) {
@@ -404,7 +415,37 @@
   }
 
   window.spicciPreferenzeCookie=function(){ preferenze(true); };
-  function aggiorna() { chiudi(); if (attivo) applica(); mostraSponsor(); }
+  function aggiorna() { chiudi(); if (attivo) applica(); mostraSponsor(); ponteApri(); }
+  // ---------- passi fatti (dal 2/1/2027, richiesta del titolare): zona, categoria, dettaglio, ente, salvataggio, promemoria, condivisione ----------
+  // Le pagine dicono solo "è successo" con un segnale interno (spicci-passo): niente nomi, niente valori. Qui si decide se contarlo:
+  // solo con il consenso, senza parametri, mai dentro un elemento data-riservata né nelle pagine dei momenti difficili.
+  var PASSI = {zona:'sp_sceglie_zona', categoria:'sp_sceglie_categoria', dettaglio:'sp_apri_dettaglio', ente:'sp_apri_ente', salva:'sp_salva', promemoria:'sp_promemoria', condividi:'sp_condividi'};
+  var ponte = null, ponteOk = false, coda = [], unaVolta = {}, nPassi = 0;
+  function ponteApri() {
+    if (ponte || pagina !== 'app' || !attivo || !consentito() || !libero() || !document.body) return;
+    ponte = document.createElement('iframe'); ponte.hidden = true; ponte.tabIndex = -1; ponte.title = 'Statistiche';
+    ponte.setAttribute('aria-hidden', 'true'); ponte.setAttribute('hidden', '');
+    ponte.src = new URL('misura.html', root).href + '#' + encodeURIComponent(provenienza());
+    document.body.appendChild(ponte);
+  }
+  function ponteManda() { if (!ponte || !ponteOk || !ponte.contentWindow) return; while (coda.length) { try { ponte.contentWindow.postMessage({sp:coda.shift()}, location.origin); } catch (e) {} } }
+  function passo(e) {
+    var n = PASSI[e && e.detail], t = e && e.target;
+    if (!n || PONTE || pagineInfo || (t && t.closest && t.closest('[data-riservata]'))) return;
+    // Zona e categoria contano una volta per pagina; in tutto una pagina non manda più di 40 passi.
+    if ((n === 'sp_sceglie_zona' || n === 'sp_sceglie_categoria') && unaVolta[n]) return;
+    unaVolta[n] = 1;
+    if (++nPassi > 40) return;
+    if (pagina !== 'app') { registra(n); return; }
+    if (!attivo || !consentito() || !libero()) return;
+    coda.push(n); ponteApri(); ponteManda();
+  }
+  document.addEventListener('spicci-passo', passo);
+  window.addEventListener('message', function (e) {
+    if (!e || e.origin !== location.origin || !e.data) return;
+    if (PONTE) { if (e.source === window.parent && typeof e.data.sp === 'string' && eventi.indexOf(e.data.sp) > 0) registra(e.data.sp); }
+    else if (ponte && e.source === ponte.contentWindow && e.data === 'sp-pronto') { ponteOk = true; ponteManda(); }
+  });
   window.addEventListener('storage',function(e){ if (e.key===CHIAVE || e.key===CHIAVE_SP || e.key===null) aggiorna(); });
   window.addEventListener('pageshow',function(e){ if (e.persisted) aggiorna(); });
   document.addEventListener('visibilitychange',function(){ if (!document.hidden) { conta(); if (attivo) applica(); mostraSponsor(); } });
@@ -482,7 +523,9 @@ body.sp-con-striscia{padding-bottom:230px}
     if (!attivo && C.criterio === VERSIONE && C.statistiche === '') { pulisci(); }
     conta(); sceltaConteggio();
     if (attivo) applica(); else statoLocale();
-    mostraSponsor();
+    // Nel ponte non c'è niente da mostrare: avvisa l'app che è pronto e basta.
+    if (PONTE) { try { window.parent.postMessage('sp-pronto', location.origin); } catch (e) {} return; }
+    mostraSponsor(); ponteApri();
     if ((attivo && !esclusa && !scelta()) || (paginaSponsor() && !sceltaSponsor())) preferenze(false);
   });
 })();

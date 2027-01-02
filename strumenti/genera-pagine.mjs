@@ -37,7 +37,7 @@ const CONTROLLA = process.argv.includes('--controlla');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 let js = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const fine = js.lastIndexOf('})');
-js = js.slice(0, fine) + "\n;globalThis.__S={ATTIVI,ARRIVO,LOC,REGIONI,SITI,serve,serveL,passi,breve,cifra,gruppoDi,fondiLimitati,graduatoria,avvisi,BISOGNI,GLOSS,SC,host};\n" + js.slice(fine);
+js = js.slice(0, fine) + "\n;globalThis.__S={ATTIVI,ARRIVO,LOC,REGIONI,SITI,serve,serveL,passi,breve,cifra,gruppoDi,fondiLimitati,graduatoria,avvisi,BISOGNI,GLOSS,SC,host,riservata};\n" + js.slice(fine);
 const stub = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => '' : stub), apply: () => stub, construct: () => stub });
 const ctx = { console, Intl, JSON, Math, Date, Number, String, Array, Object, RegExp, document: stub, window: stub, navigator: stub, location: stub,
   localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, setTimeout() {}, clearTimeout() {}, URLSearchParams,
@@ -94,6 +94,15 @@ function gettone(a) {
   return { pre: corto ? '' : c.pre, h: `<span class="gettone">${corto ? `<small>${esc(c.pre)} </small>` : ''}<b>${esc(c.n)}</b>${u ? `<small> ${esc(u[0])}</small>` : ''}</span>`, post: u ? c.post.slice(u[0].length).replace(/^[,:;]? ?/, '') : c.post };
 }
 const impatto = (a) => { const g = gettone(a); return g ? `<p class="impatto">${g.pre ? `<span class="pre">${esc(g.pre)}</span> ` : ''}${g.h}${g.post ? ` <span class="post${/^[\d(]/.test(g.post) || g.post.length > 34 ? ' sotto' : g.post.length < 20 ? ' corta' : ''}">${esc(g.post)}</span>` : ''}</p>` : `<p class="impatto parole">${esc(a)}</p>`; };
+// ANTEPRIMA DEL LINK CONDIVISO (WhatsApp, Instagram, Facebook): titolo corto con la cifra, poi quando si chiede, per chi è e dove vale.
+// WhatsApp mostra circa due righe di titolo e due di testo: quello che conta sta all'inizio.
+const cifraBreve = (a) => { const c = S.cifra(a); if (c.n === undefined) return ''; const u = /^(al mese|al giorno|l['’]anno|all['’]anno|una tantum|a figlio|a studente)\b/i.exec(c.post);
+  return ((c.pre && c.pre.length <= 18 ? c.pre + ' ' : '') + c.n + (u ? ' ' + u[0] : '')).replace(/\u00a0/g, ' ').replace(/^[a-zà]/, (l) => l.toUpperCase()); };
+const ogBonus = (m) => { const x = m.x, n = cifraBreve(x.a), q = quando(m).t, dove = m.ter.regione ? m.ter.nome : 'Tutta Italia';
+  const titolo = n && (x.t + ': ' + n).length <= 70 ? x.t + ': ' + n : taglia(x.t, 70);
+  const quandoT = m.stato !== 'attivo' ? 'In arrivo' : /^(Aperto|Sempre attivo|Automatico|Ogni anno)$/.test(q) ? '' : q;
+  const b = S.breve(x).replace(/\.$/, '');
+  return { ogT: titolo, ogD: taglia([quandoT && quandoT + '.', b + (b.endsWith('…') ? '' : '.'), dove + '.'].filter(Boolean).join(' '), 150) }; };
 // Quando, senza conto alla rovescia: i giorni li aggiunge il browser (azioni.js, data-fine).
 function quando(m) {
   const x = m.x; if (m.stato !== 'attivo') return { t: /chius|esaurit|scadut|termin/i.test(x.w) ? 'Chiuso per ora' : 'Non ancora aperto', c: 'b-soon' };
@@ -124,17 +133,22 @@ for (const [stato, L] of [['attivo', S.ATTIVI], ['arrivo', S.ARRIVO]]) {
     misure.push({ x, stato, ter, slug, nome });
   }
 }
-const attive = misure.filter((m) => m.stato === 'attivo'), inArrivo = misure.filter((m) => m.stato === 'arrivo');
+// MOMENTI DIFFICILI (dal 2/1/2027, richiesta del titolare) — le misure per debiti, avvocato e violenza hanno una pagina a parte (momenti-difficili.html).
+// Negli elenchi generali non compaiono: `attive` e `inArrivo` sono gli elenchi generali, `tutteAttive` serve a scheda, promemoria e numeri del catalogo.
+const ris = (m) => S.riservata(m.x);
+const tutteAttive = misure.filter((m) => m.stato === 'attivo'), riservate = misure.filter(ris);
+const attive = tutteAttive.filter((m) => !ris(m)), inArrivo = misure.filter((m) => m.stato === 'arrivo' && !ris(m));
+const chiaviRis = (x) => String(x.k || '').split('|').filter((k) => ['debiti', 'legale', 'violenza'].includes(k));
 const REG = [...S.REGIONI].sort((a, b) => a.localeCompare(b, 'it'));
 const slugReg = (r) => slugify(r);
 const COMUNI = Object.keys(S.LOC).sort((a, b) => nomeLuogo(a).localeCompare(nomeLuogo(b), 'it'));
 const slugCom = (z) => slugify(senzaComune(z));
-const diReg = (r) => misure.filter((m) => m.ter.regione === r);
-const diCom = (z) => misure.filter((m) => m.ter.comune === z);
+const diReg = (r) => misure.filter((m) => m.ter.regione === r && !ris(m));
+const diCom = (z) => misure.filter((m) => m.ter.comune === z && !ris(m));
 
 // Il codice dei promemoria, lo stesso del sito, con l'orologio fermo al giorno del catalogo: dice quali misure hanno una data di chiusura utile.
 const PROM = (() => { const c = { document: { querySelectorAll: () => [] }, Date: class extends Date { static now() { return OGGI; } }, Intl, TextEncoder, URL }; c.window = c; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'promemoria.js'), 'utf8'), c); return c.SpicciPromemoria; })();
-for (const m of attive) m.ics = !m.x.dub && !!PROM.termine(m.x.s || '');
+for (const m of tutteAttive) m.ics = !m.x.dub && !!PROM.termine(m.x.s || '');
 
 // ---------- pezzi comuni ----------
 // Impronta dei file nei link agli script: dopo ogni pubblicazione il browser e la cache offline prendono subito la versione nuova.
@@ -170,26 +184,26 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 // Se quella precisa non c'è ancora si usa la prima disponibile, e in ultimo condividi.png.
 const anteprima = (...nomi) => { for (const n of nomi) if (n && fs.existsSync(path.join(ROOT, 'immagini', 'anteprime', n + '.png'))) return `immagini/anteprime/${n}.png`; return 'condividi.png'; };
 // Parte alta di ogni pagina: titolo, descrizione, dati per i motori di ricerca e stile. ogT e ogD sono il titolo e il testo del link condiviso.
-function testa({ titolo, descr, canon, su, css = CSS, dati = [], briciole = null, tipo = 'website', noindex = false, img = 'condividi.png', ogT = '', ogD = '' }) {
+function testa({ titolo, descr, canon, su, css = CSS, dati = [], briciole = null, tipo = 'website', noindex = false, img = 'condividi.png', ogT = '', ogD = '', riservata = false }) {
   const ldBc = briciole ? [ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: briciole.map(([t, h], i) => ({ '@type': 'ListItem', position: i + 1, name: t, ...(h !== null ? { item: BASE + h } : { item: canon }) })) })] : [];
   const ldPag = canon ? [ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: titolo, description: descr, url: canon, inLanguage: 'it-IT', dateModified: '@@MODIFICATA@@', isPartOf: { '@type': 'WebSite', name: CFG.nome, url: BASE }, publisher: { '@type': 'Organization', name: CFG.nome, url: BASE } })] : [];
   return `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(titolo)}</title><meta name="description" content="${esc(descr)}">${canon ? `<link rel="canonical" href="${esc(canon)}">` : ''}${noindex ? `<meta name="robots" content="${noindex === true ? 'noindex' : noindex}">` : ''}
+<title>${esc(titolo)}</title><meta name="description" content="${esc(descr)}">${canon ? `<link rel="canonical" href="${esc(canon)}">` : ''}${noindex ? `<meta name="robots" content="${noindex === true ? 'noindex' : noindex}">` : ''}${riservata ? '<meta name="spicci-riservata" content="1">' : ''}
 <meta property="og:type" content="${tipo}"><meta property="og:site_name" content="${esc(CFG.nome)}"><meta property="og:locale" content="it_IT"><meta property="og:title" content="${esc(ogT || titolo.replace(/ \| [^|]*$/, ''))}"><meta property="og:description" content="${esc(ogD || descr)}">${canon ? `<meta property="og:url" content="${esc(canon)}">` : ''}<meta property="og:image" content="${BASE}${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f9f6"><link rel="icon" href="${su}favicon.ico"><link rel="apple-touch-icon" href="${su}icons/apple-touch-icon.png">
 <style>${css}</style><link rel="stylesheet" href="${su}spicci.css?v=${VER_CSS}">${[...ldPag, ...ldBc, ...dati].join('')}</head>`;
 }
-function pagina({ titolo, descr, canon, corpo, livello = 0, dati = [], briciole = null, tipo = 'website', assoluto = false, noindex = false, img, ogT, ogD }) {
+function pagina({ titolo, descr, canon, corpo, livello = 0, dati = [], briciole = null, tipo = 'website', assoluto = false, noindex = false, img, ogT, ogD, riservata = false }) {
   const su = assoluto ? BASE : (livello ? '../' : './');
   const bc = briciole ? `<nav class="bc" aria-label="Percorso">${briciole.map(([t, h, corto]) => (h !== null ? `<a href="${esc(su + h)}">${esc(t)}</a>` : esc(corto || t))).join(' › ')}</nav>` : '';
-  return `${testa({ titolo, descr, canon, su, dati, briciole, tipo, noindex, img, ogT, ogD })}<body><div class="wrap">
+  return `${testa({ titolo, descr, canon, su, dati, briciole, tipo, noindex, img, ogT, ogD, riservata })}<body><div class="wrap">
 <header class="top"><a class="logo" href="${su}">${esc(CFG.nome)}<small>${esc(CFG.slogan)}</small></a><nav class="nav" aria-label="Menu principale"><a href="${su}bonus/">Tutti i bonus</a><a href="${su}temi/">Per categoria</a><a href="${su}guide/">Guide</a><a href="${su}regioni/">Regioni e Comuni</a><a href="${su}scadenze.html">Scadenze</a></nav></header>
 ${bc}
 <main>
 ${corpo}
 </main>
 <footer><p><b>${esc(CFG.nome)} non è un sito della Pubblica Amministrazione</b> e non rappresenta nessun ente pubblico: fa sempre fede il bando ufficiale dell'ente. Le informazioni possono cambiare; controlla sempre sulla pagina ufficiale prima di fare domanda. I link agli enti non sono mai a pagamento. Catalogo aggiornato al ${esc(DATA_IT)}.</p>
-<p><a href="${su}">App Spicci</a> · <a href="${su}bonus/">Tutti i bonus</a> · <a href="${su}${PAG_ANNO}">Bonus ${AP}</a> · <a href="${su}${PAG_MANOVRA}">Manovra governo ${AP}</a> · <a href="${su}temi/">Bonus per tema</a> · <a href="${su}temi/nuovi-bonus.html">Nuovi bonus</a> · <a href="${su}guide/">Guide: cosa fare quando</a> · <a href="${su}strumenti-utili.html">Strumenti utili</a> · <a href="${su}regioni/">Regioni e Comuni</a> · <a href="${su}scadenze.html">Scadenze</a> · <a href="${su}come-verifichiamo.html">Come verifichiamo</a> · <a href="${su}fonti.html">Fonti</a> · <a href="${su}chi-siamo.html">Chi siamo</a> · <a href="${su}contatti.html">Contatti</a> · <a href="${su}aiuto.html">Aiuto</a> · <a href="${su}pro.html">Per professionisti</a>${SOCIAL.map(([k, u]) => ` · <a href="${esc(u)}" rel="me noopener">${esc(NOMI_SOCIAL[k] || k)}</a>`).join('')}</p>
+<p><a href="${su}">App Spicci</a> · <a href="${su}bonus/">Tutti i bonus</a> · <a href="${su}${PAG_ANNO}">Bonus ${AP}</a> · <a href="${su}${PAG_MANOVRA}">Manovra governo ${AP}</a> · <a href="${su}temi/">Bonus per tema</a> · <a href="${su}temi/nuovi-bonus.html">Nuovi bonus</a> · <a href="${su}guide/">Guide: cosa fare quando</a> · <a href="${su}momenti-difficili.html">Momenti difficili</a> · <a href="${su}strumenti-utili.html">Strumenti utili</a> · <a href="${su}regioni/">Regioni e Comuni</a> · <a href="${su}scadenze.html">Scadenze</a> · <a href="${su}come-verifichiamo.html">Come verifichiamo</a> · <a href="${su}fonti.html">Fonti</a> · <a href="${su}chi-siamo.html">Chi siamo</a> · <a href="${su}contatti.html">Contatti</a> · <a href="${su}aiuto.html">Aiuto</a> · <a href="${su}pro.html">Per professionisti</a>${SOCIAL.map(([k, u]) => ` · <a href="${esc(u)}" rel="me noopener">${esc(NOMI_SOCIAL[k] || k)}</a>`).join('')}</p>
 <p><a href="${su}privacy.html">Privacy</a> · <a href="${su}cookie.html">Cookie</a> · <a href="${su}termini.html">Termini</a> · <button type="button" class="linkbtn" data-preferenze-cookie>Preferenze cookie</button></p>
 <p>© ${ANNO} ${esc(CFG.nome)} · ${esc(CFG.titolare)}${CFG.piva ? ' · P. IVA ' + esc(CFG.piva) : ''}</p></footer>
 </div>${script(su, corpo)}</body></html>
@@ -198,11 +212,12 @@ ${corpo}
 // Gli spazi restano esclusi finché non sarà adottato un controllo separato per gli annunci.
 const adv = (nome) => (CFG.adsense && CFG.slot && CFG.slot[nome] ? `<aside class="adv" data-adv="${nome}" aria-label="Pubblicità"><span>Pubblicità</span></aside>` : '');
 // L'invito alla ricerca porta con sé Regione, Comune e tema della pagina: nell'app il primo passo è già compilato (azioni.js, data-inizia).
+// Il modulo chiede solo il Comune (dal 2/1/2027): chi lo scrive vede subito i risultati, l'età si può dire dopo.
 const contesto = ({ regione, comune, bisogno } = {}) => `${regione ? ` data-regione="${esc(regione)}"` : ''}${comune ? ` data-comune="${esc(comune)}"` : ''}${bisogno && bisogno !== 'tutto' ? ` data-bisogno="${bisogno}"` : ''}`;
 const cta = (su, c) => `<a class="btn alt" href="${su}" data-inizia${contesto(c)}>Scopri in un minuto quali aiuti fanno per te</a><p class="muted">Spicci è gratuita, senza registrazione. Le tue risposte restano sul telefono.</p>`;
 const avvio = (su, c, titolo) => `<form class="avvio" action="${su}" method="get" data-inizia${contesto(c)} novalidate>
 <b class="t">${esc(titolo)}</b>
-<div class="due"><div><label for="avCom">Il tuo Comune</label><input id="avCom" name="comune" type="search" list="avComuni" autocomplete="off" placeholder="Es. ${esc(c && c.esempio || 'Rimini')}"${c && c.comune ? ` value="${esc(c.comune)}"` : ''}><datalist id="avComuni"></datalist></div><div><label for="avEta">Età</label><input id="avEta" name="eta" type="number" inputmode="numeric" min="16" max="110" placeholder="35"></div></div>
+<div><label for="avCom">Il tuo Comune</label><input id="avCom" name="comune" type="search" list="avComuni" autocomplete="off" placeholder="Es. ${esc(c && c.esempio || 'Rimini')}"${c && c.comune ? ` value="${esc(c.comune)}"` : ''}><datalist id="avComuni"></datalist></div>
 <p class="err" role="alert" hidden></p>
 <button class="cta" type="submit">Vedi i miei aiuti ${ic('freccia')}</button>
 <p class="trust">Gratis e senza registrazione. Le risposte restano sul tuo dispositivo.</p></form>`;
@@ -218,8 +233,10 @@ const num = (n) => ` <span class="num" data-numero>${n}</span>`;
 const scegli = (campo, opzioni) => `<div class="scegli" hidden><label for="incrocio">${campo === 'categoria' ? 'Cosa ti serve?' : 'Dove vivi?'}</label><select id="incrocio"><option value="">${campo === 'categoria' ? 'Tutte le categorie' : 'Tutte le Regioni'}</option>${opzioni.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></div>`;
 // Il link apre il file già pronto con tutti gli avvisi; con JavaScript promemoria.js lascia scegliere l'avviso. C'è solo per le date di chiusura precise.
 const promemoria = (m, su, testo = 'Ricordamelo nel calendario', classe = 'ricorda') => (m.ics ? `<a class="${classe}" href="${su}promemoria/${m.slug}.ics" data-promemoria="${esc(m.x.s)}" data-titolo="${esc(m.x.t)}" data-ente="${esc(m.x.u)}">${classe === 'ricorda' ? ic('calendario') : ''}${testo}</a>` : '');
-// Quando abbiamo riaperto la fonte (campo v della scheda) oppure, se manca, la data del catalogo.
-const verificato = (x) => { const h = S.host(x.u), d = /^20\d\d-\d\d-\d\d$/.test(x.v || '') ? x.v : '', t = (iso) => `<time datetime="${iso}">${dataIt(iso)}</time>`; return `<p class="verifica">${d ? `Fonte verificata il ${t(d)}${h ? ` su ${esc(h)}` : ''}` : `Catalogo aggiornato al ${t(DATA_ISO)}`}</p>`; };
+// RIQUADRO DI VERIFICA (dal 2/1/2027) — quando abbiamo riletto la fonte (campo v; se manca, la data del catalogo), qual è il sito ufficiale,
+// chi gestisce il bando, e se ci sono graduatorie o fondi che finiscono. Il link all'ente resta uno solo, quello del pulsante (data-sp-ente).
+const verificato = (x, aperto = true, su = '../') => { const h = S.host(x.u), d = /^20\d\d-\d\d-\d\d$/.test(x.v || '') ? x.v : '', t = (iso) => `<time datetime="${iso}">${dataIt(iso)}</time>`, A = aperto ? S.avvisi(x) : [];
+  return `<div class="verifica-box"><b class="vt">Verifica</b><ul><li><span class="k">Ultima revisione</span><span class="v">${d ? t(d) : `Catalogo del ${t(DATA_ISO)}`}</span></li>${h ? `<li><span class="k">Fonte ufficiale</span><span class="v">${esc(h)}</span></li>` : ''}<li><span class="k">Gestore del bando</span><span class="v">${esc(x.e || 'Indicato sulla pagina ufficiale')}</span></li></ul>${A.map(([a, b]) => `<div class="avvertenza"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}<a class="come" href="${su}come-verifichiamo.html">Come verifichiamo i bandi</a></div>`; };
 const faqLd = (D) => ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: D.map(([d, r]) => ({ '@type': 'Question', name: d, acceptedAnswer: { '@type': 'Answer', text: r } })) });
 const faqH = (D) => `<div class="domanda"><h2>Domande frequenti</h2>${D.map(([d, r]) => `<h3>${esc(d)}</h3><p>${esc(r)}</p>`).join('')}</div>`;
 const notaVerifica = (su) => `<div class="aggiornata"><p><b>Catalogo aggiornato al ${esc(DATA_IT)}.</b> Controlliamo scadenze e bandi tre volte a settimana, sulle pagine ufficiali degli enti, e riapriamo i link ogni notte.</p><p><a href="${su}come-verifichiamo.html">Come verifichiamo i bandi</a></p></div>`;
@@ -245,13 +262,15 @@ function paginaBonus(m) {
   const titolo = `${nome}: requisiti, importo e come fare domanda | ${CFG.nome}`;
   const descr = taglia(`${nome} (${ter.nome}). ${x.a}.${aperto && x.s ? ' ' + x.s + '.' : ''} ${x.r}`.replace(/\s+/g, ' ').replace(/\.\./g, '.'), 158);
   const docs = S.serveL(x), P = aperto ? S.passi(x.todo) : [], A = aperto ? S.avvisi(x) : [], h = S.host(x.u), vd = dataIt(x.v);
-  const simili = ordina(misure.filter((o) => o !== m && o.x.c === x.c && (o.ter.regione === ter.regione) && o.stato === 'attivo')).slice(0, 6);
-  const briciole = [[CFG.nome, ''], ['Tutti i bonus', 'bonus/']];
-  if (ter.regione) briciole.push([ter.regione, `regioni/${slugReg(ter.regione)}.html`]);
-  if (ter.comune) briciole.push([nomeLuogo(ter.comune), `comuni/${slugCom(ter.comune)}.html`]);
+  const R = ris(m), KR = chiaviRis(x);
+  const simili = ordina(misure.filter((o) => o !== m && o.stato === 'attivo' && (R ? ris(o) && chiaviRis(o.x).some((k) => KR.includes(k)) && (!o.ter.regione || o.ter.regione === ter.regione) : !ris(o) && o.x.c === x.c && o.ter.regione === ter.regione))).slice(0, 6);
+  const briciole = R ? [[CFG.nome, ''], ['Momenti difficili', 'momenti-difficili.html']] : [[CFG.nome, ''], ['Tutti i bonus', 'bonus/']];
+  if (ter.regione && !R) briciole.push([ter.regione, `regioni/${slugReg(ter.regione)}.html`]);
+  if (ter.comune && !R) briciole.push([nomeLuogo(ter.comune), `comuni/${slugCom(ter.comune)}.html`]);
   briciole.push([nome, null, 'Scheda']);
   const ediz = altreEdizioni(m), tema = temaDi(x), camp = ter.regione ? CAMPAGNE.find((C) => C.f(x) && C.reg[ter.regione]) : null;
   const vedi = [];
+  if (R) vedi.push('<a href="../momenti-difficili.html">Momenti difficili: debiti, avvocato, violenza</a>');
   if (camp) vedi.push(`<a href="../aiuti/${camp.slug}-${slugReg(ter.regione)}.html">${esc(camp.nome)} ${esc(inReg(ter.regione))}</a>`);
   if (ter.comune) vedi.push(`<a href="../comuni/${slugCom(ter.comune)}.html">Tutti i bonus di ${esc(nomeLuogo(ter.comune))}</a>`);
   if (ter.regione) vedi.push(`<a href="../regioni/${slugReg(ter.regione)}.html">Tutti i bonus ${esc(inReg(ter.regione))}</a>`);
@@ -271,12 +290,13 @@ function paginaBonus(m) {
   const cond = { titolo: x.t, importo: x.a, breve: S.breve(x), quando: aperto ? quando(m).t : x.w, luogo: ter.comune ? nomeLuogo(ter.comune) : ter.regione || 'In tutta Italia', regione: ter.regione || '', url: `${BASE}bonus/${slug}.html` };
   const corpo = `<div class="chips"><span class="chip ${aperto ? 'on' : 'wait'}">${aperto ? 'Aperto' : 'In arrivo'}</span><span class="chip">${esc(x.c)}</span><span class="chip">${esc(ter.nome)}</span></div>
 <h1>${esc(nome)}</h1>
+${KR.includes('violenza') ? '<div class="sos"><p><b>Se sei in pericolo adesso, chiama il <a href="tel:112">112</a>.</b> Per parlare con qualcuno c’è il <a href="tel:1522">1522</a>: gratuito, anonimo, attivo 24 ore su 24.</p><p><button type="button" class="esci" data-esci>Esci subito da questa pagina</button></p></div>' : ''}
 <div class="card scheda">${impatto(x.a)}<p class="sunto">${esc(S.breve(x))}</p>
 <div class="segni">${quandoFondi(m, true)}${aperto && S.graduatoria(x) ? '<span class="pill b-fondi">Con graduatoria</span>' : ''}</div>
 ${inAttesa}
 ${x.u ? `<a class="btn" data-sp-ente href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">Vai al sito ufficiale</a>` : `<p class="muted">${x.an === AP ? 'La pagina dell’ente non c’è ancora: arriverà quando si potrà fare domanda. ' : ''}La pagina ufficiale della prossima edizione non è ancora disponibile.</p>`}
 <div class="riga-az">${aperto ? promemoria(m, '../', 'Ricordamelo') : ''}<button type="button" class="bt" hidden data-condividi="${esc(JSON.stringify(cond))}">${ic('condividi')}Condividi</button></div>
-${verificato(x)}</div>
+${verificato(x, aperto)}</div>
 ${adv('sotto-scheda')}
 <div class="domanda">${D.map(([d, , hh]) => `<h2>${esc(d)}</h2>${hh}`).join('\n')}</div>
 ${avvio('../', { regione: ter.regione, comune: ter.comune && ter.comune !== 'Rubicone e Mare' ? nomeLuogo(ter.comune).replace('Roma Capitale', 'Roma') : '', bisogno: bisognoDi(x) }, 'Quali altri aiuti potrebbero fare per te?')}
@@ -284,7 +304,25 @@ ${simili.length ? `<h2>Aiuti simili${ter.regione ? ' ' + esc(inReg(ter.regione))
 ${vedi.length ? `<h2>Continua da qui</h2><ul class="scelte">${vedi.map((v) => `<li>${v}</li>`).join('')}</ul>` : ''}
 ${adv('fondo-pagina')}`;
   return pagina({ titolo, descr, canon: `${BASE}bonus/${slug}.html`, corpo, livello: 1, briciole, tipo: 'article', dati: [faqLd([[`Quanto vale ${nome}?`, x.a + '.'], ...D.map(([d, r]) => [d, r])])],
-    img: anteprima(camp && `aiuti-${camp.slug}-${slugReg(ter.regione)}`, ter.regione && `regione-${slugReg(ter.regione)}`, tema && `tema-${tema.slug}`), ogT: `${x.t}: ${x.a}`, ogD: taglia(`${S.breve(x)} ${ter.regione ? ter.nome + '. ' : ''}Requisiti, documenti e pagina ufficiale.`, 158) });
+    img: anteprima(camp && `aiuti-${camp.slug}-${slugReg(ter.regione)}`, ter.regione && `regione-${slugReg(ter.regione)}`, tema && `tema-${tema.slug}`), ...ogBonus(m), riservata: R });
+}
+
+// ---------- momenti difficili: debiti, avvocato, violenza ----------
+// Una pagina a parte, con tono calmo: i numeri utili in alto, l'uscita rapida, niente statistiche (segno spicci-riservata, letto da sito.js).
+function paginaDifficili() {
+  const A = riservate.filter((m) => m.stato === 'attivo'), W = riservate.filter((m) => m.stato === 'arrivo'); let resto = A;
+  const blocco = (k, titolo, sotto) => { const L = resto.filter((m) => chiaviRis(m.x).includes(k)); resto = resto.filter((m) => !L.includes(m)); const naz = ordina(L.filter((m) => !m.x.z)), loc = L.filter((m) => m.x.z).sort((a, b) => a.ter.nome.localeCompare(b.ter.nome, 'it'));
+    return L.length ? `<h2>${titolo}</h2><p class="muted">${sotto}</p>${naz.length ? tessere(naz, '') : ''}${loc.length ? `<h3>In alcune Regioni e Comuni</h3>${elenco(loc, '', true)}` : ''}` : ''; };
+  const corpo = `<h1>Momenti difficili: debiti, avvocato, violenza</h1>
+<p class="sunto">Gli aiuti pensati per questi casi, in una pagina a parte. Non serve rispondere a niente, e quello che apri qui non entra nelle statistiche.</p>
+<div class="sos"><p><b>Se sei in pericolo adesso, chiama il <a href="tel:112">112</a>.</b> Per parlare con qualcuno c’è il <a href="tel:1522">1522</a>: gratuito, anonimo, attivo 24 ore su 24.</p><p><button type="button" class="esci" data-esci>Esci subito da questa pagina</button></p></div>
+${blocco('debiti', 'Se hai debiti che non riesci a pagare', 'Rate, accordi e procedure per ripartire.')}
+${blocco('legale', 'Se ti serve un avvocato', 'Assistenza legale gratuita o pagata dallo Stato.')}
+${blocco('violenza', 'Se stai uscendo da una situazione di violenza', 'Il 1522 risponde a ogni ora: è gratuito e anonimo.')}
+${W.length ? `<h2>In arrivo</h2>${elenco(W, '', true)}` : ''}
+<h2>Per capire da dove partire</h2><ul class="scelte"><li><a href="guide/hai-debiti-o-serve-un-avvocato.html">Guida: hai debiti o ti serve un avvocato</a></li></ul>
+${notaVerifica('./')}`;
+  return pagina({ titolo: `Momenti difficili: aiuti per debiti, avvocato e violenza | ${CFG.nome}`, descr: 'Gli aiuti per chi ha debiti che non riesce a pagare, ha bisogno di un avvocato o sta uscendo da una situazione di violenza. Con i numeri utili e i link ufficiali.', canon: `${BASE}momenti-difficili.html`, corpo, livello: 0, briciole: [[CFG.nome, ''], ['Momenti difficili', null]], riservata: true });
 }
 
 // ---------- elenco di tutti i bonus ----------
@@ -298,7 +336,7 @@ function paginaIndice() {
     return h;
   };
   const corpo = `<h1>Tutti i bonus: Stato, Regioni e Comuni</h1>
-<p>L'elenco completo dei bonus, contributi e agevolazioni che ${esc(CFG.nome)} controlla: <b>${attive.length} aperti ora</b> e ${inArrivo.length} in arrivo, con il link alla pagina ufficiale di ognuno. Cerchi quelli del tuo territorio? Vai a <a href="../regioni/">Regioni e Comuni</a>. Per sapere quali fanno per te, <a href="../">compila il profilo nell'app</a>.</p>
+<p>L'elenco completo dei bonus, contributi e agevolazioni che ${esc(CFG.nome)} controlla: <b>${attive.length} aperti ora</b> e ${inArrivo.length} in arrivo, con il link alla pagina ufficiale di ognuno. Cerchi quelli del tuo territorio? Vai a <a href="../regioni/">Regioni e Comuni</a>. Per sapere quali fanno per te, <a href="../">compila il profilo nell'app</a>. Gli aiuti per debiti, avvocato e violenza sono in una pagina a parte: <a href="../momenti-difficili.html">Momenti difficili</a>.</p>
 ${adv('sotto-scheda')}
 <h2>Aperti ora</h2>${perGruppo(attive)}<h2>In arrivo</h2>${perGruppo(inArrivo)}`;
   return pagina({ titolo: `Tutti i bonus ${ANNI} di Stato, Regioni e Comuni | ${CFG.nome}`, descr: `Elenco dei bonus e contributi aperti e in arrivo in Italia: ${attive.length} aperti ora, con requisiti, importi e link alla pagina ufficiale.`, canon: `${BASE}bonus/`, corpo, livello: 1, briciole: [[CFG.nome, ''], ['Tutti i bonus', null]] });
@@ -327,7 +365,7 @@ function paginaRegione(r) {
     [`Quanti bonus ci sono ${inReg(r)}?`, `Oggi ne seguiamo ${a.length} aperti tra Regione e Comuni e ${w.length} in arrivo o attesi di nuovo. A questi si aggiungono ${naz.length} aiuti validi in tutta Italia.`],
     ...(scad.length ? [[`Quali scadono prima?`, scad.slice(0, 4).map(([m, c]) => `${m.x.t}: ${c.testo}`).join('. ') + '.']] : []),
     [com.length ? 'Il mio Comune è nell’elenco?' : 'Seguite anche i Comuni?', com.length ? `Seguiamo i bandi di ${elencoIt(com.map(nomeLuogo))}. Per gli altri Comuni valgono le misure regionali e nazionali: per i bandi locali guarda anche il sito del tuo Comune.` : `Non seguiamo ancora singoli Comuni ${inReg(r)}: valgono le misure regionali e nazionali.`],
-    ['Come capisco quali fanno per me?', 'Scrivi Comune ed età, scegli cosa ti serve e vedi solo le misure che potrebbero riguardarti. È gratis, senza registrazione, e le risposte restano sul tuo dispositivo.'],
+    ['Come capisco quali fanno per me?', 'Scrivi il tuo Comune, scegli cosa ti serve e vedi subito le misure che potrebbero riguardarti. Età, famiglia e ISEE li aggiungi dopo, se vuoi. È gratis, senza registrazione, e le risposte restano sul tuo dispositivo.'],
   ];
   const corpo = `<h1>Bonus e contributi ${esc(inReg(r))}</h1>
 <p class="sunto">${a.length ? `Oggi sono aperte <b>${pl(a.length, 'misura', 'misure')}</b> tra Regione e Comuni` : 'Oggi non ci sono misure locali aperte'}, più ${naz.length} valide in tutta Italia. Per ognuna trovi importo, requisiti, scadenza e pagina ufficiale.</p>
@@ -345,6 +383,7 @@ ${adv('sotto-scheda')}
 ${com.length ? `<h2>Scegli il Comune</h2><ul class="scelte">${com.map((z) => `<li><a href="../comuni/${slugCom(z)}.html">${esc(nomeLuogo(z))}</a></li>`).join('')}</ul>` : ''}
 ${camp.length ? `<h2>Una pagina per ogni bisogno</h2><p class="muted">Insieme gli aiuti locali e quelli nazionali, con scadenze e documenti.</p><ul class="scelte">${camp.map((C) => `<li><a href="../aiuti/${C.slug}-${slugReg(r)}.html">${esc(C.breve)}</a></li>`).join('')}</ul>` : ''}
 ${faqH(D)}
+${riservate.some((m) => m.ter.regione === r) ? '<p class="muted">Gli aiuti per debiti, avvocato e violenza, anche di questa zona, sono in una pagina a parte: <a href="../momenti-difficili.html">Momenti difficili</a>.</p>' : ''}
 ${notaVerifica('../')}
 ${adv('fondo-pagina')}`;
   return pagina({ titolo: `Bonus ${r} ${ANNI}: contributi aperti e in arrivo | ${CFG.nome}`, descr: taglia(`Bonus e contributi della Regione ${r} e dei suoi Comuni: ${a.length} aperti ora, con importi, requisiti, scadenze e link ufficiali.`, 158), canon: `${BASE}regioni/${slugReg(r)}.html`, corpo, livello: 1, briciole: [[CFG.nome, ''], ['Regioni e Comuni', 'regioni/'], [r, null]], dati: [faqLd(D)],
@@ -404,7 +443,7 @@ const TEMI = [
   { slug: 'bonus-studenti-universita', nome: 'Bonus studenti, scuola e università', breve: 'Studio', intro: 'borse di studio, contributi per libri e trasporti, alloggi universitari, master e prestiti per studiare', f: (x) => x.c === 'Studio' || haK(x, 'uni', 'scuola', 'estero') },
   { slug: 'bonus-lavoro-disoccupati', nome: 'Bonus lavoro e disoccupati', breve: 'Lavoro', intro: 'indennità per chi perde il lavoro, corsi gratuiti, incentivi per chi assume, aiuti per lavoratori dipendenti e autonomi', f: (x) => x.c === 'Lavoro' || haK(x, 'corso', 'assumo') },
   { slug: 'bonus-imprese-partite-iva', nome: 'Bonus imprese e partite IVA', breve: 'Imprese e partite IVA', intro: 'contributi a fondo perduto, prestiti agevolati, garanzie, voucher per professionisti e incentivi per aprire un’attività', f: (x) => x.c === 'Impresa' || !!x.imp || haK(x, 'impresa', 'assumo', 'agri') },
-  { slug: 'bonus-reddito-isee-basso', nome: 'Aiuti per chi ha un reddito basso', breve: 'Reddito basso', intro: 'assegni e sostegni al reddito, bonus sociali, aiuti per debiti, avvocato gratuito e altre misure con ISEE basso', f: (x) => x.c === 'Reddito' || haK(x, 'debiti', 'legale') },
+  { slug: 'bonus-reddito-isee-basso', nome: 'Aiuti per chi ha un reddito basso', breve: 'Reddito basso', intro: 'assegni e sostegni al reddito, bonus sociali e altre misure con ISEE basso', f: (x) => x.c === 'Reddito' },
   { slug: 'bonus-pensionati-anziani', nome: 'Bonus pensionati e over 65', breve: 'Pensionati e anziani', intro: 'aiuti per pensionati, assistenza agli anziani, sconti e agevolazioni per gli over 65', f: (x) => !!x.pens },
   { slug: 'bonus-disabilita-caregiver', nome: 'Bonus disabilità e caregiver', breve: 'Disabilità e caregiver', intro: 'contributi per persone con disabilità, per chi assiste un familiare non autosufficiente e per le famiglie', f: (x) => haK(x, 'disab', 'cura') || parole(x, /disabil|caregiver|non autosufficien/i) },
   { slug: 'bonus-salute', nome: 'Bonus salute', breve: 'Salute', intro: 'bonus psicologo, detrazioni per spese mediche, aiuti per malattie croniche e rare, contributi per cure', f: (x) => x.c === 'Salute' || haK(x, 'psico', 'malattia') },
@@ -453,7 +492,7 @@ ${adv('fondo-pagina')}`;
 }
 
 // ---------- pagine per le campagne (aiuti/…, dall'1/1/2027, richiesta del titolare) ----------
-// Un tema in una Regione: l'angolo dell'annuncio nel titolo, una sola cosa da fare (Comune ed età), niente menu. Servono agli annunci e a Google.
+// Un tema in una Regione: l'angolo dell'annuncio nel titolo, una sola cosa da fare (scrivere il Comune), niente menu. Servono agli annunci e a Google.
 // Una pagina nasce quando in quella Regione il tema ha almeno MIN_LOCALI misure tra aperte e attese; da lì in poi non si toglie più,
 // perché un annuncio o un risultato di ricerca può ancora puntarci. Quelle nazionali (senza Regione) servono solo agli annunci: noindex, così non fanno concorrenza a temi/.
 const MIN_LOCALI = 5;
@@ -471,7 +510,7 @@ const CAMPAGNE = [
 for (const C of CAMPAGNE) {
   C.naz = ordina(attive.filter((m) => !m.x.z && C.f(m.x))); C.reg = {};
   for (const r of REG) {
-    const L = misure.filter((m) => m.ter.regione === r && C.f(m.x));
+    const L = misure.filter((m) => m.ter.regione === r && C.f(m.x) && !ris(m));
     if (L.length >= MIN_LOCALI || fs.existsSync(path.join(ROOT, 'aiuti', `${C.slug}-${slugReg(r)}.html`))) C.reg[r] = { att: ordina(L.filter((m) => m.stato === 'attivo')), arr: L.filter((m) => m.stato === 'arrivo') };
   }
 }
@@ -539,7 +578,7 @@ function paginaVerifica() {
   const corpo = `<h1>Come verifichiamo i bandi</h1>
 <p class="sunto">Quando si parla di soldi è giusto diffidare. Ecco cosa facciamo prima di pubblicare una scheda, e cosa devi controllare tu prima di fare domanda.</p>
 <div class="card"><h2 style="margin-top:0">I numeri di oggi</h2>
-<div class="fatti"><div><b>Aiuti aperti</b>${attive.length}, e altri ${inArrivo.length} in arrivo</div><div><b>Ultimo aggiornamento</b>${esc(DATA_IT)}</div><div><b>Con il link alla pagina precisa</b>${attive.filter((m) => m.x.u).length} su ${attive.length}</div><div><b>Riaperti sulla fonte negli ultimi 30 giorni</b>${recenti30} su ${attive.length}</div>${M.length ? `<!--notte--><div><b>Link riaperti nell’ultimo controllo notturno</b>${M[2]} (${esc(M[1].replace(/^1 /, '1° '))})</div><div><b>Link da sistemare</b>${M[4]} da correggere, ${M[5]} che il sito dell’ente non lascia controllare in automatico</div><!--/notte-->` : ''}</div></div>
+<div class="fatti"><div><b>Aiuti aperti</b>${tutteAttive.length}, e altri ${misure.length - tutteAttive.length} in arrivo</div><div><b>Ultimo aggiornamento</b>${esc(DATA_IT)}</div><div><b>Con il link alla pagina precisa</b>${attive.filter((m) => m.x.u).length} su ${attive.length}</div><div><b>Riaperti sulla fonte negli ultimi 30 giorni</b>${recenti30} su ${attive.length}</div>${M.length ? `<!--notte--><div><b>Link riaperti nell’ultimo controllo notturno</b>${M[2]} (${esc(M[1].replace(/^1 /, '1° '))})</div><div><b>Link da sistemare</b>${M[4]} da correggere, ${M[5]} che il sito dell’ente non lascia controllare in automatico</div><!--/notte-->` : ''}</div></div>
 <h2>Prima di pubblicare</h2>
 <ol><li><b>Cerchiamo la pagina ufficiale.</b> Non basta il sito dell’ente: serve la pagina di quel bonus. Se non c’è, la scheda non entra tra gli aiuti aperti.</li>
 <li><b>Copiamo importi, soglie e date dalla fonte.</b> Poi li riscriviamo con parole semplici, senza cambiare i numeri.</li>
@@ -575,7 +614,7 @@ function paginaTemi() {
   const naz = attive.filter((m) => !m.x.z).length;
   const domande = [
     ['Quali bonus ci sono oggi?', `${CFG.nome} ne segue ${attive.length} aperti ora: ${naz} nazionali e ${attive.length - naz} di Regioni e Comuni, più ${inArrivo.length} in arrivo. Li trovi qui divisi per tema, oppure per territorio nella pagina Regioni e Comuni.`],
-    ['Come faccio a sapere quali bonus fanno per me?', `Nell’app ${CFG.nome} indichi Comune, età e qualche situazione (affitto, figli, lavoro, ISEE). In un minuto vedi le misure che potrebbero riguardarti. È gratuita, senza registrazione, e le risposte restano sul tuo dispositivo.`],
+    ['Come faccio a sapere quali bonus fanno per me?', `Nell’app ${CFG.nome} scrivi il tuo Comune e scegli cosa ti serve: vedi subito gli aiuti aperti. Poi, se vuoi, aggiungi età, famiglia, lavoro e ISEE. In un minuto vedi le misure che potrebbero riguardarti. È gratuita, senza registrazione, e le risposte restano sul tuo dispositivo.`],
     ['Le informazioni sono ufficiali?', `${CFG.nome} non è un sito della Pubblica Amministrazione. Ogni scheda riporta l’ente e il link alla pagina ufficiale del bando: prima di fare domanda controlla sempre lì, perché fa fede solo il bando.`],
   ];
   const corpo = `<h1>Bonus ${ANNI} per categoria</h1>
@@ -699,9 +738,10 @@ const GUIDE = [
   { slug: 'apri-una-partita-iva', ic: '💼', nome: 'Apri una partita IVA', intro: 'Incentivi per avviare un’attività, prestiti agevolati e tutele per chi lavora in proprio.', f: (x) => haK(x, 'impresa') || !!x.imp || (x.c === 'Impresa' && parole(x, /aprir|apri |nuov|start|avvi|Autoimpiego|Resto al Sud|Microcredito|mettersi in proprio/i)) || /Gestione separata|lavoratrici autonome|ISCRO|NASpI anticipata/i.test(x.t) },
   { slug: 'assisti-un-familiare', ic: '🤝', nome: 'Assisti un familiare', intro: 'Permessi dal lavoro, contributi e servizi per chi si prende cura di una persona anziana o con disabilità.', f: (x) => haK(x, 'cura', 'disab') },
   { slug: 'vai-in-pensione', ic: '🧓', nome: 'Vai in pensione', intro: 'Aumenti, integrazioni, esenzioni e sconti per pensionati e over 65.', f: (x) => !!x.pens },
-  { slug: 'hai-debiti-o-serve-un-avvocato', ic: '⚖️', nome: 'Hai debiti o ti serve un avvocato', intro: 'Rateizzazioni, procedure per uscire dai debiti, avvocato pagato dallo Stato e conciliazioni gratuite.', f: (x) => haK(x, 'debiti', 'legale') || /oncilia/.test(x.t) },
+  { slug: 'hai-debiti-o-serve-un-avvocato', ris: true, ic: '⚖️', nome: 'Hai debiti o ti serve un avvocato', intro: 'Rateizzazioni, procedure per uscire dai debiti, avvocato pagato dallo Stato e conciliazioni gratuite.', f: (x) => haK(x, 'debiti', 'legale') || /oncilia/.test(x.t) },
 ];
-for (const G of GUIDE) { G.att = attive.filter((m) => G.f(m.x)); G.arr = inArrivo.filter((m) => G.f(m.x)); }
+// La guida su debiti e avvocato è essa stessa una pagina dei momenti difficili (ris): lì le misure riservate compaiono.
+for (const G of GUIDE) { G.att = (G.ris ? tutteAttive : attive).filter((m) => G.f(m.x)); G.arr = (G.ris ? misure.filter((m) => m.stato === 'arrivo') : inArrivo).filter((m) => G.f(m.x)); }
 function schedaGuida(m) {
   const x = m.x, P = S.passi(x.todo), ts = S.serve(x);
   return `<div class="card"><h3 style="margin-top:0">${x.i ? esc(x.i) + ' ' : ''}<a href="../bonus/${m.slug}.html">${esc(x.t)}</a></h3>
@@ -724,7 +764,7 @@ ${G.arr.length ? `<h2>In arrivo</h2>${elenco(G.arr, '../', true)}` : ''}
 <p class="note">Le indicazioni sono generali: requisiti e scadenze si verificano sempre sulla pagina ufficiale di ogni misura, oppure con un CAF o un patronato.</p>
 ${adv('fondo-pagina')}`;
   const howto = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: G.nome, numberOfItems: naz.length, itemListElement: naz.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: `${BASE}bonus/${m.slug}.html`, name: m.x.t })) });
-  return pagina({ titolo: `${G.nome}: cosa fare e quali aiuti chiedere (${ANNI}) | ${CFG.nome}`, descr: taglia(`${G.nome}: ${G.intro} ${G.att.length} misure aperte, con i passi da fare e i link ufficiali.`, 158), canon: `${BASE}guide/${G.slug}.html`, corpo, livello: 1, dati: [howto], briciole: [[CFG.nome, ''], ['Guide', 'guide/'], [G.nome, null]] });
+  return pagina({ titolo: `${G.nome}: cosa fare e quali aiuti chiedere (${ANNI}) | ${CFG.nome}`, descr: taglia(`${G.nome}: ${G.intro} ${G.att.length} misure aperte, con i passi da fare e i link ufficiali.`, 158), canon: `${BASE}guide/${G.slug}.html`, corpo, livello: 1, dati: [howto], briciole: [[CFG.nome, ''], ['Guide', 'guide/'], [G.nome, null]], riservata: !!G.ris });
 }
 function paginaGuide() {
   const corpo = `<h1>Cosa fare quando…: le guide di ${esc(CFG.nome)}</h1>
@@ -774,7 +814,7 @@ function paginaChiSiamo() {
   const corpo = `<h1>Chi siamo</h1>
 <p><b>${esc(CFG.nome)}</b> è un servizio indipendente e gratuito che raccoglie in un solo posto i bonus, i contributi e le agevolazioni di Stato, Regioni e Comuni, e aiuta ognuno a capire quali potrebbero riguardarlo. È gestito da ${esc(CFG.titolare)}.</p>
 <h2>Cosa facciamo</h2>
-<ul><li>Seguiamo ${attive.length} misure aperte e ${inArrivo.length} in arrivo, in ${REG.length} Regioni e ${COMUNI.length} Comuni e aree locali.</li>
+<ul><li>Seguiamo ${tutteAttive.length} misure aperte e ${misure.length - tutteAttive.length} in arrivo, in ${REG.length} Regioni e ${COMUNI.length} Comuni e aree locali.</li>
 <li>Per ogni misura scriviamo in parole semplici importo, requisiti, scadenza e cosa fare, con il link alla pagina ufficiale precisa.</li>
 <li>Nell'app, il profilo di ognuno resta sul suo telefono: non chiediamo registrazione.</li></ul>
 <h2>Come lavoriamo</h2>
@@ -862,8 +902,9 @@ function paginaPrivacy() {
 <h2>1. Ricerca e profilo</h2><p>Puoi sfogliare il catalogo senza compilare il profilo. Se chiedi suggerimenti, il browser confronta le misure con età e territorio ed eventualmente con lavoro, famiglia, ISEE e situazioni personali che scegli di indicare. Le risposte, i preferiti e le attività spuntate sono conservati nel browser per ritrovarli quando torni. Fa eccezione la risposta su una situazione di violenza: non viene salvata e sparisce quando chiudi la pagina. Questa funzione serve a fornire il servizio che chiedi. Le indicazioni sono orientative e non decidono l’accesso ad alcuna prestazione.</p>
 <p>Per eliminarli apri <a href="./?v=profilo">Profilo</a> e premi “Cancella i dati salvati”. Se il dispositivo è condiviso, elimina il profilo dopo l’uso. Puoi omettere le informazioni sulla salute. Non inviare certificati, documenti o credenziali.</p>
 <h2>2. Statistiche web · ${statoStat}</h2>
-${abilita ? `<p>Solo col consenso (art. 6.1.a GDPR) usiamo <b>Google Analytics 4</b>, servizio di Google Ireland Limited, per contare visite, pagine viste e clic verso i siti degli enti, e capire come migliorare il servizio. Google agisce come responsabile del trattamento per nostro conto.</p>
-<p>Google Analytics si attiva solo sulle pagine pubbliche del sito (schede dei bonus, Regioni, Comuni, temi, pagine per tema e Regione, scadenze) e mai nella schermata dell’app dove compili il profilo, né nell’app installata. Inviamo l’indirizzo della pagina senza parametri, il titolo della pagina e alcuni eventi prestabiliti (pagina vista, clic verso un ente, contatto Pro). Non inviamo le risposte del profilo, l’ISEE, il Comune, l’età o le parole cercate. Google Analytics 4 non registra né conserva gli indirizzi IP; Google Signals e la personalizzazione degli annunci sono disattivati.</p>
+${abilita ? `<p>Solo col consenso (art. 6.1.a GDPR) usiamo <b>Google Analytics 4</b>, servizio di Google Ireland Limited, per contare visite e pagine viste e per capire quali passi della ricerca funzionano, così da migliorare il servizio. Google agisce come responsabile del trattamento per nostro conto.</p>
+<p>Inviamo l’indirizzo della pagina senza parametri, il titolo della pagina e alcuni eventi prestabiliti, senza altri dati: pagina vista, zona scelta, categoria scelta, dettagli di un bonus aperti, clic verso un ente, bonus salvato, promemoria creato, condivisione, contatto Pro. L’evento dice solo che il passo è avvenuto: non quale zona o categoria hai scelto. Non inviamo le risposte del profilo, l’ISEE, il Comune, l’età o le parole cercate. Google Analytics 4 non registra né conserva gli indirizzi IP; Google Signals e la personalizzazione degli annunci sono disattivati.</p>
+<p>Nella schermata dell’app dove compili il profilo il programma di Google non viene caricato: i passi fatti lì passano da una pagina vuota e separata, che riceve solo il nome del passo. Nessuna statistica nell’app installata, né nelle pagine sui <a href="momenti-difficili.html">momenti difficili</a> (debiti, avvocato, violenza).</p>
 <p>I dati sugli eventi sono conservati da Google fino a 14 mesi. Google può trattare dati negli Stati Uniti; per questi trasferimenti si basa sull’EU-U.S. Data Privacy Framework e sulle clausole contrattuali tipo. Il browser conserva la tua scelta per sei mesi.</p>
 <p>Rifiutare non limita il servizio. Puoi revocare il consenso da “Preferenze cookie” in qualsiasi momento: la revoca blocca i nuovi invii e cancella i cookie di Google Analytics da questo browser, senza modificare la liceità dei trattamenti precedenti. Dettagli nella <a href="cookie.html">cookie policy</a> e nelle <a href="https://policies.google.com/technologies/partner-sites?hl=it" rel="noreferrer">informazioni di Google sull’uso dei dati</a>.</p><p><button class="btn" type="button" data-preferenze-cookie>Gestisci le preferenze</button></p>` : '<p>Le statistiche facoltative sono disattivate. Il sito non usa strumenti di statistica né di profilazione pubblicitaria.</p>'}
 ${conteggio ? `<h2>3. Conteggio anonimo degli ingressi</h2>
@@ -904,16 +945,16 @@ function paginaCookie() {
 </section>
 <h2>Che cosa misuriamo</h2>
 ${conteggio ? `<p><b>Gli ingressi, per tutti e senza cookie.</b> Contiamo quante volte si entra nel sito e quali pagine si aprono, con il servizio GoatCounter (dati in Finlandia e in Germania). Non scriviamo niente nel browser e non riconosciamo chi torna. Se non vuoi essere contato, usa il pulsante qui sopra. Tutti i dettagli sono nell’<a href="privacy.html">informativa privacy</a>.</p>
-` : ''}${abilita?`<p>Se accetti, usiamo <b>Google Analytics 4</b> (Google Ireland Limited) per sapere quante persone usano il sito, quali pagine aprono e quanti clic portano ai siti degli enti. Ci serve per migliorare Spicci.</p>
-<dl><div><dt>Pagine viste</dt><dd>L’indirizzo e il titolo della pagina pubblica che apri, senza parametri. Mai la schermata del profilo nell’app.</dd></div>
-<div><dt>Clic verso gli enti</dt><dd>Un evento “clic verso un ente” quando apri il sito ufficiale di un bonus da una scheda, e “contatto Pro” quando apri l’email di Spicci Pro. Senza il nome del bonus né la destinazione.</dd></div>
+` : ''}${abilita?`<p>Se accetti, usiamo <b>Google Analytics 4</b> (Google Ireland Limited) per sapere quante persone usano il sito, quali pagine aprono e fin dove arrivano nella ricerca. Ci serve per migliorare Spicci.</p>
+<dl><div><dt>Pagine viste</dt><dd>L’indirizzo e il titolo della pagina pubblica che apri, senza parametri. Della schermata dell’app parte solo il fatto che è stata aperta.</dd></div>
+<div><dt>Passi fatti</dt><dd>Un evento senza altri dati quando scegli una zona o una categoria, apri i dettagli di un bonus, vai al sito ufficiale, salvi un bonus, crei un promemoria o condividi, e “contatto Pro” quando apri l’email di Spicci Pro. Dice solo che il passo è avvenuto: mai quale zona o categoria, mai le tue risposte.</dd></div>
 <div><dt>Misurazione automatica di Google</dt><dd>Google Analytics può registrare anche scorrimento della pagina e clic verso altri siti. Provenienza della visita (per esempio un motore di ricerca), tipo di dispositivo e browser, Paese e città approssimativi.</dd></div></dl>
-<p>Google Signals e la personalizzazione degli annunci sono disattivati, e Google Analytics 4 non conserva gli indirizzi IP. ${conteggio ? 'Google Analytics non si attiva mai' : 'Nessuna statistica'} nell’app installata, nella schermata del profilo, nelle pagine su cookie, privacy e termini o nella pagina di errore.</p>`:conteggio?'':'<p>Il sito non usa strumenti di statistica. Le statistiche sono disattivate.</p>'}
+<p>Google Signals e la personalizzazione degli annunci sono disattivati, e Google Analytics 4 non conserva gli indirizzi IP. ${conteggio ? 'Google Analytics non si attiva mai' : 'Nessuna statistica'} nell’app installata, nelle pagine su cookie, privacy e termini, nelle pagine sui momenti difficili (debiti, avvocato, violenza) o nella pagina di errore. Nella schermata del profilo il programma di Google non viene caricato: i passi fatti lì passano da una pagina vuota e separata.</p>`:conteggio?'':'<p>Il sito non usa strumenti di statistica. Le statistiche sono disattivate.</p>'}
 <h2>Che cosa rimane nel browser</h2>
 <p>Spicci usa soprattutto la memoria locale del dispositivo e la cache. Questi strumenti, come i cookie, possono conservare informazioni tra una visita e l’altra. Puoi rimuoverle dalle impostazioni del browser.</p>
 <dl>
 <div><dt>Profilo e preferiti</dt><dd>Se li usi, <code>contochiaro-profilo-v3</code> e <code>spicci-miei-v1</code> conservano risposte, preferiti e passaggi spuntati fino alla cancellazione. La risposta su una situazione di violenza non viene salvata. Da <a href="./?v=profilo">Profilo</a> scegli “Cancella i dati salvati”.</dd></div>
-<div><dt>Ricerca iniziata da una pagina</dt><dd>Se scrivi Comune ed età in una pagina del sito, <code>spicci-inizio</code> li passa all’app nella stessa scheda del browser. Si cancella appena l’app li legge, e comunque quando chiudi la scheda. Non passano mai dall’indirizzo.</dd></div>
+<div><dt>Ricerca iniziata da una pagina</dt><dd>Se scrivi il tuo Comune in una pagina del sito, <code>spicci-inizio</code> lo passa all’app nella stessa scheda del browser. Si cancella appena l’app lo legge, e comunque quando chiudi la scheda. Non passa mai dall’indirizzo.</dd></div>
 <div><dt>Controllo lampo</dt><dd><code>spicci-lampo</code> ricorda le voci che hai spuntato, fino al trimestre successivo.</dd></div>
 <div><dt>Avvio e uso offline</dt><dd><code>spicci-app</code> riconosce l’app per la sessione della scheda. <code>spicci-ultima</code> ricorda il giorno dell’ultima visita, per mostrarti le novità arrivate nel frattempo. Se cerchi per un’altra persona, <code>contochiaro-profilo-v3-mio</code> tiene da parte il tuo profilo finché non torni al tuo. <code>cc_ioshint</code> ricorda che hai detto no all’invito a installare l’app, fino alla cancellazione. La cache <code>spicci-*</code> conserva le risorse del sito fino all’aggiornamento o alla rimozione.</dd></div>
 ${abilita?`<div><dt>Scelta tecnica</dt><dd><code>spicci-consenso</code> ricorda accettazione o rifiuto, data, versione dell’informativa e servizio per sei mesi su questo browser. Alla prima richiesta, chiudere con la X o con Esc lascia disattivate le opzioni ancora da scegliere.</dd></div>
@@ -966,8 +1007,8 @@ ${corpo}
 function paginaAiuto() {
   const corpo = `<h1>Aiuto e contatti</h1>
 <div class="card"><h2 style="margin-top:0">Da dove comincio?</h2>
-<p>La <a href="./?v=profilo">ricerca</a> ha due passi. Nel primo scrivi il Comune (o solo la Regione), l’età e cosa ti serve di più, poi premi “Continua”.</p>
-<p>Il secondo è facoltativo: situazioni, famiglia, ISEE e lavoro. Puoi lasciare tutto vuoto e premere “Vedi i miei aiuti”. Le situazioni delicate stanno in un riquadro a parte: le apri solo se vuoi.</p>
+<p>La <a href="./?v=profilo">ricerca</a> ha due passi. Nel primo scrivi il Comune (o solo la Regione) e scegli cosa ti serve di più, poi premi “Vedi i miei aiuti”: i risultati arrivano subito.</p>
+<p>Il secondo, “Affina, se vuoi”, è facoltativo: età, situazioni, famiglia, ISEE e lavoro. Più rispondi, più l’elenco è preciso. Debiti, avvocato e violenza hanno una sezione a parte, <a href="momenti-difficili.html">Momenti difficili</a>: la apri solo se vuoi.</p>
 <p>Per guardare senza rispondere apri <a href="./?v=tutti">Tutti gli aiuti aperti</a>: sono divisi in bonus e contributi, aiuti di Regioni e Comuni e tutele di base.</p></div>
 <h2>Domande frequenti</h2>
 <p><b>Serve un account?</b> No. Le risposte al profilo restano nel browser sul dispositivo. Consulta la <a href="privacy.html">pagina sulla privacy</a> per i dati tecnici e gli altri trattamenti.</p>
@@ -1022,7 +1063,7 @@ const adsTxt = () => `google.com, ${CFG.adsense.replace(/^ca-/, '')}, DIRECT, f0
 function sitemap() {
   const u = (p, f, pr) => { if (!IMPRONTE[p]) throw new Error('Pagina della sitemap senza impronta: ' + p); return `  <url><loc>${BASE}${p}</loc><lastmod>${IMPRONTE[p][1]}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`; };
   const righe = [u('', 'daily', '1.0'), u('bonus/', 'daily', '0.9'), u(PAG_ANNO, 'daily', '1.0'), u(PAG_MANOVRA, 'weekly', '0.9'), u('regioni/', 'daily', '0.9'), u('scadenze.html', 'daily', '0.8'), u('temi/', 'daily', '0.9'), u('temi/nuovi-bonus.html', 'daily', '0.8'), u('guide/', 'weekly', '0.9'), u('strumenti-utili.html', 'monthly', '0.7'),
-    u('aiuti/', 'weekly', '0.8'), u('come-verifichiamo.html', 'weekly', '0.6'), u('fonti.html', 'weekly', '0.5'), u('chi-siamo.html', 'monthly', '0.5'), u('contatti.html', 'yearly', '0.4'), u('aiuto.html', 'monthly', '0.4'), u('pro.html', 'monthly', '0.5'),
+    u('aiuti/', 'weekly', '0.8'), u('momenti-difficili.html', 'weekly', '0.6'), u('come-verifichiamo.html', 'weekly', '0.6'), u('fonti.html', 'weekly', '0.5'), u('chi-siamo.html', 'monthly', '0.5'), u('contatti.html', 'yearly', '0.4'), u('aiuto.html', 'monthly', '0.4'), u('pro.html', 'monthly', '0.5'),
     u('pubblicita.html', 'monthly', '0.4'), u('privacy.html', 'yearly', '0.2'), u('cookie.html', 'yearly', '0.2'), u('termini.html', 'yearly', '0.2')];
   for (const G of GUIDE) righe.push(u(`guide/${G.slug}.html`, 'weekly', '0.9'));
   for (const T of TEMI) righe.push(u(`temi/${T.slug}.html`, 'daily', '0.9'));
@@ -1056,7 +1097,10 @@ for (const T of TEMI) atteso.set(P('temi', T.slug + '.html'), paginaTema(T));
 for (const C of CAMPAGNE) { atteso.set(P('aiuti', C.slug + '.html'), paginaCampagna(C, null)); for (const r of REG) if (C.reg[r]) atteso.set(P('aiuti', `${C.slug}-${slugReg(r)}.html`), paginaCampagna(C, r)); }
 atteso.set(P('aiuti', 'index.html'), paginaCampagne());
 atteso.set(P('come-verifichiamo.html'), paginaVerifica());
-for (const m of attive) if (m.ics) atteso.set(P('promemoria', m.slug + '.ics'), fileIcs(m));
+atteso.set(P('momenti-difficili.html'), paginaDifficili());
+// Il ponte: la pagina vuota che la schermata dell'app apre in un riquadro nascosto per contare i passi fatti, solo con il consenso (sito.js).
+atteso.set(P('misura.html'), `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${esc((html.match(/<title>([^<]*)<\/title>/) || [])[1] || CFG.nome)}</title></head><body><script src="sito-config.js?v=${VER_CONFIG}"></script><script src="sito.js?v=${VER_SITO}" data-pagina="ponte"></script></body></html>\n`);
+for (const m of tutteAttive) if (m.ics) atteso.set(P('promemoria', m.slug + '.ics'), fileIcs(m));
 atteso.set(P('promemoria', 'controllo-lampo.ics'), icsLampo());
 // Gli identificativi dei disegni nell'app contano quante volte sono stati usati: qui si fissano, così il file non cambia da solo.
 for (const r of REG) atteso.set(P('immagini', 'regioni', slugReg(r) + '.svg'), S.SC.svg(r).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" ').replace(/sc\d+/g, 'cielo').replace(' preserveAspectRatio="xMidYMid slice"', '').replace(' aria-hidden="true" focusable="false"', '') + '\n');

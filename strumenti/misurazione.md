@@ -36,30 +36,51 @@ Dal 15 dicembre 2026, su decisione del titolare, le statistiche del sito usano *
 
 ## Come funziona
 - L'ID sta solo in `strumenti/sito.json` (campo `ga4`). `node strumenti/genera-pagine.mjs` lo copia in `sito-config.js` con il criterio `ga1` e aggiorna privacy e cookie policy. Con `ga4` vuoto le statistiche sono spente e il banner non chiede nulla.
-- `sito.js` carica `gtag.js` **solo dopo** "Accetta statistiche" nel banner. Consent Mode v2: `analytics_storage` concesso, `ad_storage`, `ad_user_data` e `ad_personalization` sempre negati. Google Signals e personalizzazione degli annunci disattivati.
-- **Mai** nella schermata dell'app (`index.html`, `data-pagina="app"`), nell'app installata, nei frame, con Global Privacy Control, nelle pagine cookie/privacy/termini/404.
-- Il codice di Spicci genera una sola `page_view` per documento visibile, con titolo e indirizzo della pagina pubblica **senza parametri né frammento**. Per la provenienza imposta solo l’origine HTTP o HTTPS. Le misurazioni automatiche dello stream di Google vanno controllate separatamente.
-- `sp_apri_ente` conta un clic sul link ufficiale HTTPS esterno di una scheda in `bonus/`. Il generatore lo identifica con `data-sp-ente` e `target="_blank"`. Il conteggio indica un clic, senza confermare la presentazione o l’accoglimento della domanda. Non sommarlo all’evento automatico `click` di Google.
-- `sp_contatto_pro` conta l’apertura del collegamento email Pro. I due eventi personalizzati sono privi di parametri aggiuntivi. Non inviamo eventi di ricerca, compilazione del profilo, scelta dei filtri o salvataggio dei promemoria.
-- Dall'1 gennaio 2027 la prima richiesta è una striscia in basso che non blocca la pagina. Dati raccolti, eventi e versione dell'informativa non sono cambiati, quindi chi aveva già scelto non rivede la domanda.
-- Le pagine delle campagne (`aiuti/`) si misurano come le altre: una `page_view` per visita, con il loro indirizzo. Ogni annuncio ha la sua pagina, quindi l'indirizzo dice già da quale annuncio arriva la visita, senza sigle nell'indirizzo. Vedi `strumenti/campagne.md`.
-- Scelta salvata nel browser (`spicci-consenso`, versione `ga1`, informativa `2026-12-15.2`) per sei mesi. Alla revoca o alla scadenza: consenso negato, `ga-disable-<ID>` e cancellazione dei cookie `_ga` e `_ga_*`.
+- `sito.js` carica `gtag.js` **solo dopo** "Accetta statistiche". Consent Mode v2: `analytics_storage` concesso, `ad_storage`, `ad_user_data` e `ad_personalization` sempre negati. Google Signals e personalizzazione degli annunci disattivati.
+- **Mai** nell'app installata, nei frame di altri siti, con Global Privacy Control, nelle pagine cookie/privacy/termini/404 e nelle pagine dei momenti difficili (segno `spicci-riservata`: lì non compare nemmeno la richiesta sui cookie).
+- Nella schermata dell'app (`index.html`) il programma di Google **non si carica mai**. I passi fatti lì passano dal ponte (vedi sotto).
+- Il codice di Spicci genera una sola `page_view` per documento visibile, con titolo e indirizzo della pagina pubblica **senza parametri né frammento**. Per la provenienza imposta solo l'origine HTTP o HTTPS. Le misurazioni automatiche dello stream di Google vanno controllate separatamente.
+- Le pagine delle campagne (`aiuti/`) si misurano come le altre: ogni annuncio ha la sua pagina, quindi l'indirizzo dice già da quale annuncio arriva la visita, senza sigle nell'indirizzo. Vedi `strumenti/campagne.md`.
+- La prima richiesta è una striscia in basso che non blocca la pagina. Scelta salvata nel browser (`spicci-consenso`, versione `ga1`, informativa `2027-01-02.1`) per sei mesi. Alla revoca o alla scadenza: consenso negato, `ga-disable-<ID>` e cancellazione dei cookie `_ga` e `_ga_*`.
+
+## Passi fatti (dal 2 gennaio 2027)
+Chiesti dal titolare ("traccia 4 eventi chiave prima di scalare budget": scelta della Regione, scelta della categoria, apertura del dettaglio, clic sul sito ufficiale, più salvataggio e promemoria). Sono sette eventi, **tutti senza parametri**: dicono che il passo è avvenuto, mai quale zona, categoria o bonus, mai una risposta del profilo.
+
+| Evento | Quando parte | Dove |
+|---|---|---|
+| `sp_sceglie_zona` | la persona scrive il Comune o sceglie la Regione (una volta per pagina) | app, pagine per gli annunci, filtri di temi e Regioni |
+| `sp_sceglie_categoria` | sceglie "Cosa ti serve" o una categoria nei filtri (una volta per pagina) | app, filtri |
+| `sp_apri_dettaglio` | apre "Come averlo" nell'app; sul sito, la pagina di un bonus | app, `bonus/` |
+| `sp_apri_ente` | tocca il link al sito ufficiale | app, `bonus/` |
+| `sp_salva` | salva un bonus con la stella o spunta il primo passo fatto | app, `bonus/` |
+| `sp_promemoria` | aggiunge una scadenza al calendario | app, `bonus/`, `scadenze.html` |
+| `sp_condividi` | tocca "Condividi" | app, `bonus/` |
+
+Resta `sp_contatto_pro` (apertura dell'email nella pagina Pro).
+
+- Le pagine non inviano niente: lanciano un segnale interno (`spicci-passo`). Solo `sito.js` decide se contarlo: serve il consenso, il segnale non deve venire da una parte con `data-riservata` (momenti difficili), zona e categoria contano una volta per pagina, al massimo 40 passi per pagina.
+- **Il ponte.** Nella schermata dell'app il programma di Google non si carica: con il consenso (dato su una pagina pubblica) l'app apre `misura.html` in un riquadro nascosto dello stesso sito. Il ponte riceve solo il nome del passo, da un elenco fisso, e lo passa a Google con l'indirizzo `https://spiccibonus.it/`. Non vede il modulo, le risposte, le schede aperte. Nell'app la richiesta sui cookie non compare: lì si contano solo i passi di chi ha già accettato.
+- Chi aveva accettato prima del 2 gennaio 2027 rivede la richiesta: l'informativa è cambiata (versione `2027-01-02.1`). Chi aveva rifiutato non viene disturbato fino alla scadenza dei sei mesi.
+- Che cosa **non** si può sapere, per scelta: quale bonus viene salvato o condiviso di più dentro l'app. Sul sito si vede dalle pagine: `sp_condividi`, `sp_promemoria` e `sp_apri_ente` arrivano con l'indirizzo della pagina `bonus/…` da cui partono. Per avere il nome anche dall'app servono la richiesta del titolare, una nuova informativa e testi aggiornati.
 
 ## Impostazioni nella proprietà Google Analytics (da fare una volta, dal titolare)
 - Amministrazione → Raccolta e conservazione dei dati → Conservazione dei dati: **14 mesi** (è quanto dice l'informativa).
 - Amministrazione → Raccolta e conservazione dei dati → Google Signals: **disattivato**.
+- Amministrazione → Visualizzazione dei dati → Eventi: dopo un giorno o due di traffico compaiono gli eventi `sp_…`. Segna come **evento chiave** `sp_apri_ente` (è il risultato che conta: la persona va sul sito dell'ente) e, se vuoi un secondo traguardo, `sp_salva`.
+- Esplora → Esplorazione imbuto: passi `page_view` → `sp_sceglie_zona` → `sp_apri_dettaglio` → `sp_apri_ente`. Dice in quale passo si perde più gente. Come leggerlo e quando intervenire: `strumenti/decidere-dai-dati.md`.
 
 ## Controlli
-`node strumenti/verifica.mjs` esegue `strumenti/verifica-statistiche.mjs` senza rete. I test coprono rifiuto, X ed Esc, accettazione, assenza di parametri privati, clic ammessi ed esclusi, revoca e nuova accettazione anche tra schede, cancellazione dei cookie, memoria bloccata, scadenza, informativa cambiata, pagine escluse e app.
+`node strumenti/verifica.mjs` esegue `strumenti/verifica-statistiche.mjs` senza rete. I test coprono rifiuto, X ed Esc, accettazione, assenza di parametri privati, clic ammessi ed esclusi, revoca e nuova accettazione anche tra schede, cancellazione dei cookie, memoria bloccata, scadenza, informativa cambiata, pagine escluse e app. Per i passi fatti (punto 4c): niente senza consenso, nessun parametro, niente dalle parti riservate, zona e categoria una volta sola, il ponte accetta solo i nomi dell'elenco e solo dalla pagina che lo ha aperto.
 
-Prima di aumentare la spesa, controllare su un dispositivo di prova il traffico del browser e gli eventi ricevuti nella proprietà GA4. I test locali controllano la coda dei comandi e il caricamento richiesto dal sito. Non verificano la ricezione su Google, le impostazioni dello stream o l’attribuzione degli annunci.
+Prima di aumentare la spesa, controllare su un dispositivo di prova il traffico del browser e gli eventi ricevuti nella proprietà GA4. I test locali controllano la coda dei comandi e il caricamento richiesto dal sito. Non verificano la ricezione su Google, le impostazioni dello stream o l'attribuzione degli annunci.
 
-1. In una nuova sessione, rifiutare le statistiche e aprire una scheda. Nessuna richiesta a Google Analytics o Tag Manager deve partire.
-2. Accettare, aprire una scheda e seguire il link ufficiale una volta. Controllare una sola visualizzazione della scheda e un solo `sp_apri_ente`. Verificare che misurazione avanzata, ricerca sul sito e interazioni con moduli non inviino contenuti o parametri dei filtri.
-3. Revocare e riprovare dalla scheda già aperta. Controllare che cessino gli invii e che i cookie `_ga` e `_ga_*` siano rimossi.
-4. Confrontare i clic ufficiali con le visite alle pagine di destinazione per cui è stato dato il consenso. Il costo per clic della campagna va letto nella piattaforma pubblicitaria. Le visite rilevate da GA4 non coprono chi rifiuta o usa l’app: per il totale vale il conteggio anonimo.
+1. In una nuova sessione, rifiutare le statistiche, aprire una scheda e fare una ricerca nell'app. Nessuna richiesta a Google Analytics o Tag Manager deve partire.
+2. Accettare su una pagina pubblica, aprire una scheda e seguire il link ufficiale una volta. In Amministrazione → DebugView (o in Rapporti → Tempo reale) devono comparire una visualizzazione, un `sp_apri_dettaglio` e un `sp_apri_ente`, senza parametri oltre a quelli standard di Google.
+3. Con il consenso dato, fare una ricerca nell'app: devono comparire `sp_sceglie_zona`, `sp_sceglie_categoria` e, aprendo "Come averlo", `sp_apri_dettaglio`, tutti con l'indirizzo `https://spiccibonus.it/`. Aprendo "Momenti difficili" non deve comparire niente.
+4. Revocare e riprovare dalla scheda già aperta. Controllare che cessino gli invii e che i cookie `_ga` e `_ga_*` siano rimossi.
+5. Confrontare i clic ufficiali con le visite alle pagine di destinazione per cui è stato dato il consenso. Il costo per clic della campagna va letto nella piattaforma pubblicitaria. Le visite rilevate da GA4 non coprono chi rifiuta o usa l'app installata: per il totale vale il conteggio anonimo.
 
 Il conteggio anonimo ha prove sue (punto 4b): conta una volta sola chi rifiuta e chi accetta, non porta con sé dati privati, non scrive niente, resta fermo per app, frame, Global Privacy Control, robot ed esclusi, e da spento non manda nulla.
 
 ## Per cambiare
-Nuove finalità, nuovi eventi o parametri richiedono: nuova versione del criterio e dell'informativa in `sito.js` e in `genera-pagine.mjs`, testi di privacy e cookie aggiornati, test aggiornati, approvazione del titolare. AdSense resta spento finché il titolare non lo approva (servirà una gestione del consenso pubblicitario certificata).
+Nuove finalità, nuovi eventi, un parametro o un'altra destinazione richiedono: la richiesta del titolare, una nuova versione dell'informativa in `sito.js` (`INFORMATIVA`: chi aveva accettato viene richiesto di nuovo), testi di privacy e cookie aggiornati in `genera-pagine.mjs`, test aggiornati. AdSense resta spento finché il titolare non lo approva (servirà una gestione del consenso pubblicitario certificata).

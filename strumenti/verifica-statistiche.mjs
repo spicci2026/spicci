@@ -2,6 +2,7 @@
 // Controlla che: niente parta prima del consenso; mai nell'app, nella schermata del profilo, nelle pagine informative,
 // con GPC o in un frame; nessun parametro dell'indirizzo arrivi a Google; la revoca fermi gli invii e cancelli i cookie.
 // Il conteggio anonimo degli ingressi (punto 4b) ha le sue regole: conta tutti, ma non scrive niente e non manda dati privati.
+// I passi fatti (punto 4c, dal 2/1/2027) partono solo con il consenso, senza parametri, mai dalle parti riservate; dall'app passano dal ponte.
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
@@ -11,7 +12,7 @@ const GA = 'G-PF66EELP9N';
 const chiave = 'spicci-consenso';
 function prova({ url = host + '/bonus/prova.html?privato=segreto#segreto', id = GA, v = 'ga1', gpc = false, app = false, embedded = false, errore = false,
   mem = new Map(), blocco = false, sessioneBloccata = false, sponsor = null, pagina = 'sito', cookie = '', striscia = false,
-  conteggio = '', da = 'https://www.google.it/search?q=segreto', canonica = '', automa = false, nascosta = false } = {}) {
+  conteggio = '', da = 'https://www.google.it/search?q=segreto', canonica = '', automa = false, nascosta = false, riservata = false, dentro = false } = {}) {
   const inviati = []; const segnali = {}; let tempo = Date.UTC(2026, 1, 1, 13); let biscotti = cookie;
   function listen(k, f) { segnali[k] = f; }
   let el = (tipo) => {
@@ -24,9 +25,14 @@ function prova({ url = host + '/bonus/prova.html?privato=segreto#segreto', id = 
   if (striscia) { const crea = el; el = (tipo) => { const n = crea(tipo); if (tipo === 'dialog') { n.show = () => { n.aperta = 'striscia'; }; n.showModal = () => { n.aperta = 'finestra'; }; n.contains = () => false; } return n; };
     corpo.prepend = (n) => { corpo.children = [n, ...corpo.children.filter((c) => c !== n)]; }; corpo.classList = { add: (c) => classi.add(c), remove: (c) => classi.delete(c) }; }
   const testa = el('head'), ris = { hidden: false }, avviso = el('p'), revoca = el('button'), esci = el('button'); esci.hidden = true;
+  // Il riquadro nascosto del ponte: qui si annota quello che l'app gli passa.
+  const crea = (tipo) => { const n = el(tipo); if (tipo === 'iframe') { n.posta = []; n.contentWindow = { postMessage: (m, o) => n.posta.push([JSON.parse(JSON.stringify(m)), o]) }; } return n; };
+  // La pagina che contiene il ponte: l'app (stessa origine) oppure un altro sito, che non si lascia leggere.
+  const genitore = { posta: [], postMessage(m, o) { this.posta.push([m, o]); } };
+  Object.defineProperty(genitore, 'location', { get() { if (dentro === 'altro') throw Error('altra origine'); return { origin: host }; } });
   const documento = { currentScript: { src: host + '/sito.js', getAttribute() { return pagina; } }, referrer: da, hidden: nascosta,
-    title: 'Titolo | Spicci', readyState: 'complete', body: corpo, head: testa, createElement: (tipo) => el(tipo),
-    querySelector(q) { return q === 'link[rel="canonical"]' ? (canonica ? { href: canonica } : null) : q === 'main' ? main : (errore && q === 'meta[name="robots"][content="noindex"]' ? {} : null); }, querySelectorAll() { return []; },
+    title: 'Titolo | Spicci', readyState: 'complete', body: corpo, head: testa, createElement: crea,
+    querySelector(q) { return q === 'meta[name="spicci-riservata"]' ? (riservata ? {} : null) : q === 'link[rel="canonical"]' ? (canonica ? { href: canonica } : null) : q === 'main' ? main : (errore && q === 'meta[name="robots"][content="noindex"]' ? {} : null); }, querySelectorAll() { return []; },
     getElementById(k) { return k === 'v-perte' ? ris : k === 'sp-stato-locale' ? avviso : k === 'sp-revoca' ? revoca : k === 'sp-nonconta' ? esci : null; }, addEventListener: listen };
   Object.defineProperty(documento, 'cookie', { get: () => biscotti, set: (s) => { const n = s.split('=')[0]; if (/expires=Thu, 01 Jan 1970/.test(s)) biscotti = biscotti.split(';').map((x) => x.trim()).filter((x) => x && x.split('=')[0] !== n).join('; '); } });
   const W = { Date: class extends Date { static now() { return tempo; } }, Intl, URL, navigator: { globalPrivacyControl: gpc, standalone: app, webdriver: automa },
@@ -36,11 +42,11 @@ function prova({ url = host + '/bonus/prova.html?privato=segreto#segreto', id = 
       setItem(k, t) { if (blocco) throw Error(); mem.set(k, t); } },
     // Senza conteggio nessuna richiesta diretta è ammessa; con il conteggio si registrano indirizzo e opzioni.
     fetch(u, o) { if (!conteggio) throw Error('nessun invio diretto'); inviati.push([u, o]); return Promise.resolve(); }, document: documento };
-  W.window = W; W.top = embedded ? {} : W;
+  W.window = W; W.top = dentro ? genitore : embedded ? {} : W; W.parent = dentro ? genitore : W;
   vm.runInNewContext(sorgente, W);
   const dl = () => JSON.parse(JSON.stringify((W.dataLayer || []).map((a) => Array.from(a))));
   return {
-    W, avviso, revoca, esci, mem, segnali, classi, inviati, documento,
+    W, avviso, revoca, esci, mem, segnali, classi, inviati, documento, genitore, ponte: () => corpo.children.find((c) => c.tipo === 'iframe'),
     get richieste() { return dl().filter((a) => a[0] === 'event'); },
     get dataLayer() { return dl(); },
     get script() { return testa.children.filter((c) => c.tipo === 'script'); },
@@ -84,7 +90,7 @@ const bl = prova({ blocco: true }); bl.bottoni()[1].onclick(); bl.click(); asser
 const t = prova();
 assert.equal(t.bottoni()[0].textContent, 'Rifiuta'); assert.equal(t.bottoni()[1].textContent, 'Accetta statistiche');
 t.bottoni()[1].onclick();
-assert.equal(JSON.parse(t.mem.get(chiave)).info, '2026-12-15.2');
+assert.equal(JSON.parse(t.mem.get(chiave)).info, '2027-01-02.1');
 assert.equal(t.script.length, 1); assert.equal(t.script[0].src, 'https://www.googletagmanager.com/gtag/js?id=' + GA);
 assert.equal(t.script[0].referrerPolicy, 'no-referrer');
 const consenso = t.dataLayer.find((a) => a[0] === 'consent' && a[1] === 'default');
@@ -92,17 +98,18 @@ assert.deepEqual(consenso[2], { analytics_storage: 'granted', ad_storage: 'denie
 const conf = t.dataLayer.find((a) => a[0] === 'config');
 assert.equal(conf[1], GA); assert.equal(conf[2].allow_google_signals, false); assert.equal(conf[2].allow_ad_personalization_signals, false); assert.equal(conf[2].send_page_view, false);
 assert.equal(conf[2].page_referrer, 'https://www.google.it/');
-assert.equal(t.richieste.length, 1); assert.equal(t.richieste[0][1], 'page_view');
+// La pagina di un bonus conta anche come "dettaglio aperto", senza parametri.
+assert.equal(t.richieste.length, 2); assert.equal(t.richieste[0][1], 'page_view'); assert.deepEqual(t.richieste[1].slice(1), ['sp_apri_dettaglio', {}]);
 assert.equal(t.richieste[0][2].page_location, host + '/bonus/prova.html'); assert.equal(t.inviati.length, 0);
-t.segnali.visibilitychange(); t.segnali.pageshow({ persisted: true }); assert.equal(t.richieste.length, 1);
+t.segnali.visibilitychange(); t.segnali.pageshow({ persisted: true }); assert.equal(t.richieste.length, 2);
 t.form();
 for (const opt of [{ isTrusted:false }, { defaultPrevented:true }, { type:'auxclick', button:2 }, { ente:false },
   { href:host + '/bonus/altro.html' }, { href:'http://ente.example/' }, { href:'mailto:segreto@ente.example', pro:true }]) {
   t.click(opt);
-  assert.equal(t.richieste.length, 1, 'Clic non valido registrato: ' + JSON.stringify(opt));
+  assert.equal(t.richieste.length, 2, 'Clic non valido registrato: ' + JSON.stringify(opt));
 }
 t.click(); t.click({ type:'auxclick', button:1 });
-assert.deepEqual(t.richieste.slice(1), [['event', 'sp_apri_ente', {}], ['event', 'sp_apri_ente', {}]]);
+assert.deepEqual(t.richieste.slice(2), [['event', 'sp_apri_ente', {}], ['event', 'sp_apri_ente', {}]]);
 assert.equal(t.dataLayer.filter((a) => a[0] === 'consent').length, 1);
 for (const a of t.dataLayer) assert(!JSON.stringify(a).includes('segreto'), 'dato privato inviato a Google');
 assert.equal(t.script.length, 1);
@@ -126,32 +133,32 @@ for (const scelta of ['X', 'Rifiuta', 'Accetta']) {
   assert.deepEqual(Array.from(s.bottoni(), (b) => b.textContent), ['Rifiuta', 'Accetta statistiche']); assert.equal(s.richieste.length, 0); assert.equal(s.script.length, 0);
   assert(/Google Analytics/.test(s.dialogo().querySelector('#sp-cons-p').textContent) && /rifiuti/.test(s.dialogo().querySelector('#sp-cons-p').textContent));
   if (scelta === 'X') s.dialogo().querySelector('.sp-close').onclick(); else s.bottoni()[scelta === 'Rifiuta' ? 0 : 1].onclick();
-  assert(!s.dialogo() && !s.classi.has('sp-con-striscia')); assert.equal(JSON.parse(s.mem.get(chiave)).stat, scelta === 'Accetta'); assert.equal(s.richieste.length, scelta === 'Accetta' ? 1 : 0);
+  assert(!s.dialogo() && !s.classi.has('sp-con-striscia')); assert.equal(JSON.parse(s.mem.get(chiave)).stat, scelta === 'Accetta'); assert.equal(s.richieste.length, scelta === 'Accetta' ? 2 : 0);
   s.apri(); assert.equal(s.dialogo().aperta, 'finestra'); assert(!s.dialogo().className.includes('sp-striscia'));
 }
 // 4. Revoca: niente più invii, Google Analytics disattivato, cookie _ga cancellati.
 const biscotti = '_ga=GA1.1.1; _ga_PF66EELP9N=GS1; altro=1';
 const r = prova({ mem:new Map(t.mem), cookie:biscotti });
-assert.equal(r.cookie, biscotti); const n = r.richieste.length; assert.equal(n, 1);
+assert.equal(r.cookie, biscotti); const n = r.richieste.length; assert.equal(n, 2);
 r.apri(); r.bottoni()[0].onclick(); r.click(); assert.equal(r.richieste.length, n);
 assert.equal(r.W['ga-disable-' + GA], true); assert.equal(r.cookie, 'altro=1');
 assert.equal(r.dataLayer.filter((a) => a[0] === 'consent' && a[1] === 'update' && a[2].analytics_storage === 'denied').length, 1);
 // Riaccettazione dopo la revoca, sulla stessa pagina, senza una vista aggiuntiva.
 r.apri(); r.bottoni()[1].onclick();
 assert.equal(r.W['ga-disable-' + GA], false); assert.deepEqual(r.dataLayer.at(-1), ['consent', 'update', consenso[2]]);
-r.click(); assert.equal(r.script.length, 1); assert.deepEqual(r.richieste.map((a) => a[1]), ['page_view', 'sp_apri_ente']);
+r.click(); assert.equal(r.script.length, 1); assert.deepEqual(r.richieste.map((a) => a[1]), ['page_view', 'sp_apri_dettaglio', 'sp_apri_ente']);
 // Memoria diventata di sola lettura dopo una scelta positiva. La revoca rimane efficace nella pagina.
 const solaLettura = prova({ mem:new Map(t.mem), cookie:biscotti });
 solaLettura.W.localStorage.setItem = solaLettura.W.localStorage.removeItem = () => { throw Error('blocco'); };
 solaLettura.apri(); solaLettura.bottoni()[0].onclick(); solaLettura.segnali.visibilitychange(); solaLettura.click();
-assert.equal(solaLettura.richieste.length, 1); assert.equal(solaLettura.cookie,'altro=1'); assert.equal(solaLettura.W['ga-disable-' + GA], true);
+assert.equal(solaLettura.richieste.length, 2); assert.equal(solaLettura.cookie,'altro=1'); assert.equal(solaLettura.W['ga-disable-' + GA], true);
 // Revoca dalla pagina cookie.
 const gestione = prova({ mem: t.mem, url: host + '/cookie.html' });
 assert.equal(gestione.revoca.hidden, false); assert.equal(gestione.richieste.length, 0);
 gestione.revoca.onclick(); assert(gestione.revoca.hidden); assert(!JSON.parse(gestione.mem.get(chiave)).stat);
-t.segnali.storage({ key:chiave }); t.click(); assert.equal(t.W['ga-disable-' + GA], true); assert.equal(t.richieste.length, 3);
+t.segnali.storage({ key:chiave }); t.click(); assert.equal(t.W['ga-disable-' + GA], true); assert.equal(t.richieste.length, 4);
 gestione.apri(); gestione.bottoni()[1].onclick(); t.segnali.storage({ key:chiave }); t.click();
-assert.equal(t.W['ga-disable-' + GA], false); assert.equal(t.richieste.length, 4); assert.equal(gestione.richieste.length, 0);
+assert.equal(t.W['ga-disable-' + GA], false); assert.equal(t.richieste.length, 5); assert.equal(gestione.richieste.length, 0);
 // 4b. Conteggio anonimo (dal 2/1/2027): conta tutti, prima e senza consenso, ma senza cookie, senza memoria e senza dati privati.
 {
   const campagna = { conteggio: 'spicci', url: host + '/aiuti/affitto-e-bollette-lazio.html?comune=segreto&utm_source=meta#segreto', canonica: host + '/aiuti/affitto-e-bollette-lazio.html', da: 'https://l.instagram.com/?u=segreto' };
@@ -191,13 +198,70 @@ assert.equal(t.W['ga-disable-' + GA], false); assert.equal(t.richieste.length, 4
   assert(/^Impossibile salvare/.test(muro.avviso.textContent)); assert.equal(muro.esci.textContent, 'Non contare le mie visite');
 }
 console.log('Conteggio anonimo degli ingressi controllato: conta tutti una volta sola, senza cookie, senza memoria e senza dati privati.');
+// 4c. Passi fatti (dal 2/1/2027, richiesta del titolare): zona, categoria, dettaglio, ente, salvataggio, promemoria, condivisione.
+{
+  const segno = (x, n, riservato) => x.segnali['spicci-passo']({ detail: n, target: { closest: (s) => (riservato && s === '[data-riservata]' ? {} : null) } });
+  // Senza consenso non parte niente.
+  const no = prova({ url: host + '/temi/bonus-affitto.html' }); segno(no, 'zona'); segno(no, 'dettaglio'); assert.equal(no.richieste.length, 0); assert.equal(no.script.length, 0);
+  // Con il consenso: un evento per passo, senza parametri; zona e categoria una volta per pagina.
+  const si = prova({ url: host + '/temi/bonus-affitto.html', mem: new Map(t.mem) });
+  for (const n of ['zona', 'zona', 'categoria', 'categoria', 'dettaglio', 'dettaglio', 'salva', 'promemoria', 'condividi', 'ente']) segno(si, n);
+  assert.deepEqual(si.richieste.map((a) => a[1]), ['page_view', 'sp_sceglie_zona', 'sp_sceglie_categoria', 'sp_apri_dettaglio', 'sp_apri_dettaglio', 'sp_salva', 'sp_promemoria', 'sp_condividi', 'sp_apri_ente']);
+  for (const a of si.richieste.slice(1)) assert.deepEqual(a[2], {}, 'un passo non porta parametri');
+  // Nomi sconosciuti e parti riservate (momenti difficili) non contano; una pagina non manda più di 40 passi.
+  segno(si, 'altro'); segno(si, 'page_view'); segno(si, 'dettaglio', true); segno(si, 'salva', true); assert.equal(si.richieste.length, 9);
+  for (let i = 0; i < 60; i++) segno(si, 'dettaglio'); assert.equal(si.richieste.length, 41);
+  // Pagine dei momenti difficili: nessuna richiesta sui cookie e nessuna statistica, neanche accettando dalle preferenze.
+  const ris = prova({ url: host + '/bonus/reddito-di-liberta.html', riservata: true }); assert(!ris.dialogo()); ris.apri(); ris.bottoni()[1].onclick(); segno(ris, 'dettaglio'); ris.click();
+  assert.equal(ris.richieste.length, 0); assert.equal(ris.script.length, 0);
+  const risSi = prova({ url: host + '/bonus/reddito-di-liberta.html', riservata: true, mem: new Map(t.mem) }); segno(risSi, 'salva'); assert.equal(risSi.richieste.length, 0); assert.equal(risSi.script.length, 0);
+  // Il conteggio anonimo le conta tutte sotto lo stesso nome: quale pagina è stata aperta non parte.
+  const cr = prova({ conteggio: 'spicci', url: host + '/bonus/reddito-di-liberta.html', canonica: host + '/bonus/reddito-di-liberta.html', riservata: true, da: '' });
+  assert.deepEqual(cr.inviati.map(([u]) => new URL(u).searchParams.get('p')), ['/momenti-difficili', 'ingressi']); assert(!cr.inviati.some(([u]) => /liberta|Titolo/.test(u)));
+  // Schermata dell'app: il programma di Google non si carica mai lì. Con il consenso i passi vanno al ponte, che riceve solo il nome del passo.
+  const app = prova({ url: host + '/?v=perte', pagina: 'app', mem: new Map(t.mem), da: 'https://l.instagram.com/x?y=segreto' });
+  assert.equal(app.script.length, 0); assert.equal(app.richieste.length, 0); assert(!app.dialogo());
+  const riq = app.ponte(); assert(riq && riq.hidden === true); assert.equal(riq.src, host + '/misura.html#' + encodeURIComponent('https://l.instagram.com/'));
+  segno(app, 'zona'); segno(app, 'zona'); segno(app, 'dettaglio'); segno(app, 'dettaglio', true); assert.equal(riq.posta.length, 0); // il ponte non è ancora pronto
+  app.segnali.message({ origin: 'https://altro.example', source: riq.contentWindow, data: 'sp-pronto' }); app.segnali.message({ origin: host, source: {}, data: 'sp-pronto' }); assert.equal(riq.posta.length, 0);
+  app.segnali.message({ origin: host, source: riq.contentWindow, data: 'sp-pronto' });
+  assert.deepEqual(riq.posta, [[{ sp: 'sp_sceglie_zona' }, host], [{ sp: 'sp_apri_dettaglio' }, host]]);
+  segno(app, 'salva'); assert.deepEqual(riq.posta[2], [{ sp: 'sp_salva' }, host]);
+  assert.equal(app.script.length, 0); assert.equal(app.richieste.length, 0); assert(!JSON.stringify(riq.posta).includes('segreto')); assert.equal(app.cookie, '');
+  // Senza consenso, nell'app installata, con Global Privacy Control o a statistiche spente il ponte non nasce.
+  for (const o of [{ mem: new Map() }, { app: true }, { gpc: true }, { id: '' }, { embedded: true }]) { const x = prova({ url: host + '/', pagina: 'app', mem: new Map(t.mem), ...o }); segno(x, 'dettaglio'); assert(!x.ponte(), JSON.stringify(o)); assert.equal(x.script.length, 0); }
+  // Il ponte: indirizzo della schermata dell'app, provenienza ridotta all'origine, solo eventi ammessi e solo dalla pagina che lo ha aperto.
+  const P = prova({ url: host + '/misura.html#' + encodeURIComponent('https://l.instagram.com/'), pagina: 'ponte', dentro: true, mem: new Map(t.mem), da: host + '/?v=perte' });
+  assert(!P.dialogo()); assert.deepEqual(P.genitore.posta, [['sp-pronto', host]]);
+  assert.deepEqual(P.richieste.map((a) => a[1]), ['page_view']); assert.equal(P.richieste[0][2].page_location, host + '/');
+  assert.equal(P.dataLayer.find((a) => a[0] === 'config')[2].page_referrer, 'https://l.instagram.com/'); assert.equal(P.dataLayer.find((a) => a[0] === 'config')[2].page_location, host + '/');
+  const dice = (da, fonte, dati) => P.segnali.message({ origin: da, source: fonte, data: dati });
+  dice(host, P.genitore, { sp: 'sp_apri_dettaglio' }); dice(host, P.genitore, { sp: 'page_view' }); dice(host, P.genitore, { sp: 'altro' }); dice(host, P.genitore, 'sp_salva');
+  dice('https://altro.example', P.genitore, { sp: 'sp_salva' }); dice(host, {}, { sp: 'sp_salva' });
+  assert.deepEqual(P.richieste.map((a) => a[1]), ['page_view', 'sp_apri_dettaglio']); assert.deepEqual(P.richieste[1][2], {});
+  for (const a of P.dataLayer) assert(!JSON.stringify(a).includes('misura') && !JSON.stringify(a).includes('perte'), 'il ponte non manda il proprio indirizzo');
+  // Dal ponte il segnale interno non vale, e una provenienza interna o scritta male resta vuota.
+  P.segnali['spicci-passo']({ detail: 'salva', target: null }); assert.equal(P.richieste.length, 2);
+  for (const h of ['', '#' + encodeURIComponent(host + '/aiuti/'), '#non-un-indirizzo', '#' + encodeURIComponent('javascript:alert(1)')]) assert.equal(prova({ url: host + '/misura.html' + h, pagina: 'ponte', dentro: true, mem: new Map(t.mem) }).dataLayer.find((a) => a[0] === 'config')[2].page_referrer, '');
+  // Il ponte senza consenso, aperto da solo, dentro un altro sito o con Global Privacy Control non fa niente.
+  for (const o of [{ mem: new Map() }, { dentro: false }, { dentro: 'altro' }, { gpc: true }, { app: true }]) { const x = prova({ url: host + '/misura.html', pagina: 'ponte', dentro: true, mem: new Map(t.mem), ...o });
+    x.segnali.message({ origin: host, source: x.genitore, data: { sp: 'sp_salva' } }); assert.equal(x.richieste.length, 0, JSON.stringify(o)); assert.equal(x.script.length, 0); assert(!x.dialogo()); }
+  // Revoca mentre l'app è aperta: il ponte smette di contare.
+  const mem2 = new Map(t.mem), P2 = prova({ url: host + '/misura.html', pagina: 'ponte', dentro: true, mem: mem2 }); assert.equal(P2.richieste.length, 1);
+  mem2.set(chiave, JSON.stringify({ ...JSON.parse(mem2.get(chiave)), stat: false })); P2.segnali.storage({ key: chiave }); P2.segnali.message({ origin: host, source: P2.genitore, data: { sp: 'sp_salva' } }); assert.equal(P2.richieste.length, 1);
+}
+console.log('Passi fatti controllati: solo con il consenso, senza parametri, mai dalle parti riservate; nella schermata dell\'app Google non si carica.');
 // 5. Scadenza dopo sei mesi e informativa cambiata: si chiede di nuovo, nessun invio.
 const sc = prova({ mem:new Map(t.mem), cookie:biscotti });
-sc.avanza(Date.UTC(2026, 7, 1) - Date.UTC(2026, 1, 1) - 1); sc.click(); assert.equal(sc.richieste.length, 2);
-sc.avanza(1); sc.click(); assert.equal(sc.richieste.length, 2); assert.equal(sc.cookie, 'altro=1');
+sc.avanza(Date.UTC(2026, 7, 1) - Date.UTC(2026, 1, 1) - 1); sc.click(); assert.equal(sc.richieste.length, 3);
+sc.avanza(1); sc.click(); assert.equal(sc.richieste.length, 3); assert.equal(sc.cookie, 'altro=1');
 sc.segnali.visibilitychange(); assert(!sc.mem.has(chiave)); assert.equal(sc.W['ga-disable-' + GA], true);
 const old = new Map(t.mem); old.set(chiave, JSON.stringify({ ...JSON.parse(old.get(chiave)), stat: true, info: 'prima' }));
 const obsoleta = prova({ mem: old }); assert(obsoleta.dialogo()); assert.equal(obsoleta.richieste.length, 0);
+// Chi aveva accettato prima del 2/1/2027 (senza i passi fatti) viene richiesto di nuovo; chi aveva rifiutato non viene disturbato.
+const vecchioSi = JSON.stringify({ ...JSON.parse(t.mem.get(chiave)), info: '2026-12-15.2' }), vecchioNo = JSON.stringify({ ...JSON.parse(vecchioSi), stat: false });
+{ const x = prova({ mem: new Map([[chiave, vecchioSi]]) }); assert(x.dialogo()); assert.equal(x.richieste.length, 0); assert.equal(x.script.length, 0); assert(!x.mem.has(chiave));
+  assert(!prova({ url: host + '/', pagina: 'app', mem: new Map([[chiave, vecchioSi]]) }).ponte()); assert(!prova({ mem: new Map([[chiave, vecchioNo]]) }).dialogo()); }
 const vecchia = new Map(); vecchia.set(chiave, JSON.stringify({ v: 'sp1', t: Date.UTC(2026, 0, 20), stat: true, dest: 'https://stat.spiccibonus.it/v1/evento', info: '2026-12-15.1' }));
 const sp1 = prova({ mem: vecchia }); assert(sp1.dialogo()); assert.equal(sp1.richieste.length, 0);
 // 6. Pagine informative e di errore: mai statistiche, neanche accettando.

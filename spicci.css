@@ -34,10 +34,12 @@ button,a,summary,.opt,.bis{transition:background-color .15s,color .15s,border-co
 .kicker{font-size:15px;font-weight:700;color:var(--a2);margin:0 0 14px}
 .kicker span{width:9px;height:9px;background:#009879;border-radius:50%;margin:0 3px;box-shadow:0 0 0 4px #d5f1e7}
 .kicker em{font-style:normal}
-.intro h1{font-size:clamp(36px,4vw,54px);letter-spacing:-.05em;line-height:1.05;margin:0}
+.intro h1{font-size:clamp(32px,3.5vw,46px);letter-spacing:-.05em;line-height:1.07;margin:0}
 .intro h1 span{color:var(--a1);position:relative}
 .intro h1 span:after{content:"";position:absolute;bottom:-5px;right:2%;width:34%;height:8px;transform:rotate(-2deg);border-radius:50%;border-top:5px solid #ffc549;pointer-events:none}
-.lead{font-size:17px;line-height:1.54;max-width:440px;color:var(--muted);margin:20px 0 18px}
+.sicuro{display:flex;align-items:flex-start;gap:7px;max-width:440px;margin:14px 0 0;color:var(--muted);font-size:14.5px;line-height:1.4}
+.sicuro .pic{flex:none;width:18px;height:18px;margin-top:1px;color:var(--a2)}
+.lead{font-size:17px;line-height:1.54;max-width:440px;color:var(--muted);margin:12px 0 18px}
 .village{width:100%;max-width:440px;height:auto;display:block;margin:18px 0 4px}
 .browse{gap:9px;min-height:42px;width:max-content;color:var(--a2);font-size:15px;font-weight:700}
 .esempio{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;max-width:480px}
@@ -59,7 +61,7 @@ button,a,summary,.opt,.bis{transition:background-color .15s,color .15s,border-co
 .passi-form [aria-current=step] b{background:var(--a1);color:#fff}
 #form label{font-size:15px;color:var(--ink)}
 #form .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#form .where{grid-template-columns:minmax(0,1fr) minmax(88px,23%);gap:10px 12px}
+#form .where{grid-template-columns:minmax(0,1fr);gap:10px 12px}
 .place,.age,.grid>*{min-width:0}
 #regBox,#provBox{grid-column:1/-1}
 .pin{position:relative}
@@ -84,6 +86,24 @@ button,a,summary,.opt,.bis{transition:background-color .15s,color .15s,border-co
 #form .bis.on{background:#e5f6ef;border-color:#008573;box-shadow:inset 0 0 0 1px #008573;color:var(--a2)}
 #form .bis:has(input:focus-visible){outline:3px solid #067c6a;outline-offset:2px}
 .steph{color:var(--muted);font-size:15px;margin:0 0 4px}
+/* il secondo passo resta chiuso sotto il primo: una riga sola, facoltativa */
+.apri2{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;margin-top:16px;padding:11px 2px 0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-align:left}
+.apri2 .n2{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:#e6eeeb;color:var(--muted);font-size:13px}
+.apri2 .tx{flex:1;min-width:0}
+.apri2 .tx b{display:block;font-size:15.5px;letter-spacing:-.02em}
+.apri2 small{display:block;font-size:13.5px;font-weight:400;color:var(--muted);line-height:1.35}
+.apri2:after{content:'';width:9px;height:9px;flex:none;margin-right:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+#v-profilo:not(.affina) .passi-form{display:none}
+.eta-riga{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:4px 12px;align-items:center;margin:16px 0 2px}
+#form .eta-riga label{margin:0;font-weight:700;font-size:16px;letter-spacing:-.02em}
+.eta-riga .hint{grid-column:1/-1;font-weight:400;color:var(--muted)}
+/* l'età si può dire anche dai risultati */
+.app .eta-box{margin:14px 0;padding:15px 16px}
+.eta-box h3{margin:0 0 3px;font-size:18px;letter-spacing:-.02em}
+.eta-box .sub{margin:0;font-size:15px}
+.eta-f{display:flex;gap:9px;margin-top:11px}
+.eta-f input{flex:1 1 120px;max-width:170px}
+.eta-f .bt{flex:0 0 auto;padding-inline:20px;min-height:48px}
 #form .opt,.invito .opt{display:flex;align-items:center;min-height:50px;padding:9px 12px 9px 40px;background:white;border:1px solid #d0ddd9;border-radius:12px;color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.25}
 #form .opt:before{content:'';position:absolute;left:12px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:6px;border:1.5px solid #9fb4ae;background:#fff}
 #form .opt:has(input:checked){color:var(--a2);border-color:#008573;background:#e5f6ef;box-shadow:inset 0 0 0 .5px #008573}
@@ -151,7 +171,7 @@ button,a,summary,.opt,.bis{transition:background-color .15s,color .15s,border-co
 .gruppo-ris+.lista{margin-top:12px}
 .app .card h2{font-size:20px}
 .app .chips{gap:7px;padding-bottom:12px}
-.app .chip{min-height:42px;padding:8px 14px}
+.app .chip{min-height:44px;padding:8px 14px}
 .app .chip[aria-pressed=true]{background:var(--a2);border-color:var(--a2);color:#fff}
 .chip span{margin-left:7px;font-weight:400;color:var(--muted)}
 .segmenti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:14px 0 12px;padding:4px;background:#e7f0ec;border-radius:16px}
@@ -178,7 +198,7 @@ button,a,summary,.opt,.bis{transition:background-color .15s,color .15s,border-co
 .ico{width:42px;height:42px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:22px}
 .scheda h3{font-size:17.5px;line-height:1.24;letter-spacing:-.02em;margin:0}
 .cat{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.3}
-.star{width:42px;height:42px;margin:-4px -4px 0 0;border-radius:12px;background:none;color:var(--muted);display:grid;place-items:center}
+.star{width:44px;height:44px;margin:-5px -5px 0 0;border-radius:12px;background:none;color:var(--muted);display:grid;place-items:center}
 .star .pic{width:24px;height:24px}
 .star[aria-pressed=true]{color:#b07400}
 .star[aria-pressed=true] path{fill:#ffcb4b}
@@ -235,6 +255,15 @@ button,a,summary,.opt,.bis{transition:background-color .15s,color .15s,border-co
 #iseeAiuto{margin-bottom:12px}
 .avvertenza{margin:14px 0 0;padding:11px 14px;border-left:4px solid #e08a55;border-radius:0 12px 12px 0;background:#fff5ee;font-size:14.5px;line-height:1.45}
 .avvertenza b{display:block;color:var(--tempo)}
+/* riquadro di verifica: data, fonte, gestore, graduatorie e fondi */
+.verifica-box{margin:16px 0 0;padding:13px 15px 12px;border:1px solid #cfe3db;border-radius:14px;background:#f4faf7;font-size:14.5px;line-height:1.45}
+.verifica-box .vt{display:block;margin-bottom:7px;color:var(--a2);font-size:15px}
+.verifica-box ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.verifica-box li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px}
+.verifica-box .k{color:var(--muted)}
+.verifica-box a{color:var(--a2);font-weight:600;overflow-wrap:anywhere;text-underline-offset:3px}
+.verifica-box .avvertenza{margin-top:11px;background:#fff}
+.verifica-box .come{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600}
 .ricorda{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;margin-top:10px;padding:10px 14px;border:1px solid #e0a583;border-radius:12px;background:#fff;color:var(--tempo);font-size:15px;font-weight:700;text-decoration:none}
 .altre{margin:16px 0 0;font-size:15px}
 .altre a{color:var(--a2);font-weight:600;text-underline-offset:3px}
@@ -248,16 +277,30 @@ button,a,summary,.opt,.bis{transition:background-color .15s,color .15s,border-co
 .hero .eu b{display:block;font-size:22px;letter-spacing:-.02em;color:#ffd877}
 .hero .sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
 .hero .sum span{flex-basis:100%;color:#fff;font-size:15px;font-weight:600}
-.hero .sum button{min-height:40px;padding:8px 14px;border-radius:12px;background:#fff;color:#005947;font-size:14.5px;font-weight:700}
+.hero .sum button{min-height:44px;padding:8px 14px;border-radius:12px;background:#fff;color:#005947;font-size:14.5px;font-weight:700}
 .hero .sum .tempo{background:var(--tempo2);color:var(--tempo)}
 .mieibox{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin-bottom:14px}
 .mieibox .tx{flex:1}.mieibox b{display:block;font-size:16px}.mieibox small{display:block;font-size:14px;color:var(--muted)}
 .mieibox i{font-style:normal;font-size:22px;color:var(--muted)}
+/* momenti difficili: stesso tono basso del riquadro protetto */
+.mieibox.quieta,.app .tile.quieta{background:#f5f7fc;border-color:#d7deec;box-shadow:none}
+.mieibox.quieta b{color:#2f4a8f}
+.lista+.mieibox.quieta,.altri+.mieibox.quieta,.card+.mieibox.quieta{margin-top:16px}
+#v-difficili .sos{margin:14px 0 4px}
+#v-difficili .golink{display:inline-block;margin:6px 0 14px}
+#vediDiff{display:block;margin:12px 0 0;padding:6px 0;text-align:left;font-size:14.5px}
 #listPerte .mieibox{margin-top:14px}
 .lampo-box{background:#e9f6f1;border-color:#c4e3d8}
 .invito h3,.app-invito h3{margin:0 0 4px;font-size:18px;letter-spacing:-.02em}
 .invito .sub,.app-invito .sub{margin:0 0 12px;font-size:15px}
 .invito .opt{padding-left:12px}
+.invito .sblocca{display:grid;gap:8px}
+.invito .sblocca .opt{width:100%;justify-content:space-between;gap:10px;min-height:56px;padding:10px 12px;text-align:left}
+.invito .sblocca .tx{flex:1;min-width:0}
+.invito .sblocca b{display:block;font-size:15.5px;line-height:1.25}
+.invito .sblocca small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:3px;font-size:14px;font-weight:500;line-height:1.3;color:var(--muted)}
+.invito .sblocca .quanti{flex:none;padding:4px 10px;border-radius:999px;background:#e2f5ee;color:var(--a2);font-size:14px;font-weight:700;white-space:nowrap}
+@media(min-width:760px){.invito .sblocca{grid-template-columns:1fr 1fr}}
 .invito,.app-invito{margin:14px 0}
 .locali-link{display:block;width:100%;margin:2px 0 14px;padding:13px 16px;border-radius:14px;background:#e2f5ee;color:var(--a2);font-size:15px;font-weight:700;text-align:left}
 .share{display:block;width:100%;min-height:50px;margin:14px 0;border-radius:14px;background:#fff;border:1px solid #bcd3cb;color:var(--a2);font-size:15px;font-weight:700}
@@ -419,11 +462,17 @@ main>.avvio{margin:26px 0;border:1px solid var(--line);box-shadow:var(--shadow)}
 .apre-testo>p{margin:0 0 18px;font-size:17px;line-height:1.5;color:#d7ebe4}
 .avvio{background:#fff;color:var(--ink);border-radius:18px;padding:16px}
 .avvio b.t{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:10px}
-.avvio .due{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px}
 .avvio label{font-size:15px;font-weight:600;color:var(--ink);margin:0 0 5px;display:block}
 .avvio input{width:100%;font-family:inherit;margin:0}
-.avvio .cta{width:100%;border:0;margin-top:12px;font-family:inherit;color:#fff;cursor:pointer}
+.avvio .cta{width:100%;border:0;margin-top:12px;font-family:inherit;font-weight:700;color:#fff;cursor:pointer}
 .avvio .trust{margin-top:11px;display:block;text-align:center}
+/* pagine dei momenti difficili e riquadro di verifica nelle pagine pubbliche */
+body:not(.app) .sos{margin:18px 0;max-width:640px}
+.sos .esci{border:0;font-family:inherit;cursor:pointer;min-height:46px}
+body:not(.app) .verifica-box{margin-top:16px}
+body:not(.app) .verifica-box ul{margin:0;padding:0}
+body:not(.app) .verifica-box li{margin:0}
+body:not(.app) .verifica-box .come{text-decoration:underline;text-underline-offset:3px}
 .atterra footer{font-size:13px}
 
 /* ---------- calendario delle scadenze ---------- */
@@ -436,7 +485,7 @@ main>.avvio{margin:26px 0;border:1px solid var(--line);box-shadow:var(--shadow)}
 #calendario time{display:inline-block;font-weight:700}
 #calendario td a{font-weight:700}
 #calendario tbody tr:hover{background:#f8fbf9}
-#calendario .ricorda{display:inline-flex;min-height:38px;margin-top:8px;padding:7px 11px;font-size:14px}
+#calendario .ricorda{display:inline-flex;min-height:44px;margin-top:8px;padding:7px 11px;font-size:14px}
 #calendario .ricorda .pic{width:17px;height:17px}
 
 @media (hover:hover){
@@ -467,14 +516,22 @@ main>.avvio{margin:26px 0;border:1px solid var(--line);box-shadow:var(--shadow)}
  .app nav .in{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:520px}
  .app nav button{flex-direction:column;justify-content:center;font-size:12px;padding:6px 1px;gap:4px}
  .app .wrap{padding-top:18px;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
- #v-profilo{display:block}
- .intro{padding:0;position:relative;margin:0 0 14px}
+ #v-profilo{display:flex;flex-direction:column;position:relative}
+ .intro{display:contents}
+ .intro-copy{order:1;margin:0 0 14px}
+ .colonna{order:2}
+ .esempio{order:3}
+ .fiducia{order:4}
  .intro h1{font-size:clamp(28px,6.4vw,42px)}
  .kicker{font-size:14px;margin-bottom:10px}
- .village{width:31%;position:absolute;right:-6px;top:-4px;margin:0;pointer-events:none}
- .lead,.browse,#v-profilo.affina .intro{display:none}
- .esempio{max-width:none;margin-top:16px}
- .barra2{bottom:calc(72px + env(safe-area-inset-bottom))}
+ .village{width:24%;position:absolute;right:-6px;top:-8px;margin:0;pointer-events:none}
+ .lead,.browse,#v-profilo.affina .intro-copy>:not(h1),#v-profilo.affina .esempio,#v-profilo.affina .village{display:none}
+ #v-profilo.affina .intro-copy{margin:0}
+ #v-profilo.affina .intro-copy h1{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .esempio{max-width:none;margin-top:22px}
+ .sicuro{margin-top:10px;font-size:14px}
+ .barra1{position:sticky;z-index:3;margin:16px -8px 0;padding:8px;border-radius:18px;background:#fff}
+ .barra1,.barra2{bottom:calc(72px + env(safe-area-inset-bottom));box-shadow:0 6px 24px #133e3226,0 0 0 1px var(--line),0 10px 0 4px #fff}
  .fiducia{margin-top:26px}
  .legal{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -487,22 +544,24 @@ main>.avvio{margin:26px 0;border:1px solid var(--line);box-shadow:var(--shadow)}
  .deadlines{font-size:13px;gap:5px;min-height:39px;padding:9px}
  .deadlines .pic{width:16px}
  .app .wrap{padding-top:15px}
- .intro{margin:0 2px 12px}
- .intro h1{font-size:clamp(25px,7.5vw,36px)}
+ .intro-copy{margin:0 2px 12px}
+ .intro h1{font-size:clamp(24px,7.3vw,34px)}
  .intro h1 span:after{height:5px;border-top-width:3px;bottom:-4px}
- .village{top:-8px;width:27%}
- .esempio{padding:12px 13px;margin-top:14px}
+ .village{top:-10px;width:22%}
+ .esempio{padding:12px 13px;margin-top:20px}
  .es-chi{font-size:13px}
  .esempio .es-n{margin:1px 0 6px;font-size:15px}
  .es-n b{font-size:21px}
  .esempio li{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #form{padding:16px 14px;border-radius:20px}
  .passi-form{margin-bottom:16px}
- #form .where{gap:8px;grid-template-columns:minmax(0,1fr) 78px}
+ #form .where{gap:8px}
+ .verifica-box li{grid-template-columns:1fr;gap:0}
+ .verifica-box .k{font-size:13px}
  #form label{font-size:14px;margin-bottom:5px}
  .lab2{font-size:16px;margin-top:18px}
  .bisogni{gap:7px}
- #form .bis{font-size:13px;min-height:72px;padding:9px 9px 8px;gap:5px;margin:0}
+ #form .bis{font-size:13px;min-height:66px;padding:8px 9px 7px;gap:4px;margin:0}
  .bis .pic{width:21px;height:21px}
  #form .opts{grid-template-columns:1fr;gap:7px}
  #form .opt{font-size:15px;margin:0;min-height:48px}
@@ -530,7 +589,7 @@ main>.avvio{margin:26px 0;border:1px solid var(--line);box-shadow:var(--shadow)}
 }
 @media(max-width:360px){
  .app nav button{font-size:11px}
- .intro h1{font-size:24px}
+ .intro h1{font-size:22px}
  #form .bis{font-size:12.5px;padding-inline:7px}
  .bt{font-size:14px;padding-inline:8px}
  .foglio-corpo{grid-template-columns:104px minmax(0,1fr);gap:12px}
