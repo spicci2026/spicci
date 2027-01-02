@@ -15,6 +15,7 @@ Temi: affitto-e-bollette, famiglia-e-figli, scuola-e-universita, lavoro-e-disocc
 2. Usa nell'annuncio le stesse parole del titolo della pagina. Niente promesse: "Vedi quali fanno per te", non "Ti spettano".
 3. Gli importi nell'annuncio devono essere quelli della scheda, con le parole che li limitano ("fino a", "con ISEE fino a").
 4. L'immagine che compare con il link è in `immagini/anteprime/`. Per le storie c'è "Condividi" sulla scheda: disegna un'immagine 1080×1920 con importo e scadenza.
+5. Per gli annunci a pagamento: regole delle piattaforme, immagini verticali e metodo delle prove sono in `strumenti/annunci.md`. In breve: mai parole sulla persona ("Hai figli?", "ISEE basso?"), mai politica o leggi, importi solo dalla scheda.
 
 ## Cosa si misura, e cosa no
 - **Quanti arrivano dall'annuncio**: con il conteggio anonimo acceso, la riga con l'indirizzo della pagina (`/aiuti/…`) conta tutti, anche chi rifiuta i cookie. È il numero da confrontare con i clic pagati. Vedi `strumenti/misurazione.md`.
