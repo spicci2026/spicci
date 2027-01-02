@@ -41,7 +41,7 @@ Se nell'anteprima il titolo viene tagliato, si usa "Bonus famiglia in Lombardia"
 
 ## Impostazioni su Meta
 - Una campagna, obiettivo **Traffico**. Categorie speciali: nessuna.
-- Budget deciso nei gruppi di inserzioni, non nella campagna: così ogni Regione spende uguale.
+- Budget deciso nei gruppi di inserzioni, non nella campagna: così ogni Regione spende uguale. Quanto, lo decide il titolare: per orientarsi, circa 5 € al giorno per gruppo (15 € al giorno, 210 € in 14 giorni; il conto è in `strumenti/annunci.md`).
 - Tre gruppi di inserzioni, uno per Regione. Luogo: la Regione, persone che ci vivono. Età da 18 anni, tutti i generi, nessun interesse. Posizionamenti automatici. Prestazione: clic sul link. Durata 14 giorni, con data di fine.
 - In ogni gruppo due inserzioni, A e B: immagine singola (`…-feed.png`), testo, titolo, descrizione, pulsante e link della pagina.
 - Nomi: "Prova 1, famiglia, Lombardia, A".
