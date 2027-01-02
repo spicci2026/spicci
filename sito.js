@@ -160,7 +160,9 @@
     if (revoca && typeof window.gtag === 'function') {
       window.gtag('consent', 'update', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     }
-    if (!consentito()) pulisci();
+    var consenso = consentito();
+    if (!consenso || !libero()) scartaCoda();
+    if (!consenso) pulisci();
   }
   // Indirizzo della pagina senza parametri né frammenti: nessun dato digitato arriva a Google.
   // Dal ponte l'indirizzo è quello della schermata dell'app, senza niente dopo la barra.
@@ -198,6 +200,7 @@
     try {
       carica();
       window.gtag('event', nome, nome === 'page_view' ? {page_location:indirizzo(),page_title:document.title} : {});
+      return true;
     } catch (e) {}
   }
   function statoLocale() {
@@ -428,17 +431,30 @@
     ponte.src = new URL('misura.html', root).href + '#' + encodeURIComponent(provenienza());
     document.body.appendChild(ponte);
   }
-  function ponteManda() { if (!ponte || !ponteOk || !ponte.contentWindow) return; while (coda.length) { try { ponte.contentWindow.postMessage({sp:coda.shift()}, location.origin); } catch (e) {} } }
+  // Alla revoca liberiamo solo i posti dei passi ancora in attesa. Quelli già inviati restano contati.
+  function scartaCoda() {
+    nPassi -= coda.length;
+    coda.forEach(function (n) { delete unaVolta[n]; });
+    coda.length = 0;
+  }
+  function ponteManda() {
+    if (!ponte || !ponteOk || !ponte.contentWindow) return;
+    if (!consentito() || !libero()) { scartaCoda(); return; }
+    while (coda.length) { try { ponte.contentWindow.postMessage({sp:coda.shift()}, location.origin); } catch (e) {} }
+  }
   function passo(e) {
-    var n = PASSI[e && e.detail], t = e && e.target;
-    if (!n || PONTE || pagineInfo || (t && t.closest && t.closest('[data-riservata]'))) return;
-    // Zona e categoria contano una volta per pagina; in tutto una pagina non manda più di 40 passi.
-    if ((n === 'sp_sceglie_zona' || n === 'sp_sceglie_categoria') && unaVolta[n]) return;
-    unaVolta[n] = 1;
-    if (++nPassi > 40) return;
-    if (pagina !== 'app') { registra(n); return; }
-    if (!attivo || !consentito() || !libero()) return;
-    coda.push(n); ponteApri(); ponteManda();
+    if (!e || typeof e.detail !== 'string' || !Object.prototype.hasOwnProperty.call(PASSI, e.detail)) return;
+    var n = PASSI[e.detail], t = e.target;
+    if (PONTE || pagineInfo || (t && t.closest && t.closest('[data-riservata]'))) return;
+    // Solo i passi ammessi consumano il limite. Nessun recupero delle scelte precedenti al consenso.
+    if (pagina === 'app' && (!consentito() || !libero())) { scartaCoda(); return; }
+    var singolo = n === 'sp_sceglie_zona' || n === 'sp_sceglie_categoria';
+    if (nPassi >= 40 || (singolo && unaVolta[n])) return;
+    if (pagina === 'app') coda.push(n);
+    else if (!registra(n)) return;
+    if (singolo) unaVolta[n] = 1;
+    nPassi++;
+    if (pagina === 'app') { ponteApri(); ponteManda(); }
   }
   document.addEventListener('spicci-passo', passo);
   window.addEventListener('message', function (e) {

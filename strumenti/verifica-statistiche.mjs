@@ -203,6 +203,37 @@ console.log('Conteggio anonimo degli ingressi controllato: conta tutti una volta
   const segno = (x, n, riservato) => x.segnali['spicci-passo']({ detail: n, target: { closest: (s) => (riservato && s === '[data-riservata]' ? {} : null) } });
   // Senza consenso non parte niente.
   const no = prova({ url: host + '/temi/bonus-affitto.html' }); segno(no, 'zona'); segno(no, 'dettaglio'); assert.equal(no.richieste.length, 0); assert.equal(no.script.length, 0);
+  // Sulla stessa pagina le scelte precedenti al consenso non si recuperano e non consumano i limiti.
+  for (const pagina of ['sito', 'app']) {
+    const x = prova({ pagina, url: host + (pagina === 'app' ? '/' : '/temi/bonus-affitto.html'), striscia: true });
+    segno(x, 'zona'); segno(x, 'categoria');
+    for (let i = 0; i < 42; i++) segno(x, 'dettaglio');
+    assert.equal(x.script.length, 0); assert(!x.ponte()); assert.equal(x.richieste.length, 0);
+    if (pagina === 'app') x.apri();
+    x.bottoni()[1].onclick();
+    assert.deepEqual(x.richieste.map(a => a[1]), pagina === 'app' ? [] : ['page_view']);
+    const scelte = ['sp_sceglie_zona', 'sp_sceglie_categoria'];
+    for (const n of ['zona', 'zona', 'categoria', 'categoria']) segno(x, n);
+    if (pagina === 'app') {
+      const p = x.ponte(); assert(p); assert.deepEqual(p.posta, []);
+      x.segnali.message({ origin: host, source: p.contentWindow, data: 'sp-pronto' });
+      assert.deepEqual(p.posta, scelte.map(sp => [{ sp }, host]));
+      assert.equal(x.script.length, 0);
+    } else assert.deepEqual(x.richieste.slice(1), scelte.map(n => ['event', n, {}]));
+    for (let i = 0; i < 42; i++) segno(x, 'dettaglio');
+    assert.equal(pagina === 'app' ? x.ponte().posta.length : x.richieste.length - 1, 40);
+  }
+  // Se il consenso viene revocato prima che il ponte sia pronto, scartare i passi in attesa.
+  const attesa = prova({ url: host + '/', pagina: 'app', mem: new Map(t.mem) });
+  const ponteAttesa = attesa.ponte();
+  segno(attesa, 'zona'); segno(attesa, 'categoria');
+  attesa.mem.delete(chiave); attesa.segnali.storage({ key: chiave });
+  segno(attesa, 'salva');
+  attesa.mem.set(chiave, t.mem.get(chiave)); attesa.segnali.storage({ key: chiave });
+  attesa.segnali.message({ origin: host, source: ponteAttesa.contentWindow, data: 'sp-pronto' });
+  assert.deepEqual(ponteAttesa.posta, []);
+  segno(attesa, 'categoria'); segno(attesa, 'categoria');
+  assert.deepEqual(ponteAttesa.posta, [[{ sp: 'sp_sceglie_categoria' }, host]]);
   // Con il consenso: un evento per passo, senza parametri; zona e categoria una volta per pagina.
   const si = prova({ url: host + '/temi/bonus-affitto.html', mem: new Map(t.mem) });
   for (const n of ['zona', 'zona', 'categoria', 'categoria', 'dettaglio', 'dettaglio', 'salva', 'promemoria', 'condividi', 'ente']) segno(si, n);
